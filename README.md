@@ -1,6 +1,6 @@
-# Anicca (working name)
+# Anicca
 
-A "Strava for Vipassana" Android app that helps old students keep up their daily practice: sit with the recordings, track every sitting, keep a weekly streak.
+An Android app that helps old students keep up their daily practice: sit with the recordings, track every sitting, keep a weekly streak.
 
 Unofficial. Not affiliated with Dhamma.org or the Vipassana Research Institute.
 

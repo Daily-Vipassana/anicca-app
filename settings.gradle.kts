@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "strava-for-vipassana"
+rootProject.name = "anicca"
 include(":app")
