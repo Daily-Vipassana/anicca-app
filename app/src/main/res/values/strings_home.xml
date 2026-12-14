@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Home and the streak calendar. -->
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">Add a sitting by hand</string>
+    <string name="home_profile">Your profile</string>
+    <!-- "6 week streak": "week" stays singular in English, as in the mockups. -->
+    <string name="home_streak" tools:ignore="PluralsCandidate">%1$d week streak</string>
+    <plurals name="home_days_this_week">
+        <item quantity="one">Sat %1$d day this week</item>
+        <item quantity="other">Sat %1$d days this week</item>
+    </plurals>
+    <string name="home_open_calendar">Open the streak calendar</string>
+    <string name="home_paused">Paused sitting</string>
+    <string name="home_paused_time">%1$s sat</string>
+    <string name="home_delete">Delete</string>
+    <string name="home_resume">Resume</string>
+    <string name="home_empty_title">Begin your practice</string>
+    <string name="home_empty_hint">One hour for yourself</string>
+    <string name="home_empty_start">Start your first sitting</string>
+    <string-array name="home_day_letters">
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
+    <string name="calendar_back">Back</string>
+    <string name="calendar_week_kept">Streak kept</string>
+</resources>
