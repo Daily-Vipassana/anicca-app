@@ -85,7 +85,7 @@ jobs:
           profile: ${{ matrix.profile }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: scripts/ci-e2e.sh apk/app-debug.apk
+          script: bash scripts/ci-e2e.sh apk/app-debug.apk
       - name: Upload videos, screenshots and report
         if: always()
         uses: actions/upload-artifact@v7
