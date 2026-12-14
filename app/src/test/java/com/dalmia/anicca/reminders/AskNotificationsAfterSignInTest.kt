@@ -24,6 +24,7 @@ class AskNotificationsAfterSignInTest {
 
     private val container = FakeAppContainer()
     private var asks = 0
+    private var granted = false
     private val registryOwner =
         object : ActivityResultRegistryOwner {
             override val activityResultRegistry =
@@ -35,7 +36,7 @@ class AskNotificationsAfterSignInTest {
                         options: ActivityOptionsCompat?,
                     ) {
                         asks++
-                        dispatchResult(requestCode, false)
+                        dispatchResult(requestCode, granted)
                     }
                 }
         }
@@ -76,5 +77,30 @@ class AskNotificationsAfterSignInTest {
         compose.waitForIdle()
 
         assertThat(asks).isEqualTo(0)
+    }
+
+    @Test
+    fun `saying no right after sign-in switches both reminders off`() {
+        show()
+
+        container.auth.current.value = FakeAuthRepository.USER
+        compose.waitForIdle()
+
+        val settings = container.reminderSettings.current.value
+        assertThat(settings.morning.enabled).isFalse()
+        assertThat(settings.evening.enabled).isFalse()
+    }
+
+    @Test
+    fun `saying yes right after sign-in keeps both reminders on`() {
+        granted = true
+        show()
+
+        container.auth.current.value = FakeAuthRepository.USER
+        compose.waitForIdle()
+
+        val settings = container.reminderSettings.current.value
+        assertThat(settings.morning.enabled).isTrue()
+        assertThat(settings.evening.enabled).isTrue()
     }
 }
