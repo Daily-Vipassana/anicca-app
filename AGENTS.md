@@ -53,8 +53,6 @@ More in `docs/architecture.md`.
 | `./gradlew testDebugUnitTest` | Unit, Robolectric and Compose UI tests |
 | `./gradlew koverVerifyDebug` | Coverage gate: ≥80% lines on `domain` + `data` |
 | `./gradlew koverHtmlReportDebug` | Coverage report (`app/build/reports/kover/`) |
-| `./gradlew verifyRoborazziDebug` | Compare screenshots with approved baselines |
-| `./gradlew recordRoborazziDebug` | Preview new screenshots locally (commit baselines only via the `record-screenshots` workflow) |
 | `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
 | `maestro test maestro/flows` | End-to-end flows on a running emulator |
 | `scripts/check-pr-rules.sh` | Diff rules (see §8) |
@@ -63,7 +61,7 @@ More in `docs/architecture.md`.
 
 - [ ] Mockups for any UI change are in `design/mockups/<feature>/` and Aman approved them
 - [ ] Every changed behaviour has a test (domain rules get unit tests first)
-- [ ] Screenshot tests cover new or changed screens (small phone, large phone, font scale 1.3)
+- [ ] Compose UI tests cover what each new or changed screen shows and does
 - [ ] A Maestro flow covers each new or changed user flow (one file per mockup flow row)
 - [ ] `scripts/verify.sh` passes locally
 - [ ] PR template filled in, including the phone checklist items this change touches
@@ -76,7 +74,7 @@ More in `docs/architecture.md`.
 - Logic is tested in `domain`, not through the UI.
 - Use test names that read as sentences, e.g. `skipped section does not count toward time sat`.
 - Never delete or weaken a test just to make CI pass. If a test is wrong, explain why in the PR.
-- Never commit screenshot baselines yourself. Baselines are recorded only by the `record-screenshots` workflow, so they are always rendered on the same CI machine (a Mac renders fonts slightly differently). Run `recordRoborazziDebug` locally only to look at the result.
+- How screens look is checked by Aman on the emulator and phone, against the mockups. No screenshot tests.
 
 ## 8. Rules CI enforces (`scripts/check-pr-rules.sh`)
 
@@ -84,12 +82,11 @@ More in `docs/architecture.md`.
 |---|---|---|
 | `app/src/main/**` | tests in `app/src/test/**` | `no-tests-needed` |
 | `app/src/main/**/ui/**` | `design/mockups/**` | `no-mockup-needed` |
-| `app/src/main/**/ui/**` | `maestro/flows/**` or screenshot baselines | — |
+| `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:
 - Audio/media files anywhere.
 - Any file over 2 MB, except PNGs under `design/**/png/`.
-- Screenshot baseline changes that didn't come from the record workflow.
 
 Only Aman adds override labels.
 
@@ -146,8 +143,7 @@ Only Aman adds override labels.
 ```
 app/                     Android app
   src/main/java/…        domain/ data/ player/ ui/ ui/theme/
-  src/test/java/…        unit, Robolectric, Compose UI, screenshot tests
-  src/test/screenshots/  approved screenshot baselines
+  src/test/java/…        unit, Robolectric, Compose UI tests
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row

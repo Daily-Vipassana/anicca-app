@@ -8,9 +8,8 @@
 <!-- One line per changed behaviour, naming the test that proves it. -->
 - [ ] Rules → unit tests in `domain`
 - [ ] Data → Robolectric tests
-- [ ] Each changed screen → UI test + screenshot test (small phone, large phone, font scale 1.3)
+- [ ] Each changed screen → Compose UI test
 - [ ] Each changed flow → Maestro flow in `maestro/flows/`
-- [ ] Screenshot baselines changed? Why:
 - [ ] `scripts/verify.sh` passes locally
 
 ## Try it on the emulator

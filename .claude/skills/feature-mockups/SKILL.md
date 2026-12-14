@@ -97,7 +97,7 @@ Check the export: open `index.html`, look at every PNG, and confirm that the num
 
 - Only now write UI code (`build-feature` skill).
 - The PR links `design/mockups/<feature>/index.md`.
-- Screenshot tests should match the PNGs. Each Maestro flow maps to one mockup row (`maestro/flows/NN-<flow>.yaml`).
+- Each Maestro flow maps to one mockup row (`maestro/flows/NN-<flow>.yaml`).
 
 ## Enforced by CI
 

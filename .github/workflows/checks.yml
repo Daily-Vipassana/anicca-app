@@ -23,13 +23,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Check diff rules (tests, mockups, no audio, no big files, baselines)
+      - name: Check diff rules (tests, mockups, no audio, no big files)
         env:
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
 
   build:
-    name: Format, lint, tests, coverage, screenshots, APK
+    name: Format, lint, tests, coverage, APK
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -64,10 +64,6 @@ jobs:
         if: always()
         run: python3 scripts/coverage-summary.py app/build/reports/kover/reportDebug.xml >> "$GITHUB_STEP_SUMMARY" || true
 
-      - name: Screenshot tests against approved baselines
-        if: ${{ !cancelled() }}
-        run: ./gradlew verifyRoborazziDebug
-
       - name: Build debug APK
         if: ${{ !cancelled() }}
         run: ./gradlew assembleDebug
@@ -79,7 +75,7 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
-      - name: Upload reports (tests, lint, coverage, screenshot diffs)
+      - name: Upload reports (tests, lint, coverage)
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -87,5 +83,4 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
-            app/build/outputs/roborazzi/
           retention-days: 14

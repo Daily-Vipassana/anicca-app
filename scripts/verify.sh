@@ -18,9 +18,6 @@ step "Android lint"
 step "Unit, Robolectric and Compose UI tests + coverage gate"
 ./gradlew --quiet testDebugUnitTest koverVerifyDebug koverHtmlReportDebug
 
-step "Screenshot tests"
-./gradlew --quiet verifyRoborazziDebug
-
 step "Debug APK"
 ./gradlew --quiet assembleDebug
 

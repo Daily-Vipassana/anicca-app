@@ -35,14 +35,14 @@ Follow these steps in order. Don't skip any.
 - Copy must match the mockups exactly. Very few words, no full stops on one-liners.
 - Tests for each screen:
   - a Compose UI test for its main action
-  - a Roborazzi screenshot test for each state in the mockups
+  - a Compose UI test for each state in the mockups, checking the copy and elements shown
 
 ## 6. End to end
 - Add or update a Maestro flow for each mockup flow row it touches. Use the `e2e-flow` skill.
 
 ## 7. Verify
 - Run the `verify` skill (`scripts/verify.sh`). Fix everything it reports.
-- New screenshots: run `./gradlew recordRoborazziDebug`, then open the PNGs and compare them with the mockup PNGs yourself.
+- Run the app on an emulator and compare each screen with the mockup PNGs yourself.
 
 ## 8. PR
 - Push the branch.

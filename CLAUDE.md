@@ -8,7 +8,7 @@
 |---|---|
 | `feature-mockups` | Any new or changed screen. Always first, before code |
 | `build-feature` | Building a slice or feature end to end |
-| `write-tests` | Adding or fixing unit, Robolectric, Compose UI or screenshot tests |
+| `write-tests` | Adding or fixing unit, Robolectric or Compose UI tests |
 | `e2e-flow` | Adding or changing a Maestro end-to-end flow |
 | `verify` | Before opening or updating a PR |
 | `review-pr` | Reviewing a PR (CI uses this too) |

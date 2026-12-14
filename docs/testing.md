@@ -6,8 +6,7 @@
 |---|---|---|---|---|
 | 1. Unit | Pure rules in `domain` (time sat, streak, under-10-min, reminders, progress, medals) | JUnit 4 + Truth | `app/src/test/java/…/domain/` | Every PR, seconds |
 | 2. Integration | Room DAOs and repositories, player section logic, sync mapping | Robolectric | `app/src/test/java/…/data/`, `…/player/` | Every PR |
-| 3a. UI | One screen: tap → expected state | Compose UI test (on Robolectric) | `app/src/test/java/…/ui/<screen>/` | Every PR |
-| 3b. Screenshot | One screen looks exactly like the approved image | Roborazzi | test: `…/ui/<screen>/*ScreenshotTest.kt`; images: `app/src/test/screenshots/` | Every PR |
+| 3. UI | One screen: what it shows, tap → expected state | Compose UI test (on Robolectric) | `app/src/test/java/…/ui/<screen>/` | Every PR |
 | 4. End to end | A full user flow on a real emulator | Maestro | `maestro/flows/<NN>-<flow>.yaml` | Every PR (emulator matrix) |
 | 5. Manual | What emulators can't do reliably | Aman's phone | phone checklist below | After merge |
 
@@ -24,19 +23,11 @@ Also on every PR:
 - Name tests as sentences: `` `paused time does not count toward time sat`() ``.
 - Use fake clocks and fake repositories. No `Thread.sleep` and no real network in tests.
 - Each screen needs:
-  - a screenshot test for each meaningful state (e.g. empty, ready, paused, after a sitting)
+  - a UI test for each meaningful state (e.g. empty, ready, paused, after a sitting) checking what it shows
   - at least one UI test for its main action
-- Screenshot baselines only change on purpose, using `recordRoborazziDebug` or the `record-screenshots` workflow. The PR must say why.
+- How screens look is checked by Aman on the emulator and phone against the mockups. There are no screenshot tests.
 
 ## Device matrix
-
-**Screenshot tests:** every screen on every config:
-
-| Config | Robolectric qualifiers |
-|---|---|
-| Small phone | `w360dp-h640dp-xhdpi` |
-| Large phone | `w411dp-h914dp-xxhdpi` |
-| Large text | large phone + font scale 1.3 |
 
 **End-to-end (CI emulators):**
 

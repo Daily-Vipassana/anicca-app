@@ -1,6 +1,6 @@
 ---
 name: write-tests
-description: Write unit, Robolectric, Compose UI or Roborazzi screenshot tests in this repo the house way. Use when adding behaviour, fixing a bug, or when coverage or the tests-changed rule fails.
+description: Write unit, Robolectric or Compose UI tests in this repo the house way. Use when adding behaviour, fixing a bug, or when coverage or the tests-changed rule fails.
 ---
 
 # Writing tests
@@ -11,7 +11,6 @@ description: Write unit, Robolectric, Compose UI or Roborazzi screenshot tests i
 | A rule (time sat, streak, under-10-min, reminders, progress, medals) | Unit (JUnit + Truth) | `app/src/test/java/com/dalmia/vipassana/domain/` |
 | Room DAO, repository, sync mapping, player section logic | Robolectric | `…/data/`, `…/player/` |
 | A screen reacting to taps | Compose UI test on Robolectric | `…/ui/<screen>/<Screen>Test.kt` |
-| How a screen looks | Roborazzi screenshot | `…/ui/<screen>/<Screen>ScreenshotTest.kt` |
 | A whole user journey | Maestro (see `e2e-flow` skill) | `maestro/flows/` |
 
 Test a rule in the lowest layer that can catch it.
@@ -59,31 +58,6 @@ class SitScreenTest {
     }
 }
 ```
-
-## Screenshot example (Roborazzi)
-- Write one test per state shown in the mockups.
-- Run every config:
-  - small phone: `w360dp-h640dp-xhdpi`
-  - large phone: `w411dp-h914dp-xxhdpi`
-  - large phone with font scale 1.3
-- Use a parameterized runner or one test per config.
-
-```kotlin
-@RunWith(AndroidJUnit4::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = "w411dp-h914dp-xxhdpi")
-class HomeScreenshotTest {
-    @get:Rule val compose = createComposeRule()
-
-    @Test
-    fun ready() {
-        compose.setContent { AppTheme { HomeScreen(HomeState.sampleReady()) } }
-        compose.onRoot().captureRoboImage()
-    }
-}
-```
-- Record locally with `./gradlew recordRoborazziDebug`. Open each new PNG and compare it with `design/mockups/<feature>/png/`.
-- Baselines live in `app/src/test/screenshots/`. Never edit them by hand.
 
 ## Coverage
 - Gate: `./gradlew koverVerifyDebug`, ≥80% lines on `domain` + `data`.

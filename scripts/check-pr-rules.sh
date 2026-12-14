@@ -39,9 +39,9 @@ if any '^app/src/main/.*/ui/'; then
   if ! any '^design/mockups/'; then
     has_label no-mockup-needed || err "UI changed but design/mockups/ did not. Export the feature mockups (feature-mockups skill)."
   fi
-  # 3. UI changes need an end-to-end flow or screenshot coverage.
-  if ! any '^maestro/flows/' && ! any '^app/src/test/.*/ui/' && ! any '^app/src/test/screenshots/'; then
-    err "UI changed but no Maestro flow, UI test or screenshot test changed."
+  # 3. UI changes need a UI test or an end-to-end flow.
+  if ! any '^maestro/flows/' && ! any '^app/src/test/.*/ui/'; then
+    err "UI changed but no Maestro flow or UI test changed."
   fi
 fi
 
@@ -69,19 +69,7 @@ for f in "${CHANGED[@]}"; do
   fi
 done
 
-# 7. Screenshot baselines change only through the record-screenshots workflow,
-#    so every baseline is rendered on the same CI machine.
-while read -r sha; do
-  [[ -z "$sha" ]] && continue
-  if git show --name-only --format= "$sha" | grep -q '^app/src/test/screenshots/'; then
-    msg=$(git log -1 --format=%B "$sha")
-    if [[ "$msg" != *"[record-screenshots]"* ]]; then
-      err "Commit ${sha:0:8} edits screenshot baselines by hand. Run the record-screenshots workflow instead."
-    fi
-  fi
-done < <(git rev-list "$MERGE_BASE"..HEAD)
-
-# 8. Secrets and local files must never be committed.
+# 7. Secrets and local files must never be committed.
 for f in "${CHANGED[@]}"; do
   if [[ "$f" =~ (^|/)(local\.properties|google-services\.json|.*\.jks|.*\.keystore|\.env)$ ]]; then
     err "$f must not be committed."

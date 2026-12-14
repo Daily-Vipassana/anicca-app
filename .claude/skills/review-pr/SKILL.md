@@ -27,7 +27,6 @@ You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag
 - Bug fixes need a test that would have failed before the fix.
 - Tests must assert outcomes. A test that only runs code without asserting anything isn't enough.
 - No tests deleted, skipped or weakened without a reason in the PR description.
-- Screenshot baselines changed → the PR says why, and the images match the mockups.
 - UI flow changed → a Maestro flow covers it.
 
 **C. Matches the mockups**

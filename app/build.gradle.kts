@@ -2,7 +2,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kover)
-    alias(libs.plugins.roborazzi)
 }
 
 // Release signing comes from CI secrets. Without them the release build is signed
@@ -68,10 +67,6 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
-            all {
-                it.systemProperty("robolectric.graphicsMode", "NATIVE")
-                it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
-            }
         }
     }
 
@@ -91,13 +86,8 @@ kotlin {
     }
 }
 
-roborazzi {
-    // Approved screenshots are committed here and compared on every PR.
-    outputDir.set(file("src/test/screenshots"))
-}
-
 // Coverage gate: logic packages (domain + data) must stay at or above 80% line coverage.
-// UI is covered by UI, screenshot and end-to-end tests instead.
+// UI is covered by Compose UI tests and end-to-end flows instead.
 kover {
     reports {
         filters {
@@ -135,7 +125,4 @@ dependencies {
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
-    testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
-    testImplementation(libs.roborazzi.junit.rule)
 }

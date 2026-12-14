@@ -7,11 +7,11 @@
 3. **Branch:** `feat/<slice>` from `main`.
 4. **Tests first:** write domain rules as unit tests.
 5. **Code:** domain → data → UI, using tokens from `ui.theme`.
-6. **Screens and flows:** screenshot tests for each state, plus a Maestro flow per mockup flow row.
+6. **Screens and flows:** Compose UI tests for each state, plus a Maestro flow per mockup flow row.
 7. **Verify:** run `scripts/verify.sh` locally.
 8. **PR:** fill in the template fully and link the mockups.
 9. **CI and Claude review:**
-   - checks: rules, format, lint, tests, coverage, screenshots, APK
+   - checks: rules, format, lint, tests, coverage, APK
    - end-to-end on the emulator matrix, with videos
    - Claude review
 10. **Aman tests on the emulator.** In Android Studio, check out the branch, press Run, then follow the PR's test steps.
