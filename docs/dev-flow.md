@@ -12,7 +12,7 @@
 8. **PR:** fill in the template fully and link the mockups.
 9. **CI and Claude review:**
    - checks: rules, format, lint, tests, coverage, APK
-   - end-to-end on the emulator matrix, with videos
+   - end-to-end flows: run locally on your emulator for now (`scripts/verify.sh --e2e`); back in CI with the player slice
    - Claude review
 10. **Aman tests on the emulator.** In Android Studio, check out the branch, press Run, then follow the PR's test steps.
 11. **Merge:** Aman only.
@@ -44,6 +44,6 @@ Agents never push to `main`, never merge, and never add override labels.
 ### Branch protection
 - If the GitHub plan allows it, protect `main`:
   - changes only through a PR
-  - required checks: `checks` and `e2e`
+  - required checks: `checks`
   - no force pushes
 - Otherwise, the agent rules in `AGENTS.md` plus the local guard hook enforce the same thing.

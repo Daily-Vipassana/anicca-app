@@ -7,7 +7,7 @@
 | 1. Unit | Pure rules in `domain` (time sat, streak, under-10-min, reminders, progress, medals) | JUnit 4 + Truth | `app/src/test/java/…/domain/` | Every PR, seconds |
 | 2. Integration | Room DAOs and repositories, player section logic, sync mapping | Robolectric | `app/src/test/java/…/data/`, `…/player/` | Every PR |
 | 3. UI | One screen: what it shows, tap → expected state | Compose UI test (on Robolectric) | `app/src/test/java/…/ui/<screen>/` | Every PR |
-| 4. End to end | A full user flow on a real emulator | Maestro | `maestro/flows/<NN>-<flow>.yaml` | Every PR (emulator matrix) |
+| 4. End to end | A full user flow on a real emulator | Maestro | `maestro/flows/<NN>-<flow>.yaml` | Locally on the emulator for now (`scripts/verify.sh --e2e`); back in CI once real flows exist |
 | 5. Manual | What emulators can't do reliably | Aman's phone | phone checklist below | After merge |
 
 Also on every PR:
@@ -29,7 +29,7 @@ Also on every PR:
 
 ## Device matrix
 
-**End-to-end (CI emulators):**
+**End-to-end (planned for CI once real flows exist; run locally until then):**
 
 | Device | API | Why |
 |---|---|---|
