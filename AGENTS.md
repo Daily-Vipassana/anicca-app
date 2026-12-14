@@ -84,7 +84,7 @@ More in `docs/architecture.md`.
 | `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:
-- Audio/media files anywhere.
+- Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg`. Recordings are never committed.
 - Any file over 2 MB, except PNGs under `design/**/png/`.
 
 Only Aman adds override labels.

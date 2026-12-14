@@ -2,7 +2,6 @@ package com.dalmia.anicca.data
 
 import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.PausedSittingRepository
-import com.dalmia.anicca.domain.RecordingChoice
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingRepository
@@ -51,12 +50,7 @@ internal fun SittingEntity.toDomain() =
         startedAt = Instant.ofEpochMilli(startedAtMs),
         timeSatSeconds = timeSatSeconds,
         source = if (source == SOURCE_MANUAL) SittingSource.MANUAL else SittingSource.PLAYER,
-        recording =
-            if (startWithAnapana != null && briefInstructions != null) {
-                RecordingChoice(startWithAnapana, briefInstructions)
-            } else {
-                null
-            },
+        startWithAnapana = startWithAnapana,
     )
 
 internal fun Sitting.toEntity(
@@ -67,8 +61,7 @@ internal fun Sitting.toEntity(
     startedAtMs = startedAt.toEpochMilli(),
     timeSatSeconds = timeSatSeconds,
     source = if (source == SittingSource.MANUAL) SOURCE_MANUAL else SOURCE_PLAYER,
-    startWithAnapana = recording?.startWithAnapana,
-    briefInstructions = recording?.briefInstructions,
+    startWithAnapana = startWithAnapana,
     createdAtMs = createdAtMs,
     updatedAtMs = updatedAtMs,
 )
@@ -76,9 +69,10 @@ internal fun Sitting.toEntity(
 internal fun PausedSittingEntity.toDomain() =
     PausedSitting(
         startedAt = Instant.ofEpochMilli(startedAtMs),
-        recording = RecordingChoice(startWithAnapana, briefInstructions),
-        positionMs = positionMs,
+        startWithAnapana = startWithAnapana,
         timeSatSeconds = timeSatSeconds,
+        sectionIndex = sectionIndex,
+        sectionElapsedSeconds = sectionElapsedSeconds,
         skippedSections =
             skippedSections
                 .split(',')
@@ -90,10 +84,10 @@ internal fun PausedSittingEntity.toDomain() =
 internal fun PausedSitting.toEntity() =
     PausedSittingEntity(
         startedAtMs = startedAt.toEpochMilli(),
-        startWithAnapana = recording.startWithAnapana,
-        briefInstructions = recording.briefInstructions,
-        positionMs = positionMs,
+        startWithAnapana = startWithAnapana,
         timeSatSeconds = timeSatSeconds,
+        sectionIndex = sectionIndex,
+        sectionElapsedSeconds = sectionElapsedSeconds,
         skippedSections = skippedSections.sortedBy { it.ordinal }.joinToString(",") { it.name },
     )
 
