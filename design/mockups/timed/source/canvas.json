@@ -1,0 +1,141 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "T1Sit.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sit, Anapana on",
+   "page": "timed"
+  },
+  "T1Anapana.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Bowl rings · Anapana",
+   "page": "timed"
+  },
+  "T1Vipassana.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Soft bowl · Vipassana",
+   "page": "timed"
+  },
+  "T1Metta.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Soft bowl · Metta",
+   "page": "timed"
+  },
+  "T2Sit.dc.html": {
+   "x": 0,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Sit, Anapana off",
+   "page": "timed"
+  },
+  "T2Vipassana.dc.html": {
+   "x": 470,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Bowl rings · Vipassana",
+   "page": "timed"
+  },
+  "T2Metta.dc.html": {
+   "x": 940,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Soft bowl · Metta",
+   "page": "timed"
+  },
+  "TSit.dc.html": {
+   "x": 0,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Building block: Sit",
+   "page": "timed"
+  },
+  "TPlayer.dc.html": {
+   "x": 470,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Building block: Player",
+   "page": "timed"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-14T11:20:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "timed",
+  "view": "canvas"
+ },
+ "noteOrder": [],
+ "notes": {
+  "timedRow1": {
+   "x": 0,
+   "y": -260,
+   "text": "1 · Anapana on: 10 · 45 · 10",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "timed"
+  },
+  "timedRow2": {
+   "x": 0,
+   "y": 884,
+   "text": "2 · Anapana off: 55 · 10",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "timed"
+  },
+  "timedRow3": {
+   "x": 0,
+   "y": 2028,
+   "text": "Building blocks",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "timed"
+  },
+  "timedSounds": {
+   "x": 1880,
+   "y": 0,
+   "w": 340,
+   "page": "timed",
+   "fill": "orange",
+   "size": "m",
+   "text": "Sounds\n\n• Start and end: the singing bowl, full\n• Each change (Anapana → Vipassana → Metta): the same bowl, soft\n• No recordings in the app for now. The screen stays on the timer; you sit in silence"
+  }
+ },
+ "order": [
+  "T1Sit.dc.html",
+  "T1Anapana.dc.html",
+  "T1Vipassana.dc.html",
+  "T1Metta.dc.html",
+  "T2Sit.dc.html",
+  "T2Vipassana.dc.html",
+  "T2Metta.dc.html",
+  "TSit.dc.html",
+  "TPlayer.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "timed",
+   "name": "Timed sitting (no recordings)"
+  }
+ ],
+ "title": "Strava for Vipassana — v1 flows"
+}

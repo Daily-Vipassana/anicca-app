@@ -21,7 +21,7 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 - **Other features:** + to add a sitting by hand; Progress screen; streak calendar (view only).
 - **Account and profile:** Google sign-in; profile with photo, name, email, log out, and morning/evening reminders (on/off + time).
 - **Sharing:** a share image via the Android Sharesheet.
-- **Not in v1:** silent timer, gong, backup/restore, courses, other languages, widget, social, finder.
+- **Not in v1:** guided recordings, backup/restore, courses, other languages, widget, social, finder.
 
 ## 3. Architecture
 
@@ -31,7 +31,7 @@ Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
 | `data` | Room database, Firestore sync, repositories | Local first; sync is best-effort |
-| `player` | Media3 (ExoPlayer + MediaSessionService) | Background playback and lock-screen controls |
+| `player` | The timed sitting: a foreground service, the bowl sounds, the notification | Keeps time with the screen off |
 | `ui` | Compose screens and view models | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
 
