@@ -93,6 +93,8 @@ object AppSize {
     val CalendarRow = 42.dp
     val CalendarFlameColumn = 28.dp
     val ChevronSmall = 18.dp
+    val ChartHeight = 140.dp
+    val ChartBarGap = 6.dp
 }
 
 object AppShape {
