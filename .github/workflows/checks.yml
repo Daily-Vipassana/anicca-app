@@ -45,10 +45,10 @@ jobs:
           MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
         run: scripts/fetch-media.sh
 
-      - name: Format (ktlint + Compose rules)
+      - name: Format (ktlint)
         run: ./gradlew spotlessCheck
 
-      - name: Android lint
+      - name: Android lint (incl. Compose rules)
         run: ./gradlew lintDebug
 
       - name: Unit, Robolectric and Compose UI tests

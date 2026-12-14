@@ -12,7 +12,7 @@
 | 5. Manual | What emulators can't do reliably | Aman's phone | phone checklist below | After merge |
 
 Also on every PR:
-- **Format:** spotless with ktlint and Compose rules.
+- **Format:** spotless with ktlint. Compose rules run inside Android lint (compose-lint-checks).
 - **Android lint:** warnings count as errors.
 - **Coverage gate:** Kover, ≥80% lines on `domain` + `data`.
 - **Diff rules:** `scripts/check-pr-rules.sh`.

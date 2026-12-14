@@ -7,14 +7,14 @@ plugins {
     alias(libs.plugins.spotless)
 }
 
-// Formatting and Kotlin/Compose lint rules for the whole repo.
+// Formatting rules (ktlint) for the whole repo.
 // `./gradlew spotlessApply` fixes, `./gradlew spotlessCheck` fails CI.
 spotless {
     kotlin {
         target("**/*.kt")
         targetExclude("**/build/**")
+        // Compose-specific rules run inside Android lint (slack compose-lint-checks), see app/build.gradle.kts.
         ktlint(libs.versions.ktlint.get())
-            .customRuleSets(listOf("io.nlopez.compose.rules:ktlint:${libs.versions.composeRulesKtlint.get()}"))
     }
     kotlinGradle {
         target("**/*.gradle.kts")

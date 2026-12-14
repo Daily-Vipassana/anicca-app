@@ -48,7 +48,7 @@ More in `docs/architecture.md`.
 | Command | Does |
 |---|---|
 | `scripts/verify.sh` | Runs every fast check below in CI order. **Run before every PR.** |
-| `./gradlew spotlessApply` / `spotlessCheck` | Format / check (ktlint + Compose rules) |
+| `./gradlew spotlessApply` / `spotlessCheck` | Format / check (ktlint). Compose rules run inside `lintDebug` |
 | `./gradlew lintDebug` | Android lint, warnings are errors |
 | `./gradlew testDebugUnitTest` | Unit, Robolectric and Compose UI tests |
 | `./gradlew koverVerifyDebug` | Coverage gate: ≥80% lines on `domain` + `data` |

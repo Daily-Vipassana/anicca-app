@@ -120,6 +120,9 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
+    // Compose best-practice rules, enforced by Android lint.
+    lintChecks(libs.compose.lint.checks)
+
     testImplementation(libs.junit)
     testImplementation(libs.truth)
     testImplementation(libs.robolectric)
