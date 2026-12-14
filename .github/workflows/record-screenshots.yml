@@ -1,0 +1,58 @@
+name: record-screenshots
+
+# The only way screenshot baselines change. Two ways to run it:
+#  - add the label `record-screenshots` to a PR, or
+#  - Actions tab → record-screenshots → Run workflow → pick the PR branch.
+# It re-records every baseline on the CI machine, commits them to the branch with
+# "[record-screenshots]" in the message, then re-runs the checks on the new commit.
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: write
+
+jobs:
+  record:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'record-screenshots'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Record baselines
+        run: ./gradlew recordRoborazziDebug
+      - name: Commit baselines
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/test/screenshots
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No baseline changes."
+          else
+            git commit -m "Update screenshot baselines [record-screenshots]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Re-run checks on the new commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          gh workflow run checks.yml --ref "$BRANCH" || echo "::warning::Could not re-run checks (workflow not on main yet). Push any commit to re-run."
+          gh workflow run e2e.yml --ref "$BRANCH" || echo "::warning::Could not re-run e2e (workflow not on main yet). Push any commit to re-run."
+      - name: Remove the label
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr edit ${{ github.event.pull_request.number }} --remove-label record-screenshots || true

@@ -1,0 +1,13 @@
+# Smoke test: the app installs, opens and shows its first screen.
+# Template for every flow: one file per mockup flow row (01-sign-in.yaml, 02-full-guided-skip-share.yaml, ...).
+appId: com.dalmia.vipassana.debug
+name: Smoke - app opens
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- startRecording: 00-smoke
+- assertVisible: "Keep your Vipassana practice alive"
+- takeScreenshot: 00-smoke-first-screen
+- stopRecording
