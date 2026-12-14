@@ -184,7 +184,7 @@ class RemindersTest {
     // Sunday
 
     @Test
-    fun `on Sunday with no sitting this week, the reminder asks to keep the streak`() {
+    fun `on Sunday with no sitting this week, the evening reminder asks to keep the streak`() {
         // Sunday 20 December. Sittings in each of the 6 weeks before this one.
         val sittings =
             (1..6).map {
@@ -193,9 +193,18 @@ class RemindersTest {
                 )
             }
 
-        val message = Reminders.messageAt(settings, ReminderSlot.MORNING, at("2026-12-20T07:00"), india, sittings)
+        val message = Reminders.messageAt(settings, ReminderSlot.EVENING, at("2026-12-20T19:00"), india, sittings)
 
         assertThat(message).isEqualTo(ReminderMessage.KeepStreak(weeks = 6))
+    }
+
+    @Test
+    fun `on Sunday with no sitting this week, the morning reminder stays the usual one`() {
+        val sittings = listOf(sitting("2026-12-09T06:00"), sitting("2026-12-02T06:00"))
+
+        val message = Reminders.messageAt(settings, ReminderSlot.MORNING, at("2026-12-20T06:00"), india, sittings)
+
+        assertThat(message).isEqualTo(ReminderMessage.Sit(ReminderSlot.MORNING))
     }
 
     @Test
@@ -220,16 +229,16 @@ class RemindersTest {
     fun `on Sunday with no streak to keep, the usual reminder fires`() {
         val sittings = listOf(sitting("2026-11-25T06:00"))
 
-        val message = Reminders.messageAt(settings, ReminderSlot.MORNING, at("2026-12-20T06:00"), india, sittings)
+        val message = Reminders.messageAt(settings, ReminderSlot.EVENING, at("2026-12-20T19:00"), india, sittings)
 
-        assertThat(message).isEqualTo(ReminderMessage.Sit(ReminderSlot.MORNING))
+        assertThat(message).isEqualTo(ReminderMessage.Sit(ReminderSlot.EVENING))
     }
 
     @Test
     fun `on Sunday with no sittings at all, the usual reminder fires`() {
-        val message = Reminders.messageAt(settings, ReminderSlot.MORNING, at("2026-12-20T06:00"), india, emptyList())
+        val message = Reminders.messageAt(settings, ReminderSlot.EVENING, at("2026-12-20T19:00"), india, emptyList())
 
-        assertThat(message).isEqualTo(ReminderMessage.Sit(ReminderSlot.MORNING))
+        assertThat(message).isEqualTo(ReminderMessage.Sit(ReminderSlot.EVENING))
     }
 
     @Test
@@ -237,7 +246,7 @@ class RemindersTest {
         // Sunday 13 December 23:59 is last week. This week (from Monday 14) has nothing yet.
         val sittings = listOf(sitting("2026-12-13T23:59"))
 
-        val message = Reminders.messageAt(settings, ReminderSlot.MORNING, at("2026-12-20T06:00"), india, sittings)
+        val message = Reminders.messageAt(settings, ReminderSlot.EVENING, at("2026-12-20T19:00"), india, sittings)
 
         assertThat(message).isEqualTo(ReminderMessage.KeepStreak(weeks = 1))
     }

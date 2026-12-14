@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.lifecycleScope
+import com.dalmia.anicca.reminders.AskNotificationsAfterSignIn
 import com.dalmia.anicca.reminders.ReminderScheduler
 import com.dalmia.anicca.ui.nav.AppNavHost
 import com.dalmia.anicca.ui.theme.AniccaTheme
@@ -22,7 +23,10 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             CompositionLocalProvider(LocalAppContainer provides container) {
-                AniccaTheme { AppNavHost() }
+                AniccaTheme {
+                    AppNavHost()
+                    AskNotificationsAfterSignIn()
+                }
             }
         }
     }

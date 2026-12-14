@@ -1,5 +1,11 @@
 package com.dalmia.anicca.ui.profile
 
+import android.Manifest
+import android.app.Application
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
@@ -8,6 +14,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.app.ActivityOptionsCompat
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Reminder
@@ -20,6 +28,7 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.LocalTime
 
@@ -32,9 +41,31 @@ class ProfileScreenTest {
     private val container = FakeAppContainer().apply { auth.current.value = FakeAuthRepository.USER }
     private val navigator = FakeNavigator()
 
+    /** Stands in for the system permission dialog: records each ask and answers with [answer]. */
+    private var answer = false
+    private var asks = 0
+    private val registryOwner =
+        object : ActivityResultRegistryOwner {
+            override val activityResultRegistry =
+                object : ActivityResultRegistry() {
+                    override fun <I, O> onLaunch(
+                        requestCode: Int,
+                        contract: ActivityResultContract<I, O>,
+                        input: I,
+                        options: ActivityOptionsCompat?,
+                    ) {
+                        asks++
+                        dispatchResult(requestCode, answer)
+                    }
+                }
+        }
+
     private fun showRoute() {
         compose.setContent {
-            CompositionLocalProvider(LocalAppContainer provides container) {
+            CompositionLocalProvider(
+                LocalAppContainer provides container,
+                LocalActivityResultRegistryOwner provides registryOwner,
+            ) {
                 AniccaTheme { ProfileRoute(navigator) }
             }
         }
@@ -77,6 +108,8 @@ class ProfileScreenTest {
 
     @Test
     fun `switching a reminder back on shows its time again`() {
+        shadowOf(ApplicationProvider.getApplicationContext<Application>())
+            .grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         container.reminderSettings.current.value =
             ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(5, 30)))
         showRoute()
@@ -88,6 +121,49 @@ class ProfileScreenTest {
         compose.onNodeWithText("Morning sitting").assertIsOn()
         compose.onNodeWithText("5:30 AM").assertIsDisplayed()
         assertThat(container.reminderSettings.current.value.morning).isEqualTo(Reminder(true, LocalTime.of(5, 30)))
+        assertThat(asks).isEqualTo(0)
+    }
+
+    @Test
+    fun `switching a reminder on asks for notifications and stays on when allowed`() {
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        answer = true
+        showRoute()
+
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+
+        assertThat(asks).isEqualTo(1)
+        compose.onNodeWithText("Morning sitting").assertIsOn()
+        assertThat(container.reminderSettings.current.value.morning.enabled).isTrue()
+    }
+
+    @Test
+    fun `refusing notifications switches the reminder back off`() {
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        answer = false
+        showRoute()
+
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+
+        assertThat(asks).isEqualTo(1)
+        compose.onNodeWithText("Morning sitting").assertIsOff()
+        compose.onNodeWithText("6:00 AM").assertDoesNotExist()
+        assertThat(container.reminderSettings.current.value.morning.enabled).isFalse()
+        assertThat(container.reminderSettings.current.value.evening.enabled).isTrue()
+    }
+
+    @Test
+    fun `switching a reminder off does not ask for notifications`() {
+        showRoute()
+
+        compose.onNodeWithText("Evening sitting").performClick()
+        compose.waitForIdle()
+
+        assertThat(asks).isEqualTo(0)
     }
 
     @Test

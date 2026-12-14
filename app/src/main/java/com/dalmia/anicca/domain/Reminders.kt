@@ -20,7 +20,7 @@ sealed interface ReminderMessage {
         val slot: ReminderSlot,
     ) : ReminderMessage
 
-    /** Sunday, nothing yet this week: "Keep your N week streak". */
+    /** Sunday evening, nothing yet this week: "Keep your N week streak". */
     data class KeepStreak(
         val weeks: Int,
     ) : ReminderMessage
@@ -75,7 +75,8 @@ object Reminders {
     /**
      * What the [slot] reminder should say at [now], or null if it should stay quiet:
      * switched off, or you already sat in that slot today.
-     * On Sunday with nothing yet this week and a streak to keep, it asks you to keep the streak.
+     * On Sunday evening, with nothing yet this week and a streak to keep, it asks you to keep the streak.
+     * The Sunday morning reminder stays the usual one.
      */
     fun messageAt(
         settings: ReminderSettings,
@@ -92,7 +93,7 @@ object Reminders {
                 local.toLocalDate() == today && slotOf(local.toLocalTime()) == slot
             }
         if (satInSlot) return null
-        if (today.dayOfWeek == DayOfWeek.SUNDAY) {
+        if (slot == ReminderSlot.EVENING && today.dayOfWeek == DayOfWeek.SUNDAY) {
             val weekStart = weekStart(today)
             val satThisWeek = sittings.any { it.startedAt.atZone(zone).toLocalDate() in weekStart..today }
             val weeks = streakWeeks(sittings, today, zone)

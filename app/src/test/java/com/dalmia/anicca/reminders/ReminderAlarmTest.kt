@@ -99,12 +99,12 @@ class ReminderAlarmTest {
         }
 
     @Test
-    fun `on Sunday with no sitting this week, asks to keep the streak`() =
+    fun `on Sunday evening with no sitting this week, asks to keep the streak`() =
         runTest {
             sittings.save(sitting("2026-12-09T06:00"))
             sittings.save(sitting("2026-12-02T06:00"))
 
-            alarmAt("2026-12-20T07:00").fire(ReminderSlot.MORNING)
+            alarmAt("2026-12-20T19:00").fire(ReminderSlot.EVENING)
 
             val posted = notifications.allNotifications.single()
             assertThat(shadowOf(posted).contentTitle.toString()).isEqualTo("Keep your 2 week streak")
