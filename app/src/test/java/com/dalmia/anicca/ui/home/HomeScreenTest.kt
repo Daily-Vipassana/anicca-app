@@ -16,9 +16,11 @@ import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -67,10 +69,11 @@ class HomeScreenTest {
     private fun show(
         sittings: List<Sitting> = emptyList(),
         paused: PausedSitting? = null,
+        user: User = FakeAuthRepository.USER,
     ) {
         container.sittings.all.value = sittings
         container.pausedSitting.current.value = paused
-        container.auth.current.value = FakeAuthRepository.USER
+        container.auth.current.value = user
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides container) {
                 AniccaTheme { HomeRoute(navigator) }
@@ -198,6 +201,22 @@ class HomeScreenTest {
         compose.onNodeWithContentDescription("Your profile").performClick()
 
         assertThat(navigator.visited).containsExactly("profile")
+    }
+
+    @Test
+    fun `the avatar shows the google photo when there is one`() {
+        show(user = FakeAuthRepository.USER.copy(photoUrl = "https://lh3.googleusercontent.com/a/me=s96-c"))
+
+        compose.onNodeWithTag(UserAvatarTags.PHOTO, useUnmergedTree = true).assertExists()
+        // The letter stays underneath, for while the photo loads or when offline.
+        compose.onNodeWithText("A", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun `the avatar shows only the letter when there is no photo`() {
+        show(user = FakeAuthRepository.USER.copy(photoUrl = null))
+
+        compose.onNodeWithTag(UserAvatarTags.PHOTO, useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
