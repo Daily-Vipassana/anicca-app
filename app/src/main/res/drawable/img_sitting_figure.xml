@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/system/assets by design/tools/svg2vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="128.3dp"
+    android:viewportWidth="374"
+    android:viewportHeight="240">
+    <path
+        android:pathData="M0,0h374v240h-374Z"
+        android:fillColor="#FFE6D6"/>
+    <path
+        android:pathData="M125,128a62,62 0 1,0 124,0a62,62 0 1,0 -124,0Z"
+        android:fillColor="#FDC3A6"/>
+    <path
+        android:pathData="M143,128a44,44 0 1,0 88,0a44,44 0 1,0 -88,0Z"
+        android:fillColor="#FC5200"/>
+    <path
+        android:pathData="M0 170 C70 140 130 156 187 160 C250 164 310 140 374 152 L374 240 L0 240 Z"
+        android:fillColor="#FDA97F"/>
+    <path
+        android:pathData="M0 206 C80 186 140 196 187 198 C240 200 300 186 374 194 L374 240 L0 240 Z"
+        android:fillColor="#43423F"/>
+    <path
+        android:pathData="M175,100a12,12 0 1,0 24,0a12,12 0 1,0 -24,0Z"
+        android:fillColor="#43423F"/>
+    <path
+        android:pathData="M183 110 h8 v6 h-8 Z"
+        android:fillColor="#43423F"/>
+    <path
+        android:pathData="M187 114 C200 114 207 120 208 132 L212 164 Q187 172 162 164 L166 132 C167 120 174 114 187 114 Z"
+        android:fillColor="#43423F"/>
+    <path
+        android:pathData="M168 124 C158 136 154 152 160 164 C166 172 178 172 187 170 L187 164 C178 164 170 162 168 156 C166 146 170 136 174 128 Z"
+        android:fillColor="#43423F"/>
+    <path
+        android:pathData="M206 124 C216 136 220 152 214 164 C208 172 196 172 187 170 L187 164 C196 164 204 162 206 156 C208 146 204 136 200 128 Z"
+        android:fillColor="#43423F"/>
+    <path
+        android:pathData="M140 180 C150 166 172 162 187 168 C202 162 224 166 234 180 C214 190 160 190 140 180 Z"
+        android:fillColor="#43423F"/>
+</vector>

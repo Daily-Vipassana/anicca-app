@@ -15,8 +15,9 @@
     <string name="home_paused_time">%1$s sat</string>
     <string name="home_delete">Delete</string>
     <string name="home_resume">Resume</string>
-    <string name="home_empty_title">No sittings yet</string>
-    <string name="home_empty_hint">Tap Sit to start your first one</string>
+    <string name="home_empty_title">Begin your practice</string>
+    <string name="home_empty_hint">One hour for yourself</string>
+    <string name="home_empty_start">Start your first sitting</string>
     <string-array name="home_day_letters">
         <item>M</item>
         <item>T</item>

@@ -39,7 +39,6 @@ fun HomeRoute(
         onStreak = navigator::calendar,
         onResume = navigator::player,
         onDeletePaused = { scope.launch { container.pausedSitting.clear() } },
-        onSitting = navigator::sitting,
         onSit = navigator::sit,
         onProgress = navigator::progress,
         modifier = modifier,
