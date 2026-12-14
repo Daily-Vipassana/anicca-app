@@ -1,7 +1,8 @@
 # Mockups: v2 · Strava study
 
 Status: v1 flows agreed with Aman in chat on 2026-12-14 (Claude Design canvas "Strava for Vipassana — v1 flows").
-Open: bottom bar choice (row 9: A, B or C); icon for a skipped section.
+Open: icon for a skipped section.
+Decided: bottom bar B (Home, Sit, Progress), chosen by Aman on 2026-12-14.
 
 Exported from the Claude Design canvas page `v2` by `design/tools/export.mjs`.
 Open any `.html` file in a browser (no internet needed). PNGs are previews of the same screens.
@@ -80,7 +81,7 @@ Open any `.html` file in a browser (no internet needed). PNGs are previews of th
 - [After tapping a reminder time](png/08-F8Time.png)
 - [After switching the morning reminder off](png/08-F8ProfileOff.png)
 
-## 9 · Bottom bar: pick one
+## 9 · Bottom bar (chosen: B · Home, Sit, Progress)
 
 [Open flow](09-bottom-bar-pick-one.html)
 
