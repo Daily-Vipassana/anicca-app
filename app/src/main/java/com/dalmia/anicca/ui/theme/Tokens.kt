@@ -67,6 +67,9 @@ object AppSize {
     val BigButtonHeight = 56.dp
     val SitTab = 52.dp
     val PlayerButton = 88.dp
+    val StartButton = 96.dp
+    val SwitchRow = 68.dp
+    val PlanRow = 52.dp
     val SectionIcon = 24.dp
     val AvatarSmall = 32.dp
     val AvatarLarge = 96.dp

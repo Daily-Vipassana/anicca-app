@@ -10,6 +10,7 @@ class TimedSessionTest {
     private val t0 = 1_000_000L
 
     private fun min(m: Long) = m * 60_000
+
     private fun sec(s: Long) = s * 1_000
 
     @Test

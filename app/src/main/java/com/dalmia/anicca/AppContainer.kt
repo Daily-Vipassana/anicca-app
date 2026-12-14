@@ -15,6 +15,13 @@ import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.player.ServiceSittingHost
+import com.dalmia.anicca.player.SittingController
+import com.dalmia.anicca.player.SittingPlayer
+import com.dalmia.anicca.player.SoundPoolBowls
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import java.time.Clock
 
 /** Everything screens need, built once. Tests build their own with fakes. */
@@ -24,6 +31,9 @@ interface AppContainer {
     val pausedSitting: PausedSittingRepository
     val auth: AuthRepository
     val reminderSettings: ReminderSettingsRepository
+
+    /** The one timed sitting, shared by the Sit and player screens and the background service. */
+    val player: SittingPlayer
 }
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
@@ -39,6 +49,11 @@ class DefaultAppContainer(
     override val auth: AuthRepository = GoogleAuthRepository(context, currentActivity)
     override val reminderSettings: ReminderSettingsRepository =
         DataStoreReminderSettingsRepository(context.settingsStore)
+
+    /** Lives as long as the app, so a sitting keeps going when its screen closes. */
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    override val player: SittingPlayer =
+        SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope)
 }
 
 class AniccaApp : Application() {
