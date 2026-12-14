@@ -1,0 +1,38 @@
+{
+ "v": 3,
+ "title": "Empty Home",
+ "pages": [
+  {
+   "id": "empty",
+   "name": "Empty Home"
+  }
+ ],
+ "boards": {
+  "E2Hero.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Empty Home (B, approved)",
+   "page": "empty"
+  }
+ },
+ "order": [
+  "E2Hero.dc.html"
+ ],
+ "notes": {
+  "r": {
+   "x": 0,
+   "y": -260,
+   "text": "Empty Home",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "empty"
+  }
+ },
+ "noteOrder": [],
+ "launch": {
+  "page": "empty",
+  "view": "canvas"
+ }
+}
