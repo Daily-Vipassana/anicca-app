@@ -8,7 +8,7 @@ description: Write unit, Robolectric or Compose UI tests in this repo the house 
 ## Pick the right layer
 | Testing… | Layer | Location |
 |---|---|---|
-| A rule (time sat, streak, under-10-min, reminders, progress, medals) | Unit (JUnit + Truth) | `app/src/test/java/com/dalmia/vipassana/domain/` |
+| A rule (time sat, streak, under-10-min, reminders, progress, medals) | Unit (JUnit + Truth) | `app/src/test/java/com/dalmia/anicca/domain/` |
 | Room DAO, repository, sync mapping, player section logic | Robolectric | `…/data/`, `…/player/` |
 | A screen reacting to taps | Compose UI test on Robolectric | `…/ui/<screen>/<Screen>Test.kt` |
 | A whole user journey | Maestro (see `e2e-flow` skill) | `maestro/flows/` |

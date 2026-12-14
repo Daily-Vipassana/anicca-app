@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/system/assets by design/tools/svg2vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="51.3dp"
+    android:viewportWidth="374"
+    android:viewportHeight="96">
+    <path
+        android:pathData="M0,0h374v96h-374Z"
+        android:fillColor="#FCD2BE"/>
+    <path
+        android:pathData="M70,62a20,20 0 1,0 40,0a20,20 0 1,0 -40,0Z"
+        android:fillColor="#C9502B"/>
+    <path
+        android:pathData="M0 66 C70 46 130 58 190 62 C250 66 310 48 374 56 L374 96 L0 96 Z"
+        android:fillColor="#E58A62"/>
+    <path
+        android:pathData="M0 82 C80 70 150 76 210 80 C280 84 330 72 374 76 L374 96 L0 96 Z"
+        android:fillColor="#43423F"/>
+</vector>

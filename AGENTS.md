@@ -25,7 +25,7 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 ## 3. Architecture
 
-Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module. Package `com.dalmia.vipassana`.
+Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module. Package `com.dalmia.anicca`.
 
 | Package | What goes there | Rules |
 |---|---|---|
@@ -81,7 +81,6 @@ More in `docs/architecture.md`.
 | If you change | You must also change | Override label |
 |---|---|---|
 | `app/src/main/**` | tests in `app/src/test/**` | `no-tests-needed` |
-| `app/src/main/**/ui/**` | `design/mockups/**` | `no-mockup-needed` |
 | `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:

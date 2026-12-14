@@ -39,7 +39,7 @@ Agents never push to `main`, never merge, and never add override labels.
 | `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` | Optional: a real release signature | Without these, release APKs use the debug key |
 
 ### Labels
-- `no-tests-needed` and `no-mockup-needed` are override labels. Only Aman adds them.
+- `no-tests-needed` is an override label. Only Aman adds it.
 
 ### Branch protection
 - If the GitHub plan allows it, protect `main`:

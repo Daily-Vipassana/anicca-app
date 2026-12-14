@@ -1,0 +1,120 @@
+package com.dalmia.anicca.ui.nav
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import com.dalmia.anicca.R
+import com.dalmia.anicca.ui.theme.AppColors
+import com.dalmia.anicca.ui.theme.AppShape
+import com.dalmia.anicca.ui.theme.AppSize
+import com.dalmia.anicca.ui.theme.AppSpace
+import com.dalmia.anicca.ui.theme.AppType
+
+enum class Tab { HOME, PROGRESS }
+
+/** Bottom bar B (chosen 2026-12-14): Home, a round orange Sit button, Progress. */
+@Composable
+fun BottomBar(
+    selected: Tab,
+    onHome: () -> Unit,
+    onSit: () -> Unit,
+    onProgress: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxWidth().background(AppColors.Surface).navigationBarsPadding()) {
+        HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = AppSpace.SM),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TabItem(
+                icon = R.drawable.ic_home,
+                label = stringResource(R.string.tab_home),
+                selected = selected == Tab.HOME,
+                onClick = onHome,
+            )
+            SitButton(onSit)
+            TabItem(
+                icon = R.drawable.ic_progress,
+                label = stringResource(R.string.tab_progress),
+                selected = selected == Tab.PROGRESS,
+                onClick = onProgress,
+            )
+        }
+    }
+}
+
+@Composable
+private fun TabItem(
+    icon: Int,
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Column(
+        Modifier
+            .sizeIn(minWidth = AppSize.TouchMin * 2, minHeight = AppSize.TouchMin)
+            .clickable(role = Role.Tab, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(
+            painterResource(icon),
+            contentDescription = null,
+            tint = AppColors.Ink,
+            modifier = Modifier.size(AppSize.Icon),
+        )
+        Spacer(Modifier.height(AppSpace.XS))
+        Text(
+            label,
+            style =
+                if (selected) {
+                    AppType.Tab.copy(
+                        fontWeight = FontWeight.Bold,
+                    )
+                } else {
+                    AppType.Tab.copy(fontWeight = FontWeight.Normal)
+                },
+            color = AppColors.Ink,
+        )
+    }
+}
+
+@Composable
+private fun SitButton(onClick: () -> Unit) {
+    val label = stringResource(R.string.tab_sit)
+    Column(
+        Modifier.clickable(role = Role.Button, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier.size(AppSize.SitTab).clip(AppShape.Pill).background(AppColors.Accent),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(R.drawable.ic_play), contentDescription = null, tint = Color.White)
+        }
+        Text(label, style = AppType.Tab, color = AppColors.AccentText)
+    }
+}

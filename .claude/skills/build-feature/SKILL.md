@@ -20,7 +20,7 @@ Follow these steps in order. Don't skip any.
 - Which parts are independent. Those can go to parallel agents.
 
 ## 3. Tests first for rules
-- Write the failing unit tests in `app/src/test/java/com/dalmia/vipassana/domain/`. Use the `write-tests` skill.
+- Write the failing unit tests in `app/src/test/java/com/dalmia/anicca/domain/`. Use the `write-tests` skill.
 - Then write the code in `domain/` until they pass. No Android imports in `domain`.
 
 ## 4. Data

@@ -1,0 +1,17 @@
+# Mockup row 1 · Sign in (design/mockups/v1/01-sign-in.html)
+# Until Firebase is connected, "Continue with Google" uses the stand-in sign-in.
+appId: com.dalmia.anicca.debug
+name: 01 - Sign in
+---
+- launchApp:
+    clearState: true
+- startRecording: 01-sign-in
+- assertVisible: "Anicca"
+- assertVisible: "Keep your Vipassana practice alive"
+- assertVisible: "This is an unofficial app, not affiliated with Dhamma.org or the Vipassana Research Institute"
+- takeScreenshot: 01-welcome
+- tapOn: "Continue with Google"
+- assertVisible: "Home"
+- assertVisible: "Progress"
+- takeScreenshot: 01-home
+- stopRecording

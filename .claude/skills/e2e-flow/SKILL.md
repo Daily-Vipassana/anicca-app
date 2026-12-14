@@ -6,7 +6,7 @@ description: Add or update a Maestro end-to-end flow that runs on an Android emu
 # End-to-end flows (Maestro)
 
 - Write one YAML file per mockup flow row: `maestro/flows/<NN>-<flow-name>.yaml`. The list is in `docs/testing.md`.
-- Use app ID `com.dalmia.vipassana.debug`. Flows test the debug build.
+- Use app ID `com.dalmia.anicca.debug`. Flows test the debug build.
 - Find elements by **visible text** or **content description**, so flows read like the mockups. Add a `testTag`/content description in code only when there's no visible text, e.g. icon buttons.
 - Every flow:
   1. Starts clean: `launchApp: { clearState: true }`.
@@ -20,7 +20,7 @@ description: Add or update a Maestro end-to-end flow that runs on an Android emu
 
 ## Template
 ```yaml
-appId: com.dalmia.vipassana.debug
+appId: com.dalmia.anicca.debug
 name: 04 End before 10 minutes
 ---
 - launchApp:
