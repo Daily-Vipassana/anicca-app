@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start a sitting</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:12px 20px 40px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin:0 -12px">
+    <a href="{{closeHref}}" aria-label="Close" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <div style="font-size:17px;font-weight:600">Sit · English only</div>
+    <div style="width:44px"></div>
+  </div>
+  <div style="flex-grow:1"></div>
+  <div style="border-top:1px solid #33322F">
+    <a href="{{altHref}}" style="display:flex;justify-content:space-between;align-items:center;min-height:68px;border-bottom:1px solid #33322F;color:#FFFFFF;text-decoration:none">
+      <span style="font-size:18px;font-weight:600">Start with Anapana</span>
+      <span role="switch" aria-checked="{{anapanaOn}}" style="width:52px;height:32px;border-radius:16px;background:{{anapanaTrack}};position:relative"><span style="position:absolute;top:4px;{{anapanaKnob}};width:24px;height:24px;border-radius:12px;background:#FFFFFF"></span></span>
+    </a>
+    <a href="{{altHref}}" style="display:flex;justify-content:space-between;align-items:center;min-height:68px;border-bottom:1px solid #33322F;color:#FFFFFF;text-decoration:none">
+      <span style="font-size:18px;font-weight:600">Brief instructions only</span>
+      <span role="switch" aria-checked="{{briefOn}}" style="width:52px;height:32px;border-radius:16px;background:{{briefTrack}};position:relative"><span style="position:absolute;top:4px;{{briefKnob}};width:24px;height:24px;border-radius:12px;background:#FFFFFF"></span></span>
+    </a>
+  </div>
+  <div style="flex-grow:1"></div>
+  <a href="{{startHref}}" style="align-self:center;width:96px;height:96px;border-radius:48px;background:#FC5200;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:17px;font-weight:700;text-decoration:none">START</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"instruction":{"editor":"enum","options":["full","short"],"default":"full"},"sections":{"editor":"enum","options":["avm","vm"],"default":"avm"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const anapana = (p.sections ?? 'avm') === 'avm';
+    const brief = (p.instruction ?? 'full') === 'short';
+    return {
+      anapanaOn: anapana ? 'true' : 'false',
+      anapanaTrack: anapana ? '#FC5200' : '#4A4945',
+      anapanaKnob: anapana ? 'right:4px' : 'left:4px',
+      briefOn: brief ? 'true' : 'false',
+      briefTrack: brief ? '#FC5200' : '#4A4945',
+      briefKnob: brief ? 'right:4px' : 'left:4px',
+      altHref: p.altHref ?? '#',
+      closeHref: p.closeHref ?? '#',
+      startHref: p.startHref ?? '#'
+    };
+  }
+}
+</script>
+</body>
+</html>

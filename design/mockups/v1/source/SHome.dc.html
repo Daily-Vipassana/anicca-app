@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F2F1EE;color:#21211F;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+  <div style="background:#FFFFFF;padding:14px 8px 10px 16px;display:flex;justify-content:space-between;align-items:center">
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg width="18" height="22" viewBox="0 0 52 64" aria-hidden="true"><path d="M26 3C34 15 41 23 41 34c0 10-7 16-15 16s-15-6-15-16C11 23 18 15 26 3z" fill="#FC5200"/><path d="M5 51c4 7 12 10 21 10s17-3 21-10z" fill="#43423F"/></svg>
+      <span style="font-size:17px;font-weight:700">Anicca</span>
+    </div>
+    <div style="display:flex;align-items:center">
+      <a href="{{addHref}}" aria-label="Add a sitting by hand" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#21211F">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </a>
+      <sc-if value="{{headerAvatar}}" hint-placeholder-val="{{ true }}">
+        <a href="{{profileHref}}" aria-label="Your profile" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none">
+          <span style="width:32px;height:32px;border-radius:16px;background:#43423F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">A</span>
+        </a>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="flex-grow:1;overflow:hidden;padding:8px 0;display:flex;flex-direction:column;gap:8px">
+    <a href="{{streakHref}}" style="margin:0 8px;padding:16px;background:#FFFFFF;border-radius:4px;display:flex;flex-direction:column;gap:16px;color:#21211F;text-decoration:none">
+      <div style="display:flex;align-items:center;gap:14px">
+        <svg width="44" height="54" viewBox="0 0 52 64" role="img" aria-label="{{streak}} week streak">
+          <path d="M26 3C34 15 41 23 41 34c0 10-7 16-15 16s-15-6-15-16C11 23 18 15 26 3z" fill="{{flameColor}}"/>
+          <path d="M5 51c4 7 12 10 21 10s17-3 21-10z" fill="#43423F"/>
+          <text x="26" y="41" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" font-family="Inter, sans-serif">{{streak}}</text>
+        </svg>
+        <div style="flex-grow:1">
+          <div style="font-size:17px;font-weight:600">{{streak}} week streak</div>
+          <div style="font-size:14px;color:#21211F;margin-top:2px">Sat {{weekDone}} days this week</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21211F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr))">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center">
+              <div style="width:{{d.size}};height:{{d.size}};box-sizing:border-box;border-radius:50%;{{d.fill}}"></div>
+            </div>
+            <span style="font-size:12px;color:{{d.labelColor}};font-weight:{{d.weight}}">{{d.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </a>
+
+    <sc-if value="{{isPaused}}" hint-placeholder-val="{{ false }}">
+      <div style="margin:0 8px;padding:16px;background:#FFFFFF;border-radius:4px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;color:#21211F">Paused sitting</div>
+          <div style="font-size:19px;font-weight:600;margin-top:2px">6:40 sat</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <a href="{{homeHref}}" style="min-height:44px;display:flex;align-items:center;padding:0 12px;font-size:15px;font-weight:600;color:#B42318;text-decoration:none">Delete</a>
+          <a href="{{resumeHref}}" style="min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:4px;background:#FC5200;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none">Resume</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+      <div style="margin:0 8px;padding:24px 16px;background:#FFFFFF;border-radius:4px;text-align:center">
+        <div style="font-size:17px;font-weight:600">No sittings yet</div>
+        <div style="font-size:14px;color:#21211F;margin-top:6px">Tap Sit to start your first one.</div>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+      <div style="margin:0 8px;background:#FFFFFF;border-radius:4px;overflow:hidden">
+        <div style="padding:16px 16px 12px;display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <div style="font-size:14px;font-weight:500;color:#21211F">{{c.when}}</div>
+            <div style="font-size:19px;font-weight:700;margin-top:2px">{{c.title}}</div>
+          </div>
+          <div style="font-size:24px;font-weight:600">{{c.time}}</div>
+        </div>
+        <svg width="374" height="96" viewBox="0 0 374 96" style="display:block" role="img" aria-label="Sky at the time of this sitting">
+          <rect width="374" height="96" fill="{{c.sky}}"/>
+          <circle cx="{{c.sunX}}" cy="62" r="20" fill="{{c.sun}}"/>
+          <path d="M0 66 C70 46 130 58 190 62 C250 66 310 48 374 56 L374 96 L0 96 Z" fill="{{c.hill}}"/>
+          <path d="M0 82 C80 70 150 76 210 80 C280 84 330 72 374 76 L374 96 L0 96 Z" fill="#43423F"/>
+        </svg>
+        <sc-if value="{{c.medal}}" hint-placeholder-val="{{ false }}">
+          <div style="margin:12px 12px 0;padding:10px 12px;background:#FFF4D6;border:1px solid #E8B12C;border-radius:4px;display:flex;align-items:center;gap:10px">
+            <svg width="24" height="24" viewBox="0 0 44 44" aria-hidden="true"><path d="M14 2h7l2 12-7 3zM30 2h-7l-2 12 7 3z" fill="#C9502B"/><circle cx="22" cy="28" r="13" fill="#E8B12C"/></svg>
+            <span style="font-size:15px;font-weight:600">Longest sitting this month</span>
+          </div>
+        </sc-if>
+        <div style="height:12px"></div>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{navNone}}" hint-placeholder-val="{{ false }}">
+    <div style="background:#FFFFFF;border-top:1px solid #E0E0DE;padding:12px 16px 24px">
+      <a href="{{sitHref}}" style="min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;background:#FC5200;color:#FFFFFF;font-size:18px;font-weight:600;text-decoration:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Start sitting</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{navFour}}" hint-placeholder-val="{{ false }}">
+    <nav style="background:#FFFFFF;border-top:1px solid #E0E0DE;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;padding:6px 8px 20px">
+      <a href="{{homeHref}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#21211F;min-height:44px;justify-content:center;text-decoration:none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</a>
+      <a href="{{sitHref}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#FC5200;text-decoration:none">
+        <span style="width:52px;height:52px;border-radius:26px;background:#FC5200;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+        </span>Sit</a>
+      <a href="{{progressHref}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#21211F;min-height:44px;justify-content:center;text-decoration:none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</a>
+      <a href="{{profileHref}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#21211F;min-height:44px;justify-content:center;text-decoration:none">
+        <span style="width:22px;height:22px;border-radius:11px;background:#43423F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">A</span>You</a>
+    </nav>
+  </sc-if>
+  <sc-if value="{{navThree}}" hint-placeholder-val="{{ true }}">
+  <nav style="background:#FFFFFF;border-top:1px solid #E0E0DE;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:6px 8px 20px">
+    <a href="{{homeHref}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#21211F;min-height:44px;justify-content:center;text-decoration:none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</a>
+    <a href="{{sitHref}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#FC5200;text-decoration:none">
+      <span style="width:52px;height:52px;border-radius:26px;background:#FC5200;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      </span>Sit</a>
+    <a href="{{progressHref}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#21211F;min-height:44px;justify-content:center;text-decoration:none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</a>
+  </nav>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["empty","ready","afterSkip","afterShort","afterEarly","paused","added"],"default":"ready"},"nav":{"editor":"enum","options":["none","three","four"],"default":"three"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const state = p.state ?? 'ready';
+    const empty = state === 'empty';
+    const todayMin = { afterSkip: 31, afterShort: 60, afterEarly: 6, added: 60 }[state] || 0;
+    const labels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    const base = empty ? [0, 0, 0, 0, 0, null, null] : [62, 58, 45, 121, todayMin, null, null];
+    const days = labels.map((label, i) => {
+      const m = base[i];
+      const isToday = i === 4;
+      let size = '6px', fill = 'background:#E0E0DE';
+      if (m) { size = Math.round(12 + Math.min(m, 120) / 120 * 18) + 'px'; fill = 'background:#FC5200'; }
+      else if (isToday) { size = '24px'; fill = 'border:2px solid #FC5200'; }
+      else if (m === null) { fill = 'background:#ECEBE7'; }
+      return { label, size, fill, labelColor: isToday ? '#21211F' : '#21211F', weight: isToday ? '700' : '400' };
+    });
+    const dawn = { sky: '#FFE6D6', sun: '#FC5200', hill: '#FDA97F', sunX: 250 };
+    const dusk = { sky: '#FCD2BE', sun: '#C9502B', hill: '#E58A62', sunX: 90 };
+    const older = [
+      { when: 'Thursday at 7:30 PM', title: 'Evening Sitting', time: '1h 0m', ...dusk },
+      { when: 'Thursday at 6:05 AM', title: 'Morning Sitting', time: '1h 1m', ...dawn }
+    ];
+    const today = {
+      afterSkip: { when: 'Today at 6:02 AM', title: 'Morning Sitting', time: '30m 52s', streakUp: true, ...dawn },
+      afterShort: { when: 'Today at 6:02 AM', title: 'Morning Sitting', time: '1h 0m', medal: true, streakUp: true, ...dawn },
+      afterEarly: { when: 'Today at 6:02 AM', title: 'Morning Sitting', time: '6m 40s', streakUp: true, ...dawn },
+      added: { when: 'Today at 7:00 PM', title: 'Evening Sitting', time: '1h 0m', streakUp: true, ...dusk }
+    }[state];
+    let cards = empty ? [] : (today ? [today, older[0]] : older);
+    if (state === 'paused') cards = [older[0]];
+    const nav = p.nav ?? 'three';
+    return {
+      navNone: nav === 'none',
+      navThree: nav === 'three',
+      navFour: nav === 'four',
+      headerAvatar: nav !== 'four',
+      profileHref: p.profileHref ?? 'F8Profile.dc.html',
+      streak: empty ? 0 : 6,
+      flameColor: empty ? '#C8C7C2' : '#FC5200',
+      weekDone: base.filter((m) => m).length,
+      days,
+      cards,
+      isPaused: state === 'paused',
+      isEmpty: empty,
+      addHref: p.addHref ?? '#',
+      streakHref: p.streakHref ?? '#',
+      homeHref: p.homeHref ?? '#',
+      sitHref: p.sitHref ?? '#',
+      progressHref: p.progressHref ?? '#',
+      resumeHref: p.resumeHref ?? '#'
+    };
+  }
+}
+</script>
+</body>
+</html>

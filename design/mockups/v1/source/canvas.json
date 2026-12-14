@@ -1,0 +1,595 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "F1Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After choosing a Google account",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "F1Welcome.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Sign in",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "F2Anapana.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Start",
+   "w": 390,
+   "x": 940,
+   "y": 1144
+  },
+  "F2Detail.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After the recording ends",
+   "w": 390,
+   "x": 2350,
+   "y": 1144
+  },
+  "F2Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Home",
+   "w": 390,
+   "x": 0,
+   "y": 1144
+  },
+  "F2HomeAfter.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Done",
+   "w": 390,
+   "x": 3290,
+   "y": 1144
+  },
+  "F2Metta.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Skip to Metta",
+   "w": 390,
+   "x": 1880,
+   "y": 1144
+  },
+  "F2Share.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Share",
+   "w": 390,
+   "x": 2820,
+   "y": 1144
+  },
+  "F2Sit.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Sit",
+   "w": 390,
+   "x": 470,
+   "y": 1144
+  },
+  "F2Vipassana.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Skip to Vipassana",
+   "w": 390,
+   "x": 1410,
+   "y": 1144
+  },
+  "F3Detail.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After the recording ends",
+   "w": 390,
+   "x": 1880,
+   "y": 2288
+  },
+  "F3Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Home",
+   "w": 390,
+   "x": 0,
+   "y": 2288
+  },
+  "F3HomeAfter.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Done",
+   "w": 390,
+   "x": 2350,
+   "y": 2288
+  },
+  "F3Metta.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Near the end, in Metta",
+   "w": 390,
+   "x": 1410,
+   "y": 2288
+  },
+  "F3Sit.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After picking Short instructions",
+   "w": 390,
+   "x": 470,
+   "y": 2288
+  },
+  "F3Vipassana.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Start",
+   "w": 390,
+   "x": 940,
+   "y": 2288
+  },
+  "F4Detail.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Save",
+   "w": 390,
+   "x": 1410,
+   "y": 3432
+  },
+  "F4HomeAfter.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Done",
+   "w": 390,
+   "x": 1880,
+   "y": 3432
+  },
+  "F4Paused.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Pause",
+   "w": 390,
+   "x": 470,
+   "y": 3432
+  },
+  "F4Playing.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Sitting at 6 minutes",
+   "w": 390,
+   "x": 0,
+   "y": 3432
+  },
+  "F4Sheet.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Finish",
+   "w": 390,
+   "x": 940,
+   "y": 3432
+  },
+  "F5Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After leaving the player",
+   "w": 390,
+   "x": 470,
+   "y": 4576
+  },
+  "F5Paused.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Paused",
+   "w": 390,
+   "x": 0,
+   "y": 4576
+  },
+  "F5Playing.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Resume",
+   "w": 390,
+   "x": 940,
+   "y": 4576
+  },
+  "F6Form.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping +",
+   "w": 390,
+   "x": 470,
+   "y": 5720
+  },
+  "F6Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Home",
+   "w": 390,
+   "x": 0,
+   "y": 5720
+  },
+  "F6HomeAdded.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Save",
+   "w": 390,
+   "x": 940,
+   "y": 5720
+  },
+  "F7Calendar.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping the streak",
+   "w": 390,
+   "x": 470,
+   "y": 6864
+  },
+  "F7Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Home",
+   "w": 390,
+   "x": 0,
+   "y": 6864
+  },
+  "F8Home.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "Home",
+   "w": 390,
+   "x": 0,
+   "y": 8008
+  },
+  "F8Profile.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping your photo: reminders on",
+   "w": 390,
+   "x": 470,
+   "y": 8008
+  },
+  "F8Progress.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "After tapping Progress",
+   "w": 390,
+   "x": 940,
+   "y": 6864
+  },
+  "NavA.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "A · No tabs, one Start button",
+   "w": 390,
+   "x": 0,
+   "y": 9152
+  },
+  "NavB.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "B · Home, Sit, Progress",
+   "w": 390,
+   "x": 470,
+   "y": 9152
+  },
+  "NavC.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "v2",
+   "title": "C · Home, Sit, Progress, You",
+   "w": 390,
+   "x": 940,
+   "y": 9152
+  },
+  "SDetail.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Sitting details (all states)",
+   "w": 390,
+   "x": 1410,
+   "y": 1144
+  },
+  "SHome.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Home (all states)",
+   "w": 390,
+   "x": 0,
+   "y": 1144
+  },
+  "SPlayer.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Player (all states)",
+   "w": 390,
+   "x": 470,
+   "y": 1144
+  },
+  "SSit.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Sit (all states)",
+   "w": 390,
+   "x": 940,
+   "y": 1144
+  },
+  "F10Morning.dc.html": {
+   "x": 0,
+   "y": 10296,
+   "w": 390,
+   "h": 844,
+   "title": "Morning reminder, 6:00 AM",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "F10Evening.dc.html": {
+   "x": 470,
+   "y": 10296,
+   "w": 390,
+   "h": 844,
+   "title": "Evening reminder, 7:00 PM",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "F10Streak.dc.html": {
+   "x": 940,
+   "y": 10296,
+   "w": 390,
+   "h": 844,
+   "title": "Sunday, no sitting yet this week",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "SNotify.dc.html": {
+   "x": 1880,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "v2 Reminder (all kinds)",
+   "page": "blocks"
+  },
+  "F8Time.dc.html": {
+   "x": 940,
+   "y": 8008,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping a reminder time",
+   "page": "v2",
+   "is_interactive": true
+  },
+  "F8ProfileOff.dc.html": {
+   "x": 1410,
+   "y": 8008,
+   "w": 390,
+   "h": 844,
+   "title": "After switching the morning reminder off",
+   "page": "v2",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-14T11:20:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "v2",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "blocksTitle",
+  "v2Blocks",
+  "v2row1",
+  "v2row2",
+  "v2row3",
+  "v2row4",
+  "v2row5",
+  "v2row6",
+  "v2row7",
+  "v2row8",
+  "v2row9"
+ ],
+ "notes": {
+  "blocksTitle": {
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "blocks",
+   "text": "Building blocks — screens import these",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "v2Blocks": {
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "blocks",
+   "text": "v2 building blocks",
+   "w": 240,
+   "x": 0,
+   "y": 884
+  },
+  "v2row1": {
+   "kind": "title1",
+   "maxW": 860,
+   "page": "v2",
+   "text": "1 · Sign in",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "v2row2": {
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "v2",
+   "text": "2 · Full guided, skipping ahead, then share",
+   "w": 240,
+   "x": 0,
+   "y": 884
+  },
+  "v2row3": {
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "v2",
+   "text": "3 · Short instructions, Vipassana and Metta, sat to the end",
+   "w": 240,
+   "x": 0,
+   "y": 2028
+  },
+  "v2row4": {
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "v2",
+   "text": "4 · Finishing before 10 minutes",
+   "w": 240,
+   "x": 0,
+   "y": 3172
+  },
+  "v2row5": {
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "v2",
+   "text": "5 · Pause now, resume later",
+   "w": 240,
+   "x": 0,
+   "y": 4316
+  },
+  "v2row6": {
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "v2",
+   "text": "6 · Add a sitting by hand",
+   "w": 240,
+   "x": 0,
+   "y": 5460
+  },
+  "v2row7": {
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "v2",
+   "text": "7 · Streak and progress",
+   "w": 240,
+   "x": 0,
+   "y": 6604
+  },
+  "v2row8": {
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "v2",
+   "text": "8 · Profile, reminders and log out",
+   "w": 240,
+   "x": 0,
+   "y": 7748
+  },
+  "v2row9": {
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "v2",
+   "text": "9 · Bottom bar: pick one",
+   "w": 240,
+   "x": 0,
+   "y": 8892
+  },
+  "v2row10": {
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "v2",
+   "text": "10 · Reminders",
+   "x": 0,
+   "y": 10036
+  }
+ },
+ "order": [
+  "SHome.dc.html",
+  "SPlayer.dc.html",
+  "F1Welcome.dc.html",
+  "F1Home.dc.html",
+  "F2Home.dc.html",
+  "F2Sit.dc.html",
+  "F2Anapana.dc.html",
+  "F2Vipassana.dc.html",
+  "F2Metta.dc.html",
+  "F2Detail.dc.html",
+  "F2Share.dc.html",
+  "F2HomeAfter.dc.html",
+  "F3Home.dc.html",
+  "F3Sit.dc.html",
+  "F3Vipassana.dc.html",
+  "F3Metta.dc.html",
+  "F3Detail.dc.html",
+  "F3HomeAfter.dc.html",
+  "F4Playing.dc.html",
+  "F4Paused.dc.html",
+  "F4Sheet.dc.html",
+  "F4Detail.dc.html",
+  "F4HomeAfter.dc.html",
+  "F5Paused.dc.html",
+  "F5Home.dc.html",
+  "F5Playing.dc.html",
+  "F6Home.dc.html",
+  "F6Form.dc.html",
+  "F6HomeAdded.dc.html",
+  "F7Home.dc.html",
+  "F7Calendar.dc.html",
+  "F8Progress.dc.html",
+  "SSit.dc.html",
+  "SDetail.dc.html",
+  "F8Home.dc.html",
+  "F8Profile.dc.html",
+  "NavA.dc.html",
+  "NavB.dc.html",
+  "NavC.dc.html",
+  "F10Morning.dc.html",
+  "F10Evening.dc.html",
+  "F10Streak.dc.html",
+  "SNotify.dc.html",
+  "F8Time.dc.html",
+  "F8ProfileOff.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "v2",
+   "name": "v2 · Strava study"
+  },
+  {
+   "id": "blocks",
+   "name": "Building blocks"
+  }
+ ],
+ "title": "Strava for Vipassana — v1 flows"
+}
