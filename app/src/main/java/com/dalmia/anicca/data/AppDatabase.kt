@@ -24,7 +24,6 @@ data class SittingEntity(
     val source: String,
     /** Null for a sitting added by hand. */
     val startWithAnapana: Boolean?,
-    val briefInstructions: Boolean?,
     val createdAtMs: Long,
     val updatedAtMs: Long,
     val deleted: Boolean = false,
@@ -36,9 +35,10 @@ data class PausedSittingEntity(
     @PrimaryKey val id: Int = 0,
     val startedAtMs: Long,
     val startWithAnapana: Boolean,
-    val briefInstructions: Boolean,
-    val positionMs: Long,
     val timeSatSeconds: Long,
+    /** Index of the section it was in, and how far into it. */
+    val sectionIndex: Int,
+    val sectionElapsedSeconds: Long,
     /** Section names, comma separated. */
     val skippedSections: String,
 )

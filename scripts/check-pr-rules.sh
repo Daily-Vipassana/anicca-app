@@ -48,10 +48,12 @@ for dir in $(printf '%s\n' "${TOUCHED[@]}" | grep -E '^design/mockups/[^/]+/' | 
   compgen -G "$dir/png/*.png" >/dev/null || err "$dir has no PNG exports in png/"
 done
 
-# 4. No audio or video in the repo (recordings live in the private media repo).
+# 4. No audio or video in the repo (recordings are VRI copyright and never committed).
+#    Only exception: our own generated singing bowls, app/src/main/res/raw/bowl_*.ogg.
 for f in "${CHANGED[@]}"; do
+  [[ "$f" =~ ^app/src/main/res/raw/bowl_[a-z0-9_]+\.ogg$ ]] && continue
   if [[ "$f" =~ \.(mp3|m4a|wav|aac|ogg|flac|opus|mp4|mov|webm)$ ]]; then
-    err "$f: audio/video must not be committed. It belongs in the media repo."
+    err "$f: audio/video must not be committed (only our own bowl_*.ogg sounds are allowed)."
   fi
 done
 

@@ -14,14 +14,14 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 ## 2. v1 scope (short)
 
-- **Sit:** 4 English recordings, picked with two switches ("Start with Anapana", "Brief instructions only").
+- **Sit:** a silent timed sitting. One switch, "Start with Anapana": on = Anapana 10 · Vipassana 45 · Metta 10 min, off = Vipassana 55 · Metta 10 min. A singing bowl at the start and end, a soft bowl at each change.
 - **Player:** section list, "Skip to {next}", pause/resume. Time sat counts only the time actually played; skipped parts don't count.
 - **Ending before 10 minutes:** a sheet titled "End this sitting?" with Save / Continue / Delete. Never mention the 10-minute rule in the UI.
 - **Home:** sitting cards and a weekly streak (Strava rule: any sitting in a week keeps the streak). There are no goals.
 - **Other features:** + to add a sitting by hand; Progress screen; streak calendar (view only).
 - **Account and profile:** Google sign-in; profile with photo, name, email, log out, and morning/evening reminders (on/off + time).
 - **Sharing:** a share image via the Android Sharesheet.
-- **Not in v1:** silent timer, gong, backup/restore, courses, other languages, widget, social, finder.
+- **Not in v1:** guided recordings, backup/restore, courses, other languages, widget, social, finder.
 
 ## 3. Architecture
 
@@ -31,7 +31,7 @@ Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
 | `data` | Room database, Firestore sync, repositories | Local first; sync is best-effort |
-| `player` | Media3 (ExoPlayer + MediaSessionService) | Background playback and lock-screen controls |
+| `player` | The timed sitting: a foreground service, the bowl sounds, the notification | Keeps time with the screen off |
 | `ui` | Compose screens and view models | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
 
@@ -39,9 +39,9 @@ More in `docs/architecture.md`.
 
 ## 4. Audio (important)
 
-- The recordings are VRI copyright. They live in the **private** repo `dalmia/strava-for-vipassana-media`.
-- CI fetches them with secret `MEDIA_REPO_TOKEN` into `app/src/main/assets/audio/`. This path is gitignored.
-- **Never commit audio files to this repo.** No public release until VRI/dhamma.org gives permission.
+- The app has **no recordings**. Goenka-ji's recordings are VRI copyright and their terms don't allow copying or sharing them, so they stay out of the app unless VRI gives written permission.
+- The only sounds are our own generated bowls in `app/src/main/res/raw/` (made by `design/tools/sounds/`).
+- **Never commit recordings** to this repo.
 
 ## 5. Commands
 
@@ -84,7 +84,7 @@ More in `docs/architecture.md`.
 | `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:
-- Audio/media files anywhere.
+- Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg`. Recordings are never committed.
 - Any file over 2 MB, except PNGs under `design/**/png/`.
 
 Only Aman adds override labels.
@@ -146,7 +146,7 @@ app/                     Android app
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row
-scripts/                 verify.sh, check-pr-rules.sh, fetch-media.sh
+scripts/                 verify.sh, check-pr-rules.sh, google-services.sh
 docs/                    product, architecture, testing, dev-flow
 .claude/                 Claude Code skills, hooks, settings
 .github/                 workflows, PR template, CODEOWNERS

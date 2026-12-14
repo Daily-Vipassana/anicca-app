@@ -19,8 +19,11 @@ google-services.json
 *.keystore
 .env
 
-# Recordings come from the private media repo (scripts/fetch-media.sh), never commit them
+# Never commit audio recordings (the app has none; only our own bowl sounds in res/raw)
 app/src/main/assets/audio/
+
+# Firebase config: real file on Aman's laptop and in CI (secret); see scripts/google-services.sh
+app/google-services.json
 
 # Maestro local output
 .maestro/

@@ -58,10 +58,9 @@ Each flow records a video. CI uploads the videos to the PR.
 
 Install the release APK from the GitHub Release, then check:
 
-- [ ] The recording keeps playing with the screen off for 5+ minutes
-- [ ] Lock-screen controls pause and resume
-- [ ] Headphone button pauses and resumes
-- [ ] A phone call pauses playback; it resumes after
+- [ ] The timer keeps going with the screen off for 5+ minutes, and the bowls ring on time
+- [ ] The notification's Pause and Resume work
+- [ ] Google sign-in works on the phone APK
 - [ ] The morning reminder arrives at the set time
 - [ ] No reminder arrives if you already sat in that slot
 - [ ] The Share sheet opens WhatsApp and Instagram with the image

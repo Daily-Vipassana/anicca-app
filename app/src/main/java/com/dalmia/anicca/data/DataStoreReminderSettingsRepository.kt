@@ -5,38 +5,12 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
-import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
-import com.dalmia.anicca.domain.User
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalTime
-
-/**
- * Stand-in for Google sign-in until the Firebase project exists.
- * Signing in always succeeds as a fixed test person. Replaced by the Firebase version later.
- */
-class StandInAuthRepository(
-    private val store: DataStore<Preferences>,
-) : AuthRepository {
-    override val user: Flow<User?> = store.data.map { if (it[SIGNED_IN] == true) STAND_IN_USER else null }
-
-    override suspend fun signIn(): Boolean {
-        store.edit { it[SIGNED_IN] = true }
-        return true
-    }
-
-    override suspend fun signOut() {
-        store.edit { it[SIGNED_IN] = false }
-    }
-
-    companion object {
-        val STAND_IN_USER = User(id = "stand-in", name = "Aman Dalmia", email = "aman@example.com")
-        private val SIGNED_IN = booleanPreferencesKey("stand_in_signed_in")
-    }
-}
 
 /** Morning and evening reminder switches and times, kept on the phone. */
 class DataStoreReminderSettingsRepository(

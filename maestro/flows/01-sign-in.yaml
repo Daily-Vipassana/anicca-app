@@ -1,5 +1,5 @@
 # Mockup row 1 · Sign in (design/mockups/v1/01-sign-in.html)
-# Until Firebase is connected, "Continue with Google" uses the stand-in sign-in.
+# "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
 appId: com.dalmia.anicca.debug
 name: 01 - Sign in
 ---

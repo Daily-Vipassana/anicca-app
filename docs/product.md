@@ -11,11 +11,11 @@ Many old students stop practising after their 10-day course. This app makes dail
 - One plain line at the bottom: "This is an unofficial app, not affiliated with Dhamma.org or the Vipassana Research Institute". This is the only place the disclaimer appears.
 
 ### Sit
-- English only, and the screen says so clearly.
-- Two switches:
-  - **Start with Anapana:** on → Anapana + Vipassana + Metta. Off → Vipassana + Metta.
-  - **Brief instructions only:** on → short instructions at the start and end. Off → full guided.
-- This gives 4 bundled recordings. Each has fixed section timestamps.
+- A silent timed sitting. No recordings.
+- One switch, **Start with Anapana**:
+  - on → Anapana 10 min · Vipassana 45 min · Metta 10 min
+  - off → Vipassana 55 min · Metta 10 min
+- Sounds: the full singing bowl at the start and when the sitting ends on its own; a soft bowl at each section change.
 
 ### Player
 - Black screen. Large "TIME SAT" counter.
@@ -97,8 +97,5 @@ Many old students stop practising after their 10-day course. This app makes dail
 
 ## Constraints
 
-- The recordings are VRI copyright.
-  - They are bundled only for personal use.
-  - They are kept in the private media repo.
-  - No public release until VRI/dhamma.org gives permission.
-- The code is planned to be open source, with a public roadmap on GitHub Projects. The audio is never in the code repo.
+- Goenka-ji's recordings are VRI copyright, and the old-student terms forbid copying or sharing them. The app has none. Guided recordings come back only with VRI's written permission.
+- The code is planned to be open source, with a public roadmap on GitHub Projects.

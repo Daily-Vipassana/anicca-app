@@ -4,7 +4,6 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.domain.PausedSitting
-import com.dalmia.anicca.domain.RecordingChoice
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
@@ -51,13 +50,13 @@ class RoomRepositoriesTest {
     private fun sitting(
         id: String,
         startedAt: String,
-        recording: RecordingChoice? = RecordingChoice(startWithAnapana = true, briefInstructions = false),
+        startWithAnapana: Boolean? = true,
     ) = Sitting(
         id = id,
         startedAt = Instant.parse(startedAt),
         timeSatSeconds = 3_600,
-        source = if (recording == null) SittingSource.MANUAL else SittingSource.PLAYER,
-        recording = recording,
+        source = if (startWithAnapana == null) SittingSource.MANUAL else SittingSource.PLAYER,
+        startWithAnapana = startWithAnapana,
     )
 
     @Test
@@ -82,9 +81,9 @@ class RoomRepositoriesTest {
         }
 
     @Test
-    fun `a sitting added by hand keeps no recording`() =
+    fun `a sitting added by hand keeps no Anapana choice`() =
         runTest {
-            val manual = sitting("m", "2026-12-13T06:02:00Z", recording = null)
+            val manual = sitting("m", "2026-12-13T06:02:00Z", startWithAnapana = null)
 
             sittings.save(manual)
 
@@ -130,6 +129,16 @@ class RoomRepositoriesTest {
         }
 
     @Test
+    fun `a timed sitting without Anapana comes back unchanged`() =
+        runTest {
+            val original = sitting("v", "2026-12-13T18:30:00Z", startWithAnapana = false)
+
+            sittings.save(original)
+
+            assertThat(sittings.sitting("v").first()).isEqualTo(original)
+        }
+
+    @Test
     fun `there is no paused sitting at first`() =
         runTest {
             assertThat(paused.paused().first()).isNull()
@@ -141,9 +150,10 @@ class RoomRepositoriesTest {
             val pausedSitting =
                 PausedSitting(
                     startedAt = Instant.parse("2026-12-14T06:00:00Z"),
-                    recording = RecordingChoice(startWithAnapana = true, briefInstructions = false),
-                    positionMs = 1_234_000,
+                    startWithAnapana = true,
                     timeSatSeconds = 360,
+                    sectionIndex = 1,
+                    sectionElapsedSeconds = 120,
                     skippedSections = setOf(Section.METTA, Section.ANAPANA),
                 )
 
@@ -158,21 +168,22 @@ class RoomRepositoriesTest {
             val first =
                 PausedSitting(
                     startedAt = Instant.parse("2026-12-14T06:00:00Z"),
-                    recording = RecordingChoice(startWithAnapana = false, briefInstructions = true),
-                    positionMs = 1_000,
+                    startWithAnapana = false,
                     timeSatSeconds = 1,
+                    sectionIndex = 0,
+                    sectionElapsedSeconds = 1,
                 )
             paused.save(first)
 
-            paused.save(first.copy(positionMs = 2_000))
+            paused.save(first.copy(sectionElapsedSeconds = 2))
 
             assertThat(
                 db
                     .pausedSittingDao()
                     .paused()
                     .first()
-                    ?.positionMs,
-            ).isEqualTo(2_000)
+                    ?.sectionElapsedSeconds,
+            ).isEqualTo(2)
         }
 
     @Test
@@ -181,9 +192,10 @@ class RoomRepositoriesTest {
             paused.save(
                 PausedSitting(
                     startedAt = Instant.parse("2026-12-14T06:00:00Z"),
-                    recording = RecordingChoice(startWithAnapana = false, briefInstructions = false),
-                    positionMs = 0,
+                    startWithAnapana = false,
                     timeSatSeconds = 0,
+                    sectionIndex = 0,
+                    sectionElapsedSeconds = 0,
                 ),
             )
 
