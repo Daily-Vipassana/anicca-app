@@ -90,6 +90,13 @@ object AppSize {
     val CalendarRow = 42.dp
     val CalendarFlameColumn = 28.dp
     val ChevronSmall = 18.dp
+    val MedalIcon = 36.dp
+    val SegmentHeight = 40.dp
+    val ShareStoryWidth = 252.dp
+    val ShareStoryHeight = 448.dp
+    val ShareStorySky = 220.dp
+    val SharePost = 320.dp
+    val SharePostSky = 112.dp
 }
 
 object AppShape {

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The sitting screen (after a sitting) and the share screen. -->
+    <string name="sitting_back">Back</string>
+    <string name="sitting_share">Share</string>
+    <string name="sitting_done">Done</string>
+    <string name="sitting_time">Time</string>
+    <string name="sitting_streak">Streak</string>
+    <plurals name="sitting_streak_weeks">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <string name="sitting_medal_longest_this_month">Longest sitting this month</string>
+    <string name="share_title">Share</string>
+    <string name="share_close">Close</string>
+    <string name="share_story">Story</string>
+    <string name="share_post">Post</string>
+    <string name="share_share">Share</string>
+    <string name="share_save">Save image</string>
+    <string name="share_saved">Saved to Pictures</string>
+    <!-- "6 week streak": "week" stays singular in English, as in the mockups. -->
+    <string name="share_streak" tools:ignore="PluralsCandidate">%1$d week streak</string>
+    <string name="share_brand">Anicca</string>
+</resources>

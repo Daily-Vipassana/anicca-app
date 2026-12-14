@@ -1,0 +1,52 @@
+# Mockup row 2 · After a sitting, then share (design/mockups/v1/02-full-guided-skipping-ahead-then-share.html):
+# Sit → START → FINISH → save → Sitting screen → Share (Story / Post) → close → Done → Home.
+# Adding a sitting by hand isn't on this branch, so the flow sits for a few seconds and finishes early.
+# Sit and player labels follow the approved mockups (START, Pause, FINISH, "End this sitting?" sheet → Save).
+# "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
+appId: com.dalmia.anicca.debug
+name: 02 - Sitting screen and share
+---
+- launchApp:
+    clearState: true
+- startRecording: 02-sitting-and-share
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "0 week streak"
+    timeout: 15000
+- tapOn: "Sit"
+- tapOn: "START"
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: "Pause"
+- tapOn: "FINISH"
+- extendedWaitUntil:
+    visible: "End this sitting?"
+    timeout: 5000
+- tapOn: "Save"
+# The sitting screen
+- extendedWaitUntil:
+    visible: "Morning Sitting|Evening Sitting"
+    timeout: 5000
+- assertVisible: "Time"
+- assertVisible: "Streak"
+- assertVisible: "1 week"
+- assertVisible: "Done"
+- takeScreenshot: 02-sitting
+# Share
+- tapOn: "Share"
+- assertVisible: "Story"
+- assertVisible: "Post"
+- assertVisible: "1 week streak"
+- assertVisible: "Save image"
+- takeScreenshot: 02-share-story
+- tapOn: "Post"
+- takeScreenshot: 02-share-post
+- tapOn: "Close"
+# Back on the sitting screen
+- assertVisible: "Done"
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "1 week streak"
+    timeout: 5000
+- takeScreenshot: 02-home
+- stopRecording
