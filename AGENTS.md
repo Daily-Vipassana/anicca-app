@@ -1,0 +1,154 @@
+# AGENTS.md
+
+Rules for any AI agent (Claude, Codex, Cursor, …) or person working in this repo.
+Read this first. Details live in `docs/`.
+
+## 1. What this is
+
+A "Strava for Vipassana" Android app that helps old students keep up their daily practice.
+Working name **Anicca** (placeholder, not final). Owner: Aman (`@dalmia`).
+
+- **Android only.** iPhone is on the roadmap, not in v1.
+- **v1 = personal tracking only.** No social features. Full scope in `docs/product.md`.
+- **Unofficial.** Not affiliated with Dhamma.org or the Vipassana Research Institute (VRI).
+
+## 2. v1 scope (short)
+
+- **Sit:** 4 English recordings, picked with two switches ("Start with Anapana", "Brief instructions only").
+- **Player:** section list, "Skip to {next}", pause/resume. Time sat counts only the time actually played; skipped parts don't count.
+- **Ending before 10 minutes:** a sheet titled "End this sitting?" with Save / Continue / Delete. Never mention the 10-minute rule in the UI.
+- **Home:** sitting cards and a weekly streak (Strava rule: any sitting in a week keeps the streak). There are no goals.
+- **Other features:** + to add a sitting by hand; Progress screen; streak calendar (view only).
+- **Account and profile:** Google sign-in; profile with photo, name, email, log out, and morning/evening reminders (on/off + time).
+- **Sharing:** a share image via the Android Sharesheet.
+- **Not in v1:** silent timer, gong, backup/restore, courses, other languages, widget, social, finder.
+
+## 3. Architecture
+
+Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module. Package `com.dalmia.vipassana`.
+
+| Package | What goes there | Rules |
+|---|---|---|
+| `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
+| `data` | Room database, Firestore sync, repositories | Local first; sync is best-effort |
+| `player` | Media3 (ExoPlayer + MediaSessionService) | Background playback and lock-screen controls |
+| `ui` | Compose screens and view models | No business rules here; call `domain` |
+| `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
+
+More in `docs/architecture.md`.
+
+## 4. Audio (important)
+
+- The recordings are VRI copyright. They live in the **private** repo `dalmia/strava-for-vipassana-media`.
+- CI fetches them with secret `MEDIA_REPO_TOKEN` into `app/src/main/assets/audio/`. This path is gitignored.
+- **Never commit audio files to this repo.** No public release until VRI/dhamma.org gives permission.
+
+## 5. Commands
+
+| Command | Does |
+|---|---|
+| `scripts/verify.sh` | Runs every fast check below in CI order. **Run before every PR.** |
+| `./gradlew spotlessApply` / `spotlessCheck` | Format / check (ktlint). Compose rules run inside `lintDebug` |
+| `./gradlew lintDebug` | Android lint, warnings are errors |
+| `./gradlew testDebugUnitTest` | Unit, Robolectric and Compose UI tests |
+| `./gradlew koverVerifyDebug` | Coverage gate: ≥80% lines on `domain` + `data` |
+| `./gradlew koverHtmlReportDebug` | Coverage report (`app/build/reports/kover/`) |
+| `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
+| `maestro test maestro/flows` | End-to-end flows on a running emulator |
+| `scripts/check-pr-rules.sh` | Diff rules (see §8) |
+
+## 6. Definition of done (every PR)
+
+- [ ] Mockups for any UI change are in `design/mockups/<feature>/` and Aman approved them
+- [ ] Every changed behaviour has a test (domain rules get unit tests first)
+- [ ] Compose UI tests cover what each new or changed screen shows and does
+- [ ] A Maestro flow covers each new or changed user flow (one file per mockup flow row)
+- [ ] `scripts/verify.sh` passes locally
+- [ ] PR template filled in, including the phone checklist items this change touches
+- [ ] CI is green and Claude review has no open blocking comments
+
+## 7. Testing rules
+
+- Follow the pyramid: many unit tests, fewer UI tests, a few end-to-end flows. See `docs/testing.md`.
+- **Fixing a bug?** First write a test that fails because of the bug, then fix it.
+- Logic is tested in `domain`, not through the UI.
+- Use test names that read as sentences, e.g. `skipped section does not count toward time sat`.
+- Never delete or weaken a test just to make CI pass. If a test is wrong, explain why in the PR.
+- How screens look is checked by Aman on the emulator and phone, against the mockups. No screenshot tests.
+
+## 8. Rules CI enforces (`scripts/check-pr-rules.sh`)
+
+| If you change | You must also change | Override label |
+|---|---|---|
+| `app/src/main/**` | tests in `app/src/test/**` | `no-tests-needed` |
+| `app/src/main/**/ui/**` | `design/mockups/**` | `no-mockup-needed` |
+| `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
+
+These are also blocked:
+- Audio/media files anywhere.
+- Any file over 2 MB, except PNGs under `design/**/png/`.
+
+Only Aman adds override labels.
+
+## 9. Design rules
+
+- Source of truth:
+  - `design/system/` (`tokens.json`, `design-system.md`, assets)
+  - `design/mockups/<feature>/` (standalone HTML + `png/` + `index.md`)
+- **Mockups first.** A new or changed screen starts with the `feature-mockups` skill. No UI code until Aman approves the mockups.
+- **Style:** Strava-like and flat.
+  - One orange accent `#FC5200`, ink `#21211F`, hairlines `#E0E0DE`, light background `#F2F1EE`.
+  - Sit and player screens are black.
+  - 4px corner radius.
+- **Copy:**
+  - Very few words.
+  - No full stop on one-liners.
+  - Never expose internal rules (e.g. the 10-minute rule).
+  - Write numbers out with units ("6 weeks", not "6 WK").
+  - Disclaimer only on the welcome screen.
+- **Contrast:** high everywhere. No low-contrast gray text. On dark backgrounds, use white or `#D6D5D0`.
+- **Status:** shown with icons, not words (e.g. a green tick for a finished section).
+- **Code:** colours, sizes and spacing come from `ui.theme` only. No hard-coded hex values in screens.
+
+## 10. Git and PR rules
+
+- Branch from `main`: `feat/<slice>`, `fix/<thing>`, `chore/<thing>`.
+- **Never push to `main`. Never merge.** Only Aman merges, after testing on the emulator.
+- Keep PRs small: one slice or one fix each.
+- Write commits in the imperative, e.g. `Add weekly streak rule`.
+- Fill in `.github/PULL_REQUEST_TEMPLATE.md` fully. Link the mockups.
+- Every PR gets a Claude review automatically. Fix or answer every comment.
+- Never use `--no-verify` and never force-push to shared branches.
+
+## 11. Working with Aman
+
+- Use simple, PM-level language. Short answers. No jargon unless asked.
+- **Ask before:**
+  - big or hard-to-undo decisions (new library, schema change, scope change)
+  - anything that costs money or publishes something
+- When CI fails on a PR, explain the failure in plain words. Ask before making large fixes.
+- Don't add features outside the agreed scope. Put new ideas on the roadmap instead.
+
+## 12. Don'ts
+
+- Don't commit audio, secrets, keystores, `google-services.json` or `local.properties`.
+- Don't add network calls other than Firebase Auth/Firestore without asking.
+- Don't add analytics or tracking SDKs.
+- Don't show the unofficial disclaimer anywhere except the welcome screen.
+- Don't add dependencies without a reason in the PR description.
+- Don't skip, disable or `@Ignore` tests without an issue link.
+
+## 13. Map
+
+```
+app/                     Android app
+  src/main/java/…        domain/ data/ player/ ui/ ui/theme/
+  src/test/java/…        unit, Robolectric, Compose UI tests
+design/system/           design system (tokens, rules, assets)
+design/mockups/<feature> approved mockups (HTML + PNG + index)
+maestro/flows/           end-to-end flows, one per mockup flow row
+scripts/                 verify.sh, check-pr-rules.sh, fetch-media.sh
+docs/                    product, architecture, testing, dev-flow
+.claude/                 Claude Code skills, hooks, settings
+.github/                 workflows, PR template, CODEOWNERS
+```

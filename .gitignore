@@ -1,0 +1,29 @@
+# Gradle / Android
+.gradle/
+build/
+/local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Secrets
+google-services.json
+*.jks
+*.keystore
+.env
+
+# Recordings come from the private media repo (scripts/fetch-media.sh), never commit them
+app/src/main/assets/audio/
+
+# Maestro local output
+.maestro/
+
+# Design tool output
+design/tools/node_modules/

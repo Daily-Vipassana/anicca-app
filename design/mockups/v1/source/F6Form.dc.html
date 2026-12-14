@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a sitting</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F2F1EE;color:#21211F;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column">
+  <div style="background:#FFFFFF;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E0E0DE">
+    <a href="F6Home.dc.html" aria-label="Close" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#21211F">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </a>
+    <div style="font-size:17px;font-weight:600">Add a sitting</div>
+    <a href="F6HomeAdded.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 12px;font-size:16px;font-weight:600;color:#C2410C;text-decoration:none">Save</a>
+  </div>
+
+  <div style="margin:8px;background:#FFFFFF;border-radius:4px;padding:0 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid #E0E0DE">
+      <label for="m-date" style="font-size:16px">Date</label>
+      <input id="m-date" value="Today" style="text-align:right;border:0;background:transparent;color:#21211F;font-size:16px;font-weight:600;font-family:Inter,sans-serif;min-height:44px;width:150px">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid #E0E0DE">
+      <label for="m-time" style="font-size:16px">Start time</label>
+      <input id="m-time" value="7:00 PM" style="text-align:right;border:0;background:transparent;color:#21211F;font-size:16px;font-weight:600;font-family:Inter,sans-serif;min-height:44px;width:150px">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;min-height:56px">
+      <label for="m-len" style="font-size:16px">Duration</label>
+      <input id="m-len" value="1h 0m" style="text-align:right;border:0;background:transparent;color:#21211F;font-size:16px;font-weight:600;font-family:Inter,sans-serif;min-height:44px;width:150px">
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

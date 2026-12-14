@@ -1,0 +1,213 @@
+# Anicca design system
+
+This page describes how every Anicca screen looks and reads. It sits alongside three other places:
+
+- **Values:** `tokens.json`. Code mirrors them in `ui.theme`.
+- **Pictures:** `assets/`.
+- **Approved screens:** `../mockups/v1/`. Open `index.html` in any browser.
+
+If this page and a mockup disagree, the approved mockup wins, and this page gets fixed in the same PR.
+
+## 1. Principles
+
+1. **Strava-like and flat**
+   - White cards on a warm light grey. Hairlines separate things, not shadows.
+   - One 4 px corner radius for every rectangle.
+   - Anything round (switches, dots, avatars, big buttons) is fully round.
+2. **One accent:** orange `#FC5200`.
+   - Use it only for the next thing to tap and for "your progress": the Sit button, primary buttons, the current section, the streak flame, this week's bar, switches that are on.
+   - Never use orange for decoration.
+3. **Black for sitting:** the Sit and player screens are pure black with white text. This keeps them calm in a dark room and saves battery on OLED.
+4. **High contrast only**
+   - Text on light screens is always ink `#21211F`. There is no grey secondary text.
+   - On black, text is white. The one exception is `#D6D5D0` for paused time.
+5. **Very few words**
+   - Say only what the user needs to act.
+   - One-liners have no full stop.
+   - Write numbers out with units: "6 weeks", "1h 0m", never "6 WK".
+6. **Never expose logic.** Don't explain rules in the UI. For example, the 10-minute rule shows up only as an "End this sitting?" sheet with Save / Continue / Delete.
+7. **Status is an icon, not a word**
+   - Done: green tick.
+   - Skipped: ring with a skip mark.
+   - Playing: orange dot.
+   - Still to come: hollow ring.
+8. **Hick's Law:** one obvious next step per screen.
+   - Home has one Sit button.
+   - Sit has two switches and Start.
+   - A sheet has at most three choices, with the safe one in the middle.
+9. **Fitts's Law**
+   - Every tap target is at least 44 × 44 px.
+   - The main action is big and near the thumb: a round 52 px Sit tab, 88 px player buttons, full-width bottom buttons.
+10. **Hook model**
+    - Trigger: a morning or evening reminder.
+    - Action: one tap to Sit.
+    - Variable reward: a new sky picture every sitting, and a medal card now and then.
+    - Investment: the streak flame and calendar grow.
+    - Rewards stay quiet: no confetti, no extra celebration screen.
+11. **Unofficial disclaimer:** shown once, as one plain line on the welcome screen, and nowhere else.
+
+## 2. Tokens
+
+The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
+
+| Token | Value | Kotlin | Use |
+|---|---|---|---|
+| accent | `#FC5200` | `AppColors.Accent` | Primary action, progress, streak |
+| accentText | `#C2410C` | `AppColors.AccentText` | Orange text on white (readable) |
+| ink | `#21211F` | `AppColors.Ink` | All text and icons on light screens |
+| inkSoft | `#43423F` | `AppColors.InkSoft` | Avatar, diya base, near hill (not text) |
+| surface | `#FFFFFF` | `AppColors.Surface` | Cards, bars, sheets |
+| background | `#F2F1EE` | `AppColors.Background` | Light screen background |
+| hairline | `#E0E0DE` | `AppColors.Hairline` | Dividers on light |
+| dark.background | `#000000` | `AppColors.DarkBackground` | Sit and player |
+| dark.hairline | `#33322F` | `AppColors.DarkHairline` | Dividers and tracks on black |
+| dark.textDim | `#D6D5D0` | `AppColors.DarkTextDim` | Paused time only |
+| status.done | `#22A35A` | `AppColors.Done` | Green tick |
+| status.destructive | `#B42318` | `AppColors.Destructive` | Delete |
+| medal.fill / border | `#FFF4D6` / `#E8B12C` | `AppColors.MedalFill` / `MedalBorder` | Achievement card |
+
+**Type:** Inter, bundled in `assets/fonts/` (SIL OFL). Numbers that change (timers, durations, counts) use tabular figures.
+
+| Style | Size / weight | Kotlin | Use |
+|---|---|---|---|
+| timerHero | 88 / 600, −2 tracking | `AppType.TimerHero` | Time sat on the player |
+| statHero | 40 / 600 | `AppType.StatHero` | Sitting screen and share card numbers |
+| screenTitle | 30 / 700 | `AppType.ScreenTitle` | Sitting title |
+| stat | 24 / 600 | `AppType.Stat` | Card time, Progress numbers |
+| sheetTitle | 22 / 700 | `AppType.SheetTitle` | Sheet titles |
+| cardTitle | 19 / 700 | `AppType.CardTitle` | Card titles |
+| sectionName | 18 / 500 (700 current) | `AppType.SectionName` | Player rows |
+| title | 17 / 600 | `AppType.Title` | Bar titles, row labels, buttons |
+| body | 16 / 400 | `AppType.Body` | Body |
+| label | 15 / 500 | `AppType.Label` | Row values |
+| meta | 14 / 500 | `AppType.Meta` | "Today at 6:02 AM" |
+| caption | 12 / 400 | `AppType.Caption` | Day letters, stat labels |
+| overline | 12 / 600, +1.5, caps | `AppType.Overline` | "TIME SAT" |
+| tab | 11 / 600 | `AppType.Tab` | Bottom bar |
+
+**Spacing:** a 4 px grid (`AppSpace.XS` 4 … `XXL` 32).
+- Cards: 8 px gap and side margin, 16 px padding.
+- Screen padding: 16 px.
+
+**Radius:** `AppShape.Base` = 4 px for everything rectangular. Round items use `AppShape.Pill`.
+
+**Elevation:** none. The design is flat. Sheets sit on a scrim (`rgba(0,0,0,.6)` over black, `.45` over light screens).
+
+## 3. Components
+
+Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
+
+**Top bar (light)**
+- White. Small diya plus the app name on the left; `+` and the avatar on the right.
+- **When:** Home only.
+- **Mockups:** 02, F2Home.
+
+**Streak card**
+- White card with:
+  - the streak flame holding the week count (`assets/icons/streak-flame.svg`),
+  - "N week streak", with "Sat N days this week" below it,
+  - a row of 7 day bubbles. A bubble's size grows with the minutes sat that day (12–30 px). Today is a 24 px orange ring until you sit. Future days are a small `#ECEBE7` dot.
+- Tapping it opens the streak calendar.
+- With no streak, the flame is grey (`streak-flame-empty.svg`).
+- **When:** top of Home, always.
+- **Rule:** any sitting in a week keeps the streak. There are no goals.
+
+**Sitting card**
+- White card with:
+  - the when-line (`meta`), the title (`cardTitle`), and the time on the right (`stat`),
+  - a 96 px sky strip below: dawn for morning sittings, dusk for evening ones (`assets/illustrations/sky-strip-*.svg`),
+  - optionally, a medal row under the strip.
+- **When:** the Home feed, one card per sitting, newest first.
+- Nothing else goes on the card: no section breakdown, no "skipped" notes.
+
+**Medal card**
+- `#FFF4D6` fill, 1 px `#E8B12C` border, 4 px radius, the medal icon and one line (e.g. "Longest sitting this month").
+- **When:** only for a real achievement, on the sitting screen and its Home card. It's rare by design, because it is the variable reward.
+
+**Day bubble calendar**
+- 12 weeks × 7 days of bubbles sized by minutes.
+- A week with at least one sitting gets a small flame at the end of the row. A week of all zeros breaks the streak.
+- View only.
+- **Mockups:** 07, F7Calendar.
+
+**Sit screen (switch rows)**
+- Black screen, title "Sit · English only".
+- Two rows, each a label with a switch on the right: "Start with Anapana", "Brief instructions only".
+- An 88 px orange START circle.
+- The two switches pick 1 of the 4 recordings. Never show the 4 recordings as a list.
+
+**Chapter row (player)**
+- Each row has a 24 px status icon, the section name (bold when current), and on the right either the time or "elapsed / total".
+- States:
+  - **Done:** green circle with a white tick (`assets/icons/section-done.svg`).
+  - **Skipped:** white ring with a skip mark (`section-skipped.svg`). This icon is still an open question with Aman; check before reusing it.
+  - **Current:** orange dot plus a 3 px progress bar under the name (`section-current.svg`).
+  - **Next:** hollow white ring plus the duration (`section-next.svg`).
+
+**Player controls**
+- **Playing:** "Skip to {next}" as an outlined button (`#5A5954` border) above an 88 px orange pause circle.
+- **Paused:** two 88 px circles: RESUME (orange) and FINISH (white outline). The time turns `#D6D5D0` and the header says "Paused".
+
+**Buttons**
+- **Primary:** orange fill, white `title` text, 52–56 px high, 4 px radius, full width at the bottom of a screen or sheet.
+- **Secondary:** white or transparent, 1 px ink border, ink text. Example: Share next to Done.
+- **Destructive:** a text-only button in `#B42318`. Example: "Delete sitting".
+- **Text action on white:** `#C2410C` text. Example: Save in the add form.
+- Order: primary first. In sheets, the safe choice goes in the middle.
+
+**Bottom sheet**
+- White, top corners 4 px, 24/16/32 px padding, on a scrim.
+- The title in `sheetTitle`, then up to 3 stacked full-width buttons.
+- **Examples:** "End this sitting?" (Save / Continue / Delete); the reminder time picker.
+
+**Bottom bar**
+- White, with a hairline on top.
+- Tabs: Home, a round 52 px orange Sit, Progress. Option C adds You.
+- Which option ships (A, B or C) is still Aman's choice. Row 09 shows all three.
+
+**Form rows (add a sitting)**
+- White rows split by hairlines: label on the left, value on the right (e.g. Date / Start time / Duration).
+- The top bar has ✕ on the left, the title in the middle and Save (`accentText`) on the right.
+
+**Reminder rows (profile)**
+- Each row has the name and a switch. The time button ("6:00 AM ▾") appears below it only when the switch is on.
+- Tapping the time opens the picker sheet.
+
+**Notification**
+- Android draws the real notification. Write the content like this:
+  - small white flame on orange,
+  - title: "Your morning sitting" / "Your evening sitting" / "Keep your 6 week streak",
+  - one line of body text with no full stop.
+- **Mockups:** row 10.
+
+**Share card**
+- 9:16 (Story) or 1:1 (Post) card: sky on top, then the title, "Time" with a big number, the flame with "6 week streak", and "Anicca" in accent.
+- Below the card: Share (primary, opens the Android Sharesheet) and Save image (secondary).
+
+**Sky hero (sitting screen)**
+- A 300 px dawn or dusk illustration with round white back and share buttons on top. It is the "map" of a sitting (`assets/illustrations/sky-dawn.svg`, `sky-dusk.svg`).
+
+## 4. Assets
+
+| File | What |
+|---|---|
+| `assets/icons/logo-diya.svg` | App mark: flame and diya base |
+| `assets/icons/streak-flame.svg`, `streak-flame-empty.svg` | Streak flame with the number |
+| `assets/icons/flame-small.svg`, `notification-flame.svg` | Small flame, white flame for the notification |
+| `assets/icons/medal.svg` | Gold medal |
+| `assets/icons/section-*.svg` | Done / skipped / current / next |
+| `assets/icons/{play,pause,skip-next,add,close,back,chevron-*,share,home,progress}.svg` | UI icons. Stroke icons use `currentColor` |
+| `assets/illustrations/sky-{dawn,dusk}.svg` | 390 × 300 hero |
+| `assets/illustrations/sky-strip-{dawn,dusk}.svg` | 374 × 96 card strip |
+| `assets/fonts/` | Inter variable font (SIL OFL, licence included) |
+
+In the app, import SVGs as Android vector drawables (Android Studio: New → Vector Asset → Local file) and keep the same names in snake_case. For example, `streak-flame.svg` becomes `ic_streak_flame`.
+
+## 5. Copy rules (checklist)
+
+- [ ] As few words as possible. Could a word go? Remove it.
+- [ ] No full stop on one-line text: titles, buttons, notifications, sub-lines.
+- [ ] No internal rules, thresholds or implementation words ("sections", "logic", "10 minutes").
+- [ ] Units written out: "6 weeks", "45 min", "1h 0m".
+- [ ] "Vipassana" appears where the user needs context (welcome tagline). No other branding.
+- [ ] Sentence case. Only TIME SAT, START, RESUME and FINISH are in capitals.

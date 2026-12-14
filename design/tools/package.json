@@ -1,0 +1,12 @@
+{
+  "name": "anicca-design-tools",
+  "private": true,
+  "description": "Exports Claude Design canvas pages to standalone HTML + PNG mockups.",
+  "type": "module",
+  "scripts": {
+    "export": "node export.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

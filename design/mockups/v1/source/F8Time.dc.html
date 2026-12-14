@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Change reminder time</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;font-family:Inter,system-ui,sans-serif">
+  <dc-import name="F8Profile" hint-size="390px,844px"></dc-import>
+  <div style="position:absolute;top:0;left:0;width:390px;height:844px;background:rgba(0,0,0,0.45);display:flex;flex-direction:column;justify-content:flex-end">
+    <div style="background:#FFFFFF;color:#21211F;border-radius:4px 4px 0 0;padding:24px 20px 32px">
+      <div style="font-size:20px;font-weight:700">Morning sitting</div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin:28px 0">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;font-size:24px;color:#21211F">
+          <span style="font-size:20px">5</span>
+          <span style="font-size:40px;font-weight:700;padding:4px 18px;border-top:1px solid #E0E0DE;border-bottom:1px solid #E0E0DE">6</span>
+          <span style="font-size:20px">7</span>
+        </div>
+        <span style="font-size:40px;font-weight:700">:</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <span style="font-size:20px">45</span>
+          <span style="font-size:40px;font-weight:700;padding:4px 18px;border-top:1px solid #E0E0DE;border-bottom:1px solid #E0E0DE">00</span>
+          <span style="font-size:20px">15</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-left:8px">
+          <span style="font-size:20px">&nbsp;</span>
+          <span style="font-size:40px;font-weight:700;padding:4px 14px;border-top:1px solid #E0E0DE;border-bottom:1px solid #E0E0DE">AM</span>
+          <span style="font-size:20px">PM</span>
+        </div>
+      </div>
+      <a href="F8Profile.dc.html" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#FC5200;color:#FFFFFF;font-size:17px;font-weight:600;text-decoration:none">Save</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      androidx-compose:
+        patterns: ["androidx.*", "org.jetbrains.kotlin*", "com.android.*"]
+      testing:
+        patterns: ["junit*", "org.robolectric*", "io.github.takahirom*", "com.google.truth*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
