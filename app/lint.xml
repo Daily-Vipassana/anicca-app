@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- The one shared CompositionLocal: the app container, so screens can be tested with fakes. -->
+    <issue id="ComposeCompositionLocalUsage">
+        <option name="allowed-composition-locals" value="LocalAppContainer" />
+    </issue>
+</lint>

@@ -1,0 +1,64 @@
+package com.dalmia.anicca.ui.theme
+
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import com.dalmia.anicca.R
+
+// Mirrors the "type" block of design/system/tokens.json.
+
+private fun inter(weight: Int) =
+    Font(
+        R.font.inter,
+        weight = FontWeight(weight),
+        variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
+    )
+
+object AppType {
+    val Family =
+        FontFamily(
+            inter(300),
+            inter(400),
+            inter(500),
+            inter(600),
+            inter(700),
+        )
+
+    /** Tabular figures, for every number that changes (timers, durations, counts). */
+    private const val TABULAR = "tnum"
+
+    private fun style(
+        size: Int,
+        weight: Int,
+        letterSpacing: Double? = null,
+        lineHeight: Double? = null,
+        tabular: Boolean = false,
+    ) = TextStyle(
+        fontFamily = Family,
+        fontSize = size.sp,
+        fontWeight = FontWeight(weight),
+        letterSpacing = letterSpacing?.sp ?: TextStyle.Default.letterSpacing,
+        lineHeight = lineHeight?.em ?: TextStyle.Default.lineHeight,
+        fontFeatureSettings = if (tabular) TABULAR else null,
+    )
+
+    val TimerHero = style(88, 600, letterSpacing = -2.0, lineHeight = 1.05, tabular = true)
+    val StatHero = style(40, 600, tabular = true)
+    val ScreenTitle = style(30, 700)
+    val Stat = style(24, 600, tabular = true)
+    val SheetTitle = style(22, 700)
+    val CardTitle = style(19, 700)
+    val SectionName = style(18, 500)
+    val SectionNameCurrent = style(18, 700)
+    val Title = style(17, 600)
+    val Body = style(16, 400)
+    val Label = style(15, 500, tabular = true)
+    val Meta = style(14, 500)
+    val Caption = style(12, 400)
+    val Overline = style(12, 600, letterSpacing = 1.5)
+    val Tab = style(11, 600)
+}

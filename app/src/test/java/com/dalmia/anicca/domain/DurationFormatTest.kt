@@ -1,4 +1,4 @@
-package com.dalmia.vipassana.domain
+package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.Assert.assertThrows

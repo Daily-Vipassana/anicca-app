@@ -1,0 +1,84 @@
+package com.dalmia.anicca.ui.nav
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.ui.add.AddRoute
+import com.dalmia.anicca.ui.calendar.CalendarRoute
+import com.dalmia.anicca.ui.home.HomeRoute
+import com.dalmia.anicca.ui.player.PlayerRoute
+import com.dalmia.anicca.ui.profile.ProfileRoute
+import com.dalmia.anicca.ui.progress.ProgressRoute
+import com.dalmia.anicca.ui.share.ShareRoute
+import com.dalmia.anicca.ui.sit.SitRoute
+import com.dalmia.anicca.ui.sitting.SittingRoute
+import com.dalmia.anicca.ui.welcome.WelcomeRoute
+import kotlinx.coroutines.flow.first
+
+/** The whole app. Signed out → Welcome. Signed in → Home. */
+@Composable
+fun AppNavHost() {
+    val auth = LocalAppContainer.current.auth
+    val signedIn by produceState<Boolean?>(initialValue = null, auth) { value = auth.user.first() != null }
+    val start = signedIn ?: return
+    val controller = rememberNavController()
+    val navigator = remember(controller) { NavControllerNavigator(controller) }
+
+    NavHost(controller, startDestination = if (start) Routes.HOME else Routes.WELCOME) {
+        composable(Routes.WELCOME) { WelcomeRoute(navigator) }
+        composable(Routes.HOME) { HomeRoute(navigator) }
+        composable(Routes.SIT) { SitRoute(navigator) }
+        composable(Routes.PLAYER) { PlayerRoute(navigator) }
+        composable(Routes.PROGRESS) { ProgressRoute(navigator) }
+        composable(Routes.CALENDAR) { CalendarRoute(navigator) }
+        composable(Routes.ADD) { AddRoute(navigator) }
+        composable(Routes.PROFILE) { ProfileRoute(navigator) }
+        composable(Routes.SITTING) { SittingRoute(navigator, it.arguments?.getString("id").orEmpty()) }
+        composable(Routes.SHARE) { ShareRoute(navigator, it.arguments?.getString("id").orEmpty()) }
+    }
+}
+
+private class NavControllerNavigator(
+    private val nav: NavHostController,
+) : AppNavigator {
+    override fun back() {
+        nav.popBackStack()
+    }
+
+    override fun home() = clearTo(Routes.HOME)
+
+    override fun welcome() = clearTo(Routes.WELCOME)
+
+    override fun sit() = go(Routes.SIT)
+
+    override fun player() = go(Routes.PLAYER)
+
+    override fun progress() = go(Routes.PROGRESS)
+
+    override fun calendar() = go(Routes.CALENDAR)
+
+    override fun add() = go(Routes.ADD)
+
+    override fun profile() = go(Routes.PROFILE)
+
+    override fun sitting(id: String) = go(Routes.sitting(id))
+
+    override fun share(id: String) = go(Routes.share(id))
+
+    private fun go(route: String) {
+        nav.navigate(route) { launchSingleTop = true }
+    }
+
+    private fun clearTo(route: String) {
+        nav.navigate(route) {
+            popUpTo(0) { inclusive = true }
+            launchSingleTop = true
+        }
+    }
+}

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="placeholder_title">Keep your Vipassana practice alive</string>
+    <!-- Shared strings only. Each screen keeps its own in values/strings_<screen>.xml. -->
+    <string name="tab_home">Home</string>
+    <string name="tab_sit">Sit</string>
+    <string name="tab_progress">Progress</string>
 </resources>

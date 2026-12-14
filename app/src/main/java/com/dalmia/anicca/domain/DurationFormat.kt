@@ -1,4 +1,4 @@
-package com.dalmia.vipassana.domain
+package com.dalmia.anicca.domain
 
 /**
  * Formats a sitting length for cards and stats, e.g. "1h 0m", "30m 52s", "45s".

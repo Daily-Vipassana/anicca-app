@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kover)
+    alias(libs.plugins.ksp)
 }
 
 // Release signing comes from CI secrets. Without them the release build is signed
@@ -9,7 +10,7 @@ plugins {
 val releaseKeystore: String? = System.getenv("RELEASE_KEYSTORE_PATH")
 
 android {
-    namespace = "com.dalmia.vipassana"
+    namespace = "com.dalmia.anicca"
     // Compose 2026.12 needs Android API 37.1 to compile against.
     compileSdk {
         version =
@@ -19,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.dalmia.vipassana"
+        applicationId = "com.dalmia.anicca"
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
@@ -92,7 +93,7 @@ kover {
     reports {
         filters {
             includes {
-                packages("com.dalmia.vipassana.domain", "com.dalmia.vipassana.data")
+                packages("com.dalmia.anicca.domain", "com.dalmia.anicca.data")
             }
         }
         variant("debug") {
@@ -105,6 +106,11 @@ kover {
     }
 }
 
+// Room writes each database version's schema here, so future migrations can be checked.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
@@ -113,6 +119,15 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.session)
+    implementation(libs.datastore.preferences)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
@@ -123,6 +138,8 @@ dependencies {
     testImplementation(libs.truth)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
 }

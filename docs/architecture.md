@@ -66,7 +66,7 @@ Raw events are stored so that future analytics (daily streaks, heatmap, yearly r
 ## Build variants
 
 - `debug`
-  - App ID `com.dalmia.vipassana.debug`, named "Anicca Debug".
+  - App ID `com.dalmia.anicca.debug`, named "Anicca Debug".
   - Installs next to the real app, so test data never mixes with real data.
 - `release`
   - Minified.

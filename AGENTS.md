@@ -25,7 +25,7 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 ## 3. Architecture
 
-Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module. Package `com.dalmia.vipassana`.
+Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module. Package `com.dalmia.anicca`.
 
 | Package | What goes there | Rules |
 |---|---|---|
