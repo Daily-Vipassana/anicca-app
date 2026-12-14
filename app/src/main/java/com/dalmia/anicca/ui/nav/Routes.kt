@@ -9,6 +9,7 @@ object Routes {
     const val PROGRESS = "progress"
     const val CALENDAR = "calendar"
     const val ADD = "add"
+    const val EDIT = "edit/{id}"
     const val PROFILE = "profile"
     const val SITTING = "sitting/{id}"
     const val SHARE = "share/{id}"
@@ -16,6 +17,8 @@ object Routes {
     fun sitting(id: String) = "sitting/$id"
 
     fun share(id: String) = "share/$id"
+
+    fun edit(id: String) = "edit/$id"
 }
 
 /**
@@ -40,6 +43,9 @@ interface AppNavigator {
     fun calendar()
 
     fun add()
+
+    /** The add form, filled in with a saved sitting, to change it. */
+    fun edit(id: String)
 
     fun profile()
 

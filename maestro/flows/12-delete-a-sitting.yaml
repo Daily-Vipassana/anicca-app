@@ -1,0 +1,45 @@
+# Mockup row 2 · Delete a sitting (design/mockups/edit-sitting/02-delete-a-sitting-from-the-menu-as-in-row-1.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds a sitting by hand, then deletes it from the card's ⋯ menu (Cancel first, then Delete).
+appId: com.dalmia.anicca.debug
+name: 12 - Delete a sitting
+---
+- launchApp:
+    clearState: true
+- startRecording: 12-delete-a-sitting
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# A sitting to delete: Home → + → Save (today, 1h 0m)
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "1h 0m"
+    timeout: 10000
+- assertVisible: "1 week streak"
+# ⋯ → Delete → the confirm dialog
+- tapOn: "More for this sitting"
+- tapOn: "Delete"
+- assertVisible: "Delete this sitting?"
+- assertVisible: "This can't be undone"
+- takeScreenshot: 12-confirm
+# Cancel keeps it
+- tapOn: "Cancel"
+- assertNotVisible: "Delete this sitting?"
+- assertVisible: "1h 0m"
+# ⋯ → Delete → Delete removes it: back to the empty Home
+- tapOn: "More for this sitting"
+- tapOn: "Delete"
+- assertVisible: "Delete this sitting?"
+- tapOn: "Delete"
+- extendedWaitUntil:
+    visible: "Begin your practice"
+    timeout: 10000
+- assertNotVisible: "1h 0m"
+- assertVisible: "0 week streak"
+- takeScreenshot: 12-home-after
+- stopRecording

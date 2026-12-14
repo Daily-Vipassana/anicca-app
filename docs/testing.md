@@ -51,6 +51,8 @@ One file per row on the mockup canvas:
 | `06-add-by-hand.yaml` | + → date/time/duration → card appears |
 | `07-streak-progress.yaml` | Streak card → calendar → Progress |
 | `08-profile-reminders.yaml` | Profile → reminder on/off → change time → log out |
+| `11-edit-a-sitting.yaml` | Card ⋯ → Edit → change duration → Save → same card updated |
+| `12-delete-a-sitting.yaml` | Card ⋯ → Delete → Cancel keeps it → Delete removes it |
 
 Each flow records a video. CI uploads the videos to the PR.
 

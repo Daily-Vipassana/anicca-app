@@ -1,5 +1,6 @@
 package com.dalmia.anicca.ui.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,12 +22,25 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -45,6 +59,7 @@ import com.dalmia.anicca.ui.common.StreakFlame
 import com.dalmia.anicca.ui.nav.BottomBar
 import com.dalmia.anicca.ui.nav.Tab
 import com.dalmia.anicca.ui.theme.AppColors
+import com.dalmia.anicca.ui.theme.AppElevation
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
@@ -55,6 +70,9 @@ object HomeTags {
     const val STREAK_CARD = "streak-card"
     const val ADD = "add"
     const val AVATAR = "avatar"
+    const val DELETE_CONFIRM = "delete-confirm"
+
+    fun more(id: String) = "more-$id"
 
     fun day(index: Int) = "day-$index"
 }
@@ -69,8 +87,11 @@ fun HomeScreen(
     onDeletePaused: () -> Unit,
     onSit: () -> Unit,
     onProgress: () -> Unit,
+    onEdit: (String) -> Unit,
+    onDelete: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     Column(modifier.fillMaxSize().background(AppColors.Background)) {
         TopBar(initial = state.initial, onAdd = onAdd, onProfile = onProfile)
         if (state.cards.isEmpty() && state.pausedTimeSat == null) {
@@ -88,10 +109,21 @@ fun HomeScreen(
                 state.pausedTimeSat?.let { timeSat ->
                     item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
                 }
-                items(state.cards, key = { it.id }) { card -> SittingCard(card) }
+                items(state.cards, key = { it.id }) { card ->
+                    SittingCard(card, onEdit = { onEdit(card.id) }, onDelete = { deleting = card.id })
+                }
             }
         }
         BottomBar(Tab.HOME, onHome = {}, onSit = onSit, onProgress = onProgress)
+    }
+    deleting?.let { id ->
+        DeleteSittingDialog(
+            onCancel = { deleting = null },
+            onDelete = {
+                deleting = null
+                onDelete(id)
+            },
+        )
     }
 }
 
@@ -322,7 +354,11 @@ private fun EmptyHome(
 private const val EMPTY_ART_RATIO = 358f / 260f
 
 @Composable
-private fun SittingCard(card: SittingCardState) {
+private fun SittingCard(
+    card: SittingCardState,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -332,17 +368,24 @@ private fun SittingCard(card: SittingCardState) {
         Row(
             Modifier.fillMaxWidth().padding(
                 start = AppSpace.LG,
-                end = AppSpace.LG,
-                top = AppSpace.LG,
+                end = AppSpace.XS,
+                top = AppSpace.SM,
                 bottom = AppSpace.MD,
             ),
-            verticalAlignment = Alignment.Bottom,
         ) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f).padding(top = AppSpace.SM)) {
                 Text(card.whenLine, style = AppType.Meta, color = AppColors.Ink)
                 Text(card.title, style = AppType.CardTitle, color = AppColors.Ink)
             }
-            Text(card.time, style = AppType.Stat, color = AppColors.Ink)
+            Column(horizontalAlignment = Alignment.End) {
+                MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
+                Text(
+                    card.time,
+                    style = AppType.Stat,
+                    color = AppColors.Ink,
+                    modifier = Modifier.padding(end = AppSpace.MD),
+                )
+            }
         }
         Image(
             painterResource(
@@ -358,4 +401,126 @@ private fun SittingCard(card: SittingCardState) {
         // A medal row goes here once medals land (another slice).
         Spacer(Modifier.height(AppSpace.MD))
     }
+}
+
+/** The ⋯ on a sitting card and its flat Edit / Delete menu. */
+@Composable
+private fun MoreMenu(
+    id: String,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    val moreLabel = stringResource(R.string.home_more)
+    Box {
+        Box(
+            Modifier
+                .size(AppSize.TouchMin)
+                .clip(AppShape.Base)
+                .background(if (open) AppColors.Background else AppColors.Surface)
+                .testTag(HomeTags.more(id))
+                .clickable(role = Role.Button, onClick = { open = true })
+                .semantics { contentDescription = moreLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_more),
+                contentDescription = null,
+                tint = AppColors.Ink,
+                modifier = Modifier.size(AppSize.MenuIcon),
+            )
+        }
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            modifier = Modifier.width(AppSize.MenuWidth),
+            shape = AppShape.Base,
+            containerColor = AppColors.Surface,
+            tonalElevation = AppElevation.None,
+            shadowElevation = AppElevation.None,
+            border = BorderStroke(AppSize.Hairline, AppColors.Hairline),
+        ) {
+            MenuRow(
+                icon = R.drawable.ic_edit,
+                label = stringResource(R.string.home_edit),
+                color = AppColors.Ink,
+                onClick = {
+                    open = false
+                    onEdit()
+                },
+            )
+            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+            MenuRow(
+                icon = R.drawable.ic_delete,
+                label = stringResource(R.string.home_delete),
+                color = AppColors.Destructive,
+                onClick = {
+                    open = false
+                    onDelete()
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun MenuRow(
+    icon: Int,
+    label: String,
+    color: Color,
+    onClick: () -> Unit,
+) {
+    DropdownMenuItem(
+        text = { Text(label, style = AppType.Body, color = color) },
+        leadingIcon = {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.size(AppSize.MenuIcon),
+            )
+        },
+        onClick = onClick,
+        contentPadding = PaddingValues(horizontal = AppSpace.LG, vertical = AppSpace.SM),
+    )
+}
+
+/** "Delete this sitting?" with Cancel and a red Delete. */
+@Composable
+private fun DeleteSittingDialog(
+    onCancel: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onCancel,
+        modifier = Modifier.testTag(HomeTags.DELETE_CONFIRM),
+        shape = AppShape.Base,
+        containerColor = AppColors.Surface,
+        tonalElevation = AppElevation.None,
+        title = { Text(stringResource(R.string.home_delete_title), style = AppType.SheetTitle, color = AppColors.Ink) },
+        text = { Text(stringResource(R.string.home_delete_text), style = AppType.Body, color = AppColors.Ink) },
+        dismissButton = {
+            TextButton(
+                onClick = onCancel,
+                shape = AppShape.Base,
+                modifier = Modifier.heightIn(min = AppSize.TouchMin),
+            ) {
+                Text(stringResource(R.string.home_cancel), style = AppType.Title, color = AppColors.Ink)
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onDelete,
+                shape = AppShape.Base,
+                colors =
+                    ButtonDefaults.buttonColors(
+                        containerColor = AppColors.Destructive,
+                        contentColor = AppColors.OnAccent,
+                    ),
+                modifier = Modifier.heightIn(min = AppSize.TouchMin),
+            ) {
+                Text(stringResource(R.string.home_delete), style = AppType.Title)
+            }
+        },
+    )
 }
