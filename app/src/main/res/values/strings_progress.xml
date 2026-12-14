@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">Progress</string>
+    <string name="progress_this_week">This week</string>
+    <string name="progress_last_12_weeks">Last 12 weeks</string>
+    <string name="progress_hours_a_week">Hours a week</string>
+    <string name="progress_all_time">All time</string>
+    <string name="progress_time">Time</string>
+    <string name="progress_sittings">Sittings</string>
+    <string name="progress_days">Days</string>
+    <string name="progress_average">Average</string>
+</resources>
