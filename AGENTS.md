@@ -14,7 +14,7 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 ## 2. v1 scope (short)
 
-- **Sit:** 4 English recordings, picked with two switches ("Start with Anapana", "Brief instructions only").
+- **Sit:** a silent timed sitting. One switch, "Start with Anapana": on = Anapana 10 · Vipassana 45 · Metta 10 min, off = Vipassana 55 · Metta 10 min. A singing bowl at the start and end, a soft bowl at each change.
 - **Player:** section list, "Skip to {next}", pause/resume. Time sat counts only the time actually played; skipped parts don't count.
 - **Ending before 10 minutes:** a sheet titled "End this sitting?" with Save / Continue / Delete. Never mention the 10-minute rule in the UI.
 - **Home:** sitting cards and a weekly streak (Strava rule: any sitting in a week keeps the streak). There are no goals.
@@ -39,9 +39,9 @@ More in `docs/architecture.md`.
 
 ## 4. Audio (important)
 
-- The recordings are VRI copyright. They live in the **private** repo `dalmia/strava-for-vipassana-media`.
-- CI fetches them with secret `MEDIA_REPO_TOKEN` into `app/src/main/assets/audio/`. This path is gitignored.
-- **Never commit audio files to this repo.** No public release until VRI/dhamma.org gives permission.
+- The app has **no recordings**. Goenka-ji's recordings are VRI copyright and their terms don't allow copying or sharing them, so they stay out of the app unless VRI gives written permission.
+- The only sounds are our own generated bowls in `app/src/main/res/raw/` (made by `design/tools/sounds/`).
+- **Never commit recordings** to this repo.
 
 ## 5. Commands
 
@@ -146,7 +146,7 @@ app/                     Android app
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row
-scripts/                 verify.sh, check-pr-rules.sh, fetch-media.sh
+scripts/                 verify.sh, check-pr-rules.sh, google-services.sh
 docs/                    product, architecture, testing, dev-flow
 .claude/                 Claude Code skills, hooks, settings
 .github/                 workflows, PR template, CODEOWNERS

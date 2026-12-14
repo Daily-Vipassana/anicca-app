@@ -26,10 +26,10 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
-      - name: Fetch recordings (skipped if MEDIA_REPO_TOKEN is not set)
+      - name: Firebase config (secret, or a placeholder without it)
         env:
-          MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
-        run: scripts/fetch-media.sh
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: scripts/google-services.sh
       - name: Decode signing key (if set)
         env:
           KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}

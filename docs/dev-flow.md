@@ -28,14 +28,14 @@ Agents never push to `main`, never merge, and never add override labels.
 2. Create a virtual phone: Device Manager → Pixel, newest stable Android with Google Play.
 3. Clone the repo, then in Android Studio: File → Open → the repo folder.
 4. Optional, for running end-to-end flows locally: install Maestro with `curl -fsSL "https://get.maestro.mobile.dev" | bash`.
-5. Optional, for audio locally: run `scripts/fetch-media.sh`. It needs a GitHub token with read access to the media repo.
+5. Put the `google-services.json` downloaded from Firebase into `app/` (never commit it).
 
 ### GitHub repo secrets (Settings → Secrets and variables → Actions)
 
 | Secret | Needed for | Notes |
 |---|---|---|
 | `ANTHROPIC_API_KEY` **or** `CLAUDE_CODE_OAUTH_TOKEN` | Claude review and `@claude` | Use the OAuth token if you use a Claude subscription (`claude setup-token`) |
-| `MEDIA_REPO_TOKEN` | Bundling audio in CI builds | Fine-grained token with read-only **Contents** on `strava-for-vipassana-media` |
+| `GOOGLE_SERVICES_JSON` | Google sign-in in CI-built APKs | The whole `google-services.json` from Firebase. Without it, builds use a placeholder and sign-in can't work |
 | `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` | Optional: a real release signature | Without these, release APKs use the debug key |
 
 ### Labels

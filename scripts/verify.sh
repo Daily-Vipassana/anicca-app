@@ -9,6 +9,9 @@ step() { printf '\n==> %s\n' "$1"; }
 step "PR rules"
 scripts/check-pr-rules.sh "${BASE_REF:-origin/main}"
 
+step "Firebase config"
+scripts/google-services.sh
+
 step "Format (spotlessApply, then spotlessCheck)"
 ./gradlew --quiet spotlessApply spotlessCheck
 

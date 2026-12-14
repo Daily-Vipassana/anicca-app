@@ -5,7 +5,6 @@
       "Bash(./gradlew:*)",
       "Bash(scripts/verify.sh:*)",
       "Bash(scripts/check-pr-rules.sh:*)",
-      "Bash(scripts/fetch-media.sh:*)",
       "Bash(maestro test:*)",
       "Bash(adb devices:*)",
       "Bash(adb install:*)",

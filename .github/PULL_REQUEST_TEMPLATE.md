@@ -18,9 +18,8 @@
 
 ## Phone checklist after merge
 <!-- Tick the items this change touches. -->
-- [ ] Playback with the screen off
-- [ ] Lock-screen and headphone controls
-- [ ] Calls and interruptions pause playback
+- [ ] Timer and bowls with the screen off
+- [ ] Notification Pause / Resume
 - [ ] Reminders arrive on time and stay quiet after a sitting
 - [ ] Share to WhatsApp and Instagram
 - [ ] Sign out and in: sittings come back
