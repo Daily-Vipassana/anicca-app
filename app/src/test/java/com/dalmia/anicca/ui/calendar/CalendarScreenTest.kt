@@ -1,0 +1,126 @@
+package com.dalmia.anicca.ui.calendar
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.testing.FakeAppContainer
+import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.theme.AniccaTheme
+import com.google.common.truth.Truth.assertThat
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import java.time.Clock
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w390dp-h1000dp")
+class CalendarScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val zone = ZoneId.of("Asia/Kolkata")
+
+    /** Friday 18 December 2026, 9:00 AM. */
+    private val clock = Clock.fixed(LocalDateTime.parse("2026-12-18T09:00").atZone(zone).toInstant(), zone)
+    private val container = FakeAppContainer(clock = clock)
+    private val navigator = FakeNavigator()
+
+    private fun sitting(
+        local: String,
+        minutes: Long,
+    ) = Sitting(
+        id = local,
+        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        timeSatSeconds = minutes * 60,
+        source = SittingSource.PLAYER,
+    )
+
+    private fun show(sittings: List<Sitting>) {
+        container.sittings.all.value = sittings
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides container) {
+                AniccaTheme { CalendarRoute(navigator) }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    /** This week and the two before it sat, then a gap, then one more week. */
+    private val sittings =
+        listOf(
+            sitting("2026-12-17T06:00", 121),
+            sitting("2026-12-08T06:00", 60),
+            sitting("2026-12-01T06:00", 60),
+            sitting("2026-11-17T06:00", 60),
+        )
+
+    @Test
+    fun `shows the streak and the day letters`() {
+        show(sittings)
+
+        compose.onNodeWithText("3 week streak").assertIsDisplayed()
+        compose.onNodeWithText("M").assertIsDisplayed()
+        compose.onAllNodesWithText("T").assertCountEquals(2)
+        compose.onAllNodesWithText("S").assertCountEquals(2)
+    }
+
+    @Test
+    fun `shows twelve weeks`() {
+        show(sittings)
+
+        (0 until 12).forEach { compose.onNodeWithTag(CalendarTags.week(it)).assertExists() }
+        compose.onNodeWithTag(CalendarTags.week(12)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `each week with a sitting gets a flame`() {
+        show(sittings)
+
+        compose.onAllNodesWithContentDescription("Streak kept").assertCountEquals(4)
+    }
+
+    @Test
+    fun `a day's dot grows with minutes sat`() {
+        show(sittings)
+
+        // This week, Thursday: over two hours.
+        compose.onNodeWithTag(CalendarTags.day(0, 3)).assertWidthIsEqualTo(28.dp)
+        // Last week, Tuesday: one hour.
+        compose.onNodeWithTag(CalendarTags.day(1, 1)).assertWidthIsEqualTo(19.dp)
+        // A day with no sitting.
+        compose.onNodeWithTag(CalendarTags.day(1, 0)).assertWidthIsEqualTo(4.dp)
+    }
+
+    @Test
+    fun `with no sittings the streak is zero and no week has a flame`() {
+        show(emptyList())
+
+        compose.onNodeWithText("0 week streak").assertIsDisplayed()
+        compose.onAllNodesWithContentDescription("Streak kept").assertCountEquals(0)
+    }
+
+    @Test
+    fun `back goes back`() {
+        show(sittings)
+
+        compose.onNodeWithContentDescription("Back").performClick()
+
+        assertThat(navigator.visited).containsExactly("back")
+    }
+}
