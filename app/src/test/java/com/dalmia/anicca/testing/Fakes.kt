@@ -7,11 +7,16 @@ import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.TimedSession
 import com.dalmia.anicca.domain.User
+import com.dalmia.anicca.player.PlayerStatus
+import com.dalmia.anicca.player.SittingPlayer
 import com.dalmia.anicca.ui.nav.AppNavigator
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import java.time.Clock
 import java.time.Instant
@@ -24,6 +29,7 @@ class FakeAppContainer(
     override val pausedSitting: FakePausedSittingRepository = FakePausedSittingRepository(),
     override val auth: FakeAuthRepository = FakeAuthRepository(),
     override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
+    override val player: FakeSittingPlayer = FakeSittingPlayer(),
 ) : AppContainer
 
 class FakeSittingRepository : SittingRepository {
@@ -136,5 +142,45 @@ class FakeNavigator : AppNavigator {
 
     override fun share(id: String) {
         visited += "share:$id"
+    }
+}
+
+/** Records what screens asked the player to do; tests set [current] to show a state. */
+class FakeSittingPlayer : SittingPlayer {
+    val current = MutableStateFlow<PlayerStatus>(PlayerStatus.Idle)
+    val calls = mutableListOf<String>()
+    var finishedId: String? = "saved-1"
+
+    override val status: StateFlow<PlayerStatus> = current
+
+    override fun start(plan: SittingPlan) {
+        calls += "start:${plan.startWithAnapana}"
+        current.value = PlayerStatus.Active(Instant.EPOCH, TimedSession.start(plan, 0))
+    }
+
+    override fun pause() {
+        calls += "pause"
+    }
+
+    override fun resume() {
+        calls += "resume"
+    }
+
+    override fun skipToNext() {
+        calls += "skip"
+    }
+
+    override suspend fun finish(): String? {
+        calls += "finish"
+        return finishedId
+    }
+
+    override fun discard() {
+        calls += "discard"
+        current.value = PlayerStatus.Idle
+    }
+
+    override fun acknowledgeCompleted() {
+        calls += "acknowledge"
     }
 }
