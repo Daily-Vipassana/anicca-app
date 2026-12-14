@@ -77,6 +77,8 @@ object AppSize {
     val Icon = 24.dp
     val WelcomeLogoWidth = 80.dp
     val WelcomeLogoHeight = 98.dp
+    val ChartHeight = 140.dp
+    val ChartBarGap = 6.dp
 }
 
 object AppShape {
