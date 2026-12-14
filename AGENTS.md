@@ -5,8 +5,8 @@ Read this first. Details live in `docs/`.
 
 ## 1. What this is
 
-A "Strava for Vipassana" Android app that helps old students keep up their daily practice.
-Working name **Anicca** (placeholder, not final). Owner: Aman (`@dalmia`).
+Anicca is an Android app that helps old students keep up their daily practice.
+Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 - **Android only.** iPhone is on the roadmap, not in v1.
 - **v1 = personal tracking only.** No social features. Full scope in `docs/product.md`.
