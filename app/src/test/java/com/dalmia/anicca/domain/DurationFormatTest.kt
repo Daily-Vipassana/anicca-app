@@ -29,4 +29,26 @@ class DurationFormatTest {
     fun `negative duration is rejected`() {
         assertThrows(IllegalArgumentException::class.java) { formatSittingDuration(-1) }
     }
+
+    @Test
+    fun `the timer pads minutes and seconds to two digits`() {
+        assertThat(formatTimer(3 * 60 + 10)).isEqualTo("03:10")
+    }
+
+    @Test
+    fun `the timer keeps counting minutes past an hour`() {
+        assertThat(formatTimer(61 * 60)).isEqualTo("61:00")
+    }
+
+    @Test
+    fun `a section clock does not pad the minutes`() {
+        assertThat(formatSectionClock(3 * 60 + 10)).isEqualTo("3:10")
+        assertThat(formatSectionClock(45 * 60)).isEqualTo("45:00")
+    }
+
+    @Test
+    fun `negative timer values are rejected`() {
+        assertThrows(IllegalArgumentException::class.java) { formatTimer(-1) }
+        assertThrows(IllegalArgumentException::class.java) { formatSectionClock(-1) }
+    }
 }

@@ -3,13 +3,7 @@ package com.dalmia.anicca.domain
 import java.time.Instant
 import java.time.LocalTime
 
-/** Which of the 4 recordings: picked with the two switches on the Sit screen. */
-data class RecordingChoice(
-    val startWithAnapana: Boolean,
-    val briefInstructions: Boolean,
-)
-
-/** The parts of a recording, in playing order. */
+/** The parts of a sitting, in order. */
 enum class Section { ANAPANA, VIPASSANA, METTA }
 
 enum class SittingSource { PLAYER, MANUAL }
@@ -20,16 +14,19 @@ data class Sitting(
     val startedAt: Instant,
     val timeSatSeconds: Long,
     val source: SittingSource,
-    /** Null for a sitting added by hand. */
-    val recording: RecordingChoice? = null,
+    /** Whether it started with Anapana. Null for a sitting added by hand. */
+    val startWithAnapana: Boolean? = null,
 )
 
-/** A sitting paused and left; at most one exists. */
+/** A timed sitting paused and left; at most one exists. */
 data class PausedSitting(
     val startedAt: Instant,
-    val recording: RecordingChoice,
-    val positionMs: Long,
+    val startWithAnapana: Boolean,
+    /** Time actually sat so far. */
     val timeSatSeconds: Long,
+    /** Which section of the plan it was in, and how far into it. */
+    val sectionIndex: Int,
+    val sectionElapsedSeconds: Long,
     val skippedSections: Set<Section> = emptySet(),
 )
 
