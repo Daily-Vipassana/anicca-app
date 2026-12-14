@@ -1,0 +1,140 @@
+package com.dalmia.anicca.testing
+
+import com.dalmia.anicca.AppContainer
+import com.dalmia.anicca.domain.AuthRepository
+import com.dalmia.anicca.domain.PausedSitting
+import com.dalmia.anicca.domain.PausedSittingRepository
+import com.dalmia.anicca.domain.ReminderSettings
+import com.dalmia.anicca.domain.ReminderSettingsRepository
+import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.User
+import com.dalmia.anicca.ui.nav.AppNavigator
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
+
+/** In-memory stand-ins for screen tests. */
+class FakeAppContainer(
+    override val clock: Clock = Clock.fixed(Instant.parse("2026-12-14T06:00:00Z"), ZoneId.of("Asia/Kolkata")),
+    override val sittings: FakeSittingRepository = FakeSittingRepository(),
+    override val pausedSitting: FakePausedSittingRepository = FakePausedSittingRepository(),
+    override val auth: FakeAuthRepository = FakeAuthRepository(),
+    override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
+) : AppContainer
+
+class FakeSittingRepository : SittingRepository {
+    val all = MutableStateFlow<List<Sitting>>(emptyList())
+
+    override fun sittings(): Flow<List<Sitting>> = all.map { list -> list.sortedByDescending { it.startedAt } }
+
+    override fun sitting(id: String): Flow<Sitting?> = all.map { list -> list.firstOrNull { it.id == id } }
+
+    override suspend fun save(sitting: Sitting) {
+        all.value = all.value.filterNot { it.id == sitting.id } + sitting
+    }
+
+    override suspend fun delete(id: String) {
+        all.value = all.value.filterNot { it.id == id }
+    }
+}
+
+class FakePausedSittingRepository : PausedSittingRepository {
+    val current = MutableStateFlow<PausedSitting?>(null)
+
+    override fun paused(): Flow<PausedSitting?> = current
+
+    override suspend fun save(paused: PausedSitting) {
+        current.value = paused
+    }
+
+    override suspend fun clear() {
+        current.value = null
+    }
+}
+
+class FakeAuthRepository(
+    /** What the Google sheet does: true = picks an account, false = backs out. */
+    var signInSucceeds: Boolean = true,
+) : AuthRepository {
+    val current = MutableStateFlow<User?>(null)
+    var signInCalls = 0
+
+    override val user: Flow<User?> = current
+
+    override suspend fun signIn(): Boolean {
+        signInCalls++
+        if (signInSucceeds) current.value = USER
+        return signInSucceeds
+    }
+
+    override suspend fun signOut() {
+        current.value = null
+    }
+
+    companion object {
+        val USER = User(id = "u1", name = "Aman Dalmia", email = "aman@example.com")
+    }
+}
+
+class FakeReminderSettingsRepository : ReminderSettingsRepository {
+    val current = MutableStateFlow(ReminderSettings())
+
+    override fun settings(): Flow<ReminderSettings> = current
+
+    override suspend fun save(settings: ReminderSettings) {
+        current.value = settings
+    }
+}
+
+/** Records where a screen asked to go, e.g. "home", "sitting:abc". */
+class FakeNavigator : AppNavigator {
+    val visited = mutableListOf<String>()
+
+    override fun back() {
+        visited += "back"
+    }
+
+    override fun home() {
+        visited += "home"
+    }
+
+    override fun welcome() {
+        visited += "welcome"
+    }
+
+    override fun sit() {
+        visited += "sit"
+    }
+
+    override fun player() {
+        visited += "player"
+    }
+
+    override fun progress() {
+        visited += "progress"
+    }
+
+    override fun calendar() {
+        visited += "calendar"
+    }
+
+    override fun add() {
+        visited += "add"
+    }
+
+    override fun profile() {
+        visited += "profile"
+    }
+
+    override fun sitting(id: String) {
+        visited += "sitting:$id"
+    }
+
+    override fun share(id: String) {
+        visited += "share:$id"
+    }
+}

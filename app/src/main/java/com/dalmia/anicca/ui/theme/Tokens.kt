@@ -75,6 +75,8 @@ object AppSize {
     val ProgressTrack = 3.dp
     val Hairline = 1.dp
     val Icon = 24.dp
+    val WelcomeLogoWidth = 80.dp
+    val WelcomeLogoHeight = 98.dp
 }
 
 object AppShape {

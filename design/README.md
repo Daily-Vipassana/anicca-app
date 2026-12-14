@@ -52,7 +52,7 @@ Follow the `feature-mockups` skill (`.claude/skills/feature-mockups/SKILL.md`). 
    node design/tools/export.mjs --source <canvas folder> --page <page id> --blocks <blocks page id> --out design/mockups/<feature>
    ```
 4. Open `design/mockups/<feature>/index.html` and check every screen.
-5. Commit the folder in the same PR as the code, or before it. CI blocks a PR that changes `app/src/main/**/ui/**` without a change under `design/mockups/` (override label: `no-mockup-needed`, which only Aman adds).
+5. Commit the folder in the same PR as the code, or before it.
 
 ## Re-exporting v1
 

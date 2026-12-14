@@ -72,6 +72,7 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 |---|---|---|---|
 | timerHero | 88 / 600, −2 tracking | `AppType.TimerHero` | Time sat on the player |
 | statHero | 40 / 600 | `AppType.StatHero` | Sitting screen and share card numbers |
+| wordmark | 40 / 700 | `AppType.Wordmark` | App name on the welcome screen |
 | screenTitle | 30 / 700 | `AppType.ScreenTitle` | Sitting title |
 | stat | 24 / 600 | `AppType.Stat` | Card time, Progress numbers |
 | sheetTitle | 22 / 700 | `AppType.SheetTitle` | Sheet titles |

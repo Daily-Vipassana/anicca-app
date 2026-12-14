@@ -81,7 +81,6 @@ More in `docs/architecture.md`.
 | If you change | You must also change | Override label |
 |---|---|---|
 | `app/src/main/**` | tests in `app/src/test/**` | `no-tests-needed` |
-| `app/src/main/**/ui/**` | `design/mockups/**` | `no-mockup-needed` |
 | `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:

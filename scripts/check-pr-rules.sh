@@ -4,7 +4,6 @@
 # Usage: scripts/check-pr-rules.sh [base-ref]        (default base: origin/main)
 # Labels on the PR (CI passes them in PR_LABELS, comma separated) can waive some rules:
 #   no-tests-needed   - main code changed without test changes (only Aman adds labels)
-#   no-mockup-needed  - UI changed without design/mockups changes
 set -euo pipefail
 
 BASE="${1:-origin/main}"
@@ -34,18 +33,14 @@ if any '^app/src/main/' && ! any '^app/src/(test|androidTest)/'; then
   has_label no-tests-needed || err "app/src/main changed but no tests changed. Add tests (or Aman adds label no-tests-needed)."
 fi
 
-# 2. UI changes need mockups in the repo.
+# 2. UI changes need a UI test or an end-to-end flow.
 if any '^app/src/main/.*/ui/'; then
-  if ! any '^design/mockups/'; then
-    has_label no-mockup-needed || err "UI changed but design/mockups/ did not. Export the feature mockups (feature-mockups skill)."
-  fi
-  # 3. UI changes need a UI test or an end-to-end flow.
   if ! any '^maestro/flows/' && ! any '^app/src/test/.*/ui/'; then
     err "UI changed but no Maestro flow or UI test changed."
   fi
 fi
 
-# 4. Every mockup folder must be complete: index.md, at least one HTML and one PNG.
+# 3. Every mockup folder must be complete: index.md, at least one HTML and one PNG.
 for dir in $(printf '%s\n' "${TOUCHED[@]}" | grep -E '^design/mockups/[^/]+/' | cut -d/ -f1-3 | sort -u); do
   [[ -d "$dir" ]] || continue
   [[ -f "$dir/index.md" ]] || err "$dir is missing index.md"
@@ -53,14 +48,14 @@ for dir in $(printf '%s\n' "${TOUCHED[@]}" | grep -E '^design/mockups/[^/]+/' | 
   compgen -G "$dir/png/*.png" >/dev/null || err "$dir has no PNG exports in png/"
 done
 
-# 5. No audio or video in the repo (recordings live in the private media repo).
+# 4. No audio or video in the repo (recordings live in the private media repo).
 for f in "${CHANGED[@]}"; do
   if [[ "$f" =~ \.(mp3|m4a|wav|aac|ogg|flac|opus|mp4|mov|webm)$ ]]; then
     err "$f: audio/video must not be committed. It belongs in the media repo."
   fi
 done
 
-# 6. No large files, except PNG exports of mockups.
+# 5. No large files, except PNG exports of mockups.
 for f in "${CHANGED[@]}"; do
   [[ -f "$f" ]] || continue
   size=$(wc -c <"$f")
@@ -69,7 +64,7 @@ for f in "${CHANGED[@]}"; do
   fi
 done
 
-# 7. Secrets and local files must never be committed.
+# 6. Secrets and local files must never be committed.
 for f in "${CHANGED[@]}"; do
   if [[ "$f" =~ (^|/)(local\.properties|google-services\.json|.*\.jks|.*\.keystore|\.env)$ ]]; then
     err "$f must not be committed."

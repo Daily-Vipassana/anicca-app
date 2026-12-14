@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -14,6 +15,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.time.LocalTime
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class PreferenceRepositoriesTest {
     @get:Rule
     val folder = TemporaryFolder()

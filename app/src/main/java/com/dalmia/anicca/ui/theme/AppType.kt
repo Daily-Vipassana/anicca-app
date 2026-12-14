@@ -48,6 +48,7 @@ object AppType {
 
     val TimerHero = style(88, 600, letterSpacing = -2.0, lineHeight = 1.05, tabular = true)
     val StatHero = style(40, 600, tabular = true)
+    val Wordmark = style(40, 700)
     val ScreenTitle = style(30, 700)
     val Stat = style(24, 600, tabular = true)
     val SheetTitle = style(22, 700)

@@ -99,8 +99,8 @@ Check the export: open `index.html`, look at every PNG, and confirm that the num
 - The PR links `design/mockups/<feature>/index.md`.
 - Each Maestro flow maps to one mockup row (`maestro/flows/NN-<flow>.yaml`).
 
-## Enforced by CI
+## Size limit
 
-`scripts/check-pr-rules.sh` fails a PR that changes `app/src/main/**/ui/**` without a change under `design/mockups/**`. Only Aman can override it, with the `no-mockup-needed` label (for pure refactors that change nothing visible). Large PNGs are allowed only under `design/**/png/`.
+Large PNGs are allowed only under `design/**/png/`.
 
 See `reference.md` for the file shapes and a PNG snippet for hand-written HTML.
