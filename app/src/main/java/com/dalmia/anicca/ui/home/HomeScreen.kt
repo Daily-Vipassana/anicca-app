@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -66,26 +67,29 @@ fun HomeScreen(
     onStreak: () -> Unit,
     onResume: () -> Unit,
     onDeletePaused: () -> Unit,
-    onSitting: (String) -> Unit,
     onSit: () -> Unit,
     onProgress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxSize().background(AppColors.Background)) {
         TopBar(initial = state.initial, onAdd = onAdd, onProfile = onProfile)
-        LazyColumn(
-            Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(AppSpace.SM),
-            verticalArrangement = Arrangement.spacedBy(AppSpace.SM),
-        ) {
-            item(key = "streak") { StreakCard(state.streak, onClick = onStreak) }
-            state.pausedTimeSat?.let { timeSat ->
-                item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
+        if (state.cards.isEmpty() && state.pausedTimeSat == null) {
+            Column(Modifier.weight(1f).fillMaxWidth().padding(AppSpace.SM)) {
+                StreakCard(state.streak, onClick = onStreak)
+                EmptyHome(onStart = onSit, modifier = Modifier.weight(1f))
             }
-            if (state.cards.isEmpty() && state.pausedTimeSat == null) {
-                item(key = "empty") { EmptyCard() }
+        } else {
+            LazyColumn(
+                Modifier.weight(1f).fillMaxWidth(),
+                contentPadding = PaddingValues(AppSpace.SM),
+                verticalArrangement = Arrangement.spacedBy(AppSpace.SM),
+            ) {
+                item(key = "streak") { StreakCard(state.streak, onClick = onStreak) }
+                state.pausedTimeSat?.let { timeSat ->
+                    item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
+                }
+                items(state.cards, key = { it.id }) { card -> SittingCard(card) }
             }
-            items(state.cards, key = { it.id }) { card -> SittingCard(card, onClick = { onSitting(card.id) }) }
         }
         BottomBar(Tab.HOME, onHome = {}, onSit = onSit, onProgress = onProgress)
     }
@@ -269,38 +273,61 @@ private fun PausedCard(
 
 private val ButtonText = AppType.Label.copy(fontWeight = FontWeight.SemiBold)
 
+/** Before the first sitting: someone sitting at dawn, two short lines and one clear button to Sit. */
 @Composable
-private fun EmptyCard() {
+private fun EmptyHome(
+    onStart: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(AppShape.Base)
-            .background(AppColors.Surface)
-            .padding(horizontal = AppSpace.LG, vertical = AppSpace.XL),
+        modifier.fillMaxWidth().padding(horizontal = AppSpace.SM),
+        verticalArrangement = Arrangement.spacedBy(AppSpace.XL, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(stringResource(R.string.home_empty_title), style = AppType.Title, color = AppColors.Ink)
-        Spacer(Modifier.height(AppSpace.XS))
-        Text(
-            stringResource(R.string.home_empty_hint),
-            style = AppType.Meta.copy(fontWeight = FontWeight.Normal),
-            color = AppColors.Ink,
-            textAlign = TextAlign.Center,
+        Image(
+            painterResource(R.drawable.img_sitting_figure),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxWidth().aspectRatio(EMPTY_ART_RATIO).clip(AppShape.Base),
         )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(R.string.home_empty_title), style = AppType.SheetTitle, color = AppColors.Ink)
+            Spacer(Modifier.height(AppSpace.XS))
+            Text(
+                stringResource(R.string.home_empty_hint),
+                style = AppType.Body,
+                color = AppColors.Ink,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = AppSize.BigButtonHeight)
+                .clip(AppShape.Base)
+                .background(AppColors.Accent)
+                .clickable(role = Role.Button, onClick = onStart),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                stringResource(R.string.home_empty_start),
+                style = AppType.Title.copy(fontWeight = FontWeight.Bold),
+                color = AppColors.OnAccent,
+            )
+        }
     }
 }
 
+/** The illustration's own shape (358 × 260 in the mockup). */
+private const val EMPTY_ART_RATIO = 358f / 260f
+
 @Composable
-private fun SittingCard(
-    card: SittingCardState,
-    onClick: () -> Unit,
-) {
+private fun SittingCard(card: SittingCardState) {
     Column(
         Modifier
             .fillMaxWidth()
             .clip(AppShape.Base)
-            .background(AppColors.Surface)
-            .clickable(onClick = onClick),
+            .background(AppColors.Surface),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(
