@@ -1,0 +1,119 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "SDetail.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Sitting details (all states)",
+   "w": 390,
+   "x": 1410,
+   "y": 1144
+  },
+  "SHome.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Home (all states)",
+   "w": 390,
+   "x": 0,
+   "y": 1144
+  },
+  "SPlayer.dc.html": {
+   "h": 844,
+   "page": "blocks",
+   "title": "v2 Player (all states)",
+   "w": 390,
+   "x": 470,
+   "y": 1144
+  },
+  "L1Phone.dc.html": {
+   "h": 3100,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Idea 1 · The phone shows it",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "L2Sky.dc.html": {
+   "h": 3000,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Idea 2 · Dawn to dusk",
+   "w": 1280,
+   "x": 1400,
+   "y": 0
+  },
+  "L3Numbers.dc.html": {
+   "h": 1900,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Idea 3 · The numbers",
+   "w": 1280,
+   "x": 2800,
+   "y": 0
+  },
+  "L1PhoneMobile.dc.html": {
+   "h": 3580,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Idea 1 · Mobile",
+   "w": 390,
+   "x": 0,
+   "y": 3300
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-14T11:20:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "landing",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "blocksTitle",
+  "v2Blocks"
+ ],
+ "notes": {
+  "blocksTitle": {
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "blocks",
+   "text": "Building blocks — screens import these",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "v2Blocks": {
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "blocks",
+   "text": "v2 building blocks",
+   "w": 240,
+   "x": 0,
+   "y": 884
+  }
+ },
+ "order": [
+  "SHome.dc.html",
+  "SPlayer.dc.html",
+  "SDetail.dc.html",
+  "L1Phone.dc.html",
+  "L2Sky.dc.html",
+  "L3Numbers.dc.html",
+  "L1PhoneMobile.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "blocks",
+   "name": "Building blocks"
+  },
+  {
+   "id": "landing",
+   "name": "Landing page · 3 ideas"
+  }
+ ],
+ "title": "Strava for Vipassana — v1 flows"
+}

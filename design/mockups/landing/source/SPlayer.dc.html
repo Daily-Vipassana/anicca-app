@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sitting in progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:12px 16px 40px;overflow:hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin:0 -8px">
+    <a href="{{minimiseHref}}" aria-label="Minimise" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+    <div style="font-size:17px;font-weight:600">{{headline}}</div>
+    <div style="width:44px"></div>
+  </div>
+
+  <div style="margin-top:36px;text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:1.5px;color:#FFFFFF">TIME SAT</div>
+    <div style="font-size:88px;font-weight:600;letter-spacing:-2px;line-height:1.05;font-variant-numeric:tabular-nums;color:{{timeColor}}">{{sat}}</div>
+  </div>
+
+  <div style="margin-top:28px;border-top:1px solid #33322F">
+    <sc-for list="{{chapters}}" as="c" hint-placeholder-count="3">
+      <div style="padding:18px 0;border-bottom:1px solid #33322F">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:24px;height:24px;display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{c.isDone}}" hint-placeholder-val="{{ false }}">
+              <span style="width:24px;height:24px;border-radius:12px;background:#22A35A;display:flex;align-items:center;justify-content:center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Done"><path d="M5 12l5 5L20 7"/></svg>
+              </span>
+            </sc-if>
+            <sc-if value="{{c.isSkip}}" hint-placeholder-val="{{ false }}">
+              <span style="width:24px;height:24px;box-sizing:border-box;border-radius:12px;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-label="Skipped"><path d="M5 5l8 7-8 7M17 5v14"/></svg>
+              </span>
+            </sc-if>
+            <sc-if value="{{c.current}}" hint-placeholder-val="{{ false }}">
+              <span style="width:14px;height:14px;border-radius:7px;background:#FC5200"></span>
+            </sc-if>
+            <sc-if value="{{c.isNext}}" hint-placeholder-val="{{ true }}">
+              <span style="width:14px;height:14px;box-sizing:border-box;border-radius:7px;border:2px solid #FFFFFF"></span>
+            </sc-if>
+          </div>
+          <span style="flex-grow:1;font-size:18px;font-weight:{{c.weight}};color:#FFFFFF">{{c.name}}</span>
+          <span style="font-size:15px;color:#FFFFFF;font-variant-numeric:tabular-nums">{{c.meta}}</span>
+        </div>
+        <sc-if value="{{c.current}}" hint-placeholder-val="{{ false }}">
+          <div style="margin:12px 0 0 38px;height:3px;background:#33322F">
+            <div style="height:3px;width:{{c.pct}};background:#FC5200"></div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow:1"></div>
+
+  <sc-if value="{{showSkip}}" hint-placeholder-val="{{ true }}">
+    <a href="{{skipHref}}" style="align-self:center;min-height:48px;display:flex;align-items:center;gap:8px;padding:0 18px;border:1px solid #5A5954;border-radius:4px;color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:28px">
+      {{skipLabel}}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l8 7-8 7M16 5v14"/></svg>
+    </a>
+  </sc-if>
+
+  <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+    <a href="{{pauseHref}}" aria-label="Pause" style="align-self:center;width:88px;height:88px;border-radius:44px;background:#FC5200;display:flex;align-items:center;justify-content:center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+    </a>
+  </sc-if>
+
+  <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;justify-content:center;gap:32px">
+      <a href="{{resumeHref}}" style="width:88px;height:88px;border-radius:44px;background:#FC5200;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:14px;font-weight:700;letter-spacing:0.5px;text-decoration:none">RESUME</a>
+      <a href="{{finishHref}}" style="width:88px;height:88px;box-sizing:border-box;border-radius:44px;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:14px;font-weight:700;letter-spacing:0.5px;text-decoration:none">FINISH</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:0;left:0;width:390px;height:844px;background:rgba(0,0,0,0.6);display:flex;flex-direction:column;justify-content:flex-end">
+      <div style="background:#FFFFFF;color:#21211F;border-radius:4px 4px 0 0;padding:24px 16px 32px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:22px;font-weight:700;margin-bottom:16px">End this sitting?</div>
+        <a href="{{saveHref}}" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#FC5200;color:#FFFFFF;font-size:17px;font-weight:600;text-decoration:none">Save sitting</a>
+        <a href="{{resumeHref}}" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:4px;border:1px solid #21211F;color:#21211F;font-size:17px;font-weight:600;text-decoration:none">Continue sitting</a>
+        <a href="{{discardHref}}" style="min-height:48px;display:flex;align-items:center;justify-content:center;color:#B42318;font-size:16px;font-weight:600;text-decoration:none">Delete sitting</a>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["fullA","fullV","fullM","shortV","shortM","early"],"default":"fullA"},"paused":{"editor":"boolean","default":false},"sheet":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const scene = p.scene ?? 'fullA';
+    const paused = (p.paused ?? false) || (p.sheet ?? false);
+    const S = {
+      fullA: { title: 'Full guided', sat: '04:12', rows: [['Anapana', 'cur', '4:12 / 9:30', '44%'], ['Vipassana', 'next', '45 min'], ['Metta', 'next', '6:30']] },
+      fullV: { title: 'Full guided', sat: '04:20', rows: [['Anapana', 'skip', 'Skipped'], ['Vipassana', 'cur', '0:08 / 45:00', '1%'], ['Metta', 'next', '6:30']] },
+      fullM: { title: 'Full guided', sat: '24:42', rows: [['Anapana', 'skip', 'Skipped'], ['Vipassana', 'skip', 'Skipped'], ['Metta', 'cur', '0:20 / 6:30', '5%']] },
+      shortV: { title: 'Short instructions', sat: '12:30', rows: [['Vipassana', 'cur', '12:30 / 52:00', '24%'], ['Metta', 'next', '8:00']] },
+      shortM: { title: 'Short instructions', sat: '59:40', rows: [['Vipassana', 'done', 'Done'], ['Metta', 'cur', '7:40 / 8:00', '96%']] },
+      early: { title: 'Full guided', sat: '06:40', rows: [['Anapana', 'cur', '6:40 / 9:30', '70%'], ['Vipassana', 'next', '45 min'], ['Metta', 'next', '6:30']] }
+    }[scene];
+    const chapters = S.rows.map(([name, st, meta, pct]) => {
+      const cur = st === 'cur';
+      const dot = cur ? 'background:#FC5200' : st === 'done' ? 'background:#FFFFFF' : st === 'skip' ? 'border:2px solid #5A5954' : 'border:2px solid #D6D5D0';
+      return {
+        name, current: cur, pct: pct || '0%', dot,
+        meta: st === 'done' || st === 'skip' ? '' : meta,
+        isDone: st === 'done', isSkip: st === 'skip', isNext: st === 'next',
+        weight: cur ? '700' : '500'
+      };
+    });
+    const idx = S.rows.findIndex((r) => r[1] === 'cur');
+    const next = S.rows[idx + 1];
+    return {
+      headline: paused ? 'Paused' : S.title,
+      sat: S.sat,
+      timeColor: paused ? '#D6D5D0' : '#FFFFFF',
+      chapters,
+      showSkip: !!next && !paused,
+      skipLabel: next ? 'Skip to ' + next[0] : '',
+      playing: !paused,
+      paused,
+      sheet: p.sheet ?? false,
+      minimiseHref: p.minimiseHref ?? '#',
+      pauseHref: p.pauseHref ?? '#',
+      skipHref: p.skipHref ?? '#',
+      resumeHref: p.resumeHref ?? '#',
+      finishHref: p.finishHref ?? '#',
+      saveHref: p.saveHref ?? '#',
+      discardHref: p.discardHref ?? '#'
+    };
+  }
+}
+</script>
+</body>
+</html>

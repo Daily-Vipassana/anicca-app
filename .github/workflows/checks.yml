@@ -49,12 +49,15 @@ jobs:
         run: ./gradlew spotlessCheck
 
       - name: Android lint (incl. Compose rules)
+        if: ${{ !cancelled() }}
         run: ./gradlew lintDebug
 
       - name: Unit, Robolectric and Compose UI tests
+        if: ${{ !cancelled() }}
         run: ./gradlew testDebugUnitTest
 
       - name: Coverage gate (domain + data at least 80%)
+        if: ${{ !cancelled() }}
         run: ./gradlew koverXmlReportDebug koverHtmlReportDebug koverVerifyDebug
 
       - name: Coverage summary
@@ -62,9 +65,11 @@ jobs:
         run: python3 scripts/coverage-summary.py app/build/reports/kover/reportDebug.xml >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Screenshot tests against approved baselines
+        if: ${{ !cancelled() }}
         run: ./gradlew verifyRoborazziDebug
 
       - name: Build debug APK
+        if: ${{ !cancelled() }}
         run: ./gradlew assembleDebug
 
       - name: Upload debug APK
