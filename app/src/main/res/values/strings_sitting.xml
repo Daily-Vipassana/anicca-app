@@ -17,7 +17,7 @@
     <string name="share_post">Post</string>
     <string name="share_share">Share</string>
     <string name="share_save">Save image</string>
-    <string name="share_saved">Saved to Pictures</string>
+    <string name="share_saved">Saved to Gallery</string>
     <!-- "6 week streak": "week" stays singular in English, as in the mockups. -->
     <string name="share_streak" tools:ignore="PluralsCandidate">%1$d week streak</string>
     <string name="share_brand">Anicca</string>
