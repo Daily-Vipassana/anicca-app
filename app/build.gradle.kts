@@ -11,7 +11,13 @@ val releaseKeystore: String? = System.getenv("RELEASE_KEYSTORE_PATH")
 
 android {
     namespace = "com.dalmia.vipassana"
-    compileSdk = 36
+    // Compose 2026.12 needs Android API 37.1 to compile against.
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         applicationId = "com.dalmia.vipassana"
