@@ -67,7 +67,6 @@ fun HomeScreen(
     onStreak: () -> Unit,
     onResume: () -> Unit,
     onDeletePaused: () -> Unit,
-    onSitting: (String) -> Unit,
     onSit: () -> Unit,
     onProgress: () -> Unit,
     modifier: Modifier = Modifier,
@@ -89,7 +88,7 @@ fun HomeScreen(
                 state.pausedTimeSat?.let { timeSat ->
                     item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
                 }
-                items(state.cards, key = { it.id }) { card -> SittingCard(card, onClick = { onSitting(card.id) }) }
+                items(state.cards, key = { it.id }) { card -> SittingCard(card) }
             }
         }
         BottomBar(Tab.HOME, onHome = {}, onSit = onSit, onProgress = onProgress)
@@ -323,16 +322,12 @@ private fun EmptyHome(
 private const val EMPTY_ART_RATIO = 358f / 260f
 
 @Composable
-private fun SittingCard(
-    card: SittingCardState,
-    onClick: () -> Unit,
-) {
+private fun SittingCard(card: SittingCardState) {
     Column(
         Modifier
             .fillMaxWidth()
             .clip(AppShape.Base)
-            .background(AppColors.Surface)
-            .clickable(onClick = onClick),
+            .background(AppColors.Surface),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(

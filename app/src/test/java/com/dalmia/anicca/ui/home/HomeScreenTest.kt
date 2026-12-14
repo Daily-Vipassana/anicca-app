@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
@@ -211,12 +212,12 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `tapping a sitting card opens that sitting`() {
+    fun `tapping a sitting card does nothing`() {
         show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
 
-        compose.onNodeWithText("Evening Sitting").performClick()
+        compose.onNodeWithText("Evening Sitting").assertHasNoClickAction()
 
-        assertThat(navigator.visited).containsExactly("sitting:abc")
+        assertThat(navigator.visited).isEmpty()
     }
 
     @Test
