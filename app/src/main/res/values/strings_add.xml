@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Add a sitting by hand (mockup row 6) -->
+    <string name="add_title">Add a sitting</string>
+    <string name="add_save">Save</string>
+    <string name="add_close">Close</string>
+    <string name="add_date">Date</string>
+    <string name="add_start_time">Start time</string>
+    <string name="add_duration">Duration</string>
+    <string name="add_done">Done</string>
+    <string name="add_hours">Hours</string>
+    <string name="add_minutes">Minutes</string>
+    <string name="add_fewer_hours">Fewer hours</string>
+    <string name="add_more_hours">More hours</string>
+    <string name="add_fewer_minutes">Fewer minutes</string>
+    <string name="add_more_minutes">More minutes</string>
+</resources>
