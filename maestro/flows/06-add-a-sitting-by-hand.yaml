@@ -1,0 +1,40 @@
+# Mockup row 6 · Add a sitting by hand (design/mockups/v1/06-add-a-sitting-by-hand.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# The Home + button must have the content description "Add a sitting".
+appId: com.dalmia.anicca.debug
+name: 06 - Add a sitting by hand
+---
+- launchApp:
+    clearState: true
+- startRecording: 06-add-a-sitting-by-hand
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# Home → +
+- tapOn: "Add a sitting"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- assertVisible: "Today"
+- assertVisible: "1h 0m"
+- takeScreenshot: 06-form
+# Duration: 1h 0m → 1h 15m
+- tapOn: "Duration"
+- tapOn: "More minutes"
+- tapOn: "More minutes"
+- tapOn: "More minutes"
+- tapOn: "Done"
+- assertVisible: "1h 15m"
+# The date picker opens and keeps today
+- tapOn: "Date"
+- tapOn: "Done"
+- assertVisible: "Today"
+# Save → back on Home with the new card
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "1h 15m"
+    timeout: 10000
+- assertVisible: "Progress"
+- takeScreenshot: 06-home-added
+- stopRecording
