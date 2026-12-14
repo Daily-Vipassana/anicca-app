@@ -100,6 +100,8 @@ object AppSize {
     val ChevronSmall = 18.dp
     val MenuIcon = 20.dp
     val MenuWidth = 180.dp
+    val ChartHeight = 140.dp
+    val ChartBarGap = 6.dp
 }
 
 object AppShape {
