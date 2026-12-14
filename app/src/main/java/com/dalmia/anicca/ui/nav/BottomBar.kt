@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -104,17 +103,19 @@ private fun TabItem(
 
 @Composable
 private fun SitButton(onClick: () -> Unit) {
-    val label = stringResource(R.string.tab_sit)
-    Column(
-        Modifier.clickable(role = Role.Button, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
+    // The word sits inside the orange circle: the one obvious next step.
+    Box(
+        Modifier
+            .size(AppSize.SitTab)
+            .clip(AppShape.Pill)
+            .background(AppColors.Accent)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            Modifier.size(AppSize.SitTab).clip(AppShape.Pill).background(AppColors.Accent),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(painterResource(R.drawable.ic_play), contentDescription = null, tint = Color.White)
-        }
-        Text(label, style = AppType.Tab, color = AppColors.AccentText)
+        Text(
+            stringResource(R.string.tab_sit),
+            style = AppType.Title.copy(fontWeight = FontWeight.Bold),
+            color = AppColors.OnAccent,
+        )
     }
 }

@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
@@ -129,13 +130,14 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `with no sittings it shows a grey streak and a short hint`() {
+    fun `with no sittings it shows a grey streak, the dawn picture and a clear start button`() {
         show()
 
         compose.onNodeWithText("0 week streak").assertIsDisplayed()
         compose.onNodeWithText("Sat 0 days this week").assertIsDisplayed()
-        compose.onNodeWithText("No sittings yet").assertIsDisplayed()
-        compose.onNodeWithText("Tap Sit to start your first one").assertIsDisplayed()
+        compose.onNodeWithText("Begin your practice").assertIsDisplayed()
+        compose.onNodeWithText("One hour for yourself").assertIsDisplayed()
+        compose.onNodeWithText("Start your first sitting").assertIsDisplayed()
         compose.onNodeWithTag(HomeTags.day(4), useUnmergedTree = true).assertWidthIsEqualTo(24.dp)
     }
 
@@ -143,7 +145,7 @@ class HomeScreenTest {
     fun `with sittings there is no empty hint`() {
         show(mockupWeek)
 
-        compose.onNodeWithText("No sittings yet").assertDoesNotExist()
+        compose.onNodeWithText("Begin your practice").assertDoesNotExist()
     }
 
     @Test
@@ -174,7 +176,7 @@ class HomeScreenTest {
 
         assertThat(container.pausedSitting.current.value).isNull()
         compose.onNodeWithText("Paused sitting").assertDoesNotExist()
-        compose.onNodeWithText("No sittings yet").assertIsDisplayed()
+        compose.onNodeWithText("Begin your practice").assertIsDisplayed()
     }
 
     @Test
@@ -229,12 +231,21 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `tapping a sitting card opens that sitting`() {
+    fun `tapping a sitting card does nothing`() {
         show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
 
-        compose.onNodeWithText("Evening Sitting").performClick()
+        compose.onNodeWithText("Evening Sitting").assertHasNoClickAction()
 
-        assertThat(navigator.visited).containsExactly("sitting:abc")
+        assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `the start button on an empty Home opens Sit`() {
+        show()
+
+        compose.onNodeWithText("Start your first sitting").performClick()
+
+        assertThat(navigator.visited).containsExactly("sit")
     }
 
     @Test

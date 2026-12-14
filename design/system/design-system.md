@@ -37,7 +37,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
    - A sheet has at most three choices, with the safe one in the middle.
 9. **Fitts's Law**
    - Every tap target is at least 44 × 44 px.
-   - The main action is big and near the thumb: a round 52 px Sit tab, 88 px player buttons, full-width bottom buttons.
+   - The main action is big and near the thumb: a round 64 px Sit button with the word inside, 88 px player buttons, full-width bottom buttons.
 10. **Hook model**
     - Trigger: a morning or evening reminder.
     - Action: one tap to Sit.
@@ -163,7 +163,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 
 **Bottom bar**
 - White, with a hairline on top.
-- Tabs: Home, a round 52 px orange Sit, Progress. Option C adds You.
+- Tabs: Home, a round 64 px orange circle with "Sit" written inside (no icon), Progress. Option C adds You.
 - Which option ships (A, B or C) is still Aman's choice. Row 09 shows all three.
 
 **Form rows (add a sitting)**
