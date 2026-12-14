@@ -1,0 +1,25 @@
+# Mockup row 7 · Streak and progress (design/mockups/v1/07-streak-and-progress.html): Home → streak calendar → back.
+# The Progress step belongs to the Progress slice.
+# "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
+appId: com.dalmia.anicca.debug
+name: 07 - Streak calendar from Home
+---
+- launchApp:
+    clearState: true
+- startRecording: 07-streak-and-progress-home
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "0 week streak"
+    timeout: 15000
+- assertVisible: "Sat 0 days this week"
+- assertVisible: "No sittings yet"
+- takeScreenshot: 07-home
+- tapOn: "0 week streak"
+- extendedWaitUntil:
+    visible: "Back"
+    timeout: 5000
+- assertVisible: "0 week streak"
+- takeScreenshot: 07-calendar
+- tapOn: "Back"
+- assertVisible: "No sittings yet"
+- stopRecording

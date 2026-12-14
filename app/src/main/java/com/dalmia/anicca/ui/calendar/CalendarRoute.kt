@@ -1,11 +1,34 @@
 package com.dalmia.anicca.ui.calendar
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import com.dalmia.anicca.ui.common.Placeholder
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.ui.nav.AppNavigator
+import com.dalmia.anicca.ui.theme.AppColors
 
-/** Placeholder until this screen is built. */
+/** The streak calendar: 12 weeks, view only. */
 @Composable
-fun CalendarRoute(navigator: AppNavigator) {
-    Placeholder("Calendar")
+fun CalendarRoute(
+    navigator: AppNavigator,
+    modifier: Modifier = Modifier,
+) {
+    val container = LocalAppContainer.current
+    val sittings by remember(container) { container.sittings.sittings() }.collectAsStateWithLifecycle(null)
+
+    val loaded = sittings
+    if (loaded == null) {
+        Box(modifier.fillMaxSize().background(AppColors.Surface))
+        return
+    }
+    CalendarScreen(
+        state = calendarState(loaded, container.clock.instant(), container.clock.zone),
+        onBack = navigator::back,
+        modifier = modifier,
+    )
 }

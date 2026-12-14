@@ -1,0 +1,239 @@
+package com.dalmia.anicca.ui.home
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.PausedSitting
+import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.testing.FakeAppContainer
+import com.dalmia.anicca.testing.FakeAuthRepository
+import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.theme.AniccaTheme
+import com.google.common.truth.Truth.assertThat
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import java.time.Clock
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w390dp-h1400dp")
+class HomeScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val zone = ZoneId.of("Asia/Kolkata")
+
+    /** Friday 18 December 2026, 9:00 AM, as in the mockups. */
+    private val clock = Clock.fixed(LocalDateTime.parse("2026-12-18T09:00").atZone(zone).toInstant(), zone)
+
+    private val container = FakeAppContainer(clock = clock)
+    private val navigator = FakeNavigator()
+
+    private fun sitting(
+        local: String,
+        minutes: Long,
+        id: String = local,
+    ) = Sitting(
+        id = id,
+        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        timeSatSeconds = minutes * 60,
+        source = SittingSource.PLAYER,
+    )
+
+    /** The mockup week: Monday to Thursday sat, five weeks before that too, today not yet. */
+    private val mockupWeek =
+        listOf(
+            sitting("2026-12-14T06:00", 62),
+            sitting("2026-12-15T06:00", 58),
+            sitting("2026-12-16T06:00", 45),
+            sitting("2026-12-17T06:05", 61, id = "thu-morning"),
+            sitting("2026-12-17T19:30", 60, id = "thu-evening"),
+        ) + (1L..5L).map { sitting(LocalDateTime.parse("2026-12-09T06:00").minusWeeks(it - 1).toString(), 60) }
+
+    private fun show(
+        sittings: List<Sitting> = emptyList(),
+        paused: PausedSitting? = null,
+    ) {
+        container.sittings.all.value = sittings
+        container.pausedSitting.current.value = paused
+        container.auth.current.value = FakeAuthRepository.USER
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides container) {
+                AniccaTheme { HomeRoute(navigator) }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `shows the streak and the days sat this week`() {
+        show(mockupWeek)
+
+        compose.onNodeWithText("6 week streak").assertIsDisplayed()
+        compose.onNodeWithText("Sat 4 days this week").assertIsDisplayed()
+    }
+
+    @Test
+    fun `one day sat reads as one day`() {
+        show(listOf(sitting("2026-12-18T06:00", 30)))
+
+        compose.onNodeWithText("1 week streak").assertIsDisplayed()
+        compose.onNodeWithText("Sat 1 day this week").assertIsDisplayed()
+    }
+
+    @Test
+    fun `day bubbles grow with minutes, today is a ring and later days are dots`() {
+        show(mockupWeek)
+
+        // Thursday: 2 hours 1 minute, the biggest bubble.
+        compose.onNodeWithTag(HomeTags.day(3), useUnmergedTree = true).assertWidthIsEqualTo(30.dp)
+        // Monday: 62 minutes.
+        compose.onNodeWithTag(HomeTags.day(0), useUnmergedTree = true).assertWidthIsEqualTo(21.dp)
+        // Friday is today, not sat yet.
+        compose.onNodeWithTag(HomeTags.day(4), useUnmergedTree = true).assertWidthIsEqualTo(24.dp)
+        // Saturday and Sunday are still to come.
+        compose.onNodeWithTag(HomeTags.day(5), useUnmergedTree = true).assertHeightIsEqualTo(6.dp)
+        compose.onNodeWithTag(HomeTags.day(6), useUnmergedTree = true).assertHeightIsEqualTo(6.dp)
+    }
+
+    @Test
+    fun `sitting cards show when, title and time, newest first`() {
+        show(listOf(sitting("2026-12-17T06:05", 61), sitting("2026-12-17T19:30", 60)))
+
+        compose.onNodeWithText("Yesterday at 7:30 PM").assertIsDisplayed()
+        compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
+        compose.onNodeWithText("1h 0m").assertIsDisplayed()
+        compose.onNodeWithText("Yesterday at 6:05 AM").assertIsDisplayed()
+        compose.onNodeWithText("Morning Sitting").assertIsDisplayed()
+        compose.onNodeWithText("1h 1m").assertIsDisplayed()
+        val evening = compose.onNodeWithText("Evening Sitting").getUnclippedBoundsInRoot().top
+        val morning = compose.onNodeWithText("Morning Sitting").getUnclippedBoundsInRoot().top
+        assertThat(evening).isLessThan(morning)
+    }
+
+    @Test
+    fun `with no sittings it shows a grey streak and a short hint`() {
+        show()
+
+        compose.onNodeWithText("0 week streak").assertIsDisplayed()
+        compose.onNodeWithText("Sat 0 days this week").assertIsDisplayed()
+        compose.onNodeWithText("No sittings yet").assertIsDisplayed()
+        compose.onNodeWithText("Tap Sit to start your first one").assertIsDisplayed()
+        compose.onNodeWithTag(HomeTags.day(4), useUnmergedTree = true).assertWidthIsEqualTo(24.dp)
+    }
+
+    @Test
+    fun `with sittings there is no empty hint`() {
+        show(mockupWeek)
+
+        compose.onNodeWithText("No sittings yet").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a paused sitting shows its time with Resume and Delete`() {
+        show(listOf(sitting("2026-12-17T19:30", 60)), paused = paused())
+
+        compose.onNodeWithText("Paused sitting").assertIsDisplayed()
+        compose.onNodeWithText("6:40 sat").assertIsDisplayed()
+        compose.onNodeWithText("Resume").assertIsDisplayed()
+        compose.onNodeWithText("Delete").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Resume opens the player`() {
+        show(paused = paused())
+
+        compose.onNodeWithText("Resume").performClick()
+
+        assertThat(navigator.visited).containsExactly("player")
+    }
+
+    @Test
+    fun `Delete throws the paused sitting away`() {
+        show(paused = paused())
+
+        compose.onNodeWithText("Delete").performClick()
+        compose.waitForIdle()
+
+        assertThat(container.pausedSitting.current.value).isNull()
+        compose.onNodeWithText("Paused sitting").assertDoesNotExist()
+        compose.onNodeWithText("No sittings yet").assertIsDisplayed()
+    }
+
+    @Test
+    fun `without a paused sitting there is no paused card`() {
+        show(mockupWeek)
+
+        compose.onNodeWithText("Paused sitting").assertDoesNotExist()
+    }
+
+    @Test
+    fun `plus opens the add form`() {
+        show()
+
+        compose.onNodeWithContentDescription("Add a sitting by hand").performClick()
+
+        assertThat(navigator.visited).containsExactly("add")
+    }
+
+    @Test
+    fun `the avatar shows the first letter of the name and opens the profile`() {
+        show()
+
+        compose.onNodeWithText("A", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithContentDescription("Your profile").performClick()
+
+        assertThat(navigator.visited).containsExactly("profile")
+    }
+
+    @Test
+    fun `tapping the streak opens the calendar`() {
+        show(mockupWeek)
+
+        compose.onNodeWithText("6 week streak").performClick()
+
+        assertThat(navigator.visited).containsExactly("calendar")
+    }
+
+    @Test
+    fun `tapping a sitting card opens that sitting`() {
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
+
+        compose.onNodeWithText("Evening Sitting").performClick()
+
+        assertThat(navigator.visited).containsExactly("sitting:abc")
+    }
+
+    @Test
+    fun `the bottom bar opens Sit and Progress`() {
+        show()
+
+        compose.onNodeWithText("Sit").performClick()
+        compose.onNodeWithText("Progress").performClick()
+
+        assertThat(navigator.visited).containsExactly("sit", "progress").inOrder()
+    }
+
+    private fun paused() =
+        PausedSitting(
+            startedAt = LocalDateTime.parse("2026-12-18T06:00").atZone(zone).toInstant(),
+            startWithAnapana = true,
+            timeSatSeconds = 400,
+            sectionIndex = 0,
+            sectionElapsedSeconds = 400,
+        )
+}
