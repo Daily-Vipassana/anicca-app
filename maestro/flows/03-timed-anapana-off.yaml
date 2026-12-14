@@ -1,0 +1,21 @@
+# Timed sitting, Anapana off (design/mockups/timed, row 2). Needs a signed-in debug build.
+appId: com.dalmia.anicca.debug
+name: 03 - Timed sitting, Anapana off
+---
+- launchApp
+- startRecording: 03-timed-anapana-off
+- tapOn: "Sit"
+- tapOn: "Start with Anapana"
+- assertVisible: "55 min"
+- assertNotVisible: "Anapana"
+- tapOn: "START"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- assertVisible: "Skip to Metta"
+- takeScreenshot: 03-vipassana
+- tapOn: "Skip to Metta"
+- assertNotVisible: "Skip to"
+- stopRecording
