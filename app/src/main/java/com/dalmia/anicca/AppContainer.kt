@@ -76,8 +76,9 @@ class DefaultAppContainer(
         SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope, analytics)
 }
 
-class AniccaApp : Application() {
-    val container: AppContainer by lazy { DefaultAppContainer(this, { resumed }, { started }) }
+open class AniccaApp : Application() {
+    /** Open so tests of the main screen can use a fake container. */
+    open val container: AppContainer by lazy { DefaultAppContainer(this, { resumed }, { started }) }
 
     /** The screen in front, for the Google sign-in sheet. Cleared when it goes away. */
     private var resumed: Activity? = null
