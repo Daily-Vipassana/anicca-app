@@ -8,8 +8,8 @@ plugins {
     alias(libs.plugins.firebase.crashlytics)
 }
 
-// Release signing comes from CI secrets. Without them the release build is signed
-// with the debug key so it still installs on a phone for testing.
+// Release signing comes from CI secrets (the release job fails without them). A local
+// release build has no secrets, so it is signed with the debug key.
 val releaseKeystore: String? = System.getenv("RELEASE_KEYSTORE_PATH")
 
 android {
