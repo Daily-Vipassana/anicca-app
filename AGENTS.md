@@ -134,7 +134,7 @@ Only Aman adds override labels.
 
 - Don't commit audio, secrets, keystores, `google-services.json` or `local.properties`.
 - Don't add network calls other than Firebase Auth/Firestore without asking.
-- Don't add analytics or tracking SDKs. Firebase Crashlytics (crash reports) is the one exception.
+- Don't add analytics or tracking SDKs. Firebase Crashlytics (crash reports) and Google Analytics for Firebase (usage counts) are the only exceptions.
 - Don't show the unofficial disclaimer anywhere except the welcome screen.
 - Don't add dependencies without a reason in the PR description.
 - Don't skip, disable or `@Ignore` tests without an issue link.

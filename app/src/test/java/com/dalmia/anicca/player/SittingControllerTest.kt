@@ -1,8 +1,10 @@
 package com.dalmia.anicca.player
 
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.testing.FakeAnalytics
 import com.dalmia.anicca.testing.FakeSittingRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -31,7 +33,8 @@ class SittingControllerTest {
     private val host = RecordingHost()
     private val sittings = FakeSittingRepository()
     private val scope = TestScope(StandardTestDispatcher())
-    private val controller = SittingController(clock, sittings, bowls, host, scope, newId = { "s1" })
+    private val analytics = FakeAnalytics()
+    private val controller = SittingController(clock, sittings, bowls, host, scope, analytics, newId = { "s1" })
 
     private fun minutes(n: Long) {
         nowMs += n * 60_000
@@ -138,6 +141,54 @@ class SittingControllerTest {
         assertThat(sittings.all.value).isEmpty()
         assertThat(controller.status.value).isEqualTo(PlayerStatus.Idle)
         assertThat(host.alive).isFalse()
+    }
+
+    @Test
+    fun `starting counts a started sitting`() {
+        controller.start(SittingPlan(startWithAnapana = true))
+
+        assertThat(analytics.logged).containsExactly(AppEvent.SITTING_STARTED to null)
+    }
+
+    @Test
+    fun `a sitting played to the end counts as finished with its minutes`() =
+        scope.runTest {
+            controller.start(SittingPlan(startWithAnapana = false))
+            minutes(66)
+
+            controller.tick()
+            runCurrent()
+
+            assertThat(analytics.logged)
+                .containsExactly(AppEvent.SITTING_STARTED to null, AppEvent.SITTING_FINISHED to 65L)
+                .inOrder()
+        }
+
+    @Test
+    fun `ending early and saving counts once with the minutes sat`() =
+        scope.runTest {
+            controller.start(SittingPlan(startWithAnapana = true))
+            minutes(12)
+
+            controller.finish()
+            controller.finish()
+
+            assertThat(analytics.logged)
+                .containsExactly(AppEvent.SITTING_STARTED to null, AppEvent.SITTING_ENDED_SAVED to 12L)
+                .inOrder()
+        }
+
+    @Test
+    fun `deleting counts once with the minutes sat`() {
+        controller.start(SittingPlan(startWithAnapana = true))
+        minutes(3)
+
+        controller.discard()
+        controller.discard()
+
+        assertThat(analytics.logged)
+            .containsExactly(AppEvent.SITTING_STARTED to null, AppEvent.SITTING_ENDED_DELETED to 3L)
+            .inOrder()
     }
 
     private class RecordingBowls : Bowls {

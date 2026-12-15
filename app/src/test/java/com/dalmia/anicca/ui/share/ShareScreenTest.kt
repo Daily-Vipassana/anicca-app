@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAppContainer
@@ -103,6 +104,7 @@ class ShareScreenTest {
 
         assertThat(sharer.shared).hasSize(1)
         assertThat(sharer.saved).isEmpty()
+        assertThat(container.analytics.logged).containsExactly(AppEvent.SITTING_SHARED to null)
     }
 
     @Test
