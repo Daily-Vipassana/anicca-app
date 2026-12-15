@@ -73,6 +73,7 @@ class SittingController(
     override suspend fun finish(): String? {
         val active = active() ?: return null
         stopTicking()
+        bowls.stop()
         val session = active.session.pause(nowMs()).session
         val id = save(active, session)
         analytics.log(AppEvent.SITTING_ENDED_SAVED, minutesSat(session.timeSatSeconds))
@@ -84,6 +85,7 @@ class SittingController(
     override fun discard() {
         val active = active() ?: return
         stopTicking()
+        bowls.stop()
         val session = active.session.pause(nowMs()).session
         analytics.log(AppEvent.SITTING_ENDED_DELETED, minutesSat(session.timeSatSeconds))
         state.value = PlayerStatus.Idle
