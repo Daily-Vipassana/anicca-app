@@ -1,0 +1,7 @@
+{"v":3,"attachments":{},"boards":{
+"K1Off.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"Notifications were refused before: reminders are off","page":"notifications-blocked"},
+"K1Settings.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"After tapping the Morning switch: Android opens Anicca's notification settings","page":"notifications-blocked"},
+"K1Allowed.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"After turning notifications on","page":"notifications-blocked"},
+"K1On.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"After going back: Morning reminder is on","page":"notifications-blocked"}},
+"notes":{"row1":{"x":0,"y":-260,"text":"Reminders were refused before, then turned on from Profile","page":"notifications-blocked","kind":"title"}},
+"pages":[{"id":"notifications-blocked","name":"Notifications blocked"}]}

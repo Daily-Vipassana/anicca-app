@@ -12,6 +12,7 @@ import com.dalmia.anicca.data.GoogleAuthRepository
 import com.dalmia.anicca.data.RoomPausedSittingRepository
 import com.dalmia.anicca.data.RoomSittingRepository
 import com.dalmia.anicca.domain.AuthRepository
+import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SittingRepository
@@ -19,6 +20,7 @@ import com.dalmia.anicca.player.ServiceSittingHost
 import com.dalmia.anicca.player.SittingController
 import com.dalmia.anicca.player.SittingPlayer
 import com.dalmia.anicca.player.SoundPoolBowls
+import com.dalmia.anicca.reminders.AndroidNotificationAccess
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -32,6 +34,9 @@ interface AppContainer {
     val auth: AuthRepository
     val reminderSettings: ReminderSettingsRepository
 
+    /** Notification permission and settings, for turning reminders on. */
+    val notifications: NotificationAccess
+
     /** The one timed sitting, shared by the Sit and player screens and the background service. */
     val player: SittingPlayer
 }
@@ -41,6 +46,7 @@ private val Context.settingsStore by preferencesDataStore(name = "settings")
 class DefaultAppContainer(
     context: Context,
     currentActivity: () -> Activity?,
+    startedActivity: () -> Activity?,
 ) : AppContainer {
     private val database = AppDatabase.create(context)
     override val clock: Clock = Clock.systemDefaultZone()
@@ -50,6 +56,9 @@ class DefaultAppContainer(
     override val reminderSettings: ReminderSettingsRepository =
         DataStoreReminderSettingsRepository(context.settingsStore)
 
+    // Started, not resumed: permission answers arrive before the screen is resumed again.
+    override val notifications: NotificationAccess = AndroidNotificationAccess(context, startedActivity)
+
     /** Lives as long as the app, so a sitting keeps going when its screen closes. */
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     override val player: SittingPlayer =
@@ -57,10 +66,13 @@ class DefaultAppContainer(
 }
 
 class AniccaApp : Application() {
-    val container: AppContainer by lazy { DefaultAppContainer(this) { resumed } }
+    val container: AppContainer by lazy { DefaultAppContainer(this, { resumed }, { started }) }
 
     /** The screen in front, for the Google sign-in sheet. Cleared when it goes away. */
     private var resumed: Activity? = null
+
+    /** The screen that is visible, even while a system dialog is on top of it. */
+    private var started: Activity? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -79,9 +91,13 @@ class AniccaApp : Application() {
                     savedInstanceState: Bundle?,
                 ) = Unit
 
-                override fun onActivityStarted(activity: Activity) = Unit
+                override fun onActivityStarted(activity: Activity) {
+                    started = activity
+                }
 
-                override fun onActivityStopped(activity: Activity) = Unit
+                override fun onActivityStopped(activity: Activity) {
+                    if (started === activity) started = null
+                }
 
                 override fun onActivitySaveInstanceState(
                     activity: Activity,

@@ -2,6 +2,8 @@ package com.dalmia.anicca.testing
 
 import com.dalmia.anicca.AppContainer
 import com.dalmia.anicca.domain.AuthRepository
+import com.dalmia.anicca.domain.NotificationAccess
+import com.dalmia.anicca.domain.NotificationState
 import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettings
@@ -30,6 +32,7 @@ class FakeAppContainer(
     override val auth: FakeAuthRepository = FakeAuthRepository(),
     override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
     override val player: FakeSittingPlayer = FakeSittingPlayer(),
+    override val notifications: FakeNotificationAccess = FakeNotificationAccess(),
 ) : AppContainer
 
 class FakeSittingRepository : SittingRepository {
@@ -93,6 +96,21 @@ class FakeReminderSettingsRepository : ReminderSettingsRepository {
 
     override suspend fun save(settings: ReminderSettings) {
         current.value = settings
+    }
+}
+
+/** Notifications as a test sets them. Allowed by default; records each time settings were opened. */
+class FakeNotificationAccess : NotificationAccess {
+    var current = NotificationState.ALLOWED
+    var explain = false
+    var settingsOpened = 0
+
+    override fun state(): NotificationState = current
+
+    override fun shouldExplain(): Boolean = explain
+
+    override fun openSettings() {
+        settingsOpened++
     }
 }
 
