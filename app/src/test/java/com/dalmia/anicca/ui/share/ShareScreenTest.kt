@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
@@ -28,6 +27,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowToast
 import java.time.Clock
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -69,39 +69,29 @@ class ShareScreenTest {
     }
 
     @Test
-    fun `the card shows the title, time, streak and app name`() {
+    fun `the image shows the headline, time, one line and app name`() {
         show()
 
-        compose.onNodeWithText("Morning Sitting").assertIsDisplayed()
-        compose.onNodeWithText("Time").assertIsDisplayed()
-        compose.onNodeWithText("30m 52s").assertIsDisplayed()
-        compose.onNodeWithText("1 week streak").assertIsDisplayed()
+        compose.onNodeWithText("Morning Vipassana").assertIsDisplayed()
+        compose.onNodeWithText("30m").assertIsDisplayed()
+        compose.onNodeWithText("🌱 First session").assertIsDisplayed()
         compose.onNodeWithText("Anicca").assertIsDisplayed()
     }
 
     @Test
-    fun `an evening sitting shares as Evening Sitting`() {
+    fun `an evening sitting shares as Evening Vipassana`() {
         show(local = "2026-12-17T19:30")
 
-        compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
+        compose.onNodeWithText("Evening Vipassana").assertIsDisplayed()
     }
 
     @Test
-    fun `Story is picked first and the card is tall`() {
+    fun `there is one image and no Story or Post choice`() {
         show()
 
-        compose.onNodeWithText("Story").assertIsSelected()
-        compose.onNodeWithTag(ShareTags.CARD).assertWidthIsEqualTo(252.dp).assertHeightIsEqualTo(448.dp)
-    }
-
-    @Test
-    fun `Post makes the card square`() {
-        show()
-
-        compose.onNodeWithText("Post").performClick()
-
-        compose.onNodeWithText("Post").assertIsSelected()
-        compose.onNodeWithTag(ShareTags.CARD).assertWidthIsEqualTo(320.dp).assertHeightIsEqualTo(320.dp)
+        compose.onNodeWithText("Story").assertDoesNotExist()
+        compose.onNodeWithText("Post").assertDoesNotExist()
+        compose.onNodeWithTag(ShareTags.CARD).assertWidthIsEqualTo(320.dp).assertHeightIsEqualTo(400.dp)
     }
 
     @Test
@@ -124,20 +114,19 @@ class ShareScreenTest {
 
         assertThat(sharer.saved).hasSize(1)
         assertThat(sharer.shared).isEmpty()
+        assertThat(ShadowToast.getTextOfLatestToast()).isEqualTo("Saved to Gallery")
     }
 
     @Test
-    fun `the shared image is 1080 wide and keeps the card's shape`() {
+    fun `the shared image is 1080 by 1350`() {
         show()
 
-        compose.onNodeWithText("Post").performClick()
-        compose.onNodeWithTag(ShareTags.CARD).captureToImage()
         compose.onNode(hasText("Share") and hasClickAction()).performClick()
         compose.waitForIdle()
 
         val image = sharer.shared.single()
         assertThat(image.width).isEqualTo(1080)
-        assertThat(image.height).isEqualTo(1080)
+        assertThat(image.height).isEqualTo(1350)
     }
 
     @Test

@@ -185,7 +185,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Mockups:** row 10.
 
 **Share card**
-- 9:16 (Story) or 1:1 (Post) card: sky on top, then the title, "Time" with a big number, the flame with "6 week streak", and "Anicca" in accent.
+- One 4:5 image (1080 × 1350): a gradient by time of day (gold for a streak milestone, deep green for the month's longest), a sun/moon circle top left, the diya and "Anicca" top right, then "Morning Vipassana", the time and one line in white. Rules: `design/mockups/share-image/index.md`.
 - Below the card: Share (primary, opens the Android Sharesheet) and Save image (secondary).
 
 **Sky hero (sitting screen)**

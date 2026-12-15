@@ -1,5 +1,5 @@
 # Mockup row 2 · After a sitting, then share (design/mockups/v1/02-full-guided-skipping-ahead-then-share.html):
-# Sit → START → FINISH → save → Sitting screen → Share (Story / Post) → close → Done → Home.
+# Sit → START → FINISH → save → Sitting screen → Share (one image) → close → Done → Home.
 # Adding a sitting by hand isn't on this branch, so the flow sits for a few seconds and finishes early.
 # Sit and player labels match the app on main: Sit tab, START, Pause, FINISH, "End this sitting?" sheet → "Save sitting".
 # "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
@@ -42,14 +42,11 @@ name: 02 - Sitting screen and share
 - assertVisible: "Done"
 - takeScreenshot: 02-sitting
 # Share
+# design/mockups/share-image: one image, then Share and Save image.
 - tapOn: "Share"
-- assertVisible: "Story"
-- assertVisible: "Post"
-- assertVisible: "1 week streak"
+- assertVisible: "Morning Vipassana|Afternoon Vipassana|Evening Vipassana|Night Vipassana"
 - assertVisible: "Save image"
-- takeScreenshot: 02-share-story
-- tapOn: "Post"
-- takeScreenshot: 02-share-post
+- takeScreenshot: 02-share
 - tapOn: "Close"
 # Back on the sitting screen
 - assertVisible: "Done"

@@ -6,18 +6,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntSize
 import com.dalmia.anicca.R
-import com.dalmia.anicca.ui.sitting.SittingState
+import com.dalmia.anicca.domain.ShareImage
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -50,19 +46,17 @@ object ShareTags {
     const val CARD = "share-card"
 }
 
-/** Width of the shared PNG in pixels (1080 × 1920 for a story, 1080 × 1080 for a post). */
+/** Width of the shared PNG in pixels; the 4:5 card makes it 1080 × 1350. */
 const val SHARE_IMAGE_WIDTH_PX = 1080
 
 /**
- * Pick Story or Post, see the card, then Share or Save image.
+ * See the image, then Share or Save image.
  * The card is also recorded, at [SHARE_IMAGE_WIDTH_PX] wide, into [imageLayer] for the PNG.
  */
 @Composable
 fun ShareScreen(
-    state: SittingState,
-    format: ShareFormat,
+    image: ShareImage,
     imageLayer: GraphicsLayer?,
-    onFormat: (ShareFormat) -> Unit,
     onClose: () -> Unit,
     onShare: () -> Unit,
     onSave: () -> Unit,
@@ -95,22 +89,9 @@ fun ShareScreen(
                 color = AppColors.Ink,
             )
         }
-        Row(
-            Modifier
-                .padding(top = AppSpace.MD)
-                .fillMaxWidth()
-                .clip(AppShape.Base)
-                .background(AppColors.SegmentTrack)
-                .padding(AppSpace.XS / 2)
-                .selectableGroup(),
-        ) {
-            Segment(stringResource(R.string.share_story), format == ShareFormat.STORY, { onFormat(ShareFormat.STORY) })
-            Segment(stringResource(R.string.share_post), format == ShareFormat.POST, { onFormat(ShareFormat.POST) })
-        }
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             ShareCard(
-                state,
-                format,
+                image,
                 Modifier.testTag(ShareTags.CARD).recordInto(imageLayer),
             )
         }
@@ -138,29 +119,6 @@ fun ShareScreen(
                 Text(stringResource(R.string.share_save), style = AppType.Title, color = AppColors.Ink)
             }
         }
-    }
-}
-
-@Composable
-private fun androidx.compose.foundation.layout.RowScope.Segment(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    Box(
-        Modifier
-            .weight(1f)
-            .height(AppSize.SegmentHeight)
-            .clip(AppShape.Base)
-            .background(if (selected) AppColors.Surface else AppColors.SegmentTrack)
-            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            label,
-            style = AppType.Label.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
-            color = AppColors.Ink,
-        )
     }
 }
 

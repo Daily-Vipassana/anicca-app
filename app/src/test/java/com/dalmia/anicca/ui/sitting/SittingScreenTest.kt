@@ -82,7 +82,7 @@ class SittingScreenTest {
 
         compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
         compose.onNodeWithText("Yesterday at 7:30 PM").assertIsDisplayed()
-        compose.onNodeWithText("1h 0m").assertIsDisplayed()
+        compose.onNodeWithText("1h").assertIsDisplayed()
     }
 
     @Test

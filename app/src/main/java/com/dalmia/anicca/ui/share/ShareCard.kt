@@ -2,6 +2,7 @@ package com.dalmia.anicca.ui.share
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,77 +16,118 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import com.dalmia.anicca.R
-import com.dalmia.anicca.ui.sitting.SittingState
-import com.dalmia.anicca.ui.sitting.skyImage
+import com.dalmia.anicca.domain.ShareImage
+import com.dalmia.anicca.domain.ShareTheme
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
 
-/** The two shapes of share image. */
-enum class ShareFormat(
-    val width: Dp,
-    val height: Dp,
-    val sky: Dp,
-) {
-    /** 9:16, for stories. */
-    STORY(AppSize.ShareStoryWidth, AppSize.ShareStoryHeight, AppSize.ShareStorySky),
+/** The colours of one look: gradient top → middle → bottom, and the sun/moon circle. */
+private data class ShareColors(
+    val top: Color,
+    val middle: Color,
+    val bottom: Color,
+    val circle: Color,
+)
 
-    /** 1:1, for posts. */
-    POST(AppSize.SharePost, AppSize.SharePost, AppSize.SharePostSky),
-}
-
-/** The share image: sky, title, time, streak and the app name. Drawn on screen and into the shared PNG. */
-@Composable
-fun ShareCard(
-    state: SittingState,
-    format: ShareFormat,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier
-            .size(format.width, format.height)
-            .clip(AppShape.Base)
-            .background(AppColors.Surface),
-    ) {
-        Image(
-            painterResource(state.sky.skyImage()),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxWidth().height(format.sky),
-        )
-        Column(Modifier.weight(1f).fillMaxWidth().padding(AppSpace.LG)) {
-            Text(state.title, style = AppType.CardTitle, color = AppColors.Ink)
-            Spacer(Modifier.height(AppSpace.MD))
-            Text(
-                stringResource(R.string.sitting_time),
-                style = AppType.Caption.copy(fontWeight = FontWeight.Medium),
-                color = AppColors.Ink,
-            )
-            Text(state.time, style = AppType.StatHero.copy(fontWeight = FontWeight.Bold), color = AppColors.Ink)
-            Spacer(Modifier.height(AppSpace.SM))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(R.drawable.ic_flame_small), contentDescription = null)
-                Spacer(Modifier.width(AppSpace.SM))
-                Text(
-                    stringResource(R.string.share_streak, state.streakWeeks),
-                    style = AppType.Label.copy(fontWeight = FontWeight.Bold),
-                    color = AppColors.Ink,
-                )
-            }
-            Spacer(Modifier.weight(1f))
-            Text(
-                stringResource(R.string.share_brand),
-                style = AppType.Caption.copy(fontWeight = FontWeight.Bold),
-                color = AppColors.Accent,
+private fun ShareTheme.colors(): ShareColors =
+    when (this) {
+        ShareTheme.DAWN -> {
+            ShareColors(
+                AppColors.ShareDawnTop,
+                AppColors.ShareDawnMiddle,
+                AppColors.ShareDawnBottom,
+                AppColors.ShareDawnCircle,
             )
         }
+
+        ShareTheme.DAY -> {
+            ShareColors(
+                AppColors.ShareDayTop,
+                AppColors.ShareDayMiddle,
+                AppColors.ShareDayBottom,
+                AppColors.ShareDayCircle,
+            )
+        }
+
+        ShareTheme.DUSK -> {
+            ShareColors(
+                AppColors.ShareDuskTop,
+                AppColors.ShareDuskMiddle,
+                AppColors.ShareDuskBottom,
+                AppColors.ShareDuskCircle,
+            )
+        }
+
+        ShareTheme.NIGHT -> {
+            ShareColors(
+                AppColors.ShareNightTop,
+                AppColors.ShareNightMiddle,
+                AppColors.ShareNightBottom,
+                AppColors.ShareNightCircle,
+            )
+        }
+
+        ShareTheme.GOLD -> {
+            ShareColors(
+                AppColors.ShareGoldTop,
+                AppColors.ShareGoldMiddle,
+                AppColors.ShareGoldBottom,
+                AppColors.ShareGoldCircle,
+            )
+        }
+
+        ShareTheme.DEEP -> {
+            ShareColors(
+                AppColors.ShareDeepTop,
+                AppColors.ShareDeepMiddle,
+                AppColors.ShareDeepBottom,
+                AppColors.ShareDeepCircle,
+            )
+        }
+    }
+
+/**
+ * The share image (4:5): a gradient that darkens toward the bottom, a sun/moon circle top left,
+ * the diya and "Anicca" top right, and the headline, time and one line at the bottom in white.
+ * Drawn on screen and, scaled up, into the shared PNG.
+ */
+@Composable
+fun ShareCard(
+    image: ShareImage,
+    modifier: Modifier = Modifier,
+) {
+    val colors = image.theme.colors()
+    Column(
+        modifier
+            .size(AppSize.ShareImageWidth, AppSize.ShareImageHeight)
+            .clip(AppShape.Base)
+            .background(Brush.verticalGradient(listOf(colors.top, colors.middle, colors.bottom)))
+            .padding(AppSpace.XXL),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(AppSize.ShareCircle).clip(AppShape.Pill).background(colors.circle))
+            Spacer(Modifier.weight(1f))
+            Image(
+                painterResource(R.drawable.ic_logo_diya),
+                contentDescription = null,
+                modifier = Modifier.size(AppSize.ShareLogoWidth, AppSize.ShareLogoHeight),
+            )
+            Spacer(Modifier.width(AppSpace.XS))
+            Text(stringResource(R.string.share_brand), style = AppType.ShareBrand, color = AppColors.DarkText)
+        }
+        Spacer(Modifier.weight(1f))
+        Text(image.headline, style = AppType.ShareHeadline, color = AppColors.DarkText)
+        Spacer(Modifier.height(AppSpace.SM))
+        Text(image.time, style = AppType.ShareTime, color = AppColors.DarkText)
+        Spacer(Modifier.height(AppSpace.LG))
+        Text(image.line, style = AppType.ShareLine, color = AppColors.DarkText)
     }
 }

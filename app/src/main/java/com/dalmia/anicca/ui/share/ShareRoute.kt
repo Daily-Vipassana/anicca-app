@@ -10,11 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.layer.GraphicsLayer
@@ -26,8 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.shareImage
 import com.dalmia.anicca.ui.nav.AppNavigator
-import com.dalmia.anicca.ui.sitting.sittingState
 import com.dalmia.anicca.ui.theme.AppColors
 import kotlinx.coroutines.launch
 import java.io.IOException
@@ -45,7 +42,6 @@ fun ShareRoute(
     val images = sharer ?: remember(context) { AndroidImageSharer(context) }
     val scope = rememberCoroutineScope()
     val layer = rememberGraphicsLayer()
-    var format by rememberSaveable { mutableStateOf(ShareFormat.STORY) }
     val savedText = stringResource(R.string.share_saved)
 
     val sittings by remember(container) { container.sittings.sittings() }.collectAsStateWithLifecycle(null)
@@ -60,10 +56,8 @@ fun ShareRoute(
     }
 
     ShareScreen(
-        state = sittingState(sitting, loaded, container.clock.instant(), container.clock.zone),
-        format = format,
+        image = shareImage(sitting, loaded, container.clock.zone),
         imageLayer = layer,
-        onFormat = { format = it },
         onClose = navigator::back,
         onShare = { scope.launch { if (layer.size != IntSize.Zero) quietly { images.share(layer.image()) } } },
         onSave = {
