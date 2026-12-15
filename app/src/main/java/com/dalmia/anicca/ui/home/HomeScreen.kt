@@ -376,16 +376,10 @@ private fun SittingCard(
             Column(Modifier.weight(1f).padding(top = AppSpace.SM)) {
                 Text(card.whenLine, style = AppType.Meta, color = AppColors.Ink)
                 Text(card.title, style = AppType.CardTitle, color = AppColors.Ink)
+                Spacer(Modifier.height(AppSpace.SM))
+                Text(card.time, style = AppType.Stat, color = AppColors.Ink)
             }
-            Column(horizontalAlignment = Alignment.End) {
-                MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
-                Text(
-                    card.time,
-                    style = AppType.Stat,
-                    color = AppColors.Ink,
-                    modifier = Modifier.padding(end = AppSpace.MD),
-                )
-            }
+            MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
         }
         Image(
             painterResource(
