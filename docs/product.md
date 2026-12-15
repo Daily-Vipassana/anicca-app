@@ -46,7 +46,7 @@ Many old students stop practising after their 10-day course. This app makes dail
 - App name top-left, + (add a sitting by hand) and profile avatar top-right.
 - Weekly streak card with a flame icon, "N week streak", and this week's day bubbles.
 - Paused sitting card with Resume / Delete.
-- Sitting cards: when, title, time, sky strip, optional medal.
+- Sitting cards: when, title, time, sky strip, optional medal, and a Share row that opens the share image for that sitting.
 
 ### Streak
 - **Strava rule:** at least one sitting in a calendar week keeps the streak alive.

@@ -1,0 +1,38 @@
+# Mockup row 1 · Share a past sitting from Home (design/mockups/home-share/01-share-a-past-sitting-from-home.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds a sitting by hand (Today, 1h), then shares it from the Share row under the card's sky picture.
+appId: com.dalmia.anicca.debug
+name: 13 - Share a sitting from Home
+---
+- launchApp:
+    clearState: true
+- startRecording: 13-share-from-home
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# A sitting to share: Home → + → Save (today, 1h)
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "1h"
+    timeout: 10000
+- takeScreenshot: 13-home
+# Share row under the sky picture → the share screen for this sitting
+- tapOn: "Share"
+- extendedWaitUntil:
+    visible: "Save image"
+    timeout: 5000
+- assertVisible: "Morning Vipassana|Afternoon Vipassana|Evening Vipassana|Night Vipassana"
+- takeScreenshot: 13-share
+# Close → back on Home with the same card
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 5000
+- assertVisible: "1h"
+- takeScreenshot: 13-home-after
+- stopRecording
