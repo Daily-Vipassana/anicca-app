@@ -75,6 +75,8 @@ object HomeTags {
 
     fun more(id: String) = "more-$id"
 
+    fun share(id: String) = "share-$id"
+
     fun day(index: Int) = "day-$index"
 }
 
@@ -90,6 +92,7 @@ fun HomeScreen(
     onProgress: () -> Unit,
     onEdit: (String) -> Unit,
     onDelete: (String) -> Unit,
+    onShare: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
@@ -111,7 +114,12 @@ fun HomeScreen(
                     item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
                 }
                 items(state.cards, key = { it.id }) { card ->
-                    SittingCard(card, onEdit = { onEdit(card.id) }, onDelete = { deleting = card.id })
+                    SittingCard(
+                        card,
+                        onEdit = { onEdit(card.id) },
+                        onDelete = { deleting = card.id },
+                        onShare = { onShare(card.id) },
+                    )
                 }
             }
         }
@@ -355,6 +363,7 @@ private fun SittingCard(
     card: SittingCardState,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onShare: () -> Unit,
 ) {
     Column(
         Modifier
@@ -391,7 +400,23 @@ private fun SittingCard(
             modifier = Modifier.fillMaxWidth().height(AppSize.SkyStrip),
         )
         // A medal row goes here once medals land (another slice).
-        Spacer(Modifier.height(AppSpace.MD))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = AppSize.ButtonHeight)
+                .clickable(role = Role.Button, onClick = onShare)
+                .testTag(HomeTags.share(card.id)),
+            horizontalArrangement = Arrangement.spacedBy(AppSpace.SM, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_share),
+                contentDescription = null,
+                tint = AppColors.Ink,
+                modifier = Modifier.size(AppSize.MenuIcon),
+            )
+            Text(stringResource(R.string.sitting_share), style = AppType.Title, color = AppColors.Ink)
+        }
     }
 }
 

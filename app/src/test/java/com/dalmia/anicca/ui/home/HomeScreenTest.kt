@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
@@ -276,6 +277,19 @@ class HomeScreenTest {
 
         assertThat(navigator.visited).containsExactly("edit:thu-evening")
         compose.onNodeWithText("Edit").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Share under a card opens the share screen for that sitting`() {
+        show(mockupWeek)
+
+        compose
+            .onNodeWithTag(HomeTags.share("thu-evening"))
+            .performScrollTo()
+            .assertHasClickAction()
+            .performClick()
+
+        assertThat(navigator.visited).containsExactly("share:thu-evening")
     }
 
     @Test

@@ -61,6 +61,7 @@ fun HomeRoute(
         onProgress = navigator::progress,
         onEdit = navigator::edit,
         onDelete = { id -> scope.launch { container.sittings.delete(id) } },
+        onShare = navigator::share,
         modifier = modifier,
     )
 }
