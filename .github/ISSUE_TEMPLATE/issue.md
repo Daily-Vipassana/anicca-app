@@ -14,10 +14,8 @@ labels: ""
 <!-- 1–3 lines. The change, concretely: where it goes and what people see. -->
 
 ## Done when
-<!-- A short checklist someone can test against. -->
+<!-- What a person using the app can see or do once this is finished. -->
 - [ ] 
-- [ ] Mockups approved first (if a screen changes)
-- [ ] Unit tests for any new rule
 
 ## Notes
 <!-- Optional: constraints, links, open questions. -->

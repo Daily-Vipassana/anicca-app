@@ -26,14 +26,13 @@ Use exactly the structure in `.github/ISSUE_TEMPLATE/issue.md`. Keep each part s
 
 1. **What happens today**: the current behaviour, with the real numbers and names (e.g. "Anapana 10 min, Vipassana 45 min, Metta 10 min").
 2. **What to build**: the change, concretely. Where it goes, what the person sees.
-3. **Done when**: a checklist someone can test against.
+3. **Done when**: what a person using the app can see or do once it's finished. Only the result, never our process.
 4. **Notes** (optional): constraints, links, open questions.
 
 Rules:
 - Plain words, no jargon. Explain any rule the reader needs (e.g. "any session in a week keeps the weekly streak").
 - Never assume the reader knows our chats, PR numbers or decisions. Link the doc or PR instead.
-- If the change touches a screen, add "Mockups approved first" to Done when.
-- If it needs a rule, add "Unit tests for the rule" to Done when.
+- Don't list our process in the issue (mockups, tests, reviews). That's already in `AGENTS.md` and the PR checklist.
 
 ## Labels
 
