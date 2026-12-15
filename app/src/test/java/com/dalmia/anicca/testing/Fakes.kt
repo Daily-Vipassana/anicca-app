@@ -4,6 +4,8 @@ import com.dalmia.anicca.AppContainer
 import com.dalmia.anicca.data.SittingDoc
 import com.dalmia.anicca.data.SittingDocs
 import com.dalmia.anicca.domain.AccountSteps
+import com.dalmia.anicca.domain.Analytics
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.NotificationState
@@ -37,8 +39,21 @@ class FakeAppContainer(
     override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
     override val player: FakeSittingPlayer = FakeSittingPlayer(),
     override val notifications: FakeNotificationAccess = FakeNotificationAccess(),
+    override val analytics: FakeAnalytics = FakeAnalytics(),
     override val account: FakeAccountSteps = FakeAccountSteps(),
 ) : AppContainer
+
+/** Keeps every event logged, in order. */
+class FakeAnalytics : Analytics {
+    val logged = mutableListOf<Pair<AppEvent, Long?>>()
+
+    override fun log(
+        event: AppEvent,
+        minutes: Long?,
+    ) {
+        logged += event to minutes
+    }
+}
 
 /** Records each step it runs. Set a flag to make a step answer differently, or a step name in [failAt] to make it throw. */
 class FakeAccountSteps(

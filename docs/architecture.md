@@ -72,7 +72,7 @@ Raw events are stored so that future analytics (daily streaks, heatmap, yearly r
   - Installs next to the real app, so test data never mixes with real data.
 - `release`
   - Minified.
-  - Signed with the `RELEASE_KEYSTORE_*` secrets when present, otherwise with the debug key, for phone testing only.
+  - On CI, signed with the upload key from the `RELEASE_KEYSTORE_*` secrets. Built on a laptop without them, signed with the debug key.
 
 ## Sounds
 

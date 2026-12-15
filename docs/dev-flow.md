@@ -16,7 +16,7 @@
    - Claude review
 10. **Aman tests on the emulator.** In Android Studio, check out the branch, press Run, then follow the PR's test steps.
 11. **Merge:** Aman only.
-12. **Release APK:** `release.yml` attaches it to a GitHub Release.
+12. **Release:** `release.yml` attaches the APK and the Play bundle (`.aab`) to a GitHub Release.
 13. **Phone checklist:** Aman installs the APK and ticks the items the PR touched.
 
 Agents never push to `main`, never merge, and never add override labels.
@@ -36,7 +36,7 @@ Agents never push to `main`, never merge, and never add override labels.
 |---|---|---|
 | `ANTHROPIC_API_KEY` **or** `CLAUDE_CODE_OAUTH_TOKEN` | Claude review and `@claude` | Use the OAuth token if you use a Claude subscription (`claude setup-token`) |
 | `GOOGLE_SERVICES_JSON` | Google sign-in in CI-built APKs | The whole `google-services.json` from Firebase. Without it, builds use a placeholder and sign-in can't work |
-| `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` | Optional: a real release signature | Without these, release APKs use the debug key |
+| `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` | The upload key that signs the release APK and Play bundle | Required: the release job fails without them |
 
 ### Labels
 - `no-tests-needed` is an override label. Only Aman adds it.

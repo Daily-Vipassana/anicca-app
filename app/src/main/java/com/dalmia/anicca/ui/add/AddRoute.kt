@@ -10,7 +10,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.ManualSittingDraft
+import com.dalmia.anicca.domain.minutesSat
 import com.dalmia.anicca.ui.nav.AppNavigator
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -55,6 +57,7 @@ fun AddRoute(
                 val sitting = draft.toSitting(at)
                 scope.launch {
                     container.sittings.save(sitting)
+                    container.analytics.log(AppEvent.SITTING_ADDED, minutesSat(sitting.timeSatSeconds))
                     navigator.back()
                 }
             }

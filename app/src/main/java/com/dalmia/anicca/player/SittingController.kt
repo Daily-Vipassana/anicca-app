@@ -1,10 +1,13 @@
 package com.dalmia.anicca.player
 
+import com.dalmia.anicca.domain.Analytics
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimedSession
+import com.dalmia.anicca.domain.minutesSat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -26,6 +29,7 @@ class SittingController(
     private val bowls: Bowls,
     private val host: SittingHost,
     private val scope: CoroutineScope,
+    private val analytics: Analytics,
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) : SittingPlayer {
     private val state = MutableStateFlow<PlayerStatus>(PlayerStatus.Idle)
@@ -39,6 +43,7 @@ class SittingController(
         bowls.playFull()
         host.keepAlive()
         startTicking()
+        analytics.log(AppEvent.SITTING_STARTED, null)
     }
 
     override fun pause() {
@@ -70,14 +75,17 @@ class SittingController(
         stopTicking()
         val session = active.session.pause(nowMs()).session
         val id = save(active, session)
+        analytics.log(AppEvent.SITTING_ENDED_SAVED, minutesSat(session.timeSatSeconds))
         state.value = PlayerStatus.Idle
         host.release()
         return id
     }
 
     override fun discard() {
-        if (active() == null) return
+        val active = active() ?: return
         stopTicking()
+        val session = active.session.pause(nowMs()).session
+        analytics.log(AppEvent.SITTING_ENDED_DELETED, minutesSat(session.timeSatSeconds))
         state.value = PlayerStatus.Idle
         host.release()
     }
@@ -96,6 +104,7 @@ class SittingController(
             bowls.playFull()
             scope.launch {
                 val id = save(active, step.session)
+                analytics.log(AppEvent.SITTING_FINISHED, minutesSat(step.session.timeSatSeconds))
                 state.value = PlayerStatus.Completed(id)
                 host.release()
             }

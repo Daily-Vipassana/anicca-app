@@ -11,6 +11,7 @@ import android.provider.MediaStore
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import com.dalmia.anicca.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -49,6 +50,7 @@ class AndroidImageSharer(
             Intent(Intent.ACTION_SEND).apply {
                 type = PNG
                 putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_TEXT, context.getString(R.string.share_message))
                 // ClipData lets the Sharesheet show a preview of the image.
                 clipData = ClipData.newRawUri(null, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
