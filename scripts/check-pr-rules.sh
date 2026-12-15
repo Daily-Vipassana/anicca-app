@@ -19,8 +19,16 @@ err() {
 has_label() { [[ "$LABELS" == *",$1,"* ]]; }
 
 MERGE_BASE="$(git merge-base "$BASE" HEAD)"
-mapfile -t CHANGED < <(git diff --name-only --diff-filter=ACMR "$MERGE_BASE"...HEAD)
-mapfile -t TOUCHED < <(git diff --name-only "$MERGE_BASE"...HEAD)
+# Read with while loops, not mapfile: the bash that ships with macOS (3.2) has no mapfile.
+CHANGED=()
+while IFS= read -r f; do CHANGED+=("$f"); done < <(git diff --name-only --diff-filter=ACMR "$MERGE_BASE"...HEAD)
+TOUCHED=()
+while IFS= read -r f; do TOUCHED+=("$f"); done < <(git diff --name-only "$MERGE_BASE"...HEAD)
+
+if ((${#TOUCHED[@]} == 0)); then
+  echo "No changes against $BASE"
+  exit 0
+fi
 
 any() { # any <regex> : is there a touched path matching regex?
   printf '%s\n' "${TOUCHED[@]}" | grep -Eq "$1"
@@ -48,9 +56,12 @@ for dir in $(printf '%s\n' "${TOUCHED[@]}" | grep -E '^design/mockups/[^/]+/' | 
   compgen -G "$dir/png/*.png" >/dev/null || err "$dir has no PNG exports in png/"
 done
 
+# CHANGED can be empty (a PR that only deletes files). ${CHANGED[@]+...} below keeps macOS bash 3.2 from
+# calling an empty list unset.
+
 # 4. No audio or video in the repo (recordings are VRI copyright and never committed).
 #    Only exception: our own generated singing bowls, app/src/main/res/raw/bowl_*.ogg.
-for f in "${CHANGED[@]}"; do
+for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
   [[ "$f" =~ ^app/src/main/res/raw/bowl_[a-z0-9_]+\.ogg$ ]] && continue
   if [[ "$f" =~ \.(mp3|m4a|wav|aac|ogg|flac|opus|mp4|mov|webm)$ ]]; then
     err "$f: audio/video must not be committed (only our own bowl_*.ogg sounds are allowed)."
@@ -58,7 +69,7 @@ for f in "${CHANGED[@]}"; do
 done
 
 # 5. No large files, except PNG exports of mockups.
-for f in "${CHANGED[@]}"; do
+for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
   [[ -f "$f" ]] || continue
   size=$(wc -c <"$f")
   if ((size > MAX_BYTES)) && [[ ! "$f" =~ ^design/.*/png/.*\.png$ ]]; then
@@ -67,7 +78,7 @@ for f in "${CHANGED[@]}"; do
 done
 
 # 6. Secrets and local files must never be committed.
-for f in "${CHANGED[@]}"; do
+for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
   if [[ "$f" =~ (^|/)(local\.properties|google-services\.json|.*\.jks|.*\.keystore|\.env)$ ]]; then
     err "$f must not be committed."
   fi
