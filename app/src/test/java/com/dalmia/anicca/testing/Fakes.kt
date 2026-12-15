@@ -132,6 +132,10 @@ class FakeNavigator : AppNavigator {
         visited += "add"
     }
 
+    override fun edit(id: String) {
+        visited += "edit:$id"
+    }
+
     override fun profile() {
         visited += "profile"
     }

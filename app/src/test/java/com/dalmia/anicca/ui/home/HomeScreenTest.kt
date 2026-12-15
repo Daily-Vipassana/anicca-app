@@ -1,11 +1,15 @@
 package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -115,12 +119,24 @@ class HomeScreenTest {
     }
 
     @Test
+    fun `a sitting card shows the time under a Duration label, below the title`() {
+        show(listOf(sitting("2026-12-17T06:05", 75)))
+
+        val title = compose.onNodeWithText("Morning Sitting").getUnclippedBoundsInRoot()
+        val label = compose.onNodeWithText("Duration").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val time = compose.onNodeWithText("1h 15m").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertThat(label.top).isGreaterThan(title.top)
+        assertThat(time.top).isGreaterThan(label.top)
+        assertThat(time.left).isEqualTo(title.left)
+    }
+
+    @Test
     fun `sitting cards show when, title and time, newest first`() {
         show(listOf(sitting("2026-12-17T06:05", 61), sitting("2026-12-17T19:30", 60)))
 
         compose.onNodeWithText("Yesterday at 7:30 PM").assertIsDisplayed()
         compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
-        compose.onNodeWithText("1h 0m").assertIsDisplayed()
+        compose.onNodeWithText("1h").assertIsDisplayed()
         compose.onNodeWithText("Yesterday at 6:05 AM").assertIsDisplayed()
         compose.onNodeWithText("Morning Sitting").assertIsDisplayed()
         compose.onNodeWithText("1h 1m").assertIsDisplayed()
@@ -237,6 +253,82 @@ class HomeScreenTest {
         compose.onNodeWithText("Evening Sitting").assertHasNoClickAction()
 
         assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `the more button on a card opens a menu with Edit and Delete`() {
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
+
+        compose.onNodeWithTag(HomeTags.more("abc")).assertHasClickAction()
+        compose.onNodeWithContentDescription("More for this sitting").performClick()
+
+        compose.onNodeWithText("Edit").assertIsDisplayed()
+        compose.onNodeWithText("Delete").assertIsDisplayed()
+        assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `Edit in the menu opens the edit form for that sitting`() {
+        show(mockupWeek)
+
+        compose.onNodeWithTag(HomeTags.more("thu-evening")).performClick()
+        compose.onNodeWithText("Edit").performClick()
+
+        assertThat(navigator.visited).containsExactly("edit:thu-evening")
+        compose.onNodeWithText("Edit").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Delete in the menu asks first`() {
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
+
+        compose.onNodeWithTag(HomeTags.more("abc")).performClick()
+        compose.onNodeWithText("Delete").performClick()
+
+        compose.onNodeWithText("Delete this sitting?").assertIsDisplayed()
+        compose.onNodeWithText("This can't be undone").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+        compose.onNodeWithText("Delete").assertIsDisplayed()
+        assertThat(container.sittings.all.value).hasSize(1)
+    }
+
+    @Test
+    fun `Cancel keeps the sitting`() {
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
+
+        compose.onNodeWithTag(HomeTags.more("abc")).performClick()
+        compose.onNodeWithText("Delete").performClick()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Delete this sitting?").assertDoesNotExist()
+        compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
+        assertThat(
+            container.sittings.all.value
+                .map { it.id },
+        ).containsExactly("abc")
+    }
+
+    @Test
+    fun `confirming Delete removes the sitting and updates the streak`() {
+        show(mockupWeek)
+        compose.onNodeWithText("Sat 4 days this week").assertIsDisplayed()
+
+        compose.onNodeWithTag(HomeTags.more("2026-12-16T06:00")).performClick()
+        compose.onNodeWithText("Delete").performClick()
+        compose.onNodeWithTag(HomeTags.DELETE_CONFIRM).assertIsDisplayed()
+        compose
+            .onNode(hasText("Delete") and hasAnyAncestor(hasTestTag(HomeTags.DELETE_CONFIRM)))
+            .performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Delete this sitting?").assertDoesNotExist()
+        compose.onNodeWithText("Sat 3 days this week").assertIsDisplayed()
+        assertThat(
+            container.sittings.all.value
+                .map { it.id },
+        ).doesNotContain("2026-12-16T06:00")
+        assertThat(container.sittings.all.value).hasSize(mockupWeek.size - 1)
     }
 
     @Test

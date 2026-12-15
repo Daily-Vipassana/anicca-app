@@ -2,8 +2,10 @@ package com.dalmia.anicca.domain
 
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 import java.util.UUID
 
@@ -41,6 +43,29 @@ data class ManualSittingDraft(
         )
     }
 
+    /**
+     * The edited [original]: same id, source and plan. Only call when [problem] is null.
+     * A field left as the form first showed it keeps its exact saved value (no rounding to the minute).
+     */
+    fun applyTo(
+        original: Sitting,
+        now: ZonedDateTime,
+    ): Sitting {
+        val problem = problem(now)
+        require(problem == null) { "Can't save an edited sitting: $problem" }
+        val before = editing(original, now.zone)
+        val sameStart = date == before.date && startTime == before.startTime
+        return original.copy(
+            startedAt = if (sameStart) original.startedAt else startAt(now).toInstant(),
+            timeSatSeconds =
+                if (durationMinutes == before.durationMinutes) {
+                    original.timeSatSeconds
+                } else {
+                    durationMinutes * SECONDS_PER_MINUTE
+                },
+        )
+    }
+
     private fun startAt(now: ZonedDateTime): ZonedDateTime = ZonedDateTime.of(date, startTime, now.zone)
 
     companion object {
@@ -55,6 +80,20 @@ data class ManualSittingDraft(
                 date = now.toLocalDate(),
                 startTime = LocalTime.of(now.hour, minute),
                 durationMinutes = DEFAULT_DURATION_MINUTES,
+            )
+        }
+
+        /** The form for editing [sitting]: its local date, start time to the minute, and time sat to the nearest minute (at least 1). */
+        fun editing(
+            sitting: Sitting,
+            zone: ZoneId,
+        ): ManualSittingDraft {
+            val start = sitting.startedAt.atZone(zone)
+            val minutes = (sitting.timeSatSeconds + SECONDS_PER_MINUTE / 2) / SECONDS_PER_MINUTE
+            return ManualSittingDraft(
+                date = start.toLocalDate(),
+                startTime = start.toLocalTime().truncatedTo(ChronoUnit.MINUTES),
+                durationMinutes = minutes.toInt().coerceAtLeast(1),
             )
         }
     }
@@ -82,9 +121,13 @@ fun formatManualDate(
 /** The Start time row, e.g. "7:00 PM". */
 fun formatManualTime(time: LocalTime): String = clockTime.format(time)
 
-/** The Duration row, e.g. "1h 0m", "30m". */
+/** The Duration row, e.g. "1h", "1h 35m", "30m". Zero parts are left out. */
 fun formatManualDuration(minutes: Int): String {
     val hours = minutes / MINUTES_PER_HOUR
     val rest = minutes % MINUTES_PER_HOUR
-    return if (hours > 0) "${hours}h ${rest}m" else "${rest}m"
+    return when {
+        hours > 0 && rest > 0 -> "${hours}h ${rest}m"
+        hours > 0 -> "${hours}h"
+        else -> "${rest}m"
+    }
 }

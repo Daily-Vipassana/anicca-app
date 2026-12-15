@@ -226,8 +226,9 @@ class ManualSittingTest {
     }
 
     @Test
-    fun `the duration row shows hours and minutes`() {
-        assertThat(formatManualDuration(60)).isEqualTo("1h 0m")
+    fun `the duration row shows hours and minutes, leaving out zero parts`() {
+        assertThat(formatManualDuration(60)).isEqualTo("1h")
+        assertThat(formatManualDuration(120)).isEqualTo("2h")
         assertThat(formatManualDuration(95)).isEqualTo("1h 35m")
         assertThat(formatManualDuration(30)).isEqualTo("30m")
         assertThat(formatManualDuration(0)).isEqualTo("0m")
