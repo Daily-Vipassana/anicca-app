@@ -28,8 +28,8 @@ class NotificationAskOnce(
         return true
     }
 
-    private companion object {
+    internal companion object {
         const val PREFS = "notification_ask"
-        const val KEY_ASKED = "asked_after_sign_in"
+        private const val KEY_ASKED = "asked_after_sign_in"
     }
 }

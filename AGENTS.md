@@ -19,7 +19,7 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 - **Ending before 10 minutes:** a sheet titled "End this sitting?" with Save / Continue / Delete. Never mention the 10-minute rule in the UI.
 - **Home:** sitting cards and a weekly streak (Strava rule: any sitting in a week keeps the streak). There are no goals.
 - **Other features:** + to add a sitting by hand; Progress screen; streak calendar (view only).
-- **Account and profile:** Google sign-in; profile with photo, name, email, log out, and morning/evening reminders (on/off + time).
+- **Account and profile:** Google sign-in; profile with photo, name, email, log out, morning/evening reminders (on/off + time), and delete account.
 - **Sharing:** a share image via the Android Sharesheet.
 - **Not in v1:** guided recordings, backup/restore, courses, other languages, widget, social, finder.
 

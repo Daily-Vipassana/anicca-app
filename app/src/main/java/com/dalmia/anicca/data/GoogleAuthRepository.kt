@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.Credential
 import androidx.credentials.CredentialManager
+import androidx.credentials.CredentialOption
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
@@ -14,6 +15,7 @@ import androidx.credentials.exceptions.NoCredentialException
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.User
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
@@ -48,15 +50,8 @@ class GoogleAuthRepository(
 
     override suspend fun signIn(): Boolean {
         val activity = currentActivity() ?: return false
-        val request =
-            GetCredentialRequest
-                .Builder()
-                .addCredentialOption(
-                    GetSignInWithGoogleOption.Builder(context.getString(R.string.default_web_client_id)).build(),
-                ).build()
         return try {
-            val credential = credentials.getCredential(activity, request).credential
-            val idToken = googleIdToken(credential) ?: return false
+            val idToken = idToken(activity, signInOption()) ?: return false
             firebase.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await()
             true
         } catch (_: GetCredentialCancellationException) {
@@ -79,6 +74,65 @@ class GoogleAuthRepository(
     override suspend fun signOut() {
         firebase.signOut()
         credentials.clearCredentialState(ClearCredentialStateRequest())
+    }
+
+    /**
+     * Google confirms the signed-in person again, so Firebase lets the account be deleted.
+     * Quietly with the account already on the phone, else with the account picker.
+     * False if the person closed Google's sheet; any other failure throws.
+     */
+    suspend fun confirmAccount(): Boolean {
+        try {
+            val user = checkNotNull(firebase.currentUser) { "Not signed in" }
+            val activity = checkNotNull(currentActivity()) { "No screen to show Google's sheet on" }
+            val quiet =
+                GetGoogleIdOption
+                    .Builder()
+                    .setServerClientId(context.getString(R.string.default_web_client_id))
+                    .setFilterByAuthorizedAccounts(true)
+                    .setAutoSelectEnabled(true)
+                    .build()
+            val idToken =
+                try {
+                    idToken(activity, quiet)
+                } catch (_: NoCredentialException) {
+                    idToken(activity, signInOption())
+                }
+            user.reauthenticate(GoogleAuthProvider.getCredential(checkNotNull(idToken), null)).await()
+            return true
+        } catch (_: GetCredentialCancellationException) {
+            return false
+        } catch (
+            @Suppress("TooGenericExceptionCaught") e: Exception,
+        ) {
+            Log.w(TAG, "Confirming the account failed", e)
+            throw e
+        }
+    }
+
+    /** Deletes the Firebase account, then forgets the Google account choice like [signOut]. */
+    suspend fun deleteUser() {
+        checkNotNull(firebase.currentUser).delete().await()
+        // The account is gone now: failing here must not report the delete as failed.
+        try {
+            credentials.clearCredentialState(ClearCredentialStateRequest())
+        } catch (
+            @Suppress("TooGenericExceptionCaught") e: Exception,
+        ) {
+            Log.w(TAG, "Forgetting the Google account failed", e)
+        }
+    }
+
+    private fun signInOption() =
+        GetSignInWithGoogleOption.Builder(context.getString(R.string.default_web_client_id)).build()
+
+    /** Shows Google's sheet for [option] and returns the Google ID token, or null if it isn't one. */
+    private suspend fun idToken(
+        activity: Activity,
+        option: CredentialOption,
+    ): String? {
+        val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
+        return googleIdToken(credentials.getCredential(activity, request).credential)
     }
 
     private companion object {

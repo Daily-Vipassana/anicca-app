@@ -17,7 +17,7 @@ import java.time.Instant
  * One person's sittings in the cloud, at `users/{uid}/sittings/{sittingId}`.
  *
  * Writes must not wait for the server: the cloud keeps a copy on the phone, shows the
- * change at once, and sends it when the phone is online again.
+ * change at once, and sends it when the phone is online again. [removeAll] is the one exception.
  */
 interface SittingDocs {
     fun all(uid: String): Flow<List<SittingDoc>>
@@ -36,6 +36,13 @@ interface SittingDocs {
         uid: String,
         id: String,
     )
+
+    /**
+     * Deletes every sitting and waits for the server to confirm. The account is deleted right
+     * after, and once it is gone the cloud refuses its deletes, so a delete still waiting on the
+     * phone would leave the sittings behind for good.
+     */
+    suspend fun removeAll(uid: String)
 }
 
 /** A sitting as stored in the cloud. Field names are the document's field names. */
@@ -84,6 +91,10 @@ class CloudSittingRepository(
 
     override suspend fun delete(id: String) {
         docs.remove(signedInUid(), id)
+    }
+
+    override suspend fun deleteAll() {
+        docs.removeAll(signedInUid())
     }
 
     private suspend fun signedInUid(): String =

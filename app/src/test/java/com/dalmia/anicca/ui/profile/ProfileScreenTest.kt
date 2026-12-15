@@ -7,6 +7,8 @@ import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -32,6 +34,7 @@ import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -423,6 +426,135 @@ class ProfileScreenTest {
         compose.waitForIdle()
 
         assertThat(container.auth.current.value).isNull()
+        assertThat(navigator.visited).containsExactly("welcome")
+    }
+
+    private fun openDeleteDialog() {
+        showRoute()
+        compose.onNodeWithText("Advanced options").performClick()
+        compose.onNodeWithText("Delete account").performClick()
+    }
+
+    private fun tapDelete() {
+        compose.onNodeWithText("Delete").performClick()
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `advanced options starts closed`() {
+        showRoute()
+
+        compose.onNodeWithText("Advanced options").assertIsDisplayed()
+        compose.onNodeWithText("Delete account").assertDoesNotExist()
+    }
+
+    @Test
+    fun `tapping advanced options shows delete account`() {
+        showRoute()
+
+        compose.onNodeWithText("Advanced options").performClick()
+
+        compose.onNodeWithText("Delete account").assertIsDisplayed()
+    }
+
+    @Test
+    fun `tapping delete account asks to confirm`() {
+        openDeleteDialog()
+
+        compose.onNodeWithText("Delete your account?").assertIsDisplayed()
+        compose.onNodeWithText("Your account and all your data will be permanently deleted").assertIsDisplayed()
+    }
+
+    @Test
+    fun `cancel closes the dialog and deletes nothing`() {
+        openDeleteDialog()
+
+        compose.onNodeWithText("Cancel").performClick()
+
+        compose.onNodeWithTag(ProfileTags.DELETE_CONFIRM).assertDoesNotExist()
+        assertThat(container.account.ran).isEmpty()
+    }
+
+    @Test
+    fun `delete removes the account and opens the welcome screen`() {
+        openDeleteDialog()
+
+        tapDelete()
+
+        assertThat(container.account.ran)
+            .containsExactly("isOnline", "confirmAccount", "stopSitting", "deleteSittings", "deleteUser", "wipePhone")
+            .inOrder()
+        assertThat(navigator.visited).containsExactly("welcome")
+    }
+
+    @Test
+    fun `deleting with no connection says so and stays on profile`() {
+        container.account.online = false
+        openDeleteDialog()
+
+        tapDelete()
+
+        compose.onNodeWithText("No connection, try again").assertIsDisplayed()
+        compose.onNodeWithTag(ProfileTags.DELETE_CONFIRM).assertExists()
+        assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `a failed step says something went wrong`() {
+        container.account.failAt = "deleteSittings"
+        openDeleteDialog()
+
+        tapDelete()
+
+        compose.onNodeWithText("Something went wrong, try again").assertIsDisplayed()
+        assertThat(container.account.ran).doesNotContain("deleteUser")
+        assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `tapping delete again clears the message and tries again`() {
+        container.account.online = false
+        openDeleteDialog()
+        tapDelete()
+        container.account.online = true
+
+        tapDelete()
+
+        compose.onNodeWithText("No connection, try again").assertDoesNotExist()
+        assertThat(navigator.visited).containsExactly("welcome")
+    }
+
+    @Test
+    fun `closing google's sheet keeps the dialog with no message`() {
+        container.account.confirms = false
+        openDeleteDialog()
+
+        tapDelete()
+
+        compose.onNodeWithText("Delete your account?").assertIsDisplayed()
+        compose.onNodeWithText("No connection, try again").assertDoesNotExist()
+        compose.onNodeWithText("Something went wrong, try again").assertDoesNotExist()
+        assertThat(container.account.ran).doesNotContain("stopSitting")
+        assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `while deleting, cancel does not close the dialog`() {
+        val hold = CompletableDeferred<Unit>()
+        container.account.holdDeleteSittings = hold
+        openDeleteDialog()
+        tapDelete()
+
+        compose.onNodeWithText("Cancel").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithTag(ProfileTags.DELETE_CONFIRM).assertExists()
+        // The spinner shows while deleting.
+        compose
+            .onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo))
+            .assertExists()
+        hold.complete(Unit)
+        compose.waitForIdle()
         assertThat(navigator.visited).containsExactly("welcome")
     }
 }

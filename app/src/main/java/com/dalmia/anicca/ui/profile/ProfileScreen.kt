@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.profile
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,19 +22,28 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -47,6 +57,7 @@ import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.theme.AppColors
+import com.dalmia.anicca.ui.theme.AppElevation
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
@@ -60,10 +71,22 @@ data class ProfileState(
     val settings: ReminderSettings,
     /** The Google photo, or null to show only the letter. */
     val photoUrl: String? = null,
+    /** The "Delete your account?" dialog, or null when it is closed. */
+    val deleteDialog: DeleteDialog? = null,
 )
 
+/** The delete-account dialog: [busy] while the account is being deleted, [error] a message from the last try. */
+data class DeleteDialog(
+    val busy: Boolean = false,
+    @param:StringRes val error: Int? = null,
+)
+
+object ProfileTags {
+    const val DELETE_CONFIRM = "profile_delete_confirm"
+}
+
 /**
- * Profile: photo, name, email, the two reminders and Log out.
+ * Profile: photo, name, email, the two reminders, Log out, and Delete account under Advanced options.
  * The photo is the same Google photo as the Home avatar, with the first letter underneath.
  */
 @Composable
@@ -73,9 +96,13 @@ fun ProfileScreen(
     onToggle: (ReminderSlot, Boolean) -> Unit,
     onTimePicked: (ReminderSlot, LocalTime) -> Unit,
     onLogOut: () -> Unit,
+    onDeleteAccount: () -> Unit,
+    onDeleteCancel: () -> Unit,
+    onDeleteConfirm: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var picking by remember { mutableStateOf<ReminderSlot?>(null) }
+    var advanced by rememberSaveable { mutableStateOf(false) }
 
     Box(modifier.fillMaxSize().background(AppColors.Surface)) {
         Column(
@@ -141,6 +168,43 @@ fun ProfileScreen(
             ) {
                 Text(stringResource(R.string.profile_log_out), style = AppType.Title, color = AppColors.Ink)
             }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = AppSpace.SM)
+                    .heightIn(min = AppSize.BigButtonHeight)
+                    .clickable(role = Role.Button) { advanced = !advanced },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    stringResource(R.string.profile_advanced),
+                    style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
+                    color = AppColors.Ink,
+                )
+                Icon(
+                    painterResource(R.drawable.ic_chevron_down),
+                    contentDescription = null,
+                    tint = AppColors.Ink,
+                    modifier = Modifier.size(AppSpace.LG + AppSpace.XS).rotate(if (advanced) 180f else 0f),
+                )
+            }
+            if (advanced) {
+                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = AppSize.TouchMin + AppSpace.XS)
+                        .clickable(role = Role.Button, onClick = onDeleteAccount),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        stringResource(R.string.profile_delete_account),
+                        style = AppType.Title,
+                        color = AppColors.Destructive,
+                    )
+                }
+            }
         }
 
         picking?.let { slot ->
@@ -154,7 +218,85 @@ fun ProfileScreen(
                 onDismiss = { picking = null },
             )
         }
+
+        state.deleteDialog?.let {
+            DeleteAccountDialog(it, onCancel = onDeleteCancel, onDelete = onDeleteConfirm)
+        }
     }
+}
+
+/** Copies Home's DeleteSittingDialog. While [DeleteDialog.busy], nothing closes it, so the delete is not cut off. */
+@Composable
+private fun DeleteAccountDialog(
+    dialog: DeleteDialog,
+    onCancel: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val cancel = { if (!dialog.busy) onCancel() }
+    AlertDialog(
+        onDismissRequest = cancel,
+        modifier = Modifier.testTag(ProfileTags.DELETE_CONFIRM),
+        shape = AppShape.Base,
+        containerColor = AppColors.Surface,
+        tonalElevation = AppElevation.None,
+        title = {
+            Text(
+                stringResource(R.string.profile_delete_title),
+                style = AppType.SheetTitle,
+                color = AppColors.Ink,
+            )
+        },
+        text = {
+            Column {
+                Text(stringResource(R.string.profile_delete_text), style = AppType.Body, color = AppColors.Ink)
+                dialog.error?.let {
+                    Text(
+                        stringResource(it),
+                        style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
+                        color = AppColors.Destructive,
+                        modifier = Modifier.padding(top = AppSpace.MD),
+                    )
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = cancel,
+                shape = AppShape.Base,
+                modifier = Modifier.heightIn(min = AppSize.TouchMin),
+            ) {
+                Text(stringResource(R.string.profile_cancel), style = AppType.Title, color = AppColors.Ink)
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { if (!dialog.busy) onDelete() },
+                shape = AppShape.Base,
+                colors =
+                    ButtonDefaults.buttonColors(
+                        containerColor = AppColors.Destructive,
+                        contentColor = AppColors.OnAccent,
+                    ),
+                modifier = Modifier.heightIn(min = AppSize.TouchMin),
+            ) {
+                // The word stays, hidden, under the spinner so the button keeps its width.
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        stringResource(R.string.profile_delete),
+                        style = AppType.Title,
+                        modifier = Modifier.alpha(if (dialog.busy) 0f else 1f),
+                    )
+                    if (dialog.busy) {
+                        CircularProgressIndicator(
+                            color = AppColors.OnAccent,
+                            strokeWidth = AppSize.ProgressTrack,
+                            modifier = Modifier.size(AppSize.Icon),
+                        )
+                    }
+                }
+            }
+        },
+    )
 }
 
 private fun ReminderSlot.label(): Int =
