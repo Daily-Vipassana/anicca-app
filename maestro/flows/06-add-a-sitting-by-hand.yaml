@@ -17,9 +17,9 @@ name: 06 - Add a sitting by hand
     visible: "Start time"
     timeout: 5000
 - assertVisible: "Today"
-- assertVisible: "1h 0m"
+- assertVisible: "1h"
 - takeScreenshot: 06-form
-# Duration: 1h 0m → 1h 15m
+# Duration: 1h → 1h 15m
 - tapOn: "Duration"
 - tapOn: "More minutes"
 - tapOn: "More minutes"

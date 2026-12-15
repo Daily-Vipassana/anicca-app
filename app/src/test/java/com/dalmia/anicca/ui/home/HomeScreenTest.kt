@@ -116,12 +116,24 @@ class HomeScreenTest {
     }
 
     @Test
+    fun `a sitting card shows the time under a Duration label, below the title`() {
+        show(listOf(sitting("2026-12-17T06:05", 75)))
+
+        val title = compose.onNodeWithText("Morning Sitting").getUnclippedBoundsInRoot()
+        val label = compose.onNodeWithText("Duration").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val time = compose.onNodeWithText("1h 15m").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertThat(label.top).isGreaterThan(title.top)
+        assertThat(time.top).isGreaterThan(label.top)
+        assertThat(time.left).isEqualTo(title.left)
+    }
+
+    @Test
     fun `sitting cards show when, title and time, newest first`() {
         show(listOf(sitting("2026-12-17T06:05", 61), sitting("2026-12-17T19:30", 60)))
 
         compose.onNodeWithText("Yesterday at 7:30 PM").assertIsDisplayed()
         compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
-        compose.onNodeWithText("1h 0m").assertIsDisplayed()
+        compose.onNodeWithText("1h").assertIsDisplayed()
         compose.onNodeWithText("Yesterday at 6:05 AM").assertIsDisplayed()
         compose.onNodeWithText("Morning Sitting").assertIsDisplayed()
         compose.onNodeWithText("1h 1m").assertIsDisplayed()

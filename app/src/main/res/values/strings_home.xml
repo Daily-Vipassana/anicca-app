@@ -29,6 +29,7 @@
     </string-array>
     <string name="home_more">More for this sitting</string>
     <string name="home_edit">Edit</string>
+    <string name="home_duration">Duration</string>
     <string name="home_delete_title">Delete this sitting?</string>
     <string name="home_delete_text">This can\'t be undone</string>
     <string name="home_cancel">Cancel</string>

@@ -11,14 +11,14 @@ name: 12 - Delete a sitting
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 15000
-# A sitting to delete: Home → + → Save (today, 1h 0m)
+# A sitting to delete: Home → + → Save (today, 1h)
 - tapOn: "Add a sitting by hand"
 - extendedWaitUntil:
     visible: "Start time"
     timeout: 5000
 - tapOn: "Save"
 - extendedWaitUntil:
-    visible: "1h 0m"
+    visible: "1h"
     timeout: 10000
 - assertVisible: "1 week streak"
 # ⋯ → Delete → the confirm dialog
@@ -30,7 +30,7 @@ name: 12 - Delete a sitting
 # Cancel keeps it
 - tapOn: "Cancel"
 - assertNotVisible: "Delete this sitting?"
-- assertVisible: "1h 0m"
+- assertVisible: "1h"
 # ⋯ → Delete → Delete removes it: back to the empty Home
 - tapOn: "More for this sitting"
 - tapOn: "Delete"
@@ -39,7 +39,7 @@ name: 12 - Delete a sitting
 - extendedWaitUntil:
     visible: "Begin your practice"
     timeout: 10000
-- assertNotVisible: "1h 0m"
+- assertNotVisible: "1h"
 - assertVisible: "0 week streak"
 - takeScreenshot: 12-home-after
 - stopRecording

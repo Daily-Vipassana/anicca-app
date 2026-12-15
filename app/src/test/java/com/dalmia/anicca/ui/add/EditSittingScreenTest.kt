@@ -65,7 +65,7 @@ class EditSittingScreenTest {
         compose.onNodeWithText("Save").assertIsEnabled()
         compose.onNodeWithText("Today").assertIsDisplayed()
         compose.onNodeWithText("6:02 AM").assertIsDisplayed()
-        compose.onNodeWithText("1h 0m").assertIsDisplayed()
+        compose.onNodeWithText("1h").assertIsDisplayed()
     }
 
     @Test

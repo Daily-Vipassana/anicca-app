@@ -377,6 +377,7 @@ private fun SittingCard(
                 Text(card.whenLine, style = AppType.Meta, color = AppColors.Ink)
                 Text(card.title, style = AppType.CardTitle, color = AppColors.Ink)
                 Spacer(Modifier.height(AppSpace.SM))
+                Text(stringResource(R.string.home_duration), style = AppType.Meta, color = AppColors.Ink)
                 Text(card.time, style = AppType.Stat, color = AppColors.Ink)
             }
             MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)

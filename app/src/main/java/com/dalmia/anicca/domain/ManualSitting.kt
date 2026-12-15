@@ -121,9 +121,13 @@ fun formatManualDate(
 /** The Start time row, e.g. "7:00 PM". */
 fun formatManualTime(time: LocalTime): String = clockTime.format(time)
 
-/** The Duration row, e.g. "1h 0m", "30m". */
+/** The Duration row, e.g. "1h", "1h 35m", "30m". Zero parts are left out. */
 fun formatManualDuration(minutes: Int): String {
     val hours = minutes / MINUTES_PER_HOUR
     val rest = minutes % MINUTES_PER_HOUR
-    return if (hours > 0) "${hours}h ${rest}m" else "${rest}m"
+    return when {
+        hours > 0 && rest > 0 -> "${hours}h ${rest}m"
+        hours > 0 -> "${hours}h"
+        else -> "${rest}m"
+    }
 }
