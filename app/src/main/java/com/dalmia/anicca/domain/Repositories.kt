@@ -12,6 +12,9 @@ interface SittingRepository {
     suspend fun save(sitting: Sitting)
 
     suspend fun delete(id: String)
+
+    /** Deletes every sitting, and waits until the cloud has them gone. */
+    suspend fun deleteAll()
 }
 
 /** The one paused sitting, if any. */

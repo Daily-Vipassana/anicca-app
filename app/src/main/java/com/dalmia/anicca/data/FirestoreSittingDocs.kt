@@ -4,14 +4,17 @@ import android.util.Log
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Source
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * [SittingDocs] on Firestore. Firestore keeps its own copy on the phone, so reads work offline
  * and writes show up at once and are sent when the phone is online. That's why [put] and
- * [remove] don't wait for the server.
+ * [remove] don't wait for the server. [removeAll] does (see [SittingDocs.removeAll]).
  *
  * Who may read and write what is set by `firestore.rules` at the repo root.
  */
@@ -57,8 +60,26 @@ class FirestoreSittingDocs(
         sittings(uid).document(id).delete()
     }
 
+    override suspend fun removeAll(uid: String) {
+        withTimeoutOrNull(REMOVE_ALL_TIMEOUT_MS) {
+            sittings(uid).get(Source.SERVER).await().documents.chunked(MAX_BATCH).forEach { chunk ->
+                db
+                    .batch()
+                    .apply { chunk.forEach { delete(it.reference) } }
+                    .commit()
+                    .await()
+            }
+        } ?: error("Deleting sittings timed out")
+    }
+
     private fun sittings(uid: String): CollectionReference = db.collection("users").document(uid).collection("sittings")
 }
+
+/** Firestore takes at most 500 writes in one batch. */
+private const val MAX_BATCH = 500
+
+/** A dropped connection fails the delete instead of leaving the person waiting forever. */
+private const val REMOVE_ALL_TIMEOUT_MS = 20_000L
 
 /**
  * A failed listen (for example just after signing out) keeps the last list on screen instead

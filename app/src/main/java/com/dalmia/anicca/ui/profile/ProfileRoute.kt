@@ -16,15 +16,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.DeleteAccountResult
 import com.dalmia.anicca.domain.NotificationRules
 import com.dalmia.anicca.domain.NotificationStep
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
+import com.dalmia.anicca.domain.deleteAccount
 import com.dalmia.anicca.ui.nav.AppNavigator
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** A reminder being switched on while Android's question is open, and whether Android would explain before asking. */
 private data class Asking(
@@ -96,6 +101,8 @@ fun ProfileRoute(
         NotificationRules.onReturn(slot, notifications.state())?.let { setEnabled(it, true) }
     }
 
+    var deleteDialog by remember { mutableStateOf<DeleteDialog?>(null) }
+
     val current = settings ?: return
     ProfileScreen(
         state =
@@ -104,6 +111,7 @@ fun ProfileRoute(
                 email = user?.email.orEmpty(),
                 settings = current,
                 photoUrl = user?.photoUrl,
+                deleteDialog = deleteDialog,
             ),
         onBack = navigator::back,
         onToggle = { slot, on ->
@@ -142,6 +150,22 @@ fun ProfileRoute(
             scope.launch {
                 container.auth.signOut()
                 navigator.welcome()
+            }
+        },
+        onDeleteAccount = { deleteDialog = DeleteDialog() },
+        onDeleteCancel = { deleteDialog = null },
+        onDeleteConfirm = {
+            deleteDialog = DeleteDialog(busy = true)
+            scope.launch {
+                // Rotating the phone must not stop the delete halfway.
+                val result = withContext(NonCancellable) { deleteAccount(container.account) }
+                deleteDialog =
+                    when (result) {
+                        DeleteAccountResult.Deleted -> null.also { navigator.welcome() }
+                        DeleteAccountResult.Cancelled -> DeleteDialog()
+                        DeleteAccountResult.NoConnection -> DeleteDialog(error = R.string.profile_delete_no_connection)
+                        DeleteAccountResult.Failed -> DeleteDialog(error = R.string.profile_delete_failed)
+                    }
             }
         },
         modifier = modifier,

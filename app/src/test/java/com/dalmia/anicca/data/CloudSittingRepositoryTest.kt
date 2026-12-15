@@ -156,6 +156,23 @@ class CloudSittingRepositoryTest {
         }
 
     @Test
+    fun `deleting all removes my sittings and leaves another account's alone`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+            sittings.save(sitting("b", "2026-12-14T06:00:00Z"))
+            docs.put("someone-else", sitting("c", "2026-12-14T06:00:00Z").toDoc(1L, 1L))
+
+            sittings.deleteAll()
+
+            assertThat(sittings.sittings().first()).isEmpty()
+            assertThat(
+                docs.byUser.value
+                    .getValue("someone-else")
+                    .keys,
+            ).containsExactly("c")
+        }
+
+    @Test
     fun `saving while signed out is refused`() {
         auth.current.value = null
 

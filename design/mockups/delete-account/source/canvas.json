@@ -1,0 +1,105 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "D1Profile.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Profile: Advanced options under Log out is closed",
+   "page": "delete-account"
+  },
+  "D1Open.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Advanced options",
+   "page": "delete-account"
+  },
+  "D1Confirm.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Delete account",
+   "page": "delete-account"
+  },
+  "D1Deleting.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Delete: deleting",
+   "page": "delete-account"
+  },
+  "D1Welcome.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After the account is deleted: back to the welcome screen",
+   "page": "delete-account"
+  },
+  "D2Picker.dc.html": {
+   "x": 0,
+   "y": 1200,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Delete, if the last sign-in was long ago and Google cannot confirm the account by itself: Google asks for the account",
+   "page": "delete-account"
+  },
+  "D2Welcome.dc.html": {
+   "x": 470,
+   "y": 1200,
+   "w": 390,
+   "h": 844,
+   "title": "After picking the account: the account is deleted",
+   "page": "delete-account"
+  },
+  "D3Error.dc.html": {
+   "x": 0,
+   "y": 2400,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Delete with no connection: nothing is deleted",
+   "page": "delete-account"
+  }
+ },
+ "notes": {
+  "row1": {
+   "x": 0,
+   "y": -260,
+   "text": "Delete your account",
+   "page": "delete-account",
+   "kind": "title"
+  },
+  "row2": {
+   "x": 0,
+   "y": 940,
+   "text": "Delete your account after signing in long ago",
+   "page": "delete-account",
+   "kind": "title"
+  },
+  "row3": {
+   "x": 0,
+   "y": 2140,
+   "text": "Delete your account with no connection",
+   "page": "delete-account",
+   "kind": "title"
+  }
+ },
+ "pages": [
+  {
+   "id": "delete-account",
+   "name": "Delete account"
+  }
+ ],
+ "order": [],
+ "noteOrder": [],
+ "launch": {
+  "page": "delete-account",
+  "view": "canvas"
+ }
+}

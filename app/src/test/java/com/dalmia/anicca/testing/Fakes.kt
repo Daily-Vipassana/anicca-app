@@ -3,6 +3,7 @@ package com.dalmia.anicca.testing
 import com.dalmia.anicca.AppContainer
 import com.dalmia.anicca.data.SittingDoc
 import com.dalmia.anicca.data.SittingDocs
+import com.dalmia.anicca.domain.AccountSteps
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.NotificationState
@@ -36,7 +37,43 @@ class FakeAppContainer(
     override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
     override val player: FakeSittingPlayer = FakeSittingPlayer(),
     override val notifications: FakeNotificationAccess = FakeNotificationAccess(),
+    override val account: FakeAccountSteps = FakeAccountSteps(),
 ) : AppContainer
+
+/** Records each step it runs. Set a flag to make a step answer differently, or a step name in [failAt] to make it throw. */
+class FakeAccountSteps(
+    var online: Boolean = true,
+    var confirms: Boolean = true,
+    var failAt: String? = null,
+) : AccountSteps {
+    val ran = mutableListOf<String>()
+
+    /** While set, deleteSittings waits here, so a test can look at the screen mid-delete. */
+    var holdDeleteSittings: kotlinx.coroutines.CompletableDeferred<Unit>? = null
+
+    private fun run(step: String) {
+        ran += step
+        if (failAt == step) error("$step failed")
+    }
+
+    override fun isOnline() = online.also { ran += "isOnline" }
+
+    override suspend fun confirmAccount(): Boolean {
+        run("confirmAccount")
+        return confirms
+    }
+
+    override fun stopSitting() = run("stopSitting")
+
+    override suspend fun deleteSittings() {
+        holdDeleteSittings?.await()
+        run("deleteSittings")
+    }
+
+    override suspend fun deleteUser() = run("deleteUser")
+
+    override suspend fun wipePhone() = run("wipePhone")
+}
 
 class FakeSittingRepository : SittingRepository {
     val all = MutableStateFlow<List<Sitting>>(emptyList())
@@ -51,6 +88,10 @@ class FakeSittingRepository : SittingRepository {
 
     override suspend fun delete(id: String) {
         all.value = all.value.filterNot { it.id == id }
+    }
+
+    override suspend fun deleteAll() {
+        all.value = emptyList()
     }
 }
 
@@ -233,5 +274,9 @@ class FakeSittingDocs : SittingDocs {
         id: String,
     ) {
         byUser.update { it + (uid to (it[uid].orEmpty() - id)) }
+    }
+
+    override suspend fun removeAll(uid: String) {
+        byUser.update { it - uid }
     }
 }

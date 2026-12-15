@@ -9,6 +9,14 @@
     <string name="profile_log_out">Log out</string>
     <string name="profile_am">AM</string>
     <string name="profile_pm">PM</string>
+    <string name="profile_advanced">Advanced options</string>
+    <string name="profile_delete_account">Delete account</string>
+    <string name="profile_delete_title">Delete your account?</string>
+    <string name="profile_delete_text">Your account and every sitting are deleted for good</string>
+    <string name="profile_cancel">Cancel</string>
+    <string name="profile_delete">Delete</string>
+    <string name="profile_delete_no_connection">No connection, try again</string>
+    <string name="profile_delete_failed">Something went wrong, try again</string>
 
     <!-- Reminder notifications -->
     <string name="reminder_channel">Reminders</string>

@@ -6,12 +6,14 @@ import android.content.Context
 import android.os.Bundle
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.datastore.preferences.preferencesDataStore
+import com.dalmia.anicca.data.AndroidAccountSteps
 import com.dalmia.anicca.data.AppDatabase
 import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
 import com.dalmia.anicca.data.FirestoreSittingDocs
 import com.dalmia.anicca.data.GoogleAuthRepository
 import com.dalmia.anicca.data.RoomPausedSittingRepository
+import com.dalmia.anicca.domain.AccountSteps
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.PausedSittingRepository
@@ -41,6 +43,9 @@ interface AppContainer {
 
     /** The one timed sitting, shared by the Sit and player screens and the background service. */
     val player: SittingPlayer
+
+    /** The steps of deleting the account (see [com.dalmia.anicca.domain.deleteAccount]). */
+    val account: AccountSteps
 }
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
@@ -52,7 +57,8 @@ class DefaultAppContainer(
 ) : AppContainer {
     private val database = AppDatabase.create(context)
     override val clock: Clock = Clock.systemDefaultZone()
-    override val auth: AuthRepository = GoogleAuthRepository(context, currentActivity)
+    private val googleAuth = GoogleAuthRepository(context, currentActivity)
+    override val auth: AuthRepository = googleAuth
 
     /** Sittings live in the cloud; Firestore's own copy on the phone covers offline use. */
     private val sittingDocs = FirestoreSittingDocs(FirebaseFirestore.getInstance())
@@ -68,6 +74,9 @@ class DefaultAppContainer(
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     override val player: SittingPlayer =
         SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope)
+
+    override val account: AccountSteps =
+        AndroidAccountSteps(context, googleAuth, sittings, database, context.settingsStore, player)
 }
 
 class AniccaApp : Application() {
