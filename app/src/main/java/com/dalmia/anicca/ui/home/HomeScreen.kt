@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.ui.common.StreakFlame
+import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.nav.BottomBar
 import com.dalmia.anicca.ui.nav.Tab
 import com.dalmia.anicca.ui.theme.AppColors
@@ -93,7 +94,7 @@ fun HomeScreen(
 ) {
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     Column(modifier.fillMaxSize().background(AppColors.Background)) {
-        TopBar(initial = state.initial, onAdd = onAdd, onProfile = onProfile)
+        TopBar(initial = state.initial, photoUrl = state.photoUrl, onAdd = onAdd, onProfile = onProfile)
         if (state.cards.isEmpty() && state.pausedTimeSat == null) {
             Column(Modifier.weight(1f).fillMaxWidth().padding(AppSpace.SM)) {
                 StreakCard(state.streak, onClick = onStreak)
@@ -130,6 +131,7 @@ fun HomeScreen(
 @Composable
 private fun TopBar(
     initial: String,
+    photoUrl: String?,
     onAdd: () -> Unit,
     onProfile: () -> Unit,
 ) {
@@ -173,12 +175,7 @@ private fun TopBar(
                 .semantics { contentDescription = profileLabel },
             contentAlignment = Alignment.Center,
         ) {
-            Box(
-                Modifier.size(AppSize.AvatarSmall).clip(AppShape.Pill).background(AppColors.InkSoft),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(initial, style = AppType.Meta.copy(fontWeight = FontWeight.SemiBold), color = AppColors.Surface)
-            }
+            UserAvatar(photoUrl = photoUrl, initial = initial, size = AppSize.AvatarSmall)
         }
     }
 }

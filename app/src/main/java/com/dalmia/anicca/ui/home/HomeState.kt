@@ -47,6 +47,8 @@ data class SittingCardState(
 data class HomeState(
     /** The letter in the avatar circle. */
     val initial: String,
+    /** The Google photo, or null to show only the letter. */
+    val photoUrl: String?,
     val streak: StreakCardState,
     /** "6:40", or null when nothing is paused. */
     val pausedTimeSat: String?,
@@ -65,6 +67,7 @@ fun homeState(
     val week = daysThisWeek(sittings, now, zone)
     return HomeState(
         initial = user?.initial().orEmpty(),
+        photoUrl = user?.photoUrl,
         streak =
             StreakCardState(
                 weeks = weeklyStreak(sittings, now, zone),
