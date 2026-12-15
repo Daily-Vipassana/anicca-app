@@ -29,6 +29,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -376,15 +377,17 @@ private fun SittingCard(
                 start = AppSpace.LG,
                 end = AppSpace.XS,
                 top = AppSpace.SM,
-                bottom = AppSpace.MD,
+                bottom = AppSpace.LG,
             ),
         ) {
             Column(Modifier.weight(1f).padding(top = AppSpace.SM)) {
                 Text(card.whenLine, style = AppType.Meta, color = AppColors.Ink)
-                Text(card.title, style = AppType.CardTitle, color = AppColors.Ink)
-                Spacer(Modifier.height(AppSpace.SM))
+                Spacer(Modifier.height(AppSpace.XS))
+                Text(card.title, style = AppType.Title, color = AppColors.Ink)
+                Spacer(Modifier.height(AppSpace.LG))
                 Text(stringResource(R.string.home_duration), style = AppType.Meta, color = AppColors.Ink)
-                Text(card.time, style = AppType.Stat, color = AppColors.Ink)
+                Spacer(Modifier.height(AppSpace.XS))
+                Text(card.time, style = CardTime, color = AppColors.Ink)
             }
             MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
         }
@@ -400,14 +403,16 @@ private fun SittingCard(
             modifier = Modifier.fillMaxWidth().height(AppSize.SkyStrip),
         )
         // A medal row goes here once medals land (another slice).
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = AppSize.ButtonHeight)
-                .clickable(role = Role.Button, onClick = onShare)
-                .testTag(HomeTags.share(card.id)),
-            horizontalArrangement = Arrangement.spacedBy(AppSpace.SM, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
+        OutlinedButton(
+            onClick = onShare,
+            shape = AppShape.Base,
+            border = BorderStroke(AppSize.Hairline, AppColors.Ink),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(AppSpace.LG)
+                    .heightIn(min = AppSize.TouchMin)
+                    .testTag(HomeTags.share(card.id)),
         ) {
             Icon(
                 painterResource(R.drawable.ic_share),
@@ -415,10 +420,14 @@ private fun SittingCard(
                 tint = AppColors.Ink,
                 modifier = Modifier.size(AppSize.MenuIcon),
             )
-            Text(stringResource(R.string.sitting_share), style = AppType.Title, color = AppColors.Ink)
+            Spacer(Modifier.width(AppSpace.SM))
+            Text(stringResource(R.string.sitting_share), style = ButtonText, color = AppColors.Ink)
         }
     }
 }
+
+/** The time on a sitting card: the same size as the time on the paused card. */
+private val CardTime = AppType.CardTitle.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
 /** The ⋯ on a sitting card and its flat Edit / Delete menu. */
 @Composable

@@ -293,6 +293,16 @@ class HomeScreenTest {
     }
 
     @Test
+    fun `Share is a button set in from the card edges`() {
+        show(mockupWeek)
+
+        // List padding (8) + space around the button (16).
+        val bounds = compose.onNodeWithTag(HomeTags.share("thu-evening")).performScrollTo().getUnclippedBoundsInRoot()
+        assertThat(bounds.left.value).isAtLeast(24f)
+        assertThat((bounds.bottom - bounds.top).value).isAtLeast(44f)
+    }
+
+    @Test
     fun `Delete in the menu asks first`() {
         show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
 
