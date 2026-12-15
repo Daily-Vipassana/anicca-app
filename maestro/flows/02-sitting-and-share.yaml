@@ -1,0 +1,58 @@
+# Mockup row 2 · After a sitting, then share (design/mockups/v1/02-full-guided-skipping-ahead-then-share.html):
+# Sit → START → FINISH → save → Sitting screen → Share (one image) → close → Done → Home.
+# Adding a sitting by hand isn't on this branch, so the flow sits for a few seconds and finishes early.
+# Sit and player labels match the app on main: Sit tab, START, Pause, FINISH, "End this sitting?" sheet → "Save sitting".
+# "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
+appId: com.dalmia.anicca.debug
+name: 02 - Sitting screen and share
+---
+- launchApp:
+    clearState: true
+- startRecording: 02-sitting-and-share
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "0 week streak"
+    timeout: 15000
+- tapOn: "Sit"
+- assertVisible: "Start with Anapana"
+- tapOn: "START"
+# Android 13+ asks once for notifications when the first sitting starts.
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- assertVisible: "TIME SAT"
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    text: "Pause"
+- tapOn: "FINISH"
+- extendedWaitUntil:
+    visible: "End this sitting?"
+    timeout: 5000
+- tapOn: "Save sitting"
+# The sitting screen
+- extendedWaitUntil:
+    visible: "Morning Sitting|Evening Sitting"
+    timeout: 5000
+- assertVisible: "Time"
+- assertVisible: "Streak"
+- assertVisible: "1 week"
+- assertVisible: "Done"
+- takeScreenshot: 02-sitting
+# Share
+# design/mockups/share-image: one image, then Share and Save image.
+- tapOn: "Share"
+- assertVisible: "Morning Vipassana|Afternoon Vipassana|Evening Vipassana|Night Vipassana"
+- assertVisible: "Save image"
+- takeScreenshot: 02-share
+- tapOn: "Close"
+# Back on the sitting screen
+- assertVisible: "Done"
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "1 week streak"
+    timeout: 5000
+- takeScreenshot: 02-home
+- stopRecording

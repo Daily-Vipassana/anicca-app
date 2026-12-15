@@ -71,7 +71,7 @@ Many old students stop practising after their 10-day course. This app makes dail
 - Reminders don't fire if you have already sat in that slot.
 
 ### Share
-- A share image via the Android Sharesheet (`ACTION_SEND`), in Story or Post format, with a Save image option.
+- One share image (4:5) via the Android Sharesheet (`ACTION_SEND`), with a Save image option. Rules in `design/mockups/share-image/index.md`.
 - A direct Instagram Stories integration is deferred, because it needs a Facebook App ID.
 
 ## Not in v1 (roadmap)

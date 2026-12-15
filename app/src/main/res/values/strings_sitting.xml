@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The sitting screen (after a sitting) and the share screen. -->
+    <string name="sitting_back">Back</string>
+    <string name="sitting_share">Share</string>
+    <string name="sitting_done">Done</string>
+    <string name="sitting_time">Time</string>
+    <string name="sitting_streak">Streak</string>
+    <plurals name="sitting_streak_weeks">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <string name="sitting_medal_longest_this_month">Longest sitting this month</string>
+    <string name="share_title">Share</string>
+    <string name="share_close">Close</string>
+    <string name="share_share">Share</string>
+    <string name="share_save">Save image</string>
+    <string name="share_saved">Saved to Gallery</string>
+    <string name="share_brand">Anicca</string>
+</resources>

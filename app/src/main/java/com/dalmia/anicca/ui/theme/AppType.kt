@@ -64,4 +64,8 @@ object AppType {
     val Tab = style(11, 600)
     val FlameNumber = style(15, 700, tabular = true)
     val FlameNumberLarge = style(25, 700, tabular = true)
+    val ShareTime = style(78, 700, lineHeight = 1.05, tabular = true)
+    val ShareHeadline = style(25, 600)
+    val ShareLine = style(23, 600)
+    val ShareBrand = style(17, 700)
 }

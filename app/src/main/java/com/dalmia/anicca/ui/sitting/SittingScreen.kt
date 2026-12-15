@@ -1,0 +1,203 @@
+package com.dalmia.anicca.ui.sitting
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.TimeOfDay
+import com.dalmia.anicca.ui.theme.AppColors
+import com.dalmia.anicca.ui.theme.AppShape
+import com.dalmia.anicca.ui.theme.AppSize
+import com.dalmia.anicca.ui.theme.AppSpace
+import com.dalmia.anicca.ui.theme.AppType
+
+/** Test tags, also handy for Maestro. */
+object SittingTags {
+    const val SKY = "sitting-sky"
+    const val MEDAL = "sitting-medal"
+    const val SHARE_ICON = "sitting-share-icon"
+}
+
+/** The sky picture for a time of day: dawn for morning, dusk for evening. */
+@DrawableRes
+fun TimeOfDay.skyImage(): Int =
+    when (this) {
+        TimeOfDay.MORNING -> R.drawable.img_sky_dawn
+        TimeOfDay.EVENING -> R.drawable.img_sky_dusk
+    }
+
+/** One sitting: the sky, its title, time and streak, a medal if it earned one, then Share and Done. */
+@Composable
+fun SittingScreen(
+    state: SittingState,
+    onBack: () -> Unit,
+    onShare: () -> Unit,
+    onDone: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxSize().background(AppColors.Surface)) {
+        Box(Modifier.fillMaxWidth().height(AppSize.SkyHero)) {
+            Image(
+                painterResource(state.sky.skyImage()),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().testTag(SittingTags.SKY),
+            )
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = AppSpace.SM, vertical = AppSpace.MD),
+            ) {
+                RoundButton(R.drawable.ic_back, stringResource(R.string.sitting_back), onBack)
+                Spacer(Modifier.weight(1f))
+                RoundButton(
+                    R.drawable.ic_share,
+                    stringResource(R.string.sitting_share),
+                    onShare,
+                    Modifier.testTag(SittingTags.SHARE_ICON),
+                )
+            }
+        }
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = Side, end = Side, top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.XL),
+        ) {
+            Text(state.whenLine, style = AppType.Meta.copy(fontWeight = FontWeight.Normal), color = AppColors.Ink)
+            Spacer(Modifier.height(AppSpace.XS))
+            Text(state.title, style = AppType.ScreenTitle, color = AppColors.Ink)
+            Spacer(Modifier.height(AppSpace.XL))
+            Row(Modifier.fillMaxWidth()) {
+                Stat(stringResource(R.string.sitting_time), state.time, Modifier.weight(1f))
+                Stat(
+                    stringResource(R.string.sitting_streak),
+                    pluralStringResource(R.plurals.sitting_streak_weeks, state.streakWeeks, state.streakWeeks),
+                    Modifier.weight(1f),
+                )
+            }
+            state.medal?.let { medal ->
+                Spacer(Modifier.height(AppSpace.XL))
+                MedalCard(stringResource(medal.label()))
+            }
+            Spacer(Modifier.weight(1f))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.SM)) {
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = AppSize.ButtonHeight)
+                        .clip(AppShape.Base)
+                        .border(AppSize.Hairline, AppColors.Ink, AppShape.Base)
+                        .clickable(role = Role.Button, onClick = onShare),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(stringResource(R.string.sitting_share), style = ButtonText, color = AppColors.Ink)
+                }
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = AppSize.ButtonHeight)
+                        .clip(AppShape.Base)
+                        .background(AppColors.Accent)
+                        .clickable(role = Role.Button, onClick = onDone),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(stringResource(R.string.sitting_done), style = ButtonText, color = AppColors.OnAccent)
+                }
+            }
+        }
+    }
+}
+
+private val Side = AppSpace.LG + AppSpace.XS
+private val ButtonText = AppType.Title
+
+@Composable
+private fun RoundButton(
+    @DrawableRes icon: Int,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier
+            .size(AppSize.TouchMin)
+            .clip(AppShape.Pill)
+            .background(AppColors.Surface)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = AppColors.Ink)
+    }
+}
+
+@Composable
+private fun Stat(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier) {
+        Text(label, style = AppType.Meta, color = AppColors.Ink)
+        Text(value, style = AppType.StatHero, color = AppColors.Ink)
+    }
+}
+
+@Composable
+private fun MedalCard(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .testTag(SittingTags.MEDAL)
+            .clip(AppShape.Base)
+            .background(AppColors.MedalFill)
+            .border(AppSize.Hairline, AppColors.MedalBorder, AppShape.Base)
+            .padding(horizontal = AppSpace.LG, vertical = AppSpace.MD + AppSpace.XS / 2),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(
+            painterResource(R.drawable.ic_medal),
+            contentDescription = null,
+            modifier = Modifier.size(AppSize.MedalIcon),
+        )
+        Spacer(Modifier.width(AppSpace.MD + AppSpace.XS / 2))
+        Text(text, style = AppType.Title.copy(fontWeight = FontWeight.Bold), color = AppColors.Ink)
+    }
+}

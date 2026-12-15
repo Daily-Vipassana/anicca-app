@@ -1,0 +1,153 @@
+package com.dalmia.anicca.ui.sitting
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.testing.FakeAppContainer
+import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.theme.AniccaTheme
+import com.google.common.truth.Truth.assertThat
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import java.time.Clock
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w390dp-h844dp")
+class SittingScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val zone = ZoneId.of("Asia/Kolkata")
+
+    /** Friday 18 December 2026, 9:00 AM. */
+    private val clock = Clock.fixed(LocalDateTime.parse("2026-12-18T09:00").atZone(zone).toInstant(), zone)
+    private val container = FakeAppContainer(clock = clock)
+    private val navigator = FakeNavigator()
+
+    private fun sitting(
+        id: String,
+        local: String,
+        seconds: Long,
+    ) = Sitting(
+        id = id,
+        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        timeSatSeconds = seconds,
+        source = SittingSource.PLAYER,
+    )
+
+    /** One sitting a week for the five weeks before this one. */
+    private val earlierWeeks =
+        (1L..5L).map { sitting("w$it", LocalDateTime.parse("2026-12-08T06:00").minusWeeks(it - 1).toString(), 600) }
+
+    private fun show(
+        id: String,
+        sittings: List<Sitting>,
+    ) {
+        container.sittings.all.value = sittings
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides container) {
+                AniccaTheme { SittingRoute(navigator, id) }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `a morning sitting shows its title, when, time and streak`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 30 * 60 + 52)))
+
+        compose.onNodeWithText("Today at 6:02 AM").assertIsDisplayed()
+        compose.onNodeWithText("Morning Sitting").assertIsDisplayed()
+        compose.onNodeWithText("Time").assertIsDisplayed()
+        compose.onNodeWithText("30m 52s").assertIsDisplayed()
+        compose.onNodeWithText("Streak").assertIsDisplayed()
+        compose.onNodeWithText("1 week").assertIsDisplayed()
+    }
+
+    @Test
+    fun `an evening sitting is called Evening Sitting`() {
+        show("eve", listOf(sitting("eve", "2026-12-17T19:30", 3600)))
+
+        compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
+        compose.onNodeWithText("Yesterday at 7:30 PM").assertIsDisplayed()
+        compose.onNodeWithText("1h").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the streak counts weeks across all sittings`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)) + earlierWeeks)
+
+        compose.onNodeWithText("6 weeks").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the longest sitting this month shows the medal`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 3600), sitting("before", "2026-12-14T06:00", 1800)))
+
+        compose.onNodeWithTag(SittingTags.MEDAL).assertIsDisplayed()
+        compose.onNodeWithText("Longest sitting this month").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a sitting without a medal shows no medal card`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800), sitting("before", "2026-12-14T06:00", 3600)))
+
+        compose.onNodeWithTag(SittingTags.MEDAL).assertDoesNotExist()
+        compose.onNodeWithText("Longest sitting this month").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Done goes home`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
+
+        compose.onNodeWithText("Done").performClick()
+
+        assertThat(navigator.visited).containsExactly("home")
+    }
+
+    @Test
+    fun `the back arrow goes home`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
+
+        compose.onNodeWithContentDescription("Back").performClick()
+
+        assertThat(navigator.visited).containsExactly("home")
+    }
+
+    @Test
+    fun `the Share button opens share for this sitting`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
+
+        compose.onNodeWithText("Share").performClick()
+
+        assertThat(navigator.visited).containsExactly("share:today")
+    }
+
+    @Test
+    fun `the share icon on the sky opens share too`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
+
+        compose.onNodeWithTag(SittingTags.SHARE_ICON).performClick()
+
+        assertThat(navigator.visited).containsExactly("share:today")
+    }
+
+    @Test
+    fun `a sitting that no longer exists goes home`() {
+        show("deleted", listOf(sitting("other", "2026-12-18T06:02", 1800)))
+
+        assertThat(navigator.visited).containsExactly("home")
+    }
+}

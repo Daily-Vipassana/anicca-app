@@ -19,7 +19,6 @@ object AppColors {
     val Hairline = Color(0xFFE0E0DE)
     val HairlineFaint = Color(0xFFF0EFEC)
     val FutureDay = Color(0xFFECEBE7)
-    val SegmentTrack = Color(0xFFE6E5E1)
     val SwitchOffLight = Color(0xFFC8C7C2)
 
     val DarkBackground = Color(0xFF000000)
@@ -47,6 +46,32 @@ object AppColors {
 
     val BarPast = Color(0xFFFDC3A6)
     val BarCurrent = Color(0xFFFC5200)
+
+    // The share image: a top → middle → bottom gradient and the sun/moon circle, per look.
+    val ShareDawnTop = Color(0xFFF79A5E)
+    val ShareDawnMiddle = Color(0xFFD9562A)
+    val ShareDawnBottom = Color(0xFF7A2A17)
+    val ShareDawnCircle = Color(0xFFFFE3C4)
+    val ShareDayTop = Color(0xFF5FA8C9)
+    val ShareDayMiddle = Color(0xFF2F6F93)
+    val ShareDayBottom = Color(0xFF173A52)
+    val ShareDayCircle = Color(0xFFFFF4CC)
+    val ShareDuskTop = Color(0xFFB4547A)
+    val ShareDuskMiddle = Color(0xFF6B3A73)
+    val ShareDuskBottom = Color(0xFF2A1F45)
+    val ShareDuskCircle = Color(0xFFFFC48F)
+    val ShareNightTop = Color(0xFF2A2F5C)
+    val ShareNightMiddle = Color(0xFF161A38)
+    val ShareNightBottom = Color(0xFF0B0D1E)
+    val ShareNightCircle = Color(0xFFF2EAD8)
+    val ShareGoldTop = Color(0xFFD9A43A)
+    val ShareGoldMiddle = Color(0xFF8A5E1C)
+    val ShareGoldBottom = Color(0xFF2E2011)
+    val ShareGoldCircle = Color(0xFFFFE7A8)
+    val ShareDeepTop = Color(0xFF3E7A6A)
+    val ShareDeepMiddle = Color(0xFF1F4D47)
+    val ShareDeepBottom = Color(0xFF0B2423)
+    val ShareDeepCircle = Color(0xFFD8EFE6)
 
     val ScrimDark = Color(0x99000000)
     val ScrimLight = Color(0x73000000)
@@ -102,6 +127,12 @@ object AppSize {
     val MenuWidth = 180.dp
     val ChartHeight = 140.dp
     val ChartBarGap = 6.dp
+    val MedalIcon = 36.dp
+    val ShareImageWidth = 320.dp
+    val ShareImageHeight = 400.dp
+    val ShareCircle = 50.dp
+    val ShareLogoWidth = 14.dp
+    val ShareLogoHeight = 17.dp
 }
 
 object AppShape {

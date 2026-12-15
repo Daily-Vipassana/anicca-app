@@ -1,0 +1,50 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "J1Share.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Share screen",
+   "page": "share-image"
+  },
+  "P1Rules.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1010,
+   "title": "The image for different sessions",
+   "page": "share-image"
+  }
+ },
+ "notes": {
+  "r1": {
+   "x": 0,
+   "y": -260,
+   "text": "1 · Share a session",
+   "kind": "title1",
+   "maxW": 1000,
+   "page": "share-image"
+  }
+ },
+ "noteOrder": [
+  "r1"
+ ],
+ "order": [
+  "J1Share.dc.html",
+  "P1Rules.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "share-image",
+   "name": "Share image"
+  }
+ ],
+ "title": "Share image",
+ "launch": {
+  "page": "share-image",
+  "view": "canvas"
+ }
+}
