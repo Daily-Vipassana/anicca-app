@@ -12,8 +12,8 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 /**
- * One row per sitting. Deleted sittings stay as rows with [deleted] = true so the cloud copy
- * can learn about the delete later (last write wins, per sitting id).
+ * No longer used: sittings now live in the cloud. Kept so the database doesn't need a
+ * migration; drop it with the next database change.
  */
 @Entity(tableName = "sittings")
 data class SittingEntity(
@@ -44,27 +44,6 @@ data class PausedSittingEntity(
 )
 
 @Dao
-interface SittingDao {
-    @Query("SELECT * FROM sittings WHERE deleted = 0 ORDER BY startedAtMs DESC")
-    fun sittings(): Flow<List<SittingEntity>>
-
-    @Query("SELECT * FROM sittings WHERE id = :id AND deleted = 0")
-    fun sitting(id: String): Flow<SittingEntity?>
-
-    @Query("SELECT * FROM sittings WHERE id = :id")
-    suspend fun find(id: String): SittingEntity?
-
-    @Upsert
-    suspend fun upsert(sitting: SittingEntity)
-
-    @Query("UPDATE sittings SET deleted = 1, updatedAtMs = :updatedAtMs WHERE id = :id")
-    suspend fun markDeleted(
-        id: String,
-        updatedAtMs: Long,
-    )
-}
-
-@Dao
 interface PausedSittingDao {
     @Query("SELECT * FROM paused_sitting WHERE id = 0")
     fun paused(): Flow<PausedSittingEntity?>
@@ -82,8 +61,6 @@ interface PausedSittingDao {
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun sittingDao(): SittingDao
-
     abstract fun pausedSittingDao(): PausedSittingDao
 
     companion object {

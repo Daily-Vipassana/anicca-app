@@ -30,7 +30,7 @@ Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module
 | Package | What goes there | Rules |
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
-| `data` | Room database, Firestore sync, repositories | Local first; sync is best-effort |
+| `data` | Firestore (sittings), Room and DataStore (phone-only data), repositories | The cloud is the main copy of sittings; Firestore's offline copy covers no network |
 | `player` | The timed sitting: a foreground service, the bowl sounds, the notification | Keeps time with the screen off |
 | `ui` | Compose screens and view models | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
@@ -56,6 +56,7 @@ More in `docs/architecture.md`.
 | `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
 | `maestro test maestro/flows` | End-to-end flows on a running emulator |
 | `scripts/check-pr-rules.sh` | Diff rules (see §8) |
+| `scripts/test-rules.sh` | Firestore security rules tests on the local emulator. Run when `firestore.rules` changes |
 
 ## 6. Definition of done (every PR)
 
@@ -147,7 +148,8 @@ app/                     Android app
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row
-scripts/                 verify.sh, check-pr-rules.sh, google-services.sh
+scripts/                 verify.sh, check-pr-rules.sh, google-services.sh, test-rules.sh
+firestore.rules          who may read and write what in Firestore (tests in firebase/rules-test/)
 docs/                    product, architecture, testing, dev-flow
 .claude/                 Claude Code skills, hooks, settings
 .github/                 workflows, PR template, CODEOWNERS

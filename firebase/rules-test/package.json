@@ -1,0 +1,14 @@
+{
+  "name": "anicca-firestore-rules-test",
+  "private": true,
+  "description": "Tests for firestore.rules. Run with scripts/test-rules.sh.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test rules.test.js"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1",
+    "firebase-tools": "^15.40.0"
+  }
+}

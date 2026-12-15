@@ -30,3 +30,8 @@ app/google-services.json
 
 # Design tool output
 design/tools/node_modules/
+
+# Firestore rules tests (scripts/test-rules.sh)
+node_modules/
+firebase-debug.log
+firestore-debug.log

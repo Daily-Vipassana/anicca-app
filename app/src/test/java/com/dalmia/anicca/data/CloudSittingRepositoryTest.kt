@@ -1,0 +1,175 @@
+package com.dalmia.anicca.data
+
+import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.testing.FakeAuthRepository
+import com.dalmia.anicca.testing.FakeSittingDocs
+import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertThrows
+import org.junit.Test
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
+
+class CloudSittingRepositoryTest {
+    private var now = Instant.parse("2026-12-14T06:00:00Z")
+    private val clock =
+        object : Clock() {
+            override fun getZone() = ZoneOffset.UTC
+
+            override fun withZone(zone: java.time.ZoneId?) = this
+
+            override fun instant() = now
+        }
+    private val auth = FakeAuthRepository().apply { current.value = FakeAuthRepository.USER }
+    private val docs = FakeSittingDocs()
+    private val sittings = CloudSittingRepository(auth, docs, clock)
+    private val uid = FakeAuthRepository.USER.id
+
+    private fun sitting(
+        id: String,
+        startedAt: String,
+        startWithAnapana: Boolean? = true,
+    ) = Sitting(
+        id = id,
+        startedAt = Instant.parse(startedAt),
+        timeSatSeconds = 3_600,
+        source = if (startWithAnapana == null) SittingSource.MANUAL else SittingSource.PLAYER,
+        startWithAnapana = startWithAnapana,
+    )
+
+    @Test
+    fun `sittings come back newest first`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+            sittings.save(sitting("b", "2026-12-14T06:00:00Z"))
+
+            val ids = sittings.sittings().first().map { it.id }
+
+            assertThat(ids).containsExactly("b", "a").inOrder()
+        }
+
+    @Test
+    fun `a saved sitting comes back unchanged`() =
+        runTest {
+            val original = sitting("a", "2026-12-13T06:02:00Z")
+
+            sittings.save(original)
+
+            assertThat(sittings.sitting("a").first()).isEqualTo(original)
+        }
+
+    @Test
+    fun `a sitting added by hand keeps no Anapana choice`() =
+        runTest {
+            val manual = sitting("m", "2026-12-13T06:02:00Z", startWithAnapana = null)
+
+            sittings.save(manual)
+
+            assertThat(sittings.sitting("m").first()).isEqualTo(manual)
+        }
+
+    @Test
+    fun `a timed sitting without Anapana comes back unchanged`() =
+        runTest {
+            val original = sitting("v", "2026-12-13T18:30:00Z", startWithAnapana = false)
+
+            sittings.save(original)
+
+            assertThat(sittings.sitting("v").first()).isEqualTo(original)
+        }
+
+    @Test
+    fun `a sitting is saved under the signed-in account`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+
+            assertThat(docs.byUser.value.keys).containsExactly(uid)
+            assertThat(
+                docs.byUser.value
+                    .getValue(uid)
+                    .keys,
+            ).containsExactly("a")
+        }
+
+    @Test
+    fun `a deleted sitting disappears from the list and the detail`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+
+            sittings.delete("a")
+
+            assertThat(sittings.sittings().first()).isEmpty()
+            assertThat(sittings.sitting("a").first()).isNull()
+        }
+
+    @Test
+    fun `editing a sitting keeps when it was first created`() =
+        runTest {
+            val created = now.toEpochMilli()
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+            now = now.plusSeconds(600)
+
+            sittings.save(sitting("a", "2026-12-13T07:00:00Z"))
+
+            val doc =
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("a")
+            assertThat(doc.createdAtMs).isEqualTo(created)
+            assertThat(doc.updatedAtMs).isEqualTo(now.toEpochMilli())
+            assertThat(doc.startedAtMs).isEqualTo(Instant.parse("2026-12-13T07:00:00Z").toEpochMilli())
+        }
+
+    @Test
+    fun `signed out, there are no sittings`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+
+            auth.signOut()
+
+            assertThat(sittings.sittings().first()).isEmpty()
+            assertThat(sittings.sitting("a").first()).isNull()
+        }
+
+    @Test
+    fun `signing back in brings the sittings back`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+            auth.signOut()
+
+            auth.signIn()
+
+            assertThat(sittings.sittings().first().map { it.id }).containsExactly("a")
+        }
+
+    @Test
+    fun `another account does not see my sittings`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+
+            auth.current.value = FakeAuthRepository.USER.copy(id = "someone-else")
+
+            assertThat(sittings.sittings().first()).isEmpty()
+        }
+
+    @Test
+    fun `saving while signed out is refused`() {
+        auth.current.value = null
+
+        assertThrows(IllegalStateException::class.java) {
+            kotlinx.coroutines.runBlocking { sittings.save(sitting("a", "2026-12-13T06:00:00Z")) }
+        }
+        assertThat(docs.byUser.value).isEmpty()
+    }
+
+    @Test
+    fun `an unknown source is read as a timed sitting`() =
+        runTest {
+            docs.put(uid, sitting("a", "2026-12-13T06:00:00Z").toDoc(1L, 1L).copy(source = "something-new"))
+
+            assertThat(sittings.sitting("a").first()?.source).isEqualTo(SittingSource.PLAYER)
+        }
+}

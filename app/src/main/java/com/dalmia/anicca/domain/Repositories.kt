@@ -2,7 +2,7 @@ package com.dalmia.anicca.domain
 
 import kotlinx.coroutines.flow.Flow
 
-/** Saved sittings. Implemented in `data` (Room on the phone first, cloud copy later). */
+/** Saved sittings of the signed-in person. Implemented in `data` (in the cloud, with an offline copy). */
 interface SittingRepository {
     /** All sittings, newest first. */
     fun sittings(): Flow<List<Sitting>>
