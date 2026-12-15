@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Who may read and write what in Firestore. Deploy with `scripts/deploy-rules.sh`.
+// Tests: `scripts/test-rules.sh` (runs these rules on the local Firestore emulator).
+//
+// The only data in the cloud is each person's sittings, at users/{uid}/sittings/{sittingId}.
+// A person can read and change only their own. Everything else is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/sittings/{sittingId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidSitting(request.resource.data);
+    }
+  }
+
+  function isOwner(uid) {
+    return request.auth != null && request.auth.uid == uid;
+  }
+
+  // Same fields as SittingDoc in the app (data/CloudSittingRepository.kt).
+  function isValidSitting(s) {
+    return s.keys().hasOnly(['startedAtMs', 'timeSatSeconds', 'source', 'startWithAnapana', 'createdAtMs', 'updatedAtMs'])
+      && s.keys().hasAll(['startedAtMs', 'timeSatSeconds', 'source', 'createdAtMs', 'updatedAtMs'])
+      && s.startedAtMs is int && s.startedAtMs > 0
+      && s.timeSatSeconds is int && s.timeSatSeconds >= 0 && s.timeSatSeconds <= 86400
+      && s.source in ['player', 'manual']
+      && (!('startWithAnapana' in s) || s.startWithAnapana == null || s.startWithAnapana is bool)
+      && s.createdAtMs is int
+      && s.updatedAtMs is int;
+  }
+}

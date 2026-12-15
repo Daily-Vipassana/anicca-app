@@ -1,0 +1,93 @@
+package com.dalmia.anicca.data
+
+import android.util.Log
+import com.google.firebase.firestore.CollectionReference
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+
+/**
+ * [SittingDocs] on Firestore. Firestore keeps its own copy on the phone, so reads work offline
+ * and writes show up at once and are sent when the phone is online. That's why [put] and
+ * [remove] don't wait for the server.
+ *
+ * Who may read and write what is set by `firestore.rules` at the repo root.
+ */
+class FirestoreSittingDocs(
+    private val db: FirebaseFirestore,
+) : SittingDocs {
+    override fun all(uid: String): Flow<List<SittingDoc>> =
+        callbackFlow {
+            val listener =
+                sittings(uid).addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        logError(error)
+                    } else if (snapshot != null) {
+                        trySend(snapshot.documents.mapNotNull { it.toSittingDoc() })
+                    }
+                }
+            awaitClose { listener.remove() }
+        }
+
+    override fun one(
+        uid: String,
+        id: String,
+    ): Flow<SittingDoc?> =
+        callbackFlow {
+            val listener =
+                sittings(uid).document(id).addSnapshotListener { snapshot, error ->
+                    if (error != null) logError(error) else trySend(snapshot?.toSittingDoc())
+                }
+            awaitClose { listener.remove() }
+        }
+
+    override fun put(
+        uid: String,
+        doc: SittingDoc,
+    ) {
+        sittings(uid).document(doc.id).set(doc.toMap())
+    }
+
+    override fun remove(
+        uid: String,
+        id: String,
+    ) {
+        sittings(uid).document(id).delete()
+    }
+
+    private fun sittings(uid: String): CollectionReference = db.collection("users").document(uid).collection("sittings")
+}
+
+/**
+ * A failed listen (for example just after signing out) keeps the last list on screen instead
+ * of crashing the app. Firestore retries network problems by itself.
+ */
+private fun logError(error: Exception) {
+    Log.w("FirestoreSittingDocs", "Listening to sittings failed", error)
+}
+
+private fun SittingDoc.toMap(): Map<String, Any?> =
+    mapOf(
+        "startedAtMs" to startedAtMs,
+        "timeSatSeconds" to timeSatSeconds,
+        "source" to source,
+        "startWithAnapana" to startWithAnapana,
+        "createdAtMs" to createdAtMs,
+        "updatedAtMs" to updatedAtMs,
+    )
+
+/** Null for a missing or malformed document, so one bad document can't break the list. */
+private fun DocumentSnapshot.toSittingDoc(): SittingDoc? {
+    if (!exists()) return null
+    return SittingDoc(
+        id = id,
+        startedAtMs = getLong("startedAtMs") ?: return null,
+        timeSatSeconds = getLong("timeSatSeconds") ?: return null,
+        source = getString("source") ?: return null,
+        startWithAnapana = getBoolean("startWithAnapana"),
+        createdAtMs = getLong("createdAtMs") ?: return null,
+        updatedAtMs = getLong("updatedAtMs") ?: return null,
+    )
+}

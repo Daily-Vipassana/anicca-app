@@ -1,6 +1,8 @@
 package com.dalmia.anicca.testing
 
 import com.dalmia.anicca.AppContainer
+import com.dalmia.anicca.data.SittingDoc
+import com.dalmia.anicca.data.SittingDocs
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.NotificationState
@@ -20,6 +22,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
@@ -204,5 +207,31 @@ class FakeSittingPlayer : SittingPlayer {
 
     override fun acknowledgeCompleted() {
         calls += "acknowledge"
+    }
+}
+
+/** The cloud store in memory: a map per account, like Firestore's offline copy. */
+class FakeSittingDocs : SittingDocs {
+    val byUser = MutableStateFlow<Map<String, Map<String, SittingDoc>>>(emptyMap())
+
+    override fun all(uid: String): Flow<List<SittingDoc>> = byUser.map { it[uid].orEmpty().values.toList() }
+
+    override fun one(
+        uid: String,
+        id: String,
+    ): Flow<SittingDoc?> = byUser.map { it[uid]?.get(id) }
+
+    override fun put(
+        uid: String,
+        doc: SittingDoc,
+    ) {
+        byUser.update { it + (uid to (it[uid].orEmpty() + (doc.id to doc))) }
+    }
+
+    override fun remove(
+        uid: String,
+        id: String,
+    ) {
+        byUser.update { it + (uid to (it[uid].orEmpty() - id)) }
     }
 }

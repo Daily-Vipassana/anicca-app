@@ -7,10 +7,12 @@ import android.os.Bundle
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.datastore.preferences.preferencesDataStore
 import com.dalmia.anicca.data.AppDatabase
+import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
+import com.dalmia.anicca.data.FirestoreSittingDocs
 import com.dalmia.anicca.data.GoogleAuthRepository
+import com.dalmia.anicca.data.LocalSittingsUpload
 import com.dalmia.anicca.data.RoomPausedSittingRepository
-import com.dalmia.anicca.data.RoomSittingRepository
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.PausedSittingRepository
@@ -21,9 +23,12 @@ import com.dalmia.anicca.player.SittingController
 import com.dalmia.anicca.player.SittingPlayer
 import com.dalmia.anicca.player.SoundPoolBowls
 import com.dalmia.anicca.reminders.AndroidNotificationAccess
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 import java.time.Clock
 
 /** Everything screens need, built once. Tests build their own with fakes. */
@@ -50,9 +55,12 @@ class DefaultAppContainer(
 ) : AppContainer {
     private val database = AppDatabase.create(context)
     override val clock: Clock = Clock.systemDefaultZone()
-    override val sittings: SittingRepository = RoomSittingRepository(database.sittingDao(), clock)
-    override val pausedSitting: PausedSittingRepository = RoomPausedSittingRepository(database.pausedSittingDao())
     override val auth: AuthRepository = GoogleAuthRepository(context, currentActivity)
+
+    /** Sittings live in the cloud; Firestore's own copy on the phone covers offline use. */
+    private val sittingDocs = FirestoreSittingDocs(FirebaseFirestore.getInstance())
+    override val sittings: SittingRepository = CloudSittingRepository(auth, sittingDocs, clock)
+    override val pausedSitting: PausedSittingRepository = RoomPausedSittingRepository(database.pausedSittingDao())
     override val reminderSettings: ReminderSettingsRepository =
         DataStoreReminderSettingsRepository(context.settingsStore)
 
@@ -63,6 +71,12 @@ class DefaultAppContainer(
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     override val player: SittingPlayer =
         SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope)
+
+    init {
+        // Sittings saved on the phone by older versions go to the first account that signs in.
+        val upload = LocalSittingsUpload(database.sittingDao(), sittingDocs)
+        appScope.launch(Dispatchers.IO) { auth.user.filterNotNull().collect { upload.run(it.id) } }
+    }
 }
 
 class AniccaApp : Application() {

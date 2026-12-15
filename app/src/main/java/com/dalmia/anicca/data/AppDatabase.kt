@@ -12,8 +12,9 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 /**
- * One row per sitting. Deleted sittings stay as rows with [deleted] = true so the cloud copy
- * can learn about the delete later (last write wins, per sitting id).
+ * Sittings saved on the phone by older versions of the app, before sittings moved to the cloud.
+ * [LocalSittingsUpload] copies them to the signed-in account once, then empties this table.
+ * Rows with [deleted] = true were deleted on the phone and are not copied.
  */
 @Entity(tableName = "sittings")
 data class SittingEntity(
@@ -45,23 +46,15 @@ data class PausedSittingEntity(
 
 @Dao
 interface SittingDao {
-    @Query("SELECT * FROM sittings WHERE deleted = 0 ORDER BY startedAtMs DESC")
-    fun sittings(): Flow<List<SittingEntity>>
-
-    @Query("SELECT * FROM sittings WHERE id = :id AND deleted = 0")
-    fun sitting(id: String): Flow<SittingEntity?>
-
-    @Query("SELECT * FROM sittings WHERE id = :id")
-    suspend fun find(id: String): SittingEntity?
+    /** Sittings still on the phone, not deleted. */
+    @Query("SELECT * FROM sittings WHERE deleted = 0")
+    suspend fun saved(): List<SittingEntity>
 
     @Upsert
     suspend fun upsert(sitting: SittingEntity)
 
-    @Query("UPDATE sittings SET deleted = 1, updatedAtMs = :updatedAtMs WHERE id = :id")
-    suspend fun markDeleted(
-        id: String,
-        updatedAtMs: Long,
-    )
+    @Query("DELETE FROM sittings")
+    suspend fun clear()
 }
 
 @Dao
