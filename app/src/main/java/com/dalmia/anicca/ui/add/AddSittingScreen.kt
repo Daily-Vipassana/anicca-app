@@ -50,6 +50,8 @@ data class AddSittingState(
     val problem: ManualSittingProblem?,
     /** True once Save is tapped, so it can't save twice. */
     val saving: Boolean = false,
+    /** True when changing a saved sitting: the title says "Edit sitting". */
+    val editing: Boolean = false,
 ) {
     val dateText: String get() = formatManualDate(draft.date, today)
     val timeText: String get() = formatManualTime(draft.startTime)
@@ -59,7 +61,7 @@ data class AddSittingState(
 
 private enum class Picker { DATE, TIME, DURATION }
 
-/** Add a sitting by hand: ✕, title, Save; then Date / Start time / Duration rows that open pickers. */
+/** Add or edit a sitting by hand: ✕, title, Save; then Date / Start time / Duration rows that open pickers. */
 @Composable
 fun AddSittingScreen(
     state: AddSittingState,
@@ -73,7 +75,7 @@ fun AddSittingScreen(
     var open by rememberSaveable { mutableStateOf<Picker?>(null) }
 
     Column(modifier.fillMaxSize().background(AppColors.Background)) {
-        TopBar(canSave = state.canSave, onClose = onClose, onSave = onSave)
+        TopBar(editing = state.editing, canSave = state.canSave, onClose = onClose, onSave = onSave)
         Column(
             Modifier
                 .padding(AppSpace.SM)
@@ -147,6 +149,7 @@ fun AddSittingScreen(
 
 @Composable
 private fun TopBar(
+    editing: Boolean,
     canSave: Boolean,
     onClose: () -> Unit,
     onSave: () -> Unit,
@@ -164,7 +167,7 @@ private fun TopBar(
                 )
             }
             Text(
-                stringResource(R.string.add_title),
+                stringResource(if (editing) R.string.edit_title else R.string.add_title),
                 style = AppType.Title,
                 color = AppColors.Ink,
                 modifier = Modifier.align(Alignment.Center),

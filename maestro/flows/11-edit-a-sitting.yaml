@@ -1,0 +1,53 @@
+# Mockup row 1 · Edit a sitting (design/mockups/edit-sitting/01-edit-a-sitting.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds a sitting by hand (Today, 1h), then edits it from the card's ⋯ menu.
+appId: com.dalmia.anicca.debug
+name: 11 - Edit a sitting
+---
+- launchApp:
+    clearState: true
+- startRecording: 11-edit-a-sitting
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# A sitting to edit: Home → + → Save (today, 1h)
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "1h"
+    timeout: 10000
+- takeScreenshot: 11-home
+# ⋯ → menu with Edit and Delete
+- tapOn: "More for this sitting"
+- assertVisible: "Edit"
+- assertVisible: "Delete"
+- takeScreenshot: 11-menu
+# Edit → the form, filled in
+- tapOn: "Edit"
+- extendedWaitUntil:
+    visible: "Edit sitting"
+    timeout: 5000
+- assertVisible: "Today"
+- assertVisible: "1h"
+- takeScreenshot: 11-edit
+# Duration: 1h → 1h 15m
+- tapOn: "Duration"
+- tapOn: "More minutes"
+- tapOn: "More minutes"
+- tapOn: "More minutes"
+- tapOn: "Done"
+- assertVisible: "1h 15m"
+- takeScreenshot: 11-changed
+# Save → Home shows the same card with the new time, and only one card
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "1h 15m"
+    timeout: 10000
+- assertNotVisible: "1h"
+- assertVisible: "Progress"
+- takeScreenshot: 11-home-after
+- stopRecording

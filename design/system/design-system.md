@@ -117,7 +117,8 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - White card with:
   - the when-line (`meta`), the title (`cardTitle`), and the time on the right (`stat`),
   - a 96 px sky strip below: dawn for morning sittings, dusk for evening ones (`assets/illustrations/sky-strip-*.svg`),
-  - optionally, a medal row under the strip.
+  - optionally, a medal row under the strip,
+  - a ⋯ button (44 px touch area) at the top right, above the time. It opens a small menu: Edit (pencil, ink) and Delete (bin, `#B42318`). The menu is white with a 1 px hairline border, 4 px radius and no shadow. The card itself is not tappable.
 - **When:** the Home feed, one card per sitting, newest first.
 - Nothing else goes on the card: no section breakdown, no "skipped" notes.
 
@@ -153,6 +154,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Primary:** orange fill, white `title` text, 52–56 px high, 4 px radius, full width at the bottom of a screen or sheet.
 - **Secondary:** white or transparent, 1 px ink border, ink text. Example: Share next to Done.
 - **Destructive:** a text-only button in `#B42318`. Example: "Delete sitting".
+- **Destructive confirm:** in a confirm dialog only, a `#B42318` filled button with white text, 4 px radius, next to an ink text Cancel. Example: "Delete this sitting?".
 - **Text action on white:** `#C2410C` text. Example: Save in the add form.
 - Order: primary first. In sheets, the safe choice goes in the middle.
 
@@ -169,6 +171,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Form rows (add a sitting)**
 - White rows split by hairlines: label on the left, value on the right (e.g. Date / Start time / Duration).
 - The top bar has ✕ on the left, the title in the middle and Save (`accentText`) on the right.
+- The same form edits a past sitting, titled "Edit sitting" and filled in with that sitting.
 
 **Reminder rows (profile)**
 - Each row has the name and a switch. The time button ("6:00 AM ▾") appears below it only when the switch is on.
@@ -197,7 +200,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 | `assets/icons/flame-small.svg`, `notification-flame.svg` | Small flame, white flame for the notification |
 | `assets/icons/medal.svg` | Gold medal |
 | `assets/icons/section-*.svg` | Done / skipped / current / next |
-| `assets/icons/{play,pause,skip-next,add,close,back,chevron-*,share,home,progress}.svg` | UI icons. Stroke icons use `currentColor` |
+| `assets/icons/{play,pause,skip-next,add,close,back,chevron-*,share,home,progress,more,edit,delete}.svg` | UI icons. Stroke icons use `currentColor` |
 | `assets/illustrations/sky-{dawn,dusk}.svg` | 390 × 300 hero |
 | `assets/illustrations/sky-strip-{dawn,dusk}.svg` | 374 × 96 card strip |
 | `assets/fonts/` | Inter variable font (SIL OFL, licence included) |

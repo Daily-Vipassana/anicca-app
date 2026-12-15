@@ -2,6 +2,7 @@
 <resources>
     <!-- Add a sitting by hand (mockup row 6) -->
     <string name="add_title">Add a sitting</string>
+    <string name="edit_title">Edit sitting</string>
     <string name="add_save">Save</string>
     <string name="add_close">Close</string>
     <string name="add_date">Date</string>

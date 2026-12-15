@@ -18,7 +18,7 @@ import java.time.LocalTime
 import java.time.ZonedDateTime
 
 /** Keeps the form across rotation: epoch day, second of day, minutes. */
-private val DraftSaver =
+internal val DraftSaver =
     Saver<ManualSittingDraft, List<Long>>(
         save = { listOf(it.date.toEpochDay(), it.startTime.toSecondOfDay().toLong(), it.durationMinutes.toLong()) },
         restore = { ManualSittingDraft(LocalDate.ofEpochDay(it[0]), LocalTime.ofSecondOfDay(it[1]), it[2].toInt()) },

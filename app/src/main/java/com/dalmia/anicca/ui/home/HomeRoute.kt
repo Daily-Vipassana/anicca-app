@@ -59,6 +59,8 @@ fun HomeRoute(
         onDeletePaused = { scope.launch { container.pausedSitting.clear() } },
         onSit = navigator::sit,
         onProgress = navigator::progress,
+        onEdit = navigator::edit,
+        onDelete = { id -> scope.launch { container.sittings.delete(id) } },
         modifier = modifier,
     )
 }
