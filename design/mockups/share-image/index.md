@@ -4,8 +4,8 @@ Approved by Aman on 2026-12-15
 
 One image, no Story/Post choice. Android's share menu does the rest.
 
-- **Share screen** → ![](png/01-ShareScreen.png) (layout only: ✕, "Share", one image, Share, Save image. The image itself looks like the rules sheet below.)
-- **The image for different sessions** → ![](png/01-ShareImageRules.png)
+- **Share screen** → ![](png/01-J1Share.png) (layout only: ✕, "Share", one image, Share, Save image. The image itself looks like the rules sheet below.)
+- **The image for different sessions** → ![](png/01-P1Rules.png)
 
 ## Rules
 - Headline: "Morning / Afternoon / Evening / Night Vipassana", from the session's start time: Morning 4–10 AM, Afternoon 10 AM–5 PM, Evening 5–8 PM, Night 8 PM–4 AM.
@@ -15,3 +15,17 @@ One image, no Story/Post choice. Android's share menu does the rest.
 - Small sun/moon circle top left, small diya + "Anicca" top right. White text, darker at the bottom so it always reads.
 - 4:5 image (1080 × 1350).
 - No "sit" wording anywhere on the image.
+
+---
+
+# Mockups: Share image
+
+Exported from the Claude Design canvas page `share-image` by `design/tools/export.mjs`.
+Open any `.html` file in a browser (no internet needed). PNGs are previews of the same screens.
+
+## 1 · Share a session
+
+[Open flow](01-share-a-session.html)
+
+- [Share screen](png/01-J1Share.png)
+- [The image for different sessions](png/01-P1Rules.png)
