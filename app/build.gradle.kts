@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.ksp)
     // Reads app/google-services.json (never committed; see scripts/google-services.sh).
     alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 // Release signing comes from CI secrets. Without them the release build is signed
@@ -131,6 +132,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
+    implementation(libs.firebase.crashlytics)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.googleid)
