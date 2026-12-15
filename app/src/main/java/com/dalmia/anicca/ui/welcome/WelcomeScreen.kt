@@ -2,6 +2,7 @@ package com.dalmia.anicca.ui.welcome
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,12 +13,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.dalmia.anicca.R
@@ -27,21 +34,48 @@ import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
 
-/** The first screen: logo, name, tagline, one button, and the only disclaimer in the app. */
+/**
+ * The first screen: logo, name, tagline, one button, and the only disclaimer in the app.
+ * [signingIn] shows a spinner in the button; [failed] shows "Could not sign in, try again" at the top.
+ */
 @Composable
 fun WelcomeScreen(
     signingIn: Boolean,
+    failed: Boolean,
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
+    Box(
         modifier
             .fillMaxSize()
             .background(AppColors.Surface)
             .systemBarsPadding()
             .padding(start = AppSpace.LG, end = AppSpace.LG, top = AppSpace.XL, bottom = AppSpace.XL),
-        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        WelcomeContent(signingIn, onContinue)
+        if (failed) {
+            Text(
+                stringResource(R.string.welcome_failed),
+                style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
+                color = AppColors.OnAccent,
+                textAlign = TextAlign.Center,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .background(AppColors.Destructive, AppShape.Base)
+                        .padding(AppSpace.MD)
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
+}
+
+@Composable
+private fun WelcomeContent(
+    signingIn: Boolean,
+    onContinue: () -> Unit,
+) {
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.weight(1f))
         Image(
             painter = painterResource(R.drawable.ic_logo_diya),
@@ -71,7 +105,22 @@ fun WelcomeScreen(
                 ),
             modifier = Modifier.fillMaxWidth().height(AppSize.ButtonHeight),
         ) {
-            Text(stringResource(R.string.welcome_continue), style = AppType.Title)
+            // The words stay, hidden, under the spinner so the button keeps its size.
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    stringResource(R.string.welcome_continue),
+                    style = AppType.Title,
+                    modifier = Modifier.alpha(if (signingIn) 0f else 1f),
+                )
+                if (signingIn) {
+                    val signingInLabel = stringResource(R.string.welcome_signing_in)
+                    CircularProgressIndicator(
+                        color = AppColors.OnAccent,
+                        strokeWidth = AppSize.ProgressTrack,
+                        modifier = Modifier.size(AppSize.Icon).semantics { contentDescription = signingInLabel },
+                    )
+                }
+            }
         }
         Spacer(Modifier.height(AppSpace.MD))
         Text(
