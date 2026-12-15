@@ -13,7 +13,7 @@
 | `e2e-flow` | Adding or changing a Maestro end-to-end flow |
 | `verify` | Before opening or updating a PR |
 | `review-pr` | Reviewing a PR (CI uses this too) |
-| `release` | Cutting a test release APK |
+| `release` | Cutting a test release APK and Play bundle |
 
 ### Hooks
 
