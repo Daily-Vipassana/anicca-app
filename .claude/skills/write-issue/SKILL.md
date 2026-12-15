@@ -12,7 +12,7 @@ Write every issue for **a new developer who has never seen this project or any c
 - Say exactly what changes, in plain words. A stranger must understand it without opening the issue.
 - Name the screen or feature it touches.
 - No vague words ("planned end", "the thing", "fix stuff"). No internal shorthand.
-- Use "session", not "sitting". Avoid the word "sit" except for the Sit button.
+- In issues, say "session", not "sitting" (the app's own screens still say "sitting"; that is fine).
 
 | Bad | Good |
 |---|---|
