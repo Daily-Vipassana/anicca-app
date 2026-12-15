@@ -11,11 +11,8 @@ labels: ""
 <!-- 1–3 lines. The current behaviour, with real names and numbers. -->
 
 ## What to build
-<!-- 1–3 lines. The change, concretely: where it goes and what people see. -->
-
-## Done when
-<!-- What a person using the app can see or do once this is finished. -->
-- [ ] 
+<!-- 1–3 lines: the change, concretely, where it goes and what people see.
+     Add bullets only for edge cases that matter. -->
 
 ## Notes
 <!-- Optional: constraints, links, open questions. -->

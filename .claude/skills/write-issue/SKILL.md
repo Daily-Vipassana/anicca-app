@@ -25,9 +25,8 @@ Write every issue for **a new developer who has never seen this project or any c
 Use exactly the structure in `.github/ISSUE_TEMPLATE/issue.md`. Keep each part short: 1 to 3 lines.
 
 1. **What happens today**: the current behaviour, with the real numbers and names (e.g. "Anapana 10 min, Vipassana 45 min, Metta 10 min").
-2. **What to build**: the change, concretely. Where it goes, what the person sees.
-3. **Done when**: what a person using the app can see or do once it's finished. Only the result, never our process.
-4. **Notes** (optional): constraints, links, open questions.
+2. **What to build**: the change, concretely. Where it goes, what the person sees. Add bullets only for edge cases that matter.
+3. **Notes** (optional): constraints, links, open questions.
 
 Rules:
 - Plain words, no jargon. Explain any rule the reader needs (e.g. "any session in a week keeps the weekly streak").
