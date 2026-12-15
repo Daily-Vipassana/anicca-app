@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.core.app.ActivityOptionsCompat
@@ -28,6 +29,7 @@ import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -109,6 +111,26 @@ class ProfileScreenTest {
         compose.onNodeWithText("aman@example.com").assertIsDisplayed()
         compose.onNodeWithText("Reminders").assertIsDisplayed()
         compose.onNodeWithText("Log out").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the avatar shows the google photo when there is one, like on Home`() {
+        val photo = "https://lh3.googleusercontent.com/a/me=s96-c"
+        container.auth.current.value = FakeAuthRepository.USER.copy(photoUrl = photo)
+        showRoute()
+
+        compose.onNodeWithTag(UserAvatarTags.PHOTO, useUnmergedTree = true).assertExists()
+        // The letter stays underneath, for while the photo loads or when offline.
+        compose.onNodeWithText("A", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun `the avatar shows only the letter when there is no photo`() {
+        container.auth.current.value = FakeAuthRepository.USER.copy(photoUrl = null)
+        showRoute()
+
+        compose.onNodeWithTag(UserAvatarTags.PHOTO, useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("A").assertIsDisplayed()
     }
 
     @Test

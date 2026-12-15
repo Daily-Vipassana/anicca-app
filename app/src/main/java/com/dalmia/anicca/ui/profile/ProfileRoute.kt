@@ -98,7 +98,13 @@ fun ProfileRoute(
 
     val current = settings ?: return
     ProfileScreen(
-        state = ProfileState(name = user?.name.orEmpty(), email = user?.email.orEmpty(), settings = current),
+        state =
+            ProfileState(
+                name = user?.name.orEmpty(),
+                email = user?.email.orEmpty(),
+                settings = current,
+                photoUrl = user?.photoUrl,
+            ),
         onBack = navigator::back,
         onToggle = { slot, on ->
             val step = if (on) NotificationRules.whenSwitchedOn(notifications.state()) else NotificationStep.TURN_OFF
