@@ -7,8 +7,8 @@
     <!-- "6 week streak": "week" stays singular in English, as in the mockups. -->
     <string name="home_streak" tools:ignore="PluralsCandidate">%1$d week streak</string>
     <plurals name="home_days_this_week">
-        <item quantity="one">Sat %1$d day this week</item>
-        <item quantity="other">Sat %1$d days this week</item>
+        <item quantity="one">%1$d day this week</item>
+        <item quantity="other">%1$d days this week</item>
     </plurals>
     <string name="home_open_calendar">Open the streak calendar</string>
     <string name="home_paused">Paused sitting</string>
