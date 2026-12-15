@@ -89,11 +89,11 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `shows the streak and the days sat this week`() {
+    fun `shows the streak and the days this week`() {
         show(mockupWeek)
 
         compose.onNodeWithText("6 week streak").assertIsDisplayed()
-        compose.onNodeWithText("Sat 4 days this week").assertIsDisplayed()
+        compose.onNodeWithText("4 days this week").assertIsDisplayed()
     }
 
     @Test
@@ -101,7 +101,7 @@ class HomeScreenTest {
         show(listOf(sitting("2026-12-18T06:00", 30)))
 
         compose.onNodeWithText("1 week streak").assertIsDisplayed()
-        compose.onNodeWithText("Sat 1 day this week").assertIsDisplayed()
+        compose.onNodeWithText("1 day this week").assertIsDisplayed()
     }
 
     @Test
@@ -151,7 +151,7 @@ class HomeScreenTest {
         show()
 
         compose.onNodeWithText("0 week streak").assertIsDisplayed()
-        compose.onNodeWithText("Sat 0 days this week").assertIsDisplayed()
+        compose.onNodeWithText("0 days this week").assertIsDisplayed()
         compose.onNodeWithText("Begin your practice").assertIsDisplayed()
         compose.onNodeWithText("One hour for yourself").assertIsDisplayed()
         compose.onNodeWithText("Start your first sitting").assertIsDisplayed()
@@ -326,7 +326,7 @@ class HomeScreenTest {
     @Test
     fun `confirming Delete removes the sitting and updates the streak`() {
         show(mockupWeek)
-        compose.onNodeWithText("Sat 4 days this week").assertIsDisplayed()
+        compose.onNodeWithText("4 days this week").assertIsDisplayed()
 
         compose.onNodeWithTag(HomeTags.more("2026-12-16T06:00")).performClick()
         compose.onNodeWithText("Delete").performClick()
@@ -337,7 +337,7 @@ class HomeScreenTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Delete this sitting?").assertDoesNotExist()
-        compose.onNodeWithText("Sat 3 days this week").assertIsDisplayed()
+        compose.onNodeWithText("3 days this week").assertIsDisplayed()
         assertThat(
             container.sittings.all.value
                 .map { it.id },

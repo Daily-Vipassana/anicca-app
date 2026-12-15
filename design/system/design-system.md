@@ -106,7 +106,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Streak card**
 - White card with:
   - the streak flame holding the week count (`assets/icons/streak-flame.svg`),
-  - "N week streak", with "Sat N days this week" below it,
+  - "N week streak", with "N days this week" below it,
   - a row of 7 day bubbles. A bubble's size grows with the minutes sat that day (12–30 px). Today is a 24 px orange ring until you sit. Future days are a small `#ECEBE7` dot.
 - Tapping it opens the streak calendar.
 - With no streak, the flame is grey (`streak-flame-empty.svg`).
