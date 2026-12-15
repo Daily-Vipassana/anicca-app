@@ -86,9 +86,9 @@ class ReminderNotifier(
     }
 
     /**
-     * Opens the app and says which reminder was tapped. Single top: an app already open in the
-     * background is handed the tap instead of being started again. One link per slot, so a morning
-     * and an evening reminder showing at once each keep their own name.
+     * Opens the app and says which reminder was tapped. Clear top + single top: an app already open
+     * in the background is handed the tap (without them Android only brings it to the front). One
+     * link per slot, so a morning and an evening reminder showing at once each keep their own name.
      */
     private fun openApp(
         slot: ReminderSlot,
@@ -96,8 +96,9 @@ class ReminderNotifier(
     ): PendingIntent {
         val intent =
             Intent(context, MainActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                .putExtra(ReminderOpened.EXTRA_REMINDER, reminder)
+                .addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP,
+                ).putExtra(ReminderOpened.EXTRA_REMINDER, reminder)
         return PendingIntent.getActivity(
             context,
             notificationId(slot),
