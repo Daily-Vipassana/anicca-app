@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.ManualSittingDraft
 import com.dalmia.anicca.domain.ManualSittingProblem
 import com.dalmia.anicca.domain.Sitting
@@ -95,6 +96,7 @@ class AddSittingScreenTest {
                 ),
             )
         assertThat(navigator.visited).containsExactly("back")
+        assertThat(container.analytics.logged).containsExactly(AppEvent.SITTING_ADDED to 60L)
     }
 
     @Test
@@ -106,6 +108,7 @@ class AddSittingScreenTest {
 
         assertThat(container.sittings.all.value).isEmpty()
         assertThat(navigator.visited).containsExactly("back")
+        assertThat(container.analytics.logged).isEmpty()
     }
 
     @Test

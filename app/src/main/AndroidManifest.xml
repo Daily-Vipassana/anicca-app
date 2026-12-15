@@ -55,6 +55,11 @@
             android:name=".player.SittingService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Google Analytics never reads the phone's advertising ID. -->
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
     </application>
 
 </manifest>

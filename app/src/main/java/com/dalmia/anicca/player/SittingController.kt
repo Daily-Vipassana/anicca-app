@@ -1,10 +1,13 @@
 package com.dalmia.anicca.player
 
+import com.dalmia.anicca.domain.Analytics
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimedSession
+import com.dalmia.anicca.domain.minutesSat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -26,6 +29,7 @@ class SittingController(
     private val bowls: Bowls,
     private val host: SittingHost,
     private val scope: CoroutineScope,
+    private val analytics: Analytics,
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) : SittingPlayer {
     private val state = MutableStateFlow<PlayerStatus>(PlayerStatus.Idle)
@@ -39,6 +43,7 @@ class SittingController(
         bowls.playFull()
         host.keepAlive()
         startTicking()
+        analytics.log(AppEvent.SITTING_STARTED, null)
     }
 
     override fun pause() {
@@ -69,6 +74,7 @@ class SittingController(
         val active = active() ?: return null
         stopTicking()
         val session = active.session.pause(nowMs()).session
+        analytics.log(AppEvent.SITTING_ENDED_SAVED, minutesSat(session.timeSatSeconds))
         val id = save(active, session)
         state.value = PlayerStatus.Idle
         host.release()
@@ -76,8 +82,10 @@ class SittingController(
     }
 
     override fun discard() {
-        if (active() == null) return
+        val active = active() ?: return
         stopTicking()
+        val session = active.session.pause(nowMs()).session
+        analytics.log(AppEvent.SITTING_ENDED_DELETED, minutesSat(session.timeSatSeconds))
         state.value = PlayerStatus.Idle
         host.release()
     }
@@ -94,6 +102,7 @@ class SittingController(
             stopTicking()
             state.value = active.copy(session = step.session)
             bowls.playFull()
+            analytics.log(AppEvent.SITTING_FINISHED, minutesSat(step.session.timeSatSeconds))
             scope.launch {
                 val id = save(active, step.session)
                 state.value = PlayerStatus.Completed(id)

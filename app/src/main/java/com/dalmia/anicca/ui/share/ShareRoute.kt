@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.shareImage
 import com.dalmia.anicca.ui.nav.AppNavigator
@@ -59,7 +60,13 @@ fun ShareRoute(
         image = shareImage(sitting, loaded, container.clock.zone),
         imageLayer = layer,
         onClose = navigator::back,
-        onShare = { scope.launch { if (layer.size != IntSize.Zero) quietly { images.share(layer.image()) } } },
+        onShare = {
+            scope.launch {
+                if (layer.size == IntSize.Zero) return@launch
+                val shared = quietly { images.share(layer.image()) }
+                if (shared != null) container.analytics.log(AppEvent.SITTING_SHARED, null)
+            }
+        },
         onSave = {
             scope.launch {
                 if (layer.size == IntSize.Zero) return@launch

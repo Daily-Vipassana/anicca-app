@@ -9,9 +9,11 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.dalmia.anicca.data.AppDatabase
 import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
+import com.dalmia.anicca.data.FirebaseEventLog
 import com.dalmia.anicca.data.FirestoreSittingDocs
 import com.dalmia.anicca.data.GoogleAuthRepository
 import com.dalmia.anicca.data.RoomPausedSittingRepository
+import com.dalmia.anicca.domain.Analytics
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.PausedSittingRepository
@@ -39,6 +41,9 @@ interface AppContainer {
     /** Notification permission and settings, for turning reminders on. */
     val notifications: NotificationAccess
 
+    /** Counts what people do, in Google Analytics. */
+    val analytics: Analytics
+
     /** The one timed sitting, shared by the Sit and player screens and the background service. */
     val player: SittingPlayer
 }
@@ -63,11 +68,12 @@ class DefaultAppContainer(
 
     // Started, not resumed: permission answers arrive before the screen is resumed again.
     override val notifications: NotificationAccess = AndroidNotificationAccess(context, startedActivity)
+    override val analytics: Analytics = FirebaseEventLog(context)
 
     /** Lives as long as the app, so a sitting keeps going when its screen closes. */
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     override val player: SittingPlayer =
-        SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope)
+        SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope, analytics)
 }
 
 class AniccaApp : Application() {
