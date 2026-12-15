@@ -10,6 +10,8 @@ name: 07 - Streak and progress - Progress
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 15000
+# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
+- tapOn: "Skip"
 - tapOn: "Progress"
 - extendedWaitUntil:
     visible: "This week"

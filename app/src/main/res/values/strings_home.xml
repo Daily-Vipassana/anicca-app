@@ -33,6 +33,12 @@
     <string name="home_delete_title">Delete this sitting?</string>
     <string name="home_delete_text">This can\'t be undone</string>
     <string name="home_cancel">Cancel</string>
+    <string name="home_tip_home">All your meditation sessions</string>
+    <string name="home_tip_sit">Start a new session</string>
+    <string name="home_tip_progress">See your progress over time</string>
+    <string name="home_tip_skip">Skip</string>
+    <string name="home_tip_next">Next</string>
+    <string name="home_tip_done">Done</string>
     <string name="calendar_back">Back</string>
     <string name="calendar_week_kept">Streak kept</string>
 </resources>

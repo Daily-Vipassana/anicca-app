@@ -20,6 +20,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -41,6 +44,8 @@ fun BottomBar(
     onSit: () -> Unit,
     onProgress: () -> Unit,
     modifier: Modifier = Modifier,
+    // Where each button sits on screen (0 Home, 1 Sit, 2 Progress), for the tips on Home to point at.
+    onButtonPlaced: (index: Int, bounds: Rect) -> Unit = { _, _ -> },
 ) {
     Column(modifier.fillMaxWidth().background(AppColors.Surface).navigationBarsPadding()) {
         HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
@@ -54,13 +59,15 @@ fun BottomBar(
                 label = stringResource(R.string.tab_home),
                 selected = selected == Tab.HOME,
                 onClick = onHome,
+                modifier = Modifier.onGloballyPositioned { onButtonPlaced(0, it.boundsInRoot()) },
             )
-            SitButton(onSit)
+            SitButton(onSit, Modifier.onGloballyPositioned { onButtonPlaced(1, it.boundsInRoot()) })
             TabItem(
                 icon = R.drawable.ic_progress,
                 label = stringResource(R.string.tab_progress),
                 selected = selected == Tab.PROGRESS,
                 onClick = onProgress,
+                modifier = Modifier.onGloballyPositioned { onButtonPlaced(2, it.boundsInRoot()) },
             )
         }
     }
@@ -72,9 +79,10 @@ private fun TabItem(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        Modifier
+        modifier
             .sizeIn(minWidth = AppSize.TouchMin * 2, minHeight = AppSize.TouchMin)
             .clickable(role = Role.Tab, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -102,10 +110,13 @@ private fun TabItem(
 }
 
 @Composable
-private fun SitButton(onClick: () -> Unit) {
+private fun SitButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     // The word sits inside the orange circle: the one obvious next step.
     Box(
-        Modifier
+        modifier
             .size(AppSize.SitTab)
             .clip(AppShape.Pill)
             .background(AppColors.Accent)

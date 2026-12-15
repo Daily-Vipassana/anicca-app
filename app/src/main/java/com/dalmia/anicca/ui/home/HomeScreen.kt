@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -94,37 +96,49 @@ fun HomeScreen(
     onEdit: (String) -> Unit,
     onDelete: (String) -> Unit,
     onShare: (String) -> Unit,
+    showTips: Boolean,
+    onTipsDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
-    Column(modifier.fillMaxSize().background(AppColors.Background)) {
-        TopBar(initial = state.initial, photoUrl = state.photoUrl, onAdd = onAdd, onProfile = onProfile)
-        if (state.cards.isEmpty() && state.pausedTimeSat == null) {
-            Column(Modifier.weight(1f).fillMaxWidth().padding(AppSpace.SM)) {
-                StreakCard(state.streak, onClick = onStreak)
-                EmptyHome(onStart = onSit, modifier = Modifier.weight(1f))
-            }
-        } else {
-            LazyColumn(
-                Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = PaddingValues(AppSpace.SM),
-                verticalArrangement = Arrangement.spacedBy(AppSpace.SM),
-            ) {
-                item(key = "streak") { StreakCard(state.streak, onClick = onStreak) }
-                state.pausedTimeSat?.let { timeSat ->
-                    item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
+    val buttons = remember { mutableStateMapOf<Int, Rect>() }
+    Box(modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(AppColors.Background)) {
+            TopBar(initial = state.initial, photoUrl = state.photoUrl, onAdd = onAdd, onProfile = onProfile)
+            if (state.cards.isEmpty() && state.pausedTimeSat == null) {
+                Column(Modifier.weight(1f).fillMaxWidth().padding(AppSpace.SM)) {
+                    StreakCard(state.streak, onClick = onStreak)
+                    EmptyHome(onStart = onSit, modifier = Modifier.weight(1f))
                 }
-                items(state.cards, key = { it.id }) { card ->
-                    SittingCard(
-                        card,
-                        onEdit = { onEdit(card.id) },
-                        onDelete = { deleting = card.id },
-                        onShare = { onShare(card.id) },
-                    )
+            } else {
+                LazyColumn(
+                    Modifier.weight(1f).fillMaxWidth(),
+                    contentPadding = PaddingValues(AppSpace.SM),
+                    verticalArrangement = Arrangement.spacedBy(AppSpace.SM),
+                ) {
+                    item(key = "streak") { StreakCard(state.streak, onClick = onStreak) }
+                    state.pausedTimeSat?.let { timeSat ->
+                        item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
+                    }
+                    items(state.cards, key = { it.id }) { card ->
+                        SittingCard(
+                            card,
+                            onEdit = { onEdit(card.id) },
+                            onDelete = { deleting = card.id },
+                            onShare = { onShare(card.id) },
+                        )
+                    }
                 }
             }
+            BottomBar(
+                Tab.HOME,
+                onHome = {},
+                onSit = onSit,
+                onProgress = onProgress,
+                onButtonPlaced = { index, bounds -> buttons[index] = bounds },
+            )
         }
-        BottomBar(Tab.HOME, onHome = {}, onSit = onSit, onProgress = onProgress)
+        if (showTips) NavTips(buttons, onDone = onTipsDone)
     }
     deleting?.let { id ->
         DeleteSittingDialog(

@@ -1,0 +1,32 @@
+# Mockup row 1 · First time on Home: three tips (design/mockups/nav-tutorial/01-first-time-on-home-three-tips.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# A new install shows the three tips over Home; Done hides them, and they stay hidden after a restart.
+appId: com.dalmia.anicca.debug
+name: 15 - Three tips on the bottom bar
+---
+- launchApp:
+    clearState: true
+- startRecording: 15-nav-tips
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "All your meditation sessions"
+    timeout: 15000
+- takeScreenshot: 15-tip-home
+- tapOn: "Next"
+- assertVisible: "Start a new session"
+- takeScreenshot: 15-tip-sit
+- tapOn: "Next"
+- assertVisible: "See your progress over time"
+- assertNotVisible: "Skip"
+- takeScreenshot: 15-tip-progress
+- tapOn: "Done"
+- assertNotVisible: "See your progress over time"
+- takeScreenshot: 15-home
+# Seen once on this phone: a restart goes straight to Home
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+- assertNotVisible: "All your meditation sessions"
+- stopRecording
