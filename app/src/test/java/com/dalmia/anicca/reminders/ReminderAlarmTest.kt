@@ -6,9 +6,11 @@ import android.app.Application
 import android.app.NotificationManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.testing.FakeAnalytics
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeReminderSettingsRepository
 import com.dalmia.anicca.testing.FakeSittingRepository
@@ -31,6 +33,7 @@ class ReminderAlarmTest {
     private val settings = FakeReminderSettingsRepository()
     private val sittings = FakeSittingRepository()
     private val auth = FakeAuthRepository().apply { current.value = FakeAuthRepository.USER }
+    private val analytics = FakeAnalytics()
 
     @Before
     fun grantNotifications() {
@@ -39,7 +42,14 @@ class ReminderAlarmTest {
 
     private fun alarmAt(text: String): ReminderAlarm {
         val clock = Clock.fixed(LocalDateTime.parse(text).atZone(zone).toInstant(), zone)
-        return ReminderAlarm(settings, sittings, auth, ReminderScheduler(app, clock), ReminderNotifier(app), clock)
+        return ReminderAlarm(
+            settings,
+            sittings,
+            auth,
+            ReminderScheduler(app, clock),
+            ReminderNotifier(app, analytics),
+            clock,
+        )
     }
 
     private fun sitting(text: String) =
@@ -129,6 +139,53 @@ class ReminderAlarmTest {
             alarmAt("2026-12-15T06:00").fire(ReminderSlot.MORNING)
 
             assertThat(notifications.allNotifications).isEmpty()
+        }
+
+    @Test
+    fun `a posted reminder is counted as shown, with which reminder it was`() =
+        runTest {
+            alarmAt("2026-12-15T06:02").fire(ReminderSlot.MORNING)
+            alarmAt("2026-12-15T19:00").fire(ReminderSlot.EVENING)
+
+            assertThat(analytics.logged)
+                .containsExactly(AppEvent.REMINDER_SHOWN to "morning", AppEvent.REMINDER_SHOWN to "evening")
+                .inOrder()
+        }
+
+    @Test
+    fun `the keep-your-streak reminder is counted as streak`() =
+        runTest {
+            sittings.save(sitting("2026-12-09T06:00"))
+
+            alarmAt("2026-12-20T19:00").fire(ReminderSlot.EVENING)
+
+            assertThat(analytics.logged).containsExactly(AppEvent.REMINDER_SHOWN to "streak")
+        }
+
+    @Test
+    fun `a reminder that is not posted is not counted`() =
+        runTest {
+            shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
+
+            alarmAt("2026-12-15T06:00").fire(ReminderSlot.MORNING)
+
+            assertThat(analytics.logged).isEmpty()
+        }
+
+    @Test
+    fun `tapping each reminder opens the app and says which reminder it was`() =
+        runTest {
+            alarmAt("2026-12-15T06:02").fire(ReminderSlot.MORNING)
+            alarmAt("2026-12-15T19:00").fire(ReminderSlot.EVENING)
+
+            val opened =
+                notifications.allNotifications.map { shadowOf(it.contentIntent).savedIntent }
+            assertThat(opened.map { it.component?.className }).containsExactly(
+                "com.dalmia.anicca.MainActivity",
+                "com.dalmia.anicca.MainActivity",
+            )
+            assertThat(opened.map { it.getStringExtra(ReminderOpened.EXTRA_REMINDER) })
+                .containsExactly("morning", "evening")
         }
 
     @Test

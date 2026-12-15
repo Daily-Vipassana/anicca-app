@@ -15,7 +15,13 @@ class FirebaseEventLog(
     override fun log(
         event: AppEvent,
         minutes: Long?,
+        reminder: String?,
     ) {
-        firebase.logEvent(event.eventName, minutes?.let { Bundle().apply { putLong("minutes", it) } })
+        val details =
+            Bundle().apply {
+                minutes?.let { putLong("minutes", it) }
+                reminder?.let { putString("reminder", it) }
+            }
+        firebase.logEvent(event.eventName, details)
     }
 }

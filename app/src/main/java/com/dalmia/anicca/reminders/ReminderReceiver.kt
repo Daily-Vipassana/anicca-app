@@ -27,7 +27,7 @@ class ReminderReceiver : BroadcastReceiver() {
                 sittings = container.sittings,
                 auth = container.auth,
                 scheduler = ReminderScheduler(app, clock),
-                notifier = ReminderNotifier(app),
+                notifier = ReminderNotifier(app, container.analytics),
                 clock = clock,
             )
         val slot =

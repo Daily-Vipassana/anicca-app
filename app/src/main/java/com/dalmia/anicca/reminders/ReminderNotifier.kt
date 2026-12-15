@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -15,13 +14,17 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.dalmia.anicca.MainActivity
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.Analytics
+import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.ReminderMessage
 import com.dalmia.anicca.domain.ReminderSlot
+import com.dalmia.anicca.domain.reminderName
 import com.dalmia.anicca.ui.theme.AppColors
 
-/** Posts a reminder on the "reminders" channel. Tapping it opens the app. */
+/** Posts a reminder on the "reminders" channel and counts it. Tapping it opens the app. */
 class ReminderNotifier(
     private val context: Context,
+    private val analytics: Analytics,
 ) {
     fun post(
         slot: ReminderSlot,
@@ -44,9 +47,10 @@ class ReminderNotifier(
                 .setContentText(body)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setAutoCancel(true)
-                .setContentIntent(openApp())
+                .setContentIntent(openApp(slot, reminderName(message)))
                 .build()
         NotificationManagerCompat.from(context).notify(notificationId(slot), notification)
+        analytics.log(AppEvent.REMINDER_SHOWN, reminder = reminderName(message))
     }
 
     private fun words(message: ReminderMessage): Pair<String, String> =
@@ -81,14 +85,22 @@ class ReminderNotifier(
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    private fun openApp(): PendingIntent {
+    /**
+     * Opens the app and says which reminder was tapped. Single top: an app already open in the
+     * background is handed the tap instead of being started again. One link per slot, so a morning
+     * and an evening reminder showing at once each keep their own name.
+     */
+    private fun openApp(
+        slot: ReminderSlot,
+        reminder: String,
+    ): PendingIntent {
         val intent =
-            Intent
-                .makeMainActivity(ComponentName(context, MainActivity::class.java))
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+            Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(ReminderOpened.EXTRA_REMINDER, reminder)
         return PendingIntent.getActivity(
             context,
-            0,
+            notificationId(slot),
             intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )

@@ -41,15 +41,16 @@ class FakeAppContainer(
     override val analytics: FakeAnalytics = FakeAnalytics(),
 ) : AppContainer
 
-/** Keeps every event logged, in order. */
+/** Keeps every event logged, in order, with the one detail it carries: minutes or which reminder. */
 class FakeAnalytics : Analytics {
-    val logged = mutableListOf<Pair<AppEvent, Long?>>()
+    val logged = mutableListOf<Pair<AppEvent, Any?>>()
 
     override fun log(
         event: AppEvent,
         minutes: Long?,
+        reminder: String?,
     ) {
-        logged += event to minutes
+        logged += event to (minutes ?: reminder)
     }
 }
 
