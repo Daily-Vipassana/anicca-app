@@ -45,6 +45,7 @@ import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
+import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -57,11 +58,13 @@ data class ProfileState(
     val name: String,
     val email: String,
     val settings: ReminderSettings,
+    /** The Google photo, or null to show only the letter. */
+    val photoUrl: String? = null,
 )
 
 /**
  * Profile: photo, name, email, the two reminders and Log out.
- * The photo shows the first letter of the name in a circle (no image library in v1).
+ * The photo is the same Google photo as the Home avatar, with the first letter underneath.
  */
 @Composable
 fun ProfileScreen(
@@ -100,7 +103,11 @@ fun ProfileScreen(
                     )
                 }
                 Spacer(Modifier.height(AppSpace.XXL))
-                Avatar(state.name)
+                UserAvatar(
+                    photoUrl = state.photoUrl,
+                    initial = state.name.take(1).uppercase(),
+                    size = AppSize.AvatarLarge,
+                )
                 Spacer(Modifier.height(AppSpace.LG))
                 Text(state.name, style = AppType.Stat.copy(fontWeight = FontWeight.Bold), color = AppColors.Ink)
                 Spacer(Modifier.height(AppSpace.XS))
@@ -155,16 +162,6 @@ private fun ReminderSlot.label(): Int =
         ReminderSlot.MORNING -> R.string.profile_morning
         ReminderSlot.EVENING -> R.string.profile_evening
     }
-
-@Composable
-private fun Avatar(name: String) {
-    Box(
-        Modifier.size(AppSize.AvatarLarge).clip(AppShape.Pill).background(AppColors.InkSoft),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(name.take(1).uppercase(), style = AppType.StatHero, color = AppColors.OnAccent)
-    }
-}
 
 @Composable
 private fun ReminderRow(
