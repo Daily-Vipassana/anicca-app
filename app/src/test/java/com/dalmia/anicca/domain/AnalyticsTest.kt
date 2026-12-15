@@ -13,7 +13,16 @@ class AnalyticsTest {
             "sitting_ended_deleted",
             "sitting_added",
             "sitting_shared",
+            "reminder_shown",
+            "reminder_opened",
         )
+    }
+
+    @Test
+    fun `reminders are named morning, evening and streak`() {
+        assertThat(reminderName(ReminderMessage.Sit(ReminderSlot.MORNING))).isEqualTo("morning")
+        assertThat(reminderName(ReminderMessage.Sit(ReminderSlot.EVENING))).isEqualTo("evening")
+        assertThat(reminderName(ReminderMessage.KeepStreak(weeks = 3))).isEqualTo("streak")
     }
 
     @Test
