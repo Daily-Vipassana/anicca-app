@@ -42,7 +42,7 @@ class AndroidImageSharerTest {
             assertThat(send.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION).isNotEqualTo(0)
             assertThat(send.getStringExtra(Intent.EXTRA_TEXT))
                 .isEqualTo(
-                    "Keeping up my daily Vipassana sitting with Anicca, a free app for old students\nhttps://dailyvipassana.org",
+                    "Keeping up my daily Vipassana practice with Anicca, a free app for old students\nhttps://dailyvipassana.org",
                 )
         }
 
