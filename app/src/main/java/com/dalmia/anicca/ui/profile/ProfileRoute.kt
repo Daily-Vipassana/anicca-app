@@ -63,9 +63,18 @@ fun ProfileRoute(
     // The reminder to turn on when the person comes back from Android's notification settings.
     var waitingForSettings by rememberSaveable { mutableStateOf<ReminderSlot?>(null) }
 
+    // True once Profile has actually gone behind Android settings. Profile can resume for a moment
+    // between Android's own question closing and settings opening; that resume must not count.
+    var leftForSettings by rememberSaveable { mutableStateOf(false) }
+
     fun openSettingsFor(slot: ReminderSlot) {
         waitingForSettings = slot
+        leftForSettings = false
         notifications.openSettings()
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        if (waitingForSettings != null) leftForSettings = true
     }
 
     var asking by remember { mutableStateOf<Asking?>(null) }
@@ -81,7 +90,9 @@ fun ProfileRoute(
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         val slot = waitingForSettings ?: return@LifecycleEventEffect
+        if (!leftForSettings) return@LifecycleEventEffect
         waitingForSettings = null
+        leftForSettings = false
         NotificationRules.onReturn(slot, notifications.state())?.let { setEnabled(it, true) }
     }
 

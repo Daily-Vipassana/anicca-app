@@ -224,6 +224,31 @@ class ProfileScreenTest {
     }
 
     @Test
+    fun `when Android answers by itself, coming back from settings allowed still turns the reminder on`() {
+        container.notifications.current = NotificationState.ASK
+        container.notifications.explain = false
+        explainAfterNo = false
+        answer = false
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        showRoute()
+
+        // Android's question is a screen of its own: Profile pauses while it is up...
+        compose.runOnIdle { lifecycleOwner.registry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE) }
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+        // ...and resumes for a moment when it closes, before Android settings open.
+        compose.runOnIdle { lifecycleOwner.registry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME) }
+        compose.waitForIdle()
+
+        leaveAndComeBack { container.notifications.current = NotificationState.ALLOWED }
+
+        assertThat(container.notifications.settingsOpened).isEqualTo(1)
+        compose.onNodeWithText("Morning sitting").assertIsOn()
+        assertThat(container.reminderSettings.current.value.morning.enabled).isTrue()
+    }
+
+    @Test
     fun `refusing a second time switches the reminder off without opening settings`() {
         container.notifications.current = NotificationState.ASK
         container.notifications.explain = true
