@@ -1,0 +1,48 @@
+# Mockup row 8 · Profile, reminders and log out (design/mockups/v1/08-profile-reminders-and-log-out.html)
+# Starts signed in: the emulator needs a Google account added in Settings first (see 01-sign-in.yaml).
+appId: com.dalmia.anicca.debug
+name: 08 - Profile, reminders and log out
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- startRecording: 08-profile-reminders-and-log-out
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Home"
+    timeout: 20000
+
+# Home → profile
+# The avatar's content description, from the Home slice
+- tapOn: "Your profile"
+- extendedWaitUntil:
+    visible: "Reminders"
+    timeout: 5000
+- assertVisible: "Morning sitting"
+- assertVisible: "6:00 AM"
+- assertVisible: "Evening sitting"
+- assertVisible: "7:00 PM"
+- assertVisible: "Log out"
+- takeScreenshot: 08-profile
+
+# Change the morning time
+- tapOn: "6:00 AM"
+- assertVisible: "Save"
+- tapOn: "7"
+- tapOn: "Save"
+- assertVisible: "7:00 AM"
+- assertNotVisible: "Save"
+
+# Switch the morning reminder off: its time goes away
+- tapOn: "Morning sitting"
+- assertNotVisible: "7:00 AM"
+- assertVisible: "7:00 PM"
+- takeScreenshot: 08-profile-morning-off
+
+# Log out → welcome
+- tapOn: "Log out"
+- extendedWaitUntil:
+    visible: "Continue with Google"
+    timeout: 5000
+- stopRecording

@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.ui.add.AddRoute
+import com.dalmia.anicca.ui.add.EditRoute
 import com.dalmia.anicca.ui.calendar.CalendarRoute
 import com.dalmia.anicca.ui.home.HomeRoute
 import com.dalmia.anicca.ui.player.PlayerRoute
@@ -38,6 +39,7 @@ fun AppNavHost() {
         composable(Routes.PROGRESS) { ProgressRoute(navigator) }
         composable(Routes.CALENDAR) { CalendarRoute(navigator) }
         composable(Routes.ADD) { AddRoute(navigator) }
+        composable(Routes.EDIT) { EditRoute(navigator, it.arguments?.getString("id").orEmpty()) }
         composable(Routes.PROFILE) { ProfileRoute(navigator) }
         composable(Routes.SITTING) { SittingRoute(navigator, it.arguments?.getString("id").orEmpty()) }
         composable(Routes.SHARE) { ShareRoute(navigator, it.arguments?.getString("id").orEmpty()) }
@@ -64,6 +66,8 @@ private class NavControllerNavigator(
     override fun calendar() = go(Routes.CALENDAR)
 
     override fun add() = go(Routes.ADD)
+
+    override fun edit(id: String) = go(Routes.edit(id))
 
     override fun profile() = go(Routes.PROFILE)
 
