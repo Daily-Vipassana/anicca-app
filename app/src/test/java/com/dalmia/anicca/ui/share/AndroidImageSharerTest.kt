@@ -40,6 +40,10 @@ class AndroidImageSharerTest {
             val uri = send.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)!!
             assertThat(uri.authority).isEqualTo("${app.packageName}.fileprovider")
             assertThat(send.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION).isNotEqualTo(0)
+            assertThat(send.getStringExtra(Intent.EXTRA_TEXT))
+                .isEqualTo(
+                    "Keeping up my daily sitting with Anicca, a free app for old students\nhttps://dailyvipassana.org",
+                )
         }
 
     @Test
