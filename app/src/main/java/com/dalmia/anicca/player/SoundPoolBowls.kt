@@ -23,11 +23,18 @@ class SoundPoolBowls(
     private val full = pool.load(context, R.raw.bowl_start, 1)
     private val soft = pool.load(context, R.raw.bowl_change, 1)
 
+    private val streams = mutableListOf<Int>()
+
     override fun playFull() {
-        pool.play(full, 1f, 1f, 1, 0, 1f)
+        streams += pool.play(full, 1f, 1f, 1, 0, 1f)
     }
 
     override fun playSoft() {
-        pool.play(soft, 1f, 1f, 1, 0, 1f)
+        streams += pool.play(soft, 1f, 1f, 1, 0, 1f)
+    }
+
+    override fun stop() {
+        streams.forEach(pool::stop)
+        streams.clear()
     }
 }

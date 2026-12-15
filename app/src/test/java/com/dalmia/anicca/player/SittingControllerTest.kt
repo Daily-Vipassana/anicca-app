@@ -113,6 +113,42 @@ class SittingControllerTest {
         }
 
     @Test
+    fun `saving a sitting stops a bowl that is still ringing`() =
+        scope.runTest {
+            controller.start(SittingPlan(startWithAnapana = true))
+            controller.skipToNext()
+            controller.skipToNext()
+
+            controller.finish()
+
+            assertThat(bowls.ringing).isEmpty()
+        }
+
+    @Test
+    fun `deleting a sitting stops a bowl that is still ringing`() {
+        controller.start(SittingPlan(startWithAnapana = true))
+        controller.skipToNext()
+        controller.skipToNext()
+
+        controller.discard()
+
+        assertThat(bowls.ringing).isEmpty()
+    }
+
+    @Test
+    fun `the full bowl at the natural end keeps ringing`() =
+        scope.runTest {
+            controller.start(SittingPlan(startWithAnapana = false))
+            minutes(66)
+
+            controller.tick()
+            runCurrent()
+
+            assertThat(bowls.ringing).contains("full")
+            assertThat(controller.status.value).isEqualTo(PlayerStatus.Completed("s1"))
+        }
+
+    @Test
     fun `paused time does not count`() =
         scope.runTest {
             controller.start(SittingPlan(startWithAnapana = true))
@@ -193,13 +229,20 @@ class SittingControllerTest {
 
     private class RecordingBowls : Bowls {
         val rung = mutableListOf<String>()
+        val ringing = mutableListOf<String>()
 
         override fun playFull() {
             rung += "full"
+            ringing += "full"
         }
 
         override fun playSoft() {
             rung += "soft"
+            ringing += "soft"
+        }
+
+        override fun stop() {
+            ringing.clear()
         }
     }
 
