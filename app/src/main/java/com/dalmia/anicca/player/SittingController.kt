@@ -74,8 +74,8 @@ class SittingController(
         val active = active() ?: return null
         stopTicking()
         val session = active.session.pause(nowMs()).session
-        analytics.log(AppEvent.SITTING_ENDED_SAVED, minutesSat(session.timeSatSeconds))
         val id = save(active, session)
+        analytics.log(AppEvent.SITTING_ENDED_SAVED, minutesSat(session.timeSatSeconds))
         state.value = PlayerStatus.Idle
         host.release()
         return id
@@ -102,9 +102,9 @@ class SittingController(
             stopTicking()
             state.value = active.copy(session = step.session)
             bowls.playFull()
-            analytics.log(AppEvent.SITTING_FINISHED, minutesSat(step.session.timeSatSeconds))
             scope.launch {
                 val id = save(active, step.session)
+                analytics.log(AppEvent.SITTING_FINISHED, minutesSat(step.session.timeSatSeconds))
                 state.value = PlayerStatus.Completed(id)
                 host.release()
             }
