@@ -13,6 +13,7 @@ import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
+import com.dalmia.anicca.domain.SignInResult
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
@@ -126,18 +127,18 @@ class FakePausedSittingRepository : PausedSittingRepository {
 }
 
 class FakeAuthRepository(
-    /** What the Google sheet does: true = picks an account, false = backs out. */
-    var signInSucceeds: Boolean = true,
+    /** How the Google sheet ends: SignedIn = picks an account. */
+    var signInResult: SignInResult = SignInResult.SignedIn,
 ) : AuthRepository {
     val current = MutableStateFlow<User?>(null)
     var signInCalls = 0
 
     override val user: Flow<User?> = current
 
-    override suspend fun signIn(): Boolean {
+    override suspend fun signIn(): SignInResult {
         signInCalls++
-        if (signInSucceeds) current.value = USER
-        return signInSucceeds
+        if (signInResult == SignInResult.SignedIn) current.value = USER
+        return signInResult
     }
 
     override suspend fun signOut() {

@@ -51,6 +51,9 @@ interface Bowls {
 
     /** The soft bowl: at each section change. */
     fun playSoft()
+
+    /** Silences any bowl still ringing. */
+    fun stop()
 }
 
 /** Keeps the app alive (foreground service) while a sitting is going. */
