@@ -462,7 +462,7 @@ class ProfileScreenTest {
         openDeleteDialog()
 
         compose.onNodeWithText("Delete your account?").assertIsDisplayed()
-        compose.onNodeWithText("Your account and every sitting are deleted for good").assertIsDisplayed()
+        compose.onNodeWithText("Your account and all your data will be permanently deleted").assertIsDisplayed()
     }
 
     @Test

@@ -12,7 +12,7 @@
     <string name="profile_advanced">Advanced options</string>
     <string name="profile_delete_account">Delete account</string>
     <string name="profile_delete_title">Delete your account?</string>
-    <string name="profile_delete_text">Your account and every sitting are deleted for good</string>
+    <string name="profile_delete_text">Your account and all your data will be permanently deleted</string>
     <string name="profile_cancel">Cancel</string>
     <string name="profile_delete">Delete</string>
     <string name="profile_delete_no_connection">No connection, try again</string>
