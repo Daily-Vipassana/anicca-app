@@ -65,7 +65,7 @@ object AppSize {
     val TouchMin = 44.dp
     val ButtonHeight = 52.dp
     val BigButtonHeight = 56.dp
-    val SitTab = 52.dp
+    val SitTab = 64.dp
     val PlayerButton = 88.dp
     val StartButton = 96.dp
     val SwitchRow = 68.dp
@@ -80,6 +80,21 @@ object AppSize {
     val Icon = 24.dp
     val WelcomeLogoWidth = 80.dp
     val WelcomeLogoHeight = 98.dp
+    val TopBarLogoWidth = 18.dp
+    val TopBarLogoHeight = 22.dp
+    val StreakFlameWidth = 44.dp
+    val StreakFlameHeight = 54.dp
+    val CalendarFlameWidth = 72.dp
+    val CalendarFlameHeight = 88.dp
+    val WeekFlameWidth = 14.dp
+    val WeekFlameHeight = 18.dp
+    val DayBubbleSlot = 30.dp
+    val TodayRing = 2.dp
+    val CalendarRow = 42.dp
+    val CalendarFlameColumn = 28.dp
+    val ChevronSmall = 18.dp
+    val ChartHeight = 140.dp
+    val ChartBarGap = 6.dp
 }
 
 object AppShape {
