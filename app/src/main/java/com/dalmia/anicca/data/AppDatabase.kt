@@ -12,9 +12,8 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Sittings saved on the phone by older versions of the app, before sittings moved to the cloud.
- * [LocalSittingsUpload] copies them to the signed-in account once, then empties this table.
- * Rows with [deleted] = true were deleted on the phone and are not copied.
+ * No longer used: sittings now live in the cloud. Kept so the database doesn't need a
+ * migration; drop it with the next database change.
  */
 @Entity(tableName = "sittings")
 data class SittingEntity(
@@ -45,19 +44,6 @@ data class PausedSittingEntity(
 )
 
 @Dao
-interface SittingDao {
-    /** Sittings still on the phone, not deleted. */
-    @Query("SELECT * FROM sittings WHERE deleted = 0")
-    suspend fun saved(): List<SittingEntity>
-
-    @Upsert
-    suspend fun upsert(sitting: SittingEntity)
-
-    @Query("DELETE FROM sittings")
-    suspend fun clear()
-}
-
-@Dao
 interface PausedSittingDao {
     @Query("SELECT * FROM paused_sitting WHERE id = 0")
     fun paused(): Flow<PausedSittingEntity?>
@@ -75,8 +61,6 @@ interface PausedSittingDao {
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun sittingDao(): SittingDao
-
     abstract fun pausedSittingDao(): PausedSittingDao
 
     companion object {

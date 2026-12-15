@@ -43,7 +43,6 @@ data (Firestore sittings, Room paused sitting, repositories)
     - Firestore keeps its own copy on the phone. Offline, reads come from it and writes queue there, then go to the cloud when the phone is online. So writes never wait for the network.
     - Signed out, there are no sittings. Signing back in brings them back.
     - Conflicts: last write wins, per sitting ID.
-  - `LocalSittingsUpload`: copies sittings that older versions saved in Room to the first account that signs in, once, then empties that table.
   - Room keeps only the paused sitting; DataStore keeps reminder settings.
 - **`player`**
   - A foreground service that runs the timed sitting and plays the bowls.

@@ -11,7 +11,6 @@ import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
 import com.dalmia.anicca.data.FirestoreSittingDocs
 import com.dalmia.anicca.data.GoogleAuthRepository
-import com.dalmia.anicca.data.LocalSittingsUpload
 import com.dalmia.anicca.data.RoomPausedSittingRepository
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
@@ -27,8 +26,6 @@ import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.launch
 import java.time.Clock
 
 /** Everything screens need, built once. Tests build their own with fakes. */
@@ -71,12 +68,6 @@ class DefaultAppContainer(
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     override val player: SittingPlayer =
         SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope)
-
-    init {
-        // Sittings saved on the phone by older versions go to the first account that signs in.
-        val upload = LocalSittingsUpload(database.sittingDao(), sittingDocs)
-        appScope.launch(Dispatchers.IO) { auth.user.filterNotNull().collect { upload.run(it.id) } }
-    }
 }
 
 class AniccaApp : Application() {
