@@ -63,7 +63,7 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 | dark.hairline | `#33322F` | `AppColors.DarkHairline` | Dividers and tracks on black |
 | dark.textDim | `#D6D5D0` | `AppColors.DarkTextDim` | Paused time only |
 | status.done | `#22A35A` | `AppColors.Done` | Green tick |
-| status.destructive | `#B42318` | `AppColors.Destructive` | Delete |
+| status.destructive | `#B42318` | `AppColors.Destructive` | Delete, error messages |
 | medal.fill / border | `#FFF4D6` / `#E8B12C` | `AppColors.MedalFill` / `MedalBorder` | Achievement card |
 
 **Type:** Inter, bundled in `assets/fonts/` (SIL OFL). Numbers that change (timers, durations, counts) use tabular figures.
@@ -157,6 +157,11 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Destructive confirm:** in a confirm dialog only, a `#B42318` filled button with white text, 4 px radius, next to an ink text Cancel. Example: "Delete this sitting?".
 - **Text action on white:** `#C2410C` text. Example: Save in the add form.
 - Order: primary first. In sheets, the safe choice goes in the middle.
+- **Busy:** a white 24 px spinner replaces the words while the action runs, and the button keeps its size. Example: Continue with Google while signing in.
+
+**Error message**
+- A `#B42318` box at the top of the screen, white semibold `body` text, centred, 4 px radius. It goes away after 4 seconds or when the person tries again.
+- **Example:** "Could not sign in, try again" on the welcome screen.
 
 **Bottom sheet**
 - White, top corners 4 px, 24/16/32 px padding, on a scrim.

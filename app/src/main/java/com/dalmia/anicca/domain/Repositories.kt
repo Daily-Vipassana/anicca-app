@@ -26,13 +26,15 @@ interface PausedSittingRepository {
     suspend fun clear()
 }
 
+/** How a sign-in ended. Cancelled = the person closed Google's sheet themselves. */
+enum class SignInResult { SignedIn, Cancelled, Failed }
+
 /** Who is signed in. Google sign-in is the only way in. */
 interface AuthRepository {
     /** Null when signed out. */
     val user: Flow<User?>
 
-    /** Returns true if sign-in finished, false if the person backed out. */
-    suspend fun signIn(): Boolean
+    suspend fun signIn(): SignInResult
 
     suspend fun signOut()
 }
