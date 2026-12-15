@@ -7,6 +7,8 @@ input=$(cat)
 cmd=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("tool_input",{}).get("command",""))' "$input" 2>/dev/null || true)
 [ -z "$cmd" ] && exit 0
 # The folder the command runs in. A worktree's branch differs from the main checkout's.
+# Limit: a command that changes folder first (cd other && git push) is still checked
+# in this folder. Pushing to main by name is blocked either way.
 dir=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("cwd") or ".")' "$input" 2>/dev/null || echo .)
 
 block() { echo "Blocked by .claude/hooks/guard.sh: $1. Ask Aman instead of working around this." >&2; exit 2; }
