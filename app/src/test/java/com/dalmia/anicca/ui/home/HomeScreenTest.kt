@@ -89,6 +89,55 @@ class HomeScreenTest {
     }
 
     @Test
+    fun `first visit walks through the three tips and Done hides them for good`() {
+        container.tips.seen.value = false
+        show(mockupWeek)
+
+        compose.onNodeWithText("All your meditation sessions").assertIsDisplayed()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Start a new session").assertIsDisplayed()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("See your progress over time").assertIsDisplayed()
+        compose.onNodeWithText("Skip").assertDoesNotExist()
+        compose.onNodeWithText("Done").performClick()
+        compose.waitForIdle()
+
+        assertThat(container.tips.seen.value).isTrue()
+        compose.onNodeWithText("See your progress over time").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Skip hides the tips for good`() {
+        container.tips.seen.value = false
+        show(mockupWeek)
+
+        compose.onNodeWithText("Skip").performClick()
+        compose.waitForIdle()
+
+        assertThat(container.tips.seen.value).isTrue()
+        compose.onNodeWithText("All your meditation sessions").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the bottom bar does nothing while a tip shows`() {
+        container.tips.seen.value = false
+        show(mockupWeek)
+
+        compose.onNodeWithText("Progress").performClick()
+        compose.onNodeWithText("Sit").performClick()
+
+        assertThat(navigator.visited).isEmpty()
+        compose.onNodeWithText("All your meditation sessions").assertIsDisplayed()
+    }
+
+    @Test
+    fun `no tips once they were seen`() {
+        show(mockupWeek)
+
+        compose.onNodeWithText("All your meditation sessions").assertDoesNotExist()
+    }
+
+    @Test
     fun `shows the streak and the days this week`() {
         show(mockupWeek)
 

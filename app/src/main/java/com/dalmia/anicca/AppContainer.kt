@@ -10,6 +10,7 @@ import com.dalmia.anicca.data.AndroidAccountSteps
 import com.dalmia.anicca.data.AppDatabase
 import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
+import com.dalmia.anicca.data.DataStoreTipsRepository
 import com.dalmia.anicca.data.FirebaseEventLog
 import com.dalmia.anicca.data.FirestoreSittingDocs
 import com.dalmia.anicca.data.GoogleAuthRepository
@@ -21,6 +22,7 @@ import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.TipsRepository
 import com.dalmia.anicca.player.ServiceSittingHost
 import com.dalmia.anicca.player.SittingController
 import com.dalmia.anicca.player.SittingPlayer
@@ -39,6 +41,9 @@ interface AppContainer {
     val pausedSitting: PausedSittingRepository
     val auth: AuthRepository
     val reminderSettings: ReminderSettingsRepository
+
+    /** Whether Home still has to show the three tips on the bottom bar. */
+    val tips: TipsRepository
 
     /** Notification permission and settings, for turning reminders on. */
     val notifications: NotificationAccess
@@ -71,6 +76,7 @@ class DefaultAppContainer(
     override val pausedSitting: PausedSittingRepository = RoomPausedSittingRepository(database.pausedSittingDao())
     override val reminderSettings: ReminderSettingsRepository =
         DataStoreReminderSettingsRepository(context.settingsStore)
+    override val tips: TipsRepository = DataStoreTipsRepository(context.settingsStore)
 
     // Started, not resumed: permission answers arrive before the screen is resumed again.
     override val notifications: NotificationAccess = AndroidNotificationAccess(context, startedActivity)

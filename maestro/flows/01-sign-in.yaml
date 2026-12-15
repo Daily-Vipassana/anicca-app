@@ -13,5 +13,7 @@ name: 01 - Sign in
 - tapOn: "Continue with Google"
 - assertVisible: "Home"
 - assertVisible: "Progress"
+# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
+- tapOn: "Skip"
 - takeScreenshot: 01-home
 - stopRecording

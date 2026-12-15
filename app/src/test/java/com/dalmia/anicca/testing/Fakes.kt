@@ -18,6 +18,7 @@ import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.TimedSession
+import com.dalmia.anicca.domain.TipsRepository
 import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.player.PlayerStatus
 import com.dalmia.anicca.player.SittingPlayer
@@ -38,6 +39,7 @@ class FakeAppContainer(
     override val pausedSitting: FakePausedSittingRepository = FakePausedSittingRepository(),
     override val auth: FakeAuthRepository = FakeAuthRepository(),
     override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
+    override val tips: FakeTipsRepository = FakeTipsRepository(),
     override val player: FakeSittingPlayer = FakeSittingPlayer(),
     override val notifications: FakeNotificationAccess = FakeNotificationAccess(),
     override val analytics: FakeAnalytics = FakeAnalytics(),
@@ -157,6 +159,17 @@ class FakeReminderSettingsRepository : ReminderSettingsRepository {
 
     override suspend fun save(settings: ReminderSettings) {
         current.value = settings
+    }
+}
+
+/** Seen by default, so screens other than the tips tests never show them. */
+class FakeTipsRepository : TipsRepository {
+    val seen = MutableStateFlow(true)
+
+    override fun seen(): Flow<Boolean> = seen
+
+    override suspend fun markSeen() {
+        seen.value = true
     }
 }
 

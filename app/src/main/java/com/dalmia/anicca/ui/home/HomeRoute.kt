@@ -31,6 +31,8 @@ fun HomeRoute(
     val sittings by remember(container) { container.sittings.sittings() }.collectAsStateWithLifecycle(null)
     val paused by remember(container) { container.pausedSitting.paused() }.collectAsStateWithLifecycle(null)
     val user by remember(container) { container.auth.user }.collectAsStateWithLifecycle(null)
+    // Starts as seen, so the tips never flash up while the saved answer is read.
+    val tipsSeen by remember(container) { container.tips.seen() }.collectAsStateWithLifecycle(true)
 
     // "Today", the week bubbles and the streak depend on the date: refresh when the app comes back
     // and at each local midnight while Home stays open.
@@ -62,6 +64,8 @@ fun HomeRoute(
         onEdit = navigator::edit,
         onDelete = { id -> scope.launch { container.sittings.delete(id) } },
         onShare = navigator::share,
+        showTips = !tipsSeen,
+        onTipsDone = { scope.launch { container.tips.markSeen() } },
         modifier = modifier,
     )
 }

@@ -11,6 +11,8 @@ name: 06 - Add a sitting by hand
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 15000
+# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
+- tapOn: "Skip"
 # Home → +
 - tapOn: "Add a sitting by hand"
 - extendedWaitUntil:

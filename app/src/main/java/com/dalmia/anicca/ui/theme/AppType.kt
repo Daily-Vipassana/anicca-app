@@ -68,4 +68,8 @@ object AppType {
     val ShareHeadline = style(25, 600)
     val ShareLine = style(23, 600)
     val ShareBrand = style(17, 700)
+
+    /** The phone's own serif font: the bottom bar tips are the only text not in Inter. */
+    val Tip =
+        TextStyle(fontFamily = FontFamily.Serif, fontSize = 26.sp, fontWeight = FontWeight(400), lineHeight = 1.25.em)
 }

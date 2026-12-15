@@ -39,6 +39,13 @@ interface AuthRepository {
     suspend fun signOut()
 }
 
+/** Whether the three tips on the bottom bar were already shown on this phone. */
+interface TipsRepository {
+    fun seen(): Flow<Boolean>
+
+    suspend fun markSeen()
+}
+
 interface ReminderSettingsRepository {
     fun settings(): Flow<ReminderSettings>
 
