@@ -2,13 +2,13 @@
 # Starts signed in: the emulator needs a Google account added in Settings first (see 01-sign-in.yaml).
 # This really deletes that account's Firebase user and sittings. Signing in again makes a new, empty account.
 appId: com.dalmia.anicca.debug
-name: 13 - Delete your account
+name: 14 - Delete your account
 ---
 - launchApp:
     clearState: true
     permissions:
       notifications: allow
-- startRecording: 13-delete-your-account
+- startRecording: 14-delete-your-account
 - tapOn: "Continue with Google"
 - extendedWaitUntil:
     visible: "Home"
@@ -25,7 +25,7 @@ name: 13 - Delete your account
 - tapOn: "Advanced options"
 - tapOn: "Delete account"
 - assertVisible: "Delete your account?"
-- takeScreenshot: 13-delete-dialog
+- takeScreenshot: 14-delete-dialog
 
 # Cancel keeps the account
 - tapOn: "Cancel"

@@ -54,7 +54,7 @@ One file per row on the mockup canvas:
 | `08-profile-reminders.yaml` | Profile → reminder on/off → change time → log out |
 | `11-edit-a-sitting.yaml` | Card ⋯ → Edit → change duration → Save → same card updated |
 | `12-delete-a-sitting.yaml` | Card ⋯ → Delete → Cancel keeps it → Delete removes it |
-| `13-delete-your-account.yaml` | Profile → Advanced options → Delete account → Cancel keeps it → Delete → welcome. Really deletes the emulator's account |
+| `14-delete-your-account.yaml` | Profile → Advanced options → Delete account → Cancel keeps it → Delete → welcome. Really deletes the emulator's account |
 
 Each flow records a video. CI uploads the videos to the PR.
 
