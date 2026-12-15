@@ -1,8 +1,11 @@
 package com.dalmia.anicca.ui.sitting
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -136,12 +139,11 @@ class SittingScreenTest {
     }
 
     @Test
-    fun `the share icon on the sky opens share too`() {
+    fun `the Share button is the only share control`() {
         show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
 
-        compose.onNodeWithTag(SittingTags.SHARE_ICON).performClick()
-
-        assertThat(navigator.visited).containsExactly("share:today")
+        compose.onAllNodesWithText("Share").assertCountEquals(1)
+        compose.onAllNodesWithContentDescription("Share").assertCountEquals(0)
     }
 
     @Test
