@@ -47,8 +47,14 @@ fun WelcomeRoute(
             scope.launch {
                 when (auth.signIn()) {
                     // The spinner stays until Home replaces this screen.
-                    SignInResult.SignedIn -> navigator.home()
-                    SignInResult.Cancelled -> signingIn = false
+                    SignInResult.SignedIn -> {
+                        navigator.home()
+                    }
+
+                    SignInResult.Cancelled -> {
+                        signingIn = false
+                    }
+
                     SignInResult.Failed -> {
                         signingIn = false
                         failed = true

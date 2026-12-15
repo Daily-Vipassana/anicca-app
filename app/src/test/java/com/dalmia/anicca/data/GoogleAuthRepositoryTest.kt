@@ -5,8 +5,8 @@ import androidx.credentials.CustomCredential
 import androidx.credentials.PasswordCredential
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialUnknownException
-import com.dalmia.anicca.domain.SignInResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.domain.SignInResult
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
