@@ -1,7 +1,6 @@
 package com.dalmia.anicca.ui.profile
 
 import android.Manifest
-import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -10,12 +9,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.NotificationRules
+import com.dalmia.anicca.domain.NotificationStep
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.ReminderSlot
@@ -24,9 +26,17 @@ import com.dalmia.anicca.ui.nav.AppNavigator
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+/** A reminder being switched on while Android's question is open, and whether Android would explain before asking. */
+private data class Asking(
+    val slot: ReminderSlot,
+    val explainBefore: Boolean,
+)
+
 /**
  * Profile: reads the signed-in person and reminder settings, saves changes.
  * Alarms follow the saved settings (MainActivity re-sets them on every change).
+ * Turning a reminder on when Android won't ask any more opens the app's notification settings;
+ * coming back with notifications allowed turns that reminder on.
  */
 @Composable
 fun ProfileRoute(
@@ -35,42 +45,75 @@ fun ProfileRoute(
 ) {
     val container = LocalAppContainer.current
     val repo = container.reminderSettings
+    val notifications = container.notifications
     val user by container.auth.user.collectAsStateWithLifecycle(initialValue = null)
     val settingsFlow = remember(repo) { repo.settings() }
     val settings by settingsFlow.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
-    // The reminder being switched on while we ask. If the answer is no, it goes back off.
-    var asking by remember { mutableStateOf<ReminderSlot?>(null) }
+
+    fun setEnabled(
+        slot: ReminderSlot,
+        on: Boolean,
+    ) {
+        scope.launch {
+            update(repo) { Reminders.withReminder(it, slot, Reminders.reminderFor(it, slot).copy(enabled = on)) }
+        }
+    }
+
+    // The reminder to turn on when the person comes back from Android's notification settings.
+    var waitingForSettings by rememberSaveable { mutableStateOf<ReminderSlot?>(null) }
+
+    fun openSettingsFor(slot: ReminderSlot) {
+        waitingForSettings = slot
+        notifications.openSettings()
+    }
+
+    var asking by remember { mutableStateOf<Asking?>(null) }
     val askForNotifications =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            val slot = asking
+            val ask = asking ?: return@rememberLauncherForActivityResult
             asking = null
-            if (!granted && slot != null) {
-                scope.launch {
-                    update(
-                        repo,
-                    ) { Reminders.withReminder(it, slot, Reminders.reminderFor(it, slot).copy(enabled = false)) }
-                }
-            }
+            val step = NotificationRules.afterAsk(granted, ask.explainBefore, notifications.shouldExplain())
+            // A yes keeps the reminder on (it was saved on before asking).
+            if (step == NotificationStep.TURN_OFF || step == NotificationStep.OPEN_SETTINGS) setEnabled(ask.slot, false)
+            if (step == NotificationStep.OPEN_SETTINGS) openSettingsFor(ask.slot)
         }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        val slot = waitingForSettings ?: return@LifecycleEventEffect
+        waitingForSettings = null
+        NotificationRules.onReturn(slot, notifications.state())?.let { setEnabled(it, true) }
+    }
 
     val current = settings ?: return
     ProfileScreen(
         state = ProfileState(name = user?.name.orEmpty(), email = user?.email.orEmpty(), settings = current),
         onBack = navigator::back,
         onToggle = { slot, on ->
-            // Save first, so a "no" from the permission dialog is applied after it.
-            scope.launch {
-                update(repo) { Reminders.withReminder(it, slot, Reminders.reminderFor(it, slot).copy(enabled = on)) }
-            }
-            if (on &&
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
-                PackageManager.PERMISSION_GRANTED
-            ) {
-                asking = slot
-                askForNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+            val step = if (on) NotificationRules.whenSwitchedOn(notifications.state()) else NotificationStep.TURN_OFF
+            when (step) {
+                NotificationStep.TURN_ON -> {
+                    setEnabled(slot, true)
+                }
+
+                NotificationStep.TURN_OFF -> {
+                    setEnabled(slot, false)
+                }
+
+                NotificationStep.OPEN_SETTINGS -> {
+                    openSettingsFor(slot)
+                }
+
+                NotificationStep.ASK -> {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        // Save first, so a "no" from the permission dialog is applied after it.
+                        setEnabled(slot, true)
+                        asking = Asking(slot, notifications.shouldExplain())
+                        askForNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        openSettingsFor(slot)
+                    }
+                }
             }
         },
         onTimePicked = { slot, time ->

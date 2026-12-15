@@ -15,9 +15,14 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.core.app.ActivityOptionsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.NotificationState
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.testing.FakeAppContainer
@@ -41,8 +46,12 @@ class ProfileScreenTest {
     private val container = FakeAppContainer().apply { auth.current.value = FakeAuthRepository.USER }
     private val navigator = FakeNavigator()
 
-    /** Stands in for the system permission dialog: records each ask and answers with [answer]. */
+    /**
+     * Stands in for the system permission dialog: records each ask and answers with [answer].
+     * Like Android, a yes allows notifications and a no sets whether Android would now explain ([explainAfterNo]).
+     */
     private var answer = false
+    private var explainAfterNo = true
     private var asks = 0
     private val registryOwner =
         object : ActivityResultRegistryOwner {
@@ -55,16 +64,36 @@ class ProfileScreenTest {
                         options: ActivityOptionsCompat?,
                     ) {
                         asks++
+                        if (answer) {
+                            container.notifications.current = NotificationState.ALLOWED
+                        } else {
+                            container.notifications.explain = explainAfterNo
+                        }
                         dispatchResult(requestCode, answer)
                     }
                 }
         }
+
+    /** The screen's lifecycle, so a test can leave for Android settings and come back. */
+    private val lifecycleOwner =
+        object : LifecycleOwner {
+            val registry = LifecycleRegistry.createUnsafe(this).apply { currentState = Lifecycle.State.RESUMED }
+            override val lifecycle: Lifecycle = registry
+        }
+
+    private fun leaveAndComeBack(whileAway: () -> Unit) {
+        compose.runOnIdle { lifecycleOwner.registry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE) }
+        whileAway()
+        compose.runOnIdle { lifecycleOwner.registry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME) }
+        compose.waitForIdle()
+    }
 
     private fun showRoute() {
         compose.setContent {
             CompositionLocalProvider(
                 LocalAppContainer provides container,
                 LocalActivityResultRegistryOwner provides registryOwner,
+                LocalLifecycleOwner provides lifecycleOwner,
             ) {
                 AniccaTheme { ProfileRoute(navigator) }
             }
@@ -126,6 +155,7 @@ class ProfileScreenTest {
 
     @Test
     fun `switching a reminder on asks for notifications and stays on when allowed`() {
+        container.notifications.current = NotificationState.ASK
         container.reminderSettings.current.value =
             ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
         answer = true
@@ -141,6 +171,7 @@ class ProfileScreenTest {
 
     @Test
     fun `refusing notifications switches the reminder back off`() {
+        container.notifications.current = NotificationState.ASK
         container.reminderSettings.current.value =
             ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
         answer = false
@@ -154,6 +185,109 @@ class ProfileScreenTest {
         compose.onNodeWithText("6:00 AM").assertDoesNotExist()
         assertThat(container.reminderSettings.current.value.morning.enabled).isFalse()
         assertThat(container.reminderSettings.current.value.evening.enabled).isTrue()
+        assertThat(container.notifications.settingsOpened).isEqualTo(0)
+    }
+
+    @Test
+    fun `switching a reminder on when notifications are off for the app opens settings instead of asking`() {
+        container.notifications.current = NotificationState.BLOCKED
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        showRoute()
+
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+
+        assertThat(container.notifications.settingsOpened).isEqualTo(1)
+        assertThat(asks).isEqualTo(0)
+        compose.onNodeWithText("Morning sitting").assertIsOff()
+        assertThat(container.reminderSettings.current.value.morning.enabled).isFalse()
+    }
+
+    @Test
+    fun `when Android no longer shows the question, switching a reminder on opens settings`() {
+        container.notifications.current = NotificationState.ASK
+        container.notifications.explain = false
+        explainAfterNo = false
+        answer = false
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        showRoute()
+
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+
+        assertThat(asks).isEqualTo(1)
+        assertThat(container.notifications.settingsOpened).isEqualTo(1)
+        compose.onNodeWithText("Morning sitting").assertIsOff()
+        assertThat(container.reminderSettings.current.value.morning.enabled).isFalse()
+    }
+
+    @Test
+    fun `refusing a second time switches the reminder off without opening settings`() {
+        container.notifications.current = NotificationState.ASK
+        container.notifications.explain = true
+        explainAfterNo = false
+        answer = false
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        showRoute()
+
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+
+        assertThat(container.notifications.settingsOpened).isEqualTo(0)
+        compose.onNodeWithText("Morning sitting").assertIsOff()
+    }
+
+    @Test
+    fun `coming back from settings with notifications allowed turns the morning reminder on`() {
+        container.notifications.current = NotificationState.BLOCKED
+        container.reminderSettings.current.value =
+            ReminderSettings(
+                morning = Reminder(enabled = false, time = LocalTime.of(6, 0)),
+                evening = Reminder(enabled = false, time = LocalTime.of(19, 0)),
+            )
+        showRoute()
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+
+        leaveAndComeBack { container.notifications.current = NotificationState.ALLOWED }
+
+        compose.onNodeWithText("Morning sitting").assertIsOn()
+        compose.onNodeWithText("6:00 AM").assertIsDisplayed()
+        assertThat(container.reminderSettings.current.value.morning.enabled).isTrue()
+        assertThat(container.reminderSettings.current.value.evening.enabled).isFalse()
+    }
+
+    @Test
+    fun `coming back from settings still blocked leaves the reminder off`() {
+        container.notifications.current = NotificationState.BLOCKED
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        showRoute()
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+
+        leaveAndComeBack {}
+
+        compose.onNodeWithText("Morning sitting").assertIsOff()
+        assertThat(container.reminderSettings.current.value.morning.enabled).isFalse()
+    }
+
+    @Test
+    fun `coming back to profile later does not turn a reminder on by itself`() {
+        container.notifications.current = NotificationState.BLOCKED
+        container.reminderSettings.current.value =
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+        showRoute()
+        compose.onNodeWithText("Morning sitting").performClick()
+        compose.waitForIdle()
+        leaveAndComeBack {}
+
+        leaveAndComeBack { container.notifications.current = NotificationState.ALLOWED }
+
+        assertThat(container.reminderSettings.current.value.morning.enabled).isFalse()
     }
 
     @Test
