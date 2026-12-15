@@ -1,8 +1,8 @@
 package com.dalmia.anicca.domain
 
 /**
- * Formats a sitting length for cards and stats, e.g. "1h 0m", "30m 52s", "45s".
- * Hours drop the seconds; under an hour shows minutes and seconds.
+ * Formats a sitting length for cards and stats, e.g. "1h", "1h 15m", "45m", "30m 52s", "45s".
+ * Hours drop the seconds; under an hour shows minutes and seconds. Zero parts are left out.
  */
 fun formatSittingDuration(totalSeconds: Long): String {
     require(totalSeconds >= 0) { "Duration cannot be negative" }
@@ -10,8 +10,8 @@ fun formatSittingDuration(totalSeconds: Long): String {
     val minutes = (totalSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
     val seconds = totalSeconds % SECONDS_PER_MINUTE
     return when {
-        hours > 0 -> "${hours}h ${minutes}m"
-        minutes > 0 -> "${minutes}m ${seconds}s"
+        hours > 0 -> if (minutes > 0) "${hours}h ${minutes}m" else "${hours}h"
+        minutes > 0 -> if (seconds > 0) "${minutes}m ${seconds}s" else "${minutes}m"
         else -> "${seconds}s"
     }
 }

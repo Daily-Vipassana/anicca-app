@@ -72,7 +72,7 @@ class AddSittingScreenTest {
         compose.onNodeWithText("Start time").assertIsDisplayed()
         compose.onNodeWithText("11:30 AM").assertIsDisplayed()
         compose.onNodeWithText("Duration").assertIsDisplayed()
-        compose.onNodeWithText("1h 0m").assertIsDisplayed()
+        compose.onNodeWithText("1h").assertIsDisplayed()
     }
 
     @Test

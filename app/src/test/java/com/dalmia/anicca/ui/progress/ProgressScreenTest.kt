@@ -80,7 +80,7 @@ class ProgressScreenTest {
 
         compose.onNodeWithText("3h 2m").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("3").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("1h 0m").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("1h").performScrollTo().assertIsDisplayed()
     }
 
     @Test

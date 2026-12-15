@@ -1,0 +1,109 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "G1Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home",
+   "page": "edit"
+  },
+  "G1Menu.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping ⋯",
+   "page": "edit"
+  },
+  "G1Edit.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Edit",
+   "page": "edit"
+  },
+  "G1Changed.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After changing the duration",
+   "page": "edit"
+  },
+  "G1HomeAfter.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Save",
+   "page": "edit"
+  },
+  "G2Confirm.dc.html": {
+   "x": 470,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping Delete",
+   "page": "edit"
+  },
+  "G2HomeAfter.dc.html": {
+   "x": 940,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "After confirming Delete",
+   "page": "edit"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-14T11:20:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "edit",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "editRow1",
+  "editRow2"
+ ],
+ "notes": {
+  "editRow1": {
+   "x": 0,
+   "y": -260,
+   "text": "1 · Edit a sitting",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "edit"
+  },
+  "editRow2": {
+   "x": 0,
+   "y": 884,
+   "text": "2 · Delete a sitting (from the ⋯ menu, as in row 1)",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "edit"
+  }
+ },
+ "order": [
+  "G1Home.dc.html",
+  "G1Menu.dc.html",
+  "G1Edit.dc.html",
+  "G1Changed.dc.html",
+  "G1HomeAfter.dc.html",
+  "G2Confirm.dc.html",
+  "G2HomeAfter.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "edit",
+   "name": "Edit or delete a sitting"
+  }
+ ],
+ "title": "Strava for Vipassana — v1 flows"
+}

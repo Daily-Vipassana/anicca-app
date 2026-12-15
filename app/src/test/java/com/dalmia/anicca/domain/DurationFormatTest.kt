@@ -6,8 +6,23 @@ import org.junit.Test
 
 class DurationFormatTest {
     @Test
-    fun `a full hour shows hours and minutes`() {
-        assertThat(formatSittingDuration(3_600)).isEqualTo("1h 0m")
+    fun `a full hour shows hours only`() {
+        assertThat(formatSittingDuration(3_600)).isEqualTo("1h")
+    }
+
+    @Test
+    fun `whole minutes under an hour show minutes only`() {
+        assertThat(formatSittingDuration(45 * 60)).isEqualTo("45m")
+    }
+
+    @Test
+    fun `an hour with leftover seconds shows hours only`() {
+        assertThat(formatSittingDuration(3_600 + 30)).isEqualTo("1h")
+    }
+
+    @Test
+    fun `zero shows zero seconds`() {
+        assertThat(formatSittingDuration(0)).isEqualTo("0s")
     }
 
     @Test
