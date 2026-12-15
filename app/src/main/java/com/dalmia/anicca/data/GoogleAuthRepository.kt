@@ -10,10 +10,10 @@ import androidx.credentials.CredentialOption
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
-import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.AuthRepository
+import com.dalmia.anicca.domain.SignInResult
 import com.dalmia.anicca.domain.User
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
@@ -21,6 +21,8 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -48,28 +50,17 @@ class GoogleAuthRepository(
             awaitClose { firebase.removeAuthStateListener(listener) }
         }
 
-    override suspend fun signIn(): Boolean {
-        val activity = currentActivity() ?: return false
-        return try {
-            val idToken = idToken(activity, signInOption()) ?: return false
-            firebase.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await()
-            true
-        } catch (_: GetCredentialCancellationException) {
-            false // The person closed the sheet: stay on the welcome screen.
-        } catch (e: NoCredentialException) {
-            Log.w(TAG, "No Google account on this phone", e)
-            false
-        } catch (e: GetCredentialException) {
-            Log.w(TAG, "Google sign-in failed: ${e.type}", e)
-            false
-        } catch (
-            @Suppress("TooGenericExceptionCaught") e: Exception,
+    override suspend fun signIn(): SignInResult =
+        signInResult(
+            report = {
+                Log.w(TAG, "Sign-in failed", it)
+                FirebaseCrashlytics.getInstance().recordException(it)
+            },
         ) {
-            // Firebase rejected the token (wrong SHA-1, no network, ...). Stay on welcome.
-            Log.w(TAG, "Firebase sign-in failed", e)
-            false
+            val activity = checkNotNull(currentActivity()) { "No screen to show Google's sheet on" }
+            val idToken = checkNotNull(idToken(activity, signInOption())) { "Not a Google credential" }
+            firebase.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await()
         }
-    }
 
     override suspend fun signOut() {
         firebase.signOut()
@@ -139,6 +130,28 @@ class GoogleAuthRepository(
         const val TAG = "GoogleAuth"
     }
 }
+
+/**
+ * Runs [signIn] and says how it ended. Every failure goes to [report] (Crashlytics), so a broken
+ * sign-in shows up without a phone on a cable. Closing Google's sheet is the person's choice, not a failure.
+ */
+internal suspend fun signInResult(
+    report: (Exception) -> Unit,
+    signIn: suspend () -> Unit,
+): SignInResult =
+    try {
+        signIn()
+        SignInResult.SignedIn
+    } catch (_: GetCredentialCancellationException) {
+        SignInResult.Cancelled
+    } catch (e: CancellationException) {
+        throw e // The screen went away: not a sign-in failure.
+    } catch (
+        @Suppress("TooGenericExceptionCaught") e: Exception,
+    ) {
+        report(e)
+        SignInResult.Failed
+    }
 
 /** The Google ID token inside a Credential Manager result, or null if it isn't a Google credential. */
 internal fun googleIdToken(credential: Credential): String? =

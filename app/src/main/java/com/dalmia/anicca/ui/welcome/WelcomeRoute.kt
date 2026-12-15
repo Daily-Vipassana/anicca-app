@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.welcome
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -8,10 +9,18 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.SignInResult
 import com.dalmia.anicca.ui.nav.AppNavigator
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Welcome: Google sign-in is the only way in. On success, Home. If the person backs out, stay. */
+/** How long "Could not sign in, try again" stays at the top. */
+internal const val FAILED_MESSAGE_MILLIS = 4_000L
+
+/**
+ * Welcome: Google sign-in is the only way in. On success, Home. If the person closes Google's sheet, stay.
+ * If sign-in fails, stay and say so at the top for a few seconds.
+ */
 @Composable
 fun WelcomeRoute(
     navigator: AppNavigator,
@@ -20,15 +29,31 @@ fun WelcomeRoute(
     val auth = LocalAppContainer.current.auth
     val scope = rememberCoroutineScope()
     var signingIn by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+
+    LaunchedEffect(failed) {
+        if (failed) {
+            delay(FAILED_MESSAGE_MILLIS)
+            failed = false
+        }
+    }
 
     WelcomeScreen(
         signingIn = signingIn,
+        failed = failed,
         onContinue = {
             signingIn = true
+            failed = false
             scope.launch {
-                val done = auth.signIn()
-                signingIn = false
-                if (done) navigator.home()
+                when (auth.signIn()) {
+                    // The spinner stays until Home replaces this screen.
+                    SignInResult.SignedIn -> navigator.home()
+                    SignInResult.Cancelled -> signingIn = false
+                    SignInResult.Failed -> {
+                        signingIn = false
+                        failed = true
+                    }
+                }
             }
         },
         modifier = modifier,
