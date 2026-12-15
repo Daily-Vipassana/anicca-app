@@ -3,8 +3,11 @@
 # Input: hook JSON on stdin. Exit 2 = block (stderr is shown to Claude).
 set -euo pipefail
 
-cmd=$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tool_input",{}).get("command",""))' 2>/dev/null || true)
+input=$(cat)
+cmd=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("tool_input",{}).get("command",""))' "$input" 2>/dev/null || true)
 [ -z "$cmd" ] && exit 0
+# The folder the command runs in. A worktree's branch differs from the main checkout's.
+dir=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("cwd") or ".")' "$input" 2>/dev/null || echo .)
 
 block() { echo "Blocked by .claude/hooks/guard.sh: $1. Ask Aman instead of working around this." >&2; exit 2; }
 
@@ -19,7 +22,7 @@ if grep -Eq 'git[[:space:]].*push' <<<"$cmd"; then
   if grep -Eq 'push.*([[:space:]]|:)(refs/heads/)?main([[:space:]]|$)' <<<"$cmd"; then
     block "pushing to main (open a PR instead)"
   fi
-  branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+  branch=$(git -C "$dir" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
   if [ "$branch" = "main" ] && ! grep -Eq 'push[[:space:]]+[^-[:space:]]+[[:space:]]+[^[:space:]]+' <<<"$cmd"; then
     block "pushing from main (create a feat/ or fix/ branch)"
   fi
@@ -31,7 +34,7 @@ if grep -Eq 'git[[:space:]].*add' <<<"$cmd"; then
     block "adding audio files (audio lives only in the private media repo)"
   fi
   if grep -Eq 'add[[:space:]]+(-A|--all|\.)([[:space:]]|$)' <<<"$cmd"; then
-    if git ls-files --others --modified --exclude-standard 2>/dev/null | grep -Eiq '\.(mp3|m4a|wav|aac|ogg|flac|opus)$'; then
+    if git -C "$dir" ls-files --others --modified --exclude-standard 2>/dev/null | grep -Eiq '\.(mp3|m4a|wav|aac|ogg|flac|opus)$'; then
       block "'git add' would stage audio files"
     fi
   fi
