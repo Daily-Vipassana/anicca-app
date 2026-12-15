@@ -46,7 +46,6 @@ import com.dalmia.anicca.ui.theme.AppType
 object SittingTags {
     const val SKY = "sitting-sky"
     const val MEDAL = "sitting-medal"
-    const val SHARE_ICON = "sitting-share-icon"
 }
 
 /** The sky picture for a time of day: dawn for morning, dusk for evening. */
@@ -81,13 +80,6 @@ fun SittingScreen(
                     .padding(horizontal = AppSpace.SM, vertical = AppSpace.MD),
             ) {
                 RoundButton(R.drawable.ic_back, stringResource(R.string.sitting_back), onBack)
-                Spacer(Modifier.weight(1f))
-                RoundButton(
-                    R.drawable.ic_share,
-                    stringResource(R.string.sitting_share),
-                    onShare,
-                    Modifier.testTag(SittingTags.SHARE_ICON),
-                )
             }
         }
         Column(
