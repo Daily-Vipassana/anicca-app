@@ -5,7 +5,16 @@ name: 03 - Timed sitting, Anapana off
 - launchApp
 - startRecording: 03-timed-anapana-off
 - tapOn: "Sit"
-- tapOn: "Start with Anapana"
+# Sit remembers the switch: turn it off only if it is on.
+- runFlow:
+    when:
+      notVisible: "55 min"
+    commands:
+      - tapOn: "Start with Anapana"
+- assertVisible: "55 min"
+# Close Sit and open it again: the switch is still off.
+- tapOn: "Close"
+- tapOn: "Sit"
 - assertVisible: "55 min"
 - assertNotVisible: "Anapana"
 - tapOn: "START"

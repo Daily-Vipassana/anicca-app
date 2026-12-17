@@ -14,6 +14,7 @@ import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SignInResult
+import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
@@ -40,6 +41,7 @@ class FakeAppContainer(
     override val auth: FakeAuthRepository = FakeAuthRepository(),
     override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
     override val tips: FakeTipsRepository = FakeTipsRepository(),
+    override val sitSettings: FakeSitSettingsRepository = FakeSitSettingsRepository(),
     override val player: FakeSittingPlayer = FakeSittingPlayer(),
     override val notifications: FakeNotificationAccess = FakeNotificationAccess(),
     override val analytics: FakeAnalytics = FakeAnalytics(),
@@ -170,6 +172,17 @@ class FakeTipsRepository : TipsRepository {
 
     override suspend fun markSeen() {
         seen.value = true
+    }
+}
+
+/** On by default, as on a new phone. */
+class FakeSitSettingsRepository : SitSettingsRepository {
+    val anapana = MutableStateFlow(true)
+
+    override fun startWithAnapana(): Flow<Boolean> = anapana
+
+    override suspend fun saveStartWithAnapana(on: Boolean) {
+        anapana.value = on
     }
 }
 

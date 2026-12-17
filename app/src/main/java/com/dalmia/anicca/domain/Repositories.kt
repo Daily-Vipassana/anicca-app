@@ -46,6 +46,13 @@ interface TipsRepository {
     suspend fun markSeen()
 }
 
+/** The Sit screen's "Start with Anapana" switch, as last left on this phone. */
+interface SitSettingsRepository {
+    fun startWithAnapana(): Flow<Boolean>
+
+    suspend fun saveStartWithAnapana(on: Boolean)
+}
+
 interface ReminderSettingsRepository {
     fun settings(): Flow<ReminderSettings>
 
