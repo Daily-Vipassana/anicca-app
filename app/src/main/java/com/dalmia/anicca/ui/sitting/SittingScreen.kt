@@ -46,6 +46,7 @@ import com.dalmia.anicca.ui.theme.AppType
 object SittingTags {
     const val SKY = "sitting-sky"
     const val MEDAL = "sitting-medal"
+    const val PETALS = "sitting-petals"
 }
 
 /** The sky picture for a time of day: dawn for morning, dusk for evening. */

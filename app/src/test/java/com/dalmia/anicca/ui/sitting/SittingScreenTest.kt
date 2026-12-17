@@ -1,6 +1,11 @@
 package com.dalmia.anicca.ui.sitting
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -151,5 +156,94 @@ class SittingScreenTest {
         show("deleted", listOf(sitting("other", "2026-12-18T06:02", 1800)))
 
         assertThat(navigator.visited).containsExactly("home")
+    }
+
+    /** True while the sitting screen is on top. False is like having Share open over it. */
+    private var onSittingScreen by mutableStateOf(true)
+
+    private fun showSittingScreen(show: Boolean) {
+        onSittingScreen = show
+        Snapshot.sendApplyNotifications()
+        compose.mainClock.advanceTimeByFrame()
+    }
+
+    /** Holds the clock still, so the petals can be checked while they fall. */
+    private fun showWithClockStopped(sittings: List<Sitting>) {
+        compose.mainClock.autoAdvance = false
+        container.sittings.all.value = sittings
+        compose.setContent {
+            // Keeps the screen's saved state while it is hidden, the way the app's navigation does.
+            val saved = rememberSaveableStateHolder()
+            CompositionLocalProvider(LocalAppContainer provides container) {
+                AniccaTheme {
+                    if (onSittingScreen) saved.SaveableStateProvider("sitting") { SittingRoute(navigator, "today") }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeByFrame()
+    }
+
+    private val today = listOf(sitting("today", "2026-12-18T06:02", 1800))
+
+    @Test
+    fun `petals fall when the sitting screen opens`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithTag(SittingTags.PETALS).assertExists()
+    }
+
+    @Test
+    fun `petals fall after a sitting added by hand too`() {
+        showWithClockStopped(listOf(sitting("today", "2026-12-18T06:02", 1800).copy(source = SittingSource.MANUAL)))
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithTag(SittingTags.PETALS).assertExists()
+    }
+
+    @Test
+    fun `petals are gone after 3 seconds`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(3_200)
+
+        compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
+    }
+
+    @Test
+    fun `Done still works while the petals fall`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithText("Done").performClick()
+
+        assertThat(navigator.visited).containsExactly("home")
+    }
+
+    @Test
+    fun `petals do not fall again after coming back from Share`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(3_200)
+
+        showSittingScreen(false)
+        compose.onNodeWithText("Done").assertDoesNotExist()
+        showSittingScreen(true)
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
+    }
+
+    @Test
+    fun `petals do not fall again after leaving while they fall`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(1_000)
+
+        showSittingScreen(false)
+        showSittingScreen(true)
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
     }
 }
