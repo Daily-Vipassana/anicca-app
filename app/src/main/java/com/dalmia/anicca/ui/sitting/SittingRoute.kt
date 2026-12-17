@@ -39,8 +39,10 @@ fun SittingRoute(
         Box(modifier.fillMaxSize().background(AppColors.Surface))
         return
     }
-    // Saved, so coming back from Share or turning the phone does not play the petals again.
-    var petalsPlayed by rememberSaveable { mutableStateOf(false) }
+    // Saved as soon as they start, so coming back from Share or turning the phone does not play them again.
+    var petalsStarted by rememberSaveable { mutableStateOf(false) }
+    var showPetals by remember { mutableStateOf(!petalsStarted) }
+    LaunchedEffect(Unit) { petalsStarted = true }
     Box(modifier.fillMaxSize()) {
         SittingScreen(
             state = sittingState(sitting, loaded, container.clock.instant(), container.clock.zone),
@@ -49,6 +51,6 @@ fun SittingRoute(
             onShare = { navigator.share(id) },
             onDone = navigator::home,
         )
-        if (!petalsPlayed) Petals(onDone = { petalsPlayed = true }, Modifier.fillMaxSize())
+        if (showPetals) Petals(onDone = { showPetals = false }, Modifier.fillMaxSize())
     }
 }

@@ -14,9 +14,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.dalmia.anicca.ui.theme.AppColors
+import com.dalmia.anicca.ui.theme.AppSize
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.random.Random
@@ -64,18 +65,23 @@ fun Petals(
         time.animateTo(1f, tween(PETALS_MILLIS, easing = LinearEasing))
         onDone()
     }
+    val density = LocalDensity.current
+    val petal =
+        remember(density) {
+            with(density) {
+                val h = AppSize.PetalLength.toPx() / 2
+                val w = AppSize.PetalWidth.toPx() / 2
+                Path().apply {
+                    moveTo(0f, -h)
+                    cubicTo(w, -h / 2, w, h / 2, 0f, h)
+                    cubicTo(-w, h / 2, -w, -h / 2, 0f, -h)
+                }
+            }
+        }
     Canvas(modifier.testTag(SittingTags.PETALS)) {
         val t = time.value
         val alpha = if (t < 2f / 3f) 1f else (1f - t) * 3f
-        val swayPx = 12.dp.toPx()
-        val petal =
-            Path().apply {
-                val h = 9.dp.toPx()
-                val w = 6.dp.toPx()
-                moveTo(0f, -h)
-                cubicTo(w, -h / 2, w, h / 2, 0f, h)
-                cubicTo(-w, h / 2, -w, -h / 2, 0f, -h)
-            }
+        val swayPx = AppSize.PetalSway.toPx()
         AllPetals.forEach { p ->
             val at =
                 Offset(

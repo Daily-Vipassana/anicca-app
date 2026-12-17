@@ -225,4 +225,17 @@ class SittingScreenTest {
         compose.onNodeWithText("Done").assertIsDisplayed()
         compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
     }
+
+    @Test
+    fun `petals do not fall again after leaving while they fall`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(1_000)
+
+        showSittingScreen(false)
+        showSittingScreen(true)
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
+    }
 }
