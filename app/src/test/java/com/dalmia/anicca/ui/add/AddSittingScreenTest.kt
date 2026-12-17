@@ -77,7 +77,7 @@ class AddSittingScreenTest {
     }
 
     @Test
-    fun `Save stores a hand-added sitting and goes back`() {
+    fun `Save stores a hand-added sitting and opens it in place of the form`() {
         showRoute()
 
         compose.onNodeWithText("Save").performClick()
@@ -95,7 +95,7 @@ class AddSittingScreenTest {
                     startWithAnapana = null,
                 ),
             )
-        assertThat(navigator.visited).containsExactly("back")
+        assertThat(navigator.visited).containsExactly("back", "sitting:${saved.single().id}").inOrder()
         assertThat(container.analytics.logged).containsExactly(AppEvent.SITTING_ADDED to 60L)
     }
 

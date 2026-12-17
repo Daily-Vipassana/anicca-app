@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.DayKind
 import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.domain.daysThisWeek
@@ -38,6 +39,8 @@ data class StreakCardState(
 data class SittingCardState(
     val id: String,
     val whenLine: String,
+    /** Whether it was tracked in the app or added manually, shown after [whenLine]. */
+    val source: SittingSource,
     val title: String,
     val time: String,
     val sky: TimeOfDay,
@@ -93,6 +96,7 @@ fun homeState(
                 SittingCardState(
                     id = it.id,
                     whenLine = sittingWhen(it.startedAt, now, zone),
+                    source = it.source,
                     title = sittingTitle(it.startedAt, zone),
                     time = formatSittingDuration(it.timeSatSeconds),
                     sky = timeOfDay(it.startedAt, zone),
