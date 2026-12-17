@@ -1,9 +1,13 @@
 package com.dalmia.anicca.ui.sitting
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -154,19 +158,30 @@ class SittingScreenTest {
         assertThat(navigator.visited).containsExactly("home")
     }
 
+    /** True while the sitting screen is on top. False is like having Share open over it. */
+    private var onSittingScreen by mutableStateOf(true)
+
+    private fun showSittingScreen(show: Boolean) {
+        onSittingScreen = show
+        Snapshot.sendApplyNotifications()
+        compose.mainClock.advanceTimeByFrame()
+    }
+
     /** Holds the clock still, so the petals can be checked while they fall. */
-    private fun showWithClockStopped(sittings: List<Sitting>): StateRestorationTester {
+    private fun showWithClockStopped(sittings: List<Sitting>) {
         compose.mainClock.autoAdvance = false
         container.sittings.all.value = sittings
-        val restore = StateRestorationTester(compose)
-        restore.setContent {
+        compose.setContent {
+            // Keeps the screen's saved state while it is hidden, the way the app's navigation does.
+            val saved = rememberSaveableStateHolder()
             CompositionLocalProvider(LocalAppContainer provides container) {
-                AniccaTheme { SittingRoute(navigator, "today") }
+                AniccaTheme {
+                    if (onSittingScreen) saved.SaveableStateProvider("sitting") { SittingRoute(navigator, "today") }
+                }
             }
         }
         compose.mainClock.advanceTimeByFrame()
         compose.mainClock.advanceTimeByFrame()
-        return restore
     }
 
     private val today = listOf(sitting("today", "2026-12-18T06:02", 1800))
@@ -198,13 +213,14 @@ class SittingScreenTest {
     }
 
     @Test
-    fun `petals do not fall again when the screen comes back`() {
-        val restore = showWithClockStopped(today)
+    fun `petals do not fall again after coming back from Share`() {
+        showWithClockStopped(today)
         compose.mainClock.advanceTimeBy(3_200)
 
-        restore.emulateSavedInstanceStateRestore()
-        compose.mainClock.advanceTimeByFrame()
-        compose.mainClock.advanceTimeByFrame()
+        showSittingScreen(false)
+        compose.onNodeWithText("Done").assertDoesNotExist()
+        showSittingScreen(true)
+        compose.mainClock.advanceTimeBy(500)
 
         compose.onNodeWithText("Done").assertIsDisplayed()
         compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
