@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.Medal
+import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.formatSittingDuration
@@ -24,6 +25,8 @@ data class SittingState(
     val time: String,
     val streakWeeks: Int,
     val medal: Medal?,
+    /** Seconds sat in each part, in sitting order, leaving out parts with no time. Empty when not known. */
+    val parts: List<Pair<Section, Long>> = emptyList(),
 )
 
 /** Turns one saved sitting (and all the others, for streak and medals) into what the screen shows. */
@@ -40,6 +43,13 @@ fun sittingState(
         time = formatSittingDuration(sitting.timeSatSeconds),
         streakWeeks = weeklyStreak(all, now, zone),
         medal = medalFor(sitting, all, zone),
+        parts =
+            Section.entries.mapNotNull { section ->
+                sitting.partSeconds?.get(section)?.takeIf { it > 0 }?.let {
+                    section to
+                        it
+                }
+            },
     )
 
 /** The words on a medal card. */

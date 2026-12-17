@@ -1,0 +1,65 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T11:00:28Z"
+ },
+ "title": "Sitting screen split",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "With Anapana, sat to the end"
+  },
+  "SitANoAna.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Without Anapana"
+  },
+  "SitAEarly.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ended before Metta"
+  },
+  "SitManual.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Added manually: as today"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "SitANoAna.dc.html",
+  "SitAEarly.dc.html",
+  "SitManual.dc.html"
+ ],
+ "notes": {
+  "row": {
+   "x": 0,
+   "y": -260,
+   "text": "Show the split on the sitting screen",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "rules": {
+   "x": 1880,
+   "y": 0,
+   "w": 360,
+   "size": "m",
+   "text": "\u2022 A part with no time is left out\n\u2022 Added manually, or saved before part times were kept: the screen stays as it is today\n\u2022 Colours: Anapana light peach, Vipassana orange, Metta dark grey (all from the design tokens)"
+  }
+ },
+ "designSystems": []
+}

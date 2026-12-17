@@ -58,5 +58,7 @@ name: 02 - Sitting screen and share
     timeout: 5000
 # The card says the sitting was tracked in the app (design/mockups/session-source)
 - assertVisible: "Today at .* · Tracked in-app"
+# The card shows the time in each part sat: Anapana, as the sitting ended in it
+- assertVisible: "Anapana"
 - takeScreenshot: 02-home
 - stopRecording

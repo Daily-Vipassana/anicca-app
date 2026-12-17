@@ -89,15 +89,21 @@ private fun logError(error: Exception) {
     Log.w("FirestoreSittingDocs", "Listening to sittings failed", error)
 }
 
-private fun SittingDoc.toMap(): Map<String, Any?> =
-    mapOf(
+/** A part's seconds are written only when known, so old and hand-added sittings have no part fields. */
+internal fun SittingDoc.toMap(): Map<String, Any?> =
+    mapOf<String, Any?>(
         "startedAtMs" to startedAtMs,
         "timeSatSeconds" to timeSatSeconds,
         "source" to source,
         "startWithAnapana" to startWithAnapana,
         "createdAtMs" to createdAtMs,
         "updatedAtMs" to updatedAtMs,
-    )
+    ) +
+        listOf(
+            "anapanaSeconds" to anapanaSeconds,
+            "vipassanaSeconds" to vipassanaSeconds,
+            "mettaSeconds" to mettaSeconds,
+        ).filter { it.second != null }
 
 /** Null for a missing or malformed document, so one bad document can't break the list. */
 private fun DocumentSnapshot.toSittingDoc(): SittingDoc? {
@@ -110,5 +116,8 @@ private fun DocumentSnapshot.toSittingDoc(): SittingDoc? {
         startWithAnapana = getBoolean("startWithAnapana"),
         createdAtMs = getLong("createdAtMs") ?: return null,
         updatedAtMs = getLong("updatedAtMs") ?: return null,
+        anapanaSeconds = getLong("anapanaSeconds"),
+        vipassanaSeconds = getLong("vipassanaSeconds"),
+        mettaSeconds = getLong("mettaSeconds"),
     )
 }

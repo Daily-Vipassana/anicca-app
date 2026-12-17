@@ -25,6 +25,8 @@ data class TimedSession(
     val skipped: Set<Section> = emptySet(),
     /** True once the last section's time has run out. */
     val isComplete: Boolean = false,
+    /** Run time of each section already left (ran out or skipped). */
+    val partMs: Map<Section, Long> = emptyMap(),
 ) {
     val isRunning: Boolean get() = runningSinceMs != null
     val isPaused: Boolean get() = runningSinceMs == null && !isComplete
@@ -37,12 +39,30 @@ data class TimedSession(
     val doneSections: List<Section>
         get() = plan.sections.take(if (isComplete) sectionIndex + 1 else sectionIndex).map { it.section }
 
+    /**
+     * Seconds sat in each section of the plan, 0 if not reached. Rounded down on the running
+     * total, so the parts add up to [timeSatSeconds]. Null when they would not.
+     */
+    val partSeconds: Map<Section, Long>?
+        get() {
+            var totalMs = 0L
+            val parts =
+                plan.sections.associate { (section) ->
+                    val before = totalMs / MS_PER_SECOND
+                    totalMs += partMs[section] ?: if (section == current.section) sectionRunMs else 0L
+                    section to totalMs / MS_PER_SECOND - before
+                }
+            // A session rebuilt from a paused one has lost its earlier parts: save none rather than wrong ones.
+            return parts.takeIf { totalMs == timeSatMs }
+        }
+
     /** Brings the session up to [nowMs]: moves through sections whose time ran out and may complete it. */
     fun advance(nowMs: Long): Step {
         val since = runningSinceMs ?: return Step(this)
         var index = sectionIndex
         var inSection = sectionRunMs
         var sat = timeSatMs
+        var parts = partMs
         var left = (nowMs - since).coerceAtLeast(0)
         var changed = false
         while (true) {
@@ -54,6 +74,7 @@ data class TimedSession(
             }
             sat += remaining
             left -= remaining
+            parts = parts + (plan.sections[index].section to plan.sections[index].durationSeconds * MS_PER_SECOND)
             if (index == plan.sections.lastIndex) {
                 val done =
                     copy(
@@ -62,6 +83,7 @@ data class TimedSession(
                         timeSatMs = sat,
                         runningSinceMs = null,
                         isComplete = true,
+                        partMs = parts,
                     )
                 return Step(done, sectionChanged = changed, completed = true)
             }
@@ -69,7 +91,14 @@ data class TimedSession(
             inSection = 0
             changed = true
         }
-        val moved = copy(sectionIndex = index, sectionRunMs = inSection, timeSatMs = sat, runningSinceMs = nowMs)
+        val moved =
+            copy(
+                sectionIndex = index,
+                sectionRunMs = inSection,
+                timeSatMs = sat,
+                runningSinceMs = nowMs,
+                partMs = parts,
+            )
         return Step(moved, sectionChanged = changed)
     }
 
@@ -90,6 +119,7 @@ data class TimedSession(
                 sectionIndex = session.sectionIndex + 1,
                 sectionRunMs = 0,
                 skipped = session.skipped + session.current.section,
+                partMs = session.partMs + (session.current.section to session.sectionRunMs),
             )
         return Step(moved, sectionChanged = true)
     }

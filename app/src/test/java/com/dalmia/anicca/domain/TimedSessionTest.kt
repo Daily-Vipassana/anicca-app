@@ -282,6 +282,83 @@ class TimedSessionTest {
                     skippedSections = setOf(Section.ANAPANA),
                 ),
             )
-        assertThat(rebuilt).isEqualTo(session)
+        // A paused sitting does not keep the time sat in each part, so a resumed one is saved without it.
+        assertThat(rebuilt).isEqualTo(session.copy(partMs = emptyMap()))
+    }
+
+    @Test
+    fun `a sitting rebuilt from a paused one saves no part times rather than wrong ones`() {
+        val paused =
+            TimedSession
+                .start(withAnapana, t0)
+                .pause(t0 + min(15))
+                .session
+        val rebuilt = TimedSession.fromPaused(paused.toPaused(Instant.parse("2026-12-15T06:00:00Z")))
+
+        val finished = rebuilt.resume(t0 + min(20)).advance(t0 + min(25)).session
+
+        assertThat(finished.timeSatSeconds).isEqualTo(20 * 60)
+        assertThat(finished.partSeconds).isNull()
+    }
+
+    // Time sat in each part
+
+    @Test
+    fun `a part that runs out counts its full length`() {
+        val session = TimedSession.start(withAnapana, t0)
+
+        val parts = session.advance(t0 + min(12)).session.partSeconds
+
+        assertThat(parts)
+            .containsExactly(Section.ANAPANA, 600L, Section.VIPASSANA, 120L, Section.METTA, 0L)
+            .inOrder()
+    }
+
+    @Test
+    fun `a sitting run to the end counts every part in full`() {
+        val session = TimedSession.start(withAnapana, t0)
+
+        val parts = session.advance(t0 + min(70)).session.partSeconds
+
+        assertThat(parts).containsExactly(Section.ANAPANA, 600L, Section.VIPASSANA, 2700L, Section.METTA, 600L)
+    }
+
+    @Test
+    fun `skipping partway keeps the time already sat in that part`() {
+        val session = TimedSession.start(withAnapana, t0)
+
+        val skipped = session.skipToNext(t0 + min(3)).session
+        val parts = skipped.advance(t0 + min(4)).session.partSeconds
+
+        assertThat(parts).containsExactly(Section.ANAPANA, 180L, Section.VIPASSANA, 60L, Section.METTA, 0L)
+    }
+
+    @Test
+    fun `ending early leaves the parts not reached at 0`() {
+        val session = TimedSession.start(withAnapana, t0)
+
+        val parts = session.pause(t0 + min(5)).session.partSeconds
+
+        assertThat(parts).containsExactly(Section.ANAPANA, 300L, Section.VIPASSANA, 0L, Section.METTA, 0L)
+    }
+
+    @Test
+    fun `a sitting without Anapana has no Anapana part`() {
+        val session = TimedSession.start(withoutAnapana, t0)
+
+        val parts = session.advance(t0 + min(70)).session.partSeconds
+
+        assertThat(parts).containsExactly(Section.VIPASSANA, 3300L, Section.METTA, 600L)
+    }
+
+    @Test
+    fun `the parts add up to the time sat even with parts of a second`() {
+        val session = TimedSession.start(withAnapana, t0)
+
+        val skipped = session.skipToNext(t0 + 3_600).session
+        val after = skipped.advance(t0 + 6_200).session
+
+        assertThat(after.timeSatSeconds).isEqualTo(6)
+        assertThat(after.partSeconds!!.values.sum()).isEqualTo(6)
     }
 }

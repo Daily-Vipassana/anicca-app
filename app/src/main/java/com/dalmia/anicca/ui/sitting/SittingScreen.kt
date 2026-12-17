@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,12 +20,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -35,7 +40,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.TimeOfDay
+import com.dalmia.anicca.domain.formatSittingDuration
+import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -46,6 +54,7 @@ import com.dalmia.anicca.ui.theme.AppType
 object SittingTags {
     const val SKY = "sitting-sky"
     const val MEDAL = "sitting-medal"
+    const val PARTS = "sitting-parts"
     const val PETALS = "sitting-petals"
 }
 
@@ -90,23 +99,30 @@ fun SittingScreen(
                 .navigationBarsPadding()
                 .padding(start = Side, end = Side, top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.XL),
         ) {
-            Text(state.whenLine, style = AppType.Meta.copy(fontWeight = FontWeight.Normal), color = AppColors.Ink)
-            Spacer(Modifier.height(AppSpace.XS))
-            Text(state.title, style = AppType.ScreenTitle, color = AppColors.Ink)
-            Spacer(Modifier.height(AppSpace.XL))
-            Row(Modifier.fillMaxWidth()) {
-                Stat(stringResource(R.string.sitting_time), state.time, Modifier.weight(1f))
-                Stat(
-                    stringResource(R.string.sitting_streak),
-                    pluralStringResource(R.plurals.sitting_streak_weeks, state.streakWeeks, state.streakWeeks),
-                    Modifier.weight(1f),
-                )
-            }
-            state.medal?.let { medal ->
+            // Scrolls on a short phone, so Share and Done stay on screen.
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                Text(state.whenLine, style = AppType.Meta.copy(fontWeight = FontWeight.Normal), color = AppColors.Ink)
+                Spacer(Modifier.height(AppSpace.XS))
+                Text(state.title, style = AppType.ScreenTitle, color = AppColors.Ink)
                 Spacer(Modifier.height(AppSpace.XL))
-                MedalCard(stringResource(medal.label()))
+                Row(Modifier.fillMaxWidth()) {
+                    Stat(stringResource(R.string.sitting_time), state.time, Modifier.weight(1f))
+                    Stat(
+                        stringResource(R.string.sitting_streak),
+                        pluralStringResource(R.plurals.sitting_streak_weeks, state.streakWeeks, state.streakWeeks),
+                        Modifier.weight(1f),
+                    )
+                }
+                if (state.parts.isNotEmpty()) {
+                    Spacer(Modifier.height(AppSpace.XL))
+                    PartSplit(state.parts)
+                }
+                state.medal?.let { medal ->
+                    Spacer(Modifier.height(AppSpace.XL))
+                    MedalCard(stringResource(medal.label()))
+                }
+                Spacer(Modifier.height(AppSpace.LG))
             }
-            Spacer(Modifier.weight(1f))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.SM)) {
                 Box(
                     Modifier
@@ -169,6 +185,52 @@ private fun Stat(
         Text(value, style = AppType.StatHero, color = AppColors.Ink)
     }
 }
+
+/** The colour of each part in the split. */
+private fun Section.color(): Color =
+    when (this) {
+        Section.ANAPANA -> AppColors.BarPast
+        Section.VIPASSANA -> AppColors.Accent
+        Section.METTA -> AppColors.InkSoft
+    }
+
+/** One bar split by the time in each part, then a row per part with its time. */
+@Composable
+private fun PartSplit(
+    parts: List<Pair<Section, Long>>,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.testTag(SittingTags.PARTS)) {
+        Row(
+            Modifier.fillMaxWidth().height(AppSpace.MD).clip(AppShape.Base),
+            horizontalArrangement = Arrangement.spacedBy(AppSpace.XS / 2),
+        ) {
+            parts.forEach { (section, seconds) ->
+                Box(Modifier.weight(seconds.toFloat()).fillMaxHeight().background(section.color()))
+            }
+        }
+        Spacer(Modifier.height(AppSpace.SM))
+        parts.forEachIndexed { index, (section, seconds) ->
+            if (index > 0) HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = AppSize.TouchMin),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(AppSpace.MD).clip(AppShape.Base).background(section.color()))
+                Spacer(Modifier.width(AppSpace.MD))
+                Text(
+                    stringResource(section.label()),
+                    style = AppType.Title,
+                    color = AppColors.Ink,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(formatSittingDuration(seconds), style = PartTime, color = AppColors.Ink)
+            }
+        }
+    }
+}
+
+private val PartTime = AppType.Title.copy(fontFeatureSettings = "tnum")
 
 @Composable
 private fun MedalCard(

@@ -1,5 +1,6 @@
 package com.dalmia.anicca.data
 
+import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAuthRepository
@@ -188,5 +189,47 @@ class CloudSittingRepositoryTest {
             docs.put(uid, sitting("a", "2026-12-13T06:00:00Z").toDoc(1L, 1L).copy(source = "something-new"))
 
             assertThat(sittings.sitting("a").first()?.source).isEqualTo(SittingSource.PLAYER)
+        }
+
+    @Test
+    fun `the time sat in each part comes back unchanged`() =
+        runTest {
+            val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2700L, Section.METTA to 300L)
+            val original = sitting("a", "2026-12-13T06:00:00Z").copy(partSeconds = parts)
+
+            sittings.save(original)
+
+            assertThat(sittings.sitting("a").first()).isEqualTo(original)
+        }
+
+    @Test
+    fun `a sitting without Anapana stores no Anapana part`() =
+        runTest {
+            val parts = mapOf(Section.VIPASSANA to 3300L, Section.METTA to 0L)
+            val original = sitting("v", "2026-12-13T06:00:00Z", startWithAnapana = false).copy(partSeconds = parts)
+
+            sittings.save(original)
+
+            val doc =
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("v")
+            assertThat(doc.anapanaSeconds).isNull()
+            assertThat(doc.toMap()).doesNotContainKey("anapanaSeconds")
+            assertThat(doc.toMap()).containsAtLeast("vipassanaSeconds", 3300L, "mettaSeconds", 0L)
+            assertThat(sittings.sitting("v").first()).isEqualTo(original)
+        }
+
+    @Test
+    fun `an older sitting with no parts reads as parts not known`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+
+            val doc =
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("a")
+            assertThat(doc.toMap().keys).containsNoneOf("anapanaSeconds", "vipassanaSeconds", "mettaSeconds")
+            assertThat(sittings.sitting("a").first()?.partSeconds).isNull()
         }
 }

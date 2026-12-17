@@ -128,6 +128,7 @@ class SittingController(
                 timeSatSeconds = session.timeSatSeconds,
                 source = SittingSource.PLAYER,
                 startWithAnapana = session.plan.startWithAnapana,
+                partSeconds = session.partSeconds,
             ),
         )
         return id
