@@ -46,7 +46,7 @@ fun AppNavHost() {
     }
 }
 
-private class NavControllerNavigator(
+internal class NavControllerNavigator(
     private val nav: NavHostController,
 ) : AppNavigator {
     override fun back() {

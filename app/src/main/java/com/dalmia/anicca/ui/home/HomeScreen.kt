@@ -60,6 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.common.StreakFlame
@@ -399,7 +400,17 @@ private fun SittingCard(
             ),
         ) {
             Column(Modifier.weight(1f).padding(top = AppSpace.SM)) {
-                Text(card.whenLine, style = AppType.Meta, color = AppColors.Ink)
+                Text(
+                    stringResource(
+                        when (card.source) {
+                            SittingSource.PLAYER -> R.string.home_when_tracked
+                            SittingSource.MANUAL -> R.string.home_when_manual
+                        },
+                        card.whenLine,
+                    ),
+                    style = AppType.Meta,
+                    color = AppColors.Ink,
+                )
                 Spacer(Modifier.height(AppSpace.XS))
                 Text(card.title, style = AppType.Title, color = AppColors.Ink)
                 if (card.parts.isEmpty()) {
