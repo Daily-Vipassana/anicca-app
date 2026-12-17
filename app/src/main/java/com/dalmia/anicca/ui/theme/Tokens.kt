@@ -129,6 +129,9 @@ object AppSize {
     val ChartHeight = 140.dp
     val ChartBarGap = 6.dp
     val MedalIcon = 36.dp
+    val PetalLength = 18.dp
+    val PetalWidth = 12.dp
+    val PetalSway = 12.dp
     val ShareImageWidth = 320.dp
     val ShareImageHeight = 400.dp
     val ShareCircle = 50.dp
