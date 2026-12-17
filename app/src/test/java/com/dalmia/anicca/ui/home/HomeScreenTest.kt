@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsEqualTo
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -20,14 +22,18 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.Achievement
+import com.dalmia.anicca.domain.AchievementKind
 import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
@@ -487,6 +493,86 @@ class HomeScreenTest {
         compose.onNodeWithText("Progress").performClick()
 
         assertThat(navigator.visited).containsExactly("sit", "progress").inOrder()
+    }
+
+    /** Shows Home itself with one card, so the test does not depend on the achievement rules. */
+    private fun showCard(
+        achievements: List<Achievement>,
+        parts: List<Pair<Section, String>> = emptyList(),
+    ) {
+        val card =
+            SittingCardState(
+                id = "today",
+                whenLine = "Today at 6:18 AM",
+                source = SittingSource.PLAYER,
+                title = "Morning Sitting",
+                time = "1h 5m",
+                sky = TimeOfDay.MORNING,
+                parts = parts,
+                achievements = achievements,
+            )
+        val state = HomeState("A", null, StreakCardState(6, 4, emptyList()), null, listOf(card))
+        compose.setContent {
+            AniccaTheme {
+                HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})
+            }
+        }
+    }
+
+    private val five =
+        listOf(
+            Achievement(AchievementKind.LONGEST_MONTH),
+            Achievement(AchievementKind.LONGEST_YEAR),
+            Achievement(AchievementKind.FIRST_HOUR),
+            Achievement(AchievementKind.HOURS_100),
+            Achievement(AchievementKind.MONTHS_3),
+        )
+
+    @Test
+    fun `the first sitting shows its achievements on the card`() {
+        show(listOf(sitting("2026-12-17T06:05", 75)))
+
+        compose.onNodeWithText("Achievements").assertIsDisplayed()
+        assertThat(compose.onAllNodesWithTag(AchievementTags.BADGE).fetchSemanticsNodes()).isNotEmpty()
+    }
+
+    @Test
+    fun `a card with no achievements shows no Achievements part`() {
+        showCard(emptyList())
+
+        compose.onNodeWithText("Achievements").assertDoesNotExist()
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(0)
+    }
+
+    @Test
+    fun `a card with one achievement shows the badge and its name`() {
+        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)))
+
+        compose.onNodeWithText("Achievements").assertIsDisplayed()
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(1)
+        compose.onNodeWithText("Longest sitting this month").assertIsDisplayed()
+        compose.onNodeWithContentDescription("1 achievement").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a card with five achievements shows three badges and +2, without names`() {
+        showCard(five, parts = listOf(Section.ANAPANA to "10m", Section.VIPASSANA to "45m", Section.METTA to "10m"))
+
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(3)
+        compose.onNodeWithText("+2").assertIsDisplayed()
+        compose.onNodeWithContentDescription("5 achievements").assertIsDisplayed()
+        compose.onNodeWithText("Longest sitting this month").assertDoesNotExist()
+    }
+
+    @Test
+    fun `achievements sit between the times and the sky strip`() {
+        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)))
+
+        val time = compose.onNodeWithText("1h 5m").getUnclippedBoundsInRoot()
+        val label = compose.onNodeWithText("Achievements").getUnclippedBoundsInRoot()
+        val share = compose.onNodeWithTag(HomeTags.share("today")).getUnclippedBoundsInRoot()
+        assertThat(label.top).isGreaterThan(time.bottom)
+        assertThat(share.top).isGreaterThan(label.bottom)
     }
 
     private fun paused() =

@@ -63,6 +63,7 @@ import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.player.label
+import com.dalmia.anicca.ui.achievements.BadgeRow
 import com.dalmia.anicca.ui.common.StreakFlame
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.nav.BottomBar
@@ -447,6 +448,13 @@ private fun SittingCard(
                 }
             }
         }
+        if (card.achievements.isNotEmpty()) {
+            BadgeRow(
+                card.achievements,
+                AppSize.BadgeSmall,
+                Modifier.padding(start = AppSpace.LG, end = AppSpace.LG, bottom = AppSpace.LG),
+            )
+        }
         Image(
             painterResource(
                 when (card.sky) {
@@ -458,7 +466,6 @@ private fun SittingCard(
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxWidth().height(AppSize.SkyStrip),
         )
-        // A medal row goes here once medals land (another slice).
         OutlinedButton(
             onClick = onShare,
             shape = AppShape.Base,

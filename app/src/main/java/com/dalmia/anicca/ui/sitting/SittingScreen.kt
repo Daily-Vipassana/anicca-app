@@ -40,10 +40,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.formatSittingDuration
 import com.dalmia.anicca.player.label
+import com.dalmia.anicca.ui.achievements.Badge
+import com.dalmia.anicca.ui.achievements.label
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -53,7 +56,7 @@ import com.dalmia.anicca.ui.theme.AppType
 /** Test tags, also handy for Maestro. */
 object SittingTags {
     const val SKY = "sitting-sky"
-    const val MEDAL = "sitting-medal"
+    const val ACHIEVEMENTS = "sitting-achievements"
     const val PARTS = "sitting-parts"
     const val PETALS = "sitting-petals"
 }
@@ -66,7 +69,7 @@ fun TimeOfDay.skyImage(): Int =
         TimeOfDay.EVENING -> R.drawable.img_sky_dusk
     }
 
-/** One sitting: the sky, its title, time and streak, a medal if it earned one, then Share and Done. */
+/** One sitting: the sky, its title, time and streak, the achievements it earned, then Share and Done. */
 @Composable
 fun SittingScreen(
     state: SittingState,
@@ -117,9 +120,9 @@ fun SittingScreen(
                     Spacer(Modifier.height(AppSpace.XL))
                     PartSplit(state.parts)
                 }
-                state.medal?.let { medal ->
+                if (state.achievements.isNotEmpty()) {
                     Spacer(Modifier.height(AppSpace.XL))
-                    MedalCard(stringResource(medal.label()))
+                    AchievementList(state.achievements)
                 }
                 Spacer(Modifier.height(AppSpace.LG))
             }
@@ -232,27 +235,25 @@ private fun PartSplit(
 
 private val PartTime = AppType.Title.copy(fontFeatureSettings = "tnum")
 
+/** "Achievements", then a row per badge with its name. */
 @Composable
-private fun MedalCard(
-    text: String,
+private fun AchievementList(
+    achievements: List<Achievement>,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier
-            .fillMaxWidth()
-            .testTag(SittingTags.MEDAL)
-            .clip(AppShape.Base)
-            .background(AppColors.MedalFill)
-            .border(AppSize.Hairline, AppColors.MedalBorder, AppShape.Base)
-            .padding(horizontal = AppSpace.LG, vertical = AppSpace.MD + AppSpace.XS / 2),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Image(
-            painterResource(R.drawable.ic_medal),
-            contentDescription = null,
-            modifier = Modifier.size(AppSize.MedalIcon),
-        )
-        Spacer(Modifier.width(AppSpace.MD + AppSpace.XS / 2))
-        Text(text, style = AppType.Title.copy(fontWeight = FontWeight.Bold), color = AppColors.Ink)
+    Column(modifier.testTag(SittingTags.ACHIEVEMENTS)) {
+        Text(stringResource(R.string.achievements_title), style = AppType.Meta, color = AppColors.Ink)
+        Spacer(Modifier.height(AppSpace.XS))
+        achievements.forEachIndexed { index, achievement ->
+            if (index > 0) HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = AppSize.TouchMin).padding(vertical = AppSpace.SM),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Badge(achievement, AppSize.MedalIcon, showRibbon = true)
+                Spacer(Modifier.width(AppSpace.MD))
+                Text(achievement.label(), style = AppType.Title, color = AppColors.Ink)
+            }
+        }
     }
 }

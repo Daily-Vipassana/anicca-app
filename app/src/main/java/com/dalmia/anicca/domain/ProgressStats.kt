@@ -1,11 +1,9 @@
 package com.dalmia.anicca.domain
 
-import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.Month
 import java.time.ZoneId
-import java.time.temporal.TemporalAdjusters
 
 /** Totals for the Progress screen. Weeks start Monday 00:00 local time. */
 data class ProgressStats(
@@ -50,9 +48,9 @@ fun progressStats(
     now: Instant,
     zone: ZoneId,
 ): ProgressStats {
-    val thisMonday = mondayOf(now, zone)
+    val thisMonday = weekStartOf(now.atZone(zone).toLocalDate())
     val firstMonday = thisMonday.minusWeeks((ProgressStats.WEEKS_IN_CHART - 1).toLong())
-    val byWeek = sittings.groupBy { mondayOf(it.startedAt, zone) }
+    val byWeek = sittings.groupBy { weekStartOf(it.localDate(zone)) }
 
     val thisWeek = byWeek[thisMonday].orEmpty()
     val weeks =
@@ -67,7 +65,7 @@ fun progressStats(
             WeekTotals(
                 timeSatSeconds = thisWeek.sumOf { it.timeSatSeconds },
                 sittings = thisWeek.size,
-                days = thisWeek.map { it.startedAt.atZone(zone).toLocalDate() }.distinct().size,
+                days = thisWeek.map { it.localDate(zone) }.distinct().size,
             ),
         weeks = weeks,
         allTime =
@@ -93,12 +91,6 @@ fun barHeights(weeks: List<WeekBar>): List<Float> {
 
 /** The months under the chart, in order, each once (the month each week's Monday falls in). */
 fun chartMonths(weeks: List<WeekBar>): List<Month> = weeks.map { it.weekStart.month }.distinct()
-
-/** The Monday of the week [instant] falls in, in [zone]. */
-fun mondayOf(
-    instant: Instant,
-    zone: ZoneId,
-): LocalDate = instant.atZone(zone).toLocalDate().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 
 private const val SECONDS_PER_MINUTE = 60L
 private const val SECONDS_PER_HOUR = 3_600L

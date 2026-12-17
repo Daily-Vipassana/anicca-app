@@ -10,18 +10,24 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.Achievement
+import com.dalmia.anicca.domain.AchievementKind
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -103,20 +109,78 @@ class SittingScreenTest {
         compose.onNodeWithText("6 weeks").assertIsDisplayed()
     }
 
-    @Test
-    fun `the longest sitting this month shows the medal`() {
-        show("today", listOf(sitting("today", "2026-12-18T06:02", 3600), sitting("before", "2026-12-14T06:00", 1800)))
+    /** Shows the screen itself with [achievements], so the test does not depend on the achievement rules. */
+    private fun showScreen(achievements: List<Achievement>) {
+        val parts = listOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 600L)
+        compose.setContent {
+            AniccaTheme {
+                SittingScreen(
+                    SittingState(
+                        "Today at 6:18 AM",
+                        "Morning Sitting",
+                        TimeOfDay.MORNING,
+                        "1h 5m",
+                        6,
+                        achievements,
+                        parts,
+                    ),
+                    onBack = {},
+                    onShare = {},
+                    onDone = {},
+                )
+            }
+        }
+    }
 
-        compose.onNodeWithTag(SittingTags.MEDAL).assertIsDisplayed()
-        compose.onNodeWithText("Longest sitting this month").assertIsDisplayed()
+    private val five =
+        listOf(
+            Achievement(AchievementKind.LONGEST_MONTH),
+            Achievement(AchievementKind.LONGEST_YEAR),
+            Achievement(AchievementKind.FIRST_HOUR),
+            Achievement(AchievementKind.HOURS_100),
+            Achievement(AchievementKind.MONTHS_3),
+        )
+
+    @Test
+    fun `the only sitting shows its achievements`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
+
+        compose.onNodeWithTag(SittingTags.ACHIEVEMENTS).assertIsDisplayed()
+        compose.onNodeWithText("Achievements").assertIsDisplayed()
+        compose.onNodeWithText("First sitting").assertIsDisplayed()
     }
 
     @Test
-    fun `a sitting without a medal shows no medal card`() {
-        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800), sitting("before", "2026-12-14T06:00", 3600)))
+    fun `a sitting with no achievements shows no Achievements part`() {
+        showScreen(emptyList())
 
-        compose.onNodeWithTag(SittingTags.MEDAL).assertDoesNotExist()
-        compose.onNodeWithText("Longest sitting this month").assertDoesNotExist()
+        compose.onNodeWithTag(SittingTags.ACHIEVEMENTS).assertDoesNotExist()
+        compose.onNodeWithText("Achievements").assertDoesNotExist()
+    }
+
+    @Test
+    fun `one achievement shows one row with its name`() {
+        showScreen(listOf(Achievement(AchievementKind.LONGEST_MONTH)))
+
+        compose.onNodeWithText("Achievements").assertIsDisplayed()
+        compose.onNodeWithText("Longest sitting this month").assertIsDisplayed()
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(1)
+    }
+
+    @Test
+    fun `five achievements show a row each and Done stays on screen`() {
+        showScreen(five)
+
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(5)
+        listOf(
+            "Longest sitting this month",
+            "Longest sitting this year",
+            "First hour",
+            "100 hours sat",
+            "3 months of practice",
+        ).forEach { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithText("Share").assertIsDisplayed()
     }
 
     @Test
@@ -147,19 +211,6 @@ class SittingScreenTest {
 
         compose.onNodeWithTag(SittingTags.PARTS).assertDoesNotExist()
         compose.onNodeWithText("Anapana").assertDoesNotExist()
-    }
-
-    @Test
-    fun `Done stays on screen with the split and a medal`() {
-        val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 600L)
-        show(
-            "today",
-            listOf(sitting("today", "2026-12-18T06:02", 3_900, parts), sitting("before", "2026-12-14T06:00", 1_800)),
-        )
-
-        compose.onNodeWithTag(SittingTags.MEDAL).assertExists()
-        compose.onNodeWithText("Done").assertIsDisplayed()
-        compose.onNodeWithText("Share").assertIsDisplayed()
     }
 
     @Test
