@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAppContainer
@@ -43,11 +44,13 @@ class SittingScreenTest {
         id: String,
         local: String,
         seconds: Long,
+        partSeconds: Map<Section, Long>? = null,
     ) = Sitting(
         id = id,
         startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
         timeSatSeconds = seconds,
         source = SittingSource.PLAYER,
+        partSeconds = partSeconds,
     )
 
     /** One sitting a week for the five weeks before this one. */
@@ -109,6 +112,49 @@ class SittingScreenTest {
 
         compose.onNodeWithTag(SittingTags.MEDAL).assertDoesNotExist()
         compose.onNodeWithText("Longest sitting this month").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a sitting with part times shows a row for each part with its time`() {
+        val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 600L)
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 3_900, parts)))
+
+        compose.onNodeWithTag(SittingTags.PARTS).assertIsDisplayed()
+        compose.onNodeWithText("Anapana").assertIsDisplayed()
+        compose.onNodeWithText("Vipassana").assertIsDisplayed()
+        compose.onNodeWithText("Metta").assertIsDisplayed()
+        compose.onNodeWithText("45m").assertIsDisplayed()
+        compose.onAllNodesWithText("10m").assertCountEquals(2)
+    }
+
+    @Test
+    fun `a part with no time is left off the sitting screen`() {
+        val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 0L)
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 3_300, parts)))
+
+        compose.onNodeWithText("Vipassana").assertIsDisplayed()
+        compose.onNodeWithText("Metta").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a sitting without part times shows no split`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1_800)))
+
+        compose.onNodeWithTag(SittingTags.PARTS).assertDoesNotExist()
+        compose.onNodeWithText("Anapana").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Done stays on screen with the split and a medal`() {
+        val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 600L)
+        show(
+            "today",
+            listOf(sitting("today", "2026-12-18T06:02", 3_900, parts), sitting("before", "2026-12-14T06:00", 1_800)),
+        )
+
+        compose.onNodeWithTag(SittingTags.MEDAL).assertExists()
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithText("Share").assertIsDisplayed()
     }
 
     @Test

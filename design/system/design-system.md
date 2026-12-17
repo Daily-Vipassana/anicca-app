@@ -197,6 +197,11 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Sky hero (sitting screen)**
 - A 300 px dawn or dusk illustration with round white back and share buttons on top. It is the "map" of a sitting (`assets/illustrations/sky-dawn.svg`, `sky-dusk.svg`).
 
+**Part split (sitting screen)**
+- Under Time and Streak: one 12 px bar split by the time in each part, then a row per part (a colour square, the part name, its time), with hairlines between rows.
+- Part colours: Anapana `chart.barPast`, Vipassana `accent`, Metta `inkSoft`. A part with no time is left out.
+- **When:** a timed sitting with part times. A sitting added by hand, or saved before part times were kept, shows nothing here.
+
 ## 4. Assets
 
 | File | What |
