@@ -141,13 +141,17 @@ class ShareImageTest {
     // Bottom line and theme
 
     @Test
-    fun `the first session ever says First session`() {
+    fun `the first session ever shows a one week streak and the first session badge`() {
         val first = sitting("a", "2026-12-15T06:00")
 
         val image = shareImage(first, listOf(first), zone)
 
-        assertThat(image.line).isEqualTo("🌱 First session")
+        assertThat(image.line).isEqualTo("🔥 1 week streak")
         assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
+        assertThat(image.achievements).containsExactly(
+            Achievement(AchievementKind.FIRST_SITTING),
+            Achievement(AchievementKind.FIRST_HOUR),
+        )
     }
 
     @Test
@@ -228,45 +232,73 @@ class ShareImageTest {
     }
 
     @Test
-    fun `the longest session this month gets the deep green look`() {
+    fun `a gold longest medal gets the deep green look`() {
         val longest = sitting("long", "2026-12-15T18:00", minutes = 125)
         val all = listOf(sitting("mon", "2026-12-14T06:00", minutes = 60), longest)
 
         val image = shareImage(longest, all, zone)
 
-        assertThat(image.line).isEqualTo("🏅 Longest session this month")
+        assertThat(image.achievements).contains(Achievement(AchievementKind.LONGEST_MONTH))
         assertThat(image.theme).isEqualTo(ShareTheme.DEEP)
         assertThat(image.headline).isEqualTo("Evening Vipassana")
     }
 
     @Test
-    fun `a milestone beats the longest session this month`() {
+    fun `a milestone beats the longest session for the look`() {
         val today = sitting("today", "2026-12-15T06:00", minutes = 90)
         val all = earlierWeeks(9) + today
 
         val image = shareImage(today, all, zone)
 
+        assertThat(image.achievements).contains(Achievement(AchievementKind.LONGEST_MONTH))
         assertThat(image.line).isEqualTo("🏆 10 week streak")
+        assertThat(image.theme).isEqualTo(ShareTheme.GOLD)
     }
 
     @Test
-    fun `the first session beats the longest session this month`() {
-        val first = sitting("first", "2026-12-01T06:00", minutes = 90)
-        val later = sitting("later", "2026-12-15T06:00", minutes = 30)
-
-        val image = shareImage(first, listOf(first, later), zone)
-
-        assertThat(image.line).isEqualTo("🌱 First session")
-    }
-
-    @Test
-    fun `the longest session this month beats the streak`() {
+    fun `a gold longest medal keeps the streak line`() {
         val today = sitting("today", "2026-12-15T06:00", minutes = 90)
         val all = earlierWeeks(5) + sitting("dec14", "2026-12-14T06:00", minutes = 30) + today
 
         val image = shareImage(today, all, zone)
 
-        assertThat(image.line).isEqualTo("🏅 Longest session this month")
+        assertThat(image.line).isEqualTo("🔥 6 week streak")
+        assertThat(image.theme).isEqualTo(ShareTheme.DEEP)
+    }
+
+    @Test
+    fun `a silver medal alone keeps the part of day look`() {
+        val longest = sitting("long", "2026-12-14T06:00", minutes = 90)
+        val second = sitting("second", "2026-12-15T06:00", minutes = 60)
+        val all = listOf(sitting("short", "2026-12-13T06:00", minutes = 30), longest, second)
+
+        val image = shareImage(second, all, zone)
+
+        assertThat(image.achievements).containsExactly(Achievement(AchievementKind.SECOND_LONGEST_MONTH))
+        assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
+    }
+
+    @Test
+    fun `the image carries the badges the session earned`() {
+        val first = sitting("first", "2026-12-01T06:00", minutes = 30)
+        val today = sitting("today", "2026-12-15T06:00", minutes = 125)
+        val all = listOf(first, today)
+
+        val image = shareImage(today, all, zone)
+
+        assertThat(image.achievements).isEqualTo(achievementsBySitting(all, zone).getValue("today"))
+        assertThat(image.achievements).isNotEmpty()
+    }
+
+    @Test
+    fun `a later longer session does not take the badge from the image`() {
+        val longest = sitting("long", "2026-12-15T06:00", minutes = 90)
+        val all =
+            listOf(sitting("mon", "2026-12-14T06:00", minutes = 60), longest, sitting("later", "2026-12-16T06:00", 120))
+
+        val image = shareImage(longest, all, zone)
+
+        assertThat(image.theme).isEqualTo(ShareTheme.DEEP)
     }
 
     @Test
@@ -295,14 +327,14 @@ class ShareImageTest {
 
     @Test
     fun `with no streak the line counts the sessions so far`() {
-        val line = shareLine(streakWeeks = 0, firstOfWeek = true, firstEver = false, medal = null, sessionsSoFar = 48)
+        val line = shareLine(streakWeeks = 0, firstOfWeek = true, sessionsSoFar = 48)
 
         assertThat(line).isEqualTo(ShareLine("48 sessions so far"))
     }
 
     @Test
     fun `a milestone streak that is not the first session of the week is a plain streak`() {
-        val line = shareLine(streakWeeks = 4, firstOfWeek = false, firstEver = false, medal = null, sessionsSoFar = 9)
+        val line = shareLine(streakWeeks = 4, firstOfWeek = false, sessionsSoFar = 9)
 
         assertThat(line).isEqualTo(ShareLine("🔥 4 week streak"))
     }

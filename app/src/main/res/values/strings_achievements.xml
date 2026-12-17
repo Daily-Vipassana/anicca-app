@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Achievements: the badges a sitting earns, on Home, the sitting screen and the share image. -->
+    <string name="achievements_title">Achievements</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d achievement</item>
+        <item quantity="other">%1$d achievements</item>
+    </plurals>
+    <!-- After the first three badges in a row: how many more. -->
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">Longest sitting this month</string>
+    <string name="achievement_longest_year">Longest sitting this year</string>
+    <string name="achievement_longest_ever">Longest sitting ever</string>
+    <string name="achievement_longest_anapana_month">Longest Anapana this month</string>
+    <string name="achievement_longest_anapana_year">Longest Anapana this year</string>
+    <string name="achievement_longest_anapana_ever">Longest Anapana ever</string>
+    <string name="achievement_longest_vipassana_month">Longest Vipassana this month</string>
+    <string name="achievement_longest_vipassana_year">Longest Vipassana this year</string>
+    <string name="achievement_longest_vipassana_ever">Longest Vipassana ever</string>
+    <string name="achievement_longest_metta_month">Longest Metta this month</string>
+    <string name="achievement_longest_metta_year">Longest Metta this year</string>
+    <string name="achievement_longest_metta_ever">Longest Metta ever</string>
+    <string name="achievement_second_longest_month">2nd longest sitting this month</string>
+    <string name="achievement_third_longest_month">3rd longest sitting this month</string>
+    <string name="achievement_first_sitting">First sitting</string>
+    <string name="achievement_first_hour">First hour</string>
+    <string name="achievement_first_two_hours">First 2 hours</string>
+    <string name="achievement_first_no_skips">First sitting with no skips</string>
+    <string name="achievement_morning_and_evening">Morning and evening</string>
+    <string name="achievement_twice_daily_week">Twice daily for a week</string>
+    <string name="achievement_every_day_week">Every day this week</string>
+    <string name="achievement_most_days_month">Most days in a month</string>
+    <string name="achievement_most_sittings_month">Most sittings in a month</string>
+    <string name="achievement_hours_10">10 hours sat</string>
+    <string name="achievement_hours_50">50 hours sat</string>
+    <string name="achievement_hours_100">100 hours sat</string>
+    <string name="achievement_hours_500">500 hours sat</string>
+    <string name="achievement_hours_1000">1,000 hours sat</string>
+    <string name="achievement_sittings_100">100 sittings</string>
+    <string name="achievement_sittings_365">365 sittings</string>
+    <string name="achievement_sittings_1000">1,000 sittings</string>
+    <string name="achievement_metta_hours_10">10 hours of Metta</string>
+    <string name="achievement_metta_hours_100">100 hours of Metta</string>
+    <string name="achievement_back_after_break">Back after a break</string>
+    <string name="achievement_months_1">1 month of practice</string>
+    <string name="achievement_months_3">3 months of practice</string>
+    <string name="achievement_months_6">6 months of practice</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d year of practice</item>
+        <item quantity="other">%1$d years of practice</item>
+    </plurals>
+</resources>

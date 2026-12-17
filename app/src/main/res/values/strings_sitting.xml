@@ -10,7 +10,6 @@
         <item quantity="one">%1$d week</item>
         <item quantity="other">%1$d weeks</item>
     </plurals>
-    <string name="sitting_medal_longest_this_month">Longest sitting this month</string>
     <string name="share_title">Share</string>
     <string name="share_close">Close</string>
     <string name="share_share">Share</string>

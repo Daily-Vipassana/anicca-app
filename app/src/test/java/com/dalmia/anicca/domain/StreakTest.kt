@@ -110,14 +110,14 @@ class StreakTest {
         val streak = weeklyStreak(sittings, at("2026-12-14T00:00"), zone)
 
         assertThat(streak).isEqualTo(1)
-        assertThat(daysSatThisWeek(sittings, at("2026-12-14T00:00"), zone)).isEqualTo(0)
+        assertThat(daysThisWeek(sittings, at("2026-12-14T00:00"), zone).count { it.sat }).isEqualTo(0)
     }
 
     @Test
     fun `a sitting at Monday midnight counts for the new week`() {
         val sittings = listOf(sat("2026-12-14T00:00"))
 
-        assertThat(daysSatThisWeek(sittings, friday, zone)).isEqualTo(1)
+        assertThat(daysThisWeek(sittings, friday, zone).count { it.sat }).isEqualTo(1)
         assertThat(weeklyStreak(sittings, friday, zone)).isEqualTo(1)
     }
 
@@ -126,8 +126,8 @@ class StreakTest {
         // Monday 01:30 in Kolkata is still Sunday evening in UTC.
         val sittings = listOf(sat("2026-12-14T01:30"))
 
-        assertThat(daysSatThisWeek(sittings, friday, zone)).isEqualTo(1)
-        assertThat(daysSatThisWeek(sittings, friday, ZoneId.of("UTC"))).isEqualTo(0)
+        assertThat(daysThisWeek(sittings, friday, zone).count { it.sat }).isEqualTo(1)
+        assertThat(daysThisWeek(sittings, friday, ZoneId.of("UTC")).count { it.sat }).isEqualTo(0)
     }
 
     @Test
@@ -209,7 +209,7 @@ class StreakTest {
                 sat("2026-12-18T06:00"),
             )
 
-        assertThat(daysSatThisWeek(sittings, friday, zone)).isEqualTo(3)
+        assertThat(daysThisWeek(sittings, friday, zone).count { it.sat }).isEqualTo(3)
     }
 
     @Test

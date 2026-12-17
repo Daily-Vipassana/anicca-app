@@ -7,7 +7,7 @@ import java.time.ZoneId
 /** Part of the day a session started in, local time. Sets the share image's headline and colours. */
 enum class PartOfDay { MORNING, AFTERNOON, EVENING, NIGHT }
 
-/** The colours of the share image: one per part of day, plus gold (streak milestone) and deep green (medal). */
+/** The colours of the share image: one per part of day, plus gold (streak milestone) and deep green (gold longest medal). */
 enum class ShareTheme { DAWN, DAY, DUSK, NIGHT, GOLD, DEEP }
 
 /** What the share image says, e.g. DAWN, "Morning Vipassana", "1h", "🔥 6 week streak". */
@@ -16,6 +16,7 @@ data class ShareImage(
     val headline: String,
     val time: String,
     val line: String,
+    val achievements: List<Achievement>,
 )
 
 /** Morning 04:00–09:59, Afternoon 10:00–16:59, Evening 17:00–19:59, Night 20:00–03:59. */
@@ -46,7 +47,7 @@ fun formatShareTime(totalSeconds: Long): String {
     }
 }
 
-/** The share image for [sitting], given every sitting (later ones don't change it, except for the month's medal). */
+/** The share image for [sitting], given every sitting. Later sittings do not change it. */
 fun shareImage(
     sitting: Sitting,
     all: List<Sitting>,
@@ -54,42 +55,44 @@ fun shareImage(
 ): ShareImage {
     val upToThis = (all.filterNot { it.id == sitting.id } + sitting).filter { it.startedAt <= sitting.startedAt }
     val earlier = upToThis.filter { it.startedAt < sitting.startedAt }
+    val achievements =
+        achievementsBySitting(
+            all.filterNot { it.id == sitting.id } + sitting,
+            zone,
+        )[sitting.id].orEmpty()
+    // Every gold badge is a longest one.
+    val goldLongest = achievements.any { it.kind.look == AchievementLook.GOLD }
     val week = weekStartOf(sitting.startedAt.atZone(zone).toLocalDate())
     val part = partOfDay(sitting.startedAt, zone)
     val line =
         shareLine(
             streakWeeks = weeklyStreak(upToThis, sitting.startedAt, zone),
             firstOfWeek = earlier.none { weekStartOf(it.startedAt.atZone(zone).toLocalDate()) == week },
-            firstEver = earlier.isEmpty(),
-            medal = medalFor(sitting, all, zone),
             sessionsSoFar = upToThis.size,
         )
     return ShareImage(
-        theme = line.theme ?: part.theme(),
+        theme = line.theme ?: if (goldLongest) ShareTheme.DEEP else part.theme(),
         headline = part.headline(),
         time = formatShareTime(sitting.timeSatSeconds),
         line = line.text,
+        achievements = achievements,
     )
 }
 
-/** The bottom line and, for the two special looks, its theme. */
+/** The bottom line and, for a milestone, its theme. */
 internal data class ShareLine(
     val text: String,
     val theme: ShareTheme? = null,
 )
 
-/** The first that applies: milestone, first session, longest this month, streak, sessions so far. */
+/** The first that applies: milestone, streak, sessions so far. */
 internal fun shareLine(
     streakWeeks: Int,
     firstOfWeek: Boolean,
-    firstEver: Boolean,
-    medal: Medal?,
     sessionsSoFar: Int,
 ): ShareLine =
     when {
         streakWeeks in STREAK_MILESTONES && firstOfWeek -> ShareLine("🏆 $streakWeeks week streak", ShareTheme.GOLD)
-        firstEver -> ShareLine("🌱 First session")
-        medal == Medal.LONGEST_THIS_MONTH -> ShareLine("🏅 Longest session this month", ShareTheme.DEEP)
         streakWeeks >= 1 -> ShareLine("🔥 $streakWeeks week streak")
         else -> ShareLine("$sessionsSoFar sessions so far")
     }

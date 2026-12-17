@@ -199,11 +199,4 @@ class ProgressStatsTest {
             .containsExactly(Month.SEPTEMBER, Month.OCTOBER, Month.NOVEMBER, Month.DECEMBER)
             .inOrder()
     }
-
-    @Test
-    fun `Monday of a Sunday is the Monday before`() {
-        val sunday = local(2026, 12, 20, 12, 0)
-
-        assertThat(mondayOf(sunday, zone)).isEqualTo(LocalDate.of(2026, 12, 14))
-    }
 }
