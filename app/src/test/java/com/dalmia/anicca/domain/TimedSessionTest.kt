@@ -286,6 +286,21 @@ class TimedSessionTest {
         assertThat(rebuilt).isEqualTo(session.copy(partMs = emptyMap()))
     }
 
+    @Test
+    fun `a sitting rebuilt from a paused one saves no part times rather than wrong ones`() {
+        val paused =
+            TimedSession
+                .start(withAnapana, t0)
+                .pause(t0 + min(15))
+                .session
+        val rebuilt = TimedSession.fromPaused(paused.toPaused(Instant.parse("2026-12-15T06:00:00Z")))
+
+        val finished = rebuilt.resume(t0 + min(20)).advance(t0 + min(25)).session
+
+        assertThat(finished.timeSatSeconds).isEqualTo(20 * 60)
+        assertThat(finished.partSeconds).isNull()
+    }
+
     // Time sat in each part
 
     @Test
@@ -344,6 +359,6 @@ class TimedSessionTest {
         val after = skipped.advance(t0 + 6_200).session
 
         assertThat(after.timeSatSeconds).isEqualTo(6)
-        assertThat(after.partSeconds.values.sum()).isEqualTo(6)
+        assertThat(after.partSeconds!!.values.sum()).isEqualTo(6)
     }
 }

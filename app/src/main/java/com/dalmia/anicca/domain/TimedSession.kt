@@ -41,16 +41,19 @@ data class TimedSession(
 
     /**
      * Seconds sat in each section of the plan, 0 if not reached. Rounded down on the running
-     * total, so the parts add up to [timeSatSeconds].
+     * total, so the parts add up to [timeSatSeconds]. Null when they would not.
      */
-    val partSeconds: Map<Section, Long>
+    val partSeconds: Map<Section, Long>?
         get() {
             var totalMs = 0L
-            return plan.sections.associate { (section) ->
-                val before = totalMs / MS_PER_SECOND
-                totalMs += partMs[section] ?: if (section == current.section) sectionRunMs else 0L
-                section to totalMs / MS_PER_SECOND - before
-            }
+            val parts =
+                plan.sections.associate { (section) ->
+                    val before = totalMs / MS_PER_SECOND
+                    totalMs += partMs[section] ?: if (section == current.section) sectionRunMs else 0L
+                    section to totalMs / MS_PER_SECOND - before
+                }
+            // A session rebuilt from a paused one has lost its earlier parts: save none rather than wrong ones.
+            return parts.takeIf { totalMs == timeSatMs }
         }
 
     /** Brings the session up to [nowMs]: moves through sections whose time ran out and may complete it. */
