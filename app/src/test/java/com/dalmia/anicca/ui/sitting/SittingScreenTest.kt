@@ -195,6 +195,14 @@ class SittingScreenTest {
     }
 
     @Test
+    fun `petals fall after a sitting added by hand too`() {
+        showWithClockStopped(listOf(sitting("today", "2026-12-18T06:02", 1800).copy(source = SittingSource.MANUAL)))
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithTag(SittingTags.PETALS).assertExists()
+    }
+
+    @Test
     fun `petals are gone after 3 seconds`() {
         showWithClockStopped(today)
         compose.mainClock.advanceTimeBy(3_200)

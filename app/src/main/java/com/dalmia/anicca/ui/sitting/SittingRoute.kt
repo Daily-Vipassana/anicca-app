@@ -18,7 +18,7 @@ import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 
 /**
- * One sitting, right after a timed sitting ends (only the player opens this screen).
+ * One sitting, right after it is saved: at the end of a timed sitting, or after adding one by hand.
  * Petals fall once when it opens. If the sitting no longer exists (deleted), goes home.
  */
 @Composable
