@@ -1,13 +1,15 @@
-# Mockups: A short celebration after a timed sitting
+Approved by Aman on 2026-12-17
 
-Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are frames of each option.
+# Mockups: Petals after a timed sitting
 
-## 1 · Celebration options after a timed sitting
+Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are frames of the motion.
 
-[Open flow](01-celebration-options.html)
+Petals in the sky and medal colours fall once over the sitting screen and fade out, about 3 seconds. Taps go through to the buttons. They play only when the sitting screen opens right after a timed sitting, never when opening an old sitting or one added by hand. No sound.
 
-- A · Petals fall once: [0.5 seconds](png/01-APetalsStart.png), [1.5 seconds](png/01-APetalsMiddle.png), [end](png/01-APetalsEnd.png)
-- B · The sun rises and glows: [start](png/01-BSunStart.png), [1.5 seconds](png/01-BSunGlow.png), [end](png/01-BSunEnd.png)
-- C · The time counts up: [0.3 seconds](png/01-CCountStart.png), [1 second](png/01-CCountMiddle.png), [end, with a medal](png/01-CCountEnd.png)
-- D · A soft chime after the bowl: [screen](png/01-DChime.png)
-- E · A short line on the sky: [1 second](png/01-ELineIn.png), [end](png/01-ELineEnd.png)
+## 1 · Petals after a timed sitting
+
+[Open flow](01-petals-after-a-timed-sitting.html)
+
+- [0.5 seconds](png/01-APetalsStart.png)
+- [1.5 seconds](png/01-APetalsMiddle.png)
+- [After 3 seconds: the screen as today](png/01-APetalsEnd.png)

@@ -43,7 +43,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
     - Action: one tap to Sit.
     - Variable reward: a new sky picture every sitting, and a medal card now and then.
     - Investment: the streak flame and calendar grow.
-    - Rewards stay quiet: no confetti, no extra celebration screen.
+    - Rewards stay quiet: petals fall once, for about 3 seconds, only right after a timed sitting. No sound, no extra celebration screen.
 11. **Unofficial disclaimer:** shown once, as one plain line on the welcome screen, and nowhere else.
 
 ## 2. Tokens
