@@ -1,0 +1,49 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T10:16:43Z"
+ },
+ "title": "Session card split (#71)",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Top of Home: with Anapana, then without"
+  },
+  "Home2.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Further down: Metta skipped, then added manually"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Home2.dc.html"
+ ],
+ "notes": {
+  "rowC": {
+   "x": 0,
+   "y": -260,
+   "text": "Show the split on each session card",
+   "kind": "title1",
+   "maxW": 860
+  },
+  "rules": {
+   "x": 960,
+   "y": 0,
+   "w": 360,
+   "size": "m",
+   "text": "\u2022 A skipped part is left out, no \"skipped\" note\n\u2022 Added manually, or saved before #60: the card stays as it is today\n\u2022 Total stays 1h 5m for both full sessions (10+45+10 and 55+10)"
+  }
+ },
+ "designSystems": []
+}

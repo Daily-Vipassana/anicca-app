@@ -120,7 +120,8 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
   - optionally, a medal row under the strip,
   - a ⋯ button (44 px touch area) at the top right, above the time. It opens a small menu: Edit (pencil, ink) and Delete (bin, `#B42318`). The menu is white with a 1 px hairline border, 4 px radius and no shadow. The card itself is not tappable.
 - **When:** the Home feed, one card per sitting, newest first.
-- Nothing else goes on the card: no section breakdown, no "skipped" notes.
+  - for a session tracked in-app, a stats row under the title: Duration, then the minutes of each part sat (Anapana, Vipassana, Metta), side by side with hairlines between them. A skipped part is left out. A session added manually, or saved before parts were recorded, shows Duration alone,
+- Nothing else goes on the card: no "skipped" notes.
 
 **Medal card**
 - `#FFF4D6` fill, 1 px `#E8B12C` border, 4 px radius, the medal icon and one line (e.g. "Longest sitting this month").
