@@ -19,13 +19,22 @@ service cloud.firestore {
 
   // Same fields as SittingDoc in the app (data/CloudSittingRepository.kt).
   function isValidSitting(s) {
-    return s.keys().hasOnly(['startedAtMs', 'timeSatSeconds', 'source', 'startWithAnapana', 'createdAtMs', 'updatedAtMs'])
+    return s.keys().hasOnly(['startedAtMs', 'timeSatSeconds', 'source', 'startWithAnapana', 'createdAtMs', 'updatedAtMs',
+                            'anapanaSeconds', 'vipassanaSeconds', 'mettaSeconds'])
       && s.keys().hasAll(['startedAtMs', 'timeSatSeconds', 'source', 'createdAtMs', 'updatedAtMs'])
       && s.startedAtMs is int && s.startedAtMs > 0
       && s.timeSatSeconds is int && s.timeSatSeconds >= 0 && s.timeSatSeconds <= 86400
       && s.source in ['player', 'manual']
       && (!('startWithAnapana' in s) || s.startWithAnapana == null || s.startWithAnapana is bool)
       && s.createdAtMs is int
-      && s.updatedAtMs is int;
+      && s.updatedAtMs is int
+      && isValidPart(s, 'anapanaSeconds')
+      && isValidPart(s, 'vipassanaSeconds')
+      && isValidPart(s, 'mettaSeconds');
+  }
+
+  // Seconds sat in one part of the sitting. Left out when not known.
+  function isValidPart(s, name) {
+    return !(name in s) || (s[name] is int && s[name] >= 0 && s[name] <= 86400);
   }
 }

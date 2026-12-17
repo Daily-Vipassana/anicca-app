@@ -56,5 +56,7 @@ name: 02 - Sitting screen and share
 - extendedWaitUntil:
     visible: "1 week streak"
     timeout: 5000
+# The card shows the time in each part sat: Anapana, as the sitting ended in it
+- assertVisible: "Anapana"
 - takeScreenshot: 02-home
 - stopRecording

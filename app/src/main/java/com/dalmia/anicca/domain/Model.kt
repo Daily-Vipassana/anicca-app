@@ -16,6 +16,11 @@ data class Sitting(
     val source: SittingSource,
     /** Whether it started with Anapana. Null for a sitting added by hand. */
     val startWithAnapana: Boolean? = null,
+    /**
+     * Seconds sat in each part, one entry per part of the plan (0 if not reached).
+     * Null when not known: added by hand, duration edited, or saved before parts were counted.
+     */
+    val partSeconds: Map<Section, Long>? = null,
 )
 
 /** A timed sitting paused and left; at most one exists. */

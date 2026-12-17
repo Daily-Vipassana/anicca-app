@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.PausedSitting
+import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.User
@@ -55,11 +57,13 @@ class HomeScreenTest {
         local: String,
         minutes: Long,
         id: String = local,
+        partSeconds: Map<Section, Long>? = null,
     ) = Sitting(
         id = id,
         startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
         timeSatSeconds = minutes * 60,
         source = SittingSource.PLAYER,
+        partSeconds = partSeconds,
     )
 
     /** The mockup week: Monday to Thursday sat, five weeks before that too, today not yet. */
@@ -178,6 +182,44 @@ class HomeScreenTest {
         assertThat(label.top).isGreaterThan(title.top)
         assertThat(time.top).isGreaterThan(label.top)
         assertThat(time.left).isEqualTo(title.left)
+    }
+
+    @Test
+    fun `a sitting card with part times shows Duration then each part side by side`() {
+        val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 600L)
+        show(listOf(sitting("2026-12-17T06:05", 65, partSeconds = parts)))
+
+        val title = compose.onNodeWithText("Morning Sitting").getUnclippedBoundsInRoot()
+        val columns =
+            listOf("Duration", "Anapana", "Vipassana", "Metta").map {
+                compose.onNodeWithText(it).assertIsDisplayed().getUnclippedBoundsInRoot()
+            }
+        compose.onNodeWithText("1h 5m").assertIsDisplayed()
+        compose.onNodeWithText("45m").assertIsDisplayed()
+        assertThat(compose.onAllNodesWithText("10m").fetchSemanticsNodes()).hasSize(2)
+        assertThat(columns.map { it.top }.distinct()).hasSize(1)
+        assertThat(columns.map { it.left }).isInStrictOrder()
+        assertThat(columns.first().top).isGreaterThan(title.bottom)
+    }
+
+    @Test
+    fun `a part with no time sat is left off the sitting card`() {
+        val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 0L)
+        show(listOf(sitting("2026-12-17T06:05", 55, partSeconds = parts)))
+
+        compose.onNodeWithText("Anapana").assertIsDisplayed()
+        compose.onNodeWithText("Vipassana").assertIsDisplayed()
+        compose.onNodeWithText("Metta").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a sitting card without part times shows only Duration`() {
+        show(listOf(sitting("2026-12-17T06:05", 75)))
+
+        compose.onNodeWithText("Duration").assertIsDisplayed()
+        compose.onNodeWithText("Anapana").assertDoesNotExist()
+        compose.onNodeWithText("Vipassana").assertDoesNotExist()
+        compose.onNodeWithText("Metta").assertDoesNotExist()
     }
 
     @Test

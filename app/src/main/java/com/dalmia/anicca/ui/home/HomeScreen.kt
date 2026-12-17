@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -32,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -58,6 +61,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.TimeOfDay
+import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.common.StreakFlame
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.nav.BottomBar
@@ -398,12 +402,35 @@ private fun SittingCard(
                 Text(card.whenLine, style = AppType.Meta, color = AppColors.Ink)
                 Spacer(Modifier.height(AppSpace.XS))
                 Text(card.title, style = AppType.Title, color = AppColors.Ink)
-                Spacer(Modifier.height(AppSpace.LG))
-                Text(stringResource(R.string.home_duration), style = AppType.Meta, color = AppColors.Ink)
-                Spacer(Modifier.height(AppSpace.XS))
-                Text(card.time, style = CardTime, color = AppColors.Ink)
+                if (card.parts.isEmpty()) {
+                    Spacer(Modifier.height(AppSpace.LG))
+                    CardStat(stringResource(R.string.home_duration), card.time)
+                }
             }
             MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
+        }
+        if (card.parts.isNotEmpty()) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min)
+                    .padding(
+                        start = AppSpace.LG,
+                        end = AppSpace.LG,
+                        top = AppSpace.XL,
+                        bottom =
+                            AppSpace.LG + AppSpace.XS,
+                    ),
+                horizontalArrangement = Arrangement.spacedBy(AppSpace.SM),
+            ) {
+                CardStat(stringResource(R.string.home_duration), card.time, Modifier.weight(1f))
+                card.parts.forEach { (section, time) ->
+                    Row(Modifier.weight(1f)) {
+                        VerticalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+                        CardStat(stringResource(section.label()), time, Modifier.padding(start = AppSpace.SM))
+                    }
+                }
+            }
         }
         Image(
             painterResource(
@@ -437,6 +464,26 @@ private fun SittingCard(
             Spacer(Modifier.width(AppSpace.SM))
             Text(stringResource(R.string.sitting_share), style = ButtonText, color = AppColors.Ink)
         }
+    }
+}
+
+@Composable
+private fun CardStat(
+    label: String,
+    time: String,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier) {
+        Text(label, style = AppType.Meta, color = AppColors.Ink)
+        Spacer(Modifier.height(AppSpace.XS))
+        // Shrinks a long time such as "33m 52s" to fit a narrow column, instead of breaking it onto two lines.
+        Text(
+            time,
+            style = CardTime,
+            color = AppColors.Ink,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = AppType.Meta.fontSize, maxFontSize = CardTime.fontSize),
+        )
     }
 }
 

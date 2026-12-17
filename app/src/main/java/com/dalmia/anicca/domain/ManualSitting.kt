@@ -55,14 +55,12 @@ data class ManualSittingDraft(
         require(problem == null) { "Can't save an edited sitting: $problem" }
         val before = editing(original, now.zone)
         val sameStart = date == before.date && startTime == before.startTime
+        val sameDuration = durationMinutes == before.durationMinutes
         return original.copy(
             startedAt = if (sameStart) original.startedAt else startAt(now).toInstant(),
-            timeSatSeconds =
-                if (durationMinutes == before.durationMinutes) {
-                    original.timeSatSeconds
-                } else {
-                    durationMinutes * SECONDS_PER_MINUTE
-                },
+            timeSatSeconds = if (sameDuration) original.timeSatSeconds else durationMinutes * SECONDS_PER_MINUTE,
+            // The parts no longer add up to a new time sat, so they are dropped.
+            partSeconds = if (sameDuration) original.partSeconds else null,
         )
     }
 

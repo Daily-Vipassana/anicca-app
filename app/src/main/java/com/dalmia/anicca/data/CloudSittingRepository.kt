@@ -1,6 +1,7 @@
 package com.dalmia.anicca.data
 
 import com.dalmia.anicca.domain.AuthRepository
+import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.SittingSource
@@ -56,6 +57,10 @@ data class SittingDoc(
     val startWithAnapana: Boolean?,
     val createdAtMs: Long,
     val updatedAtMs: Long,
+    /** Seconds sat in each part. Null when the part is not in the plan or the parts are not known. */
+    val anapanaSeconds: Long? = null,
+    val vipassanaSeconds: Long? = null,
+    val mettaSeconds: Long? = null,
 )
 
 /**
@@ -108,6 +113,12 @@ internal fun SittingDoc.toDomain() =
         timeSatSeconds = timeSatSeconds,
         source = if (source == SOURCE_MANUAL) SittingSource.MANUAL else SittingSource.PLAYER,
         startWithAnapana = startWithAnapana,
+        partSeconds =
+            listOfNotNull(
+                anapanaSeconds?.let { Section.ANAPANA to it },
+                vipassanaSeconds?.let { Section.VIPASSANA to it },
+                mettaSeconds?.let { Section.METTA to it },
+            ).toMap().ifEmpty { null },
     )
 
 internal fun Sitting.toDoc(
@@ -121,6 +132,9 @@ internal fun Sitting.toDoc(
     startWithAnapana = startWithAnapana,
     createdAtMs = createdAtMs,
     updatedAtMs = updatedAtMs,
+    anapanaSeconds = partSeconds?.get(Section.ANAPANA),
+    vipassanaSeconds = partSeconds?.get(Section.VIPASSANA),
+    mettaSeconds = partSeconds?.get(Section.METTA),
 )
 
 internal const val SOURCE_PLAYER = "player"

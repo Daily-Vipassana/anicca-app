@@ -106,6 +106,35 @@ class EditSittingTest {
         assertThat(edited).isEqualTo(timed)
     }
 
+    @Test
+    fun `a new duration drops the time sat in each part`() {
+        val withParts =
+            timed.copy(
+                partSeconds =
+                    mapOf(
+                        Section.ANAPANA to 600L,
+                        Section.VIPASSANA to 1252L,
+                        Section.METTA to 0L,
+                    ),
+            )
+        val draft = ManualSittingDraft.editing(withParts, kolkata).copy(durationMinutes = 45)
+
+        val edited = draft.applyTo(withParts, now)
+
+        assertThat(edited.partSeconds).isNull()
+    }
+
+    @Test
+    fun `a new start time keeps the time sat in each part`() {
+        val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 1252L, Section.METTA to 0L)
+        val withParts = timed.copy(partSeconds = parts)
+        val draft = ManualSittingDraft.editing(withParts, kolkata).copy(startTime = LocalTime.of(5, 0))
+
+        val edited = draft.applyTo(withParts, now)
+
+        assertThat(edited.partSeconds).isEqualTo(parts)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun `an edit that starts in the future cannot be saved`() {
         val draft = ManualSittingDraft.editing(timed, kolkata).copy(startTime = LocalTime.of(9, 5))

@@ -47,6 +47,12 @@ describe('your own sittings', () => {
     await assertSucceeds(setDoc(mine(db, 'a'), noChoice));
     await assertSucceeds(setDoc(mine(db, 'b'), sitting({ source: 'manual', startWithAnapana: null })));
   });
+
+  it('a timed sitting may store the seconds sat in each part', async () => {
+    const db = as('aman');
+    await assertSucceeds(setDoc(mine(db, 'a'), sitting({ anapanaSeconds: 600, vipassanaSeconds: 2700, mettaSeconds: 300 })));
+    await assertSucceeds(setDoc(mine(db, 'b'), sitting({ startWithAnapana: false, vipassanaSeconds: 3300, mettaSeconds: 0 })));
+  });
 });
 
 describe("someone else's sittings", () => {
@@ -78,6 +84,9 @@ describe('bad sittings are refused', () => {
     'time sat as text': sitting({ timeSatSeconds: '3600' }),
     'negative time sat': sitting({ timeSatSeconds: -1 }),
     'more than a day of time sat': sitting({ timeSatSeconds: 86401 }),
+    'part seconds as text': sitting({ vipassanaSeconds: '2700' }),
+    'negative part seconds': sitting({ anapanaSeconds: -1 }),
+    'more than a day in one part': sitting({ mettaSeconds: 86401 }),
     'an unknown source': sitting({ source: 'hacked' }),
     'an Anapana choice that is not true or false': sitting({ startWithAnapana: 'yes' }),
     'a start time of zero': sitting({ startedAtMs: 0 }),

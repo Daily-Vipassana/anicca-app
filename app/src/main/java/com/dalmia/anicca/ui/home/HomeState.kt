@@ -3,6 +3,7 @@ package com.dalmia.anicca.ui.home
 import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.DayKind
 import com.dalmia.anicca.domain.PausedSitting
+import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.User
@@ -41,6 +42,8 @@ data class SittingCardState(
     val title: String,
     val time: String,
     val sky: TimeOfDay,
+    /** Time in each part sat, e.g. Anapana to "10m", in sitting order. Empty when the parts are not known. */
+    val parts: List<Pair<Section, String>> = emptyList(),
 )
 
 @Immutable
@@ -96,6 +99,11 @@ fun homeState(
                     title = sittingTitle(it.startedAt, zone),
                     time = formatSittingDuration(it.timeSatSeconds),
                     sky = timeOfDay(it.startedAt, zone),
+                    parts =
+                        Section.entries.mapNotNull { section ->
+                            val seconds = it.partSeconds?.get(section) ?: 0
+                            if (seconds > 0) section to formatSittingDuration(seconds) else null
+                        },
                 )
             },
     )

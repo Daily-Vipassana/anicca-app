@@ -90,6 +90,7 @@ class SittingControllerTest {
             assertThat(saved.startedAt).isEqualTo(startedAt)
             assertThat(saved.source).isEqualTo(SittingSource.PLAYER)
             assertThat(saved.startWithAnapana).isFalse()
+            assertThat(saved.partSeconds).containsExactly(Section.VIPASSANA, 3300L, Section.METTA, 600L)
             assertThat(host.alive).isFalse()
         }
 
@@ -109,6 +110,11 @@ class SittingControllerTest {
                     .single()
                     .timeSatSeconds,
             ).isEqualTo(12 * 60)
+            assertThat(
+                sittings.all.value
+                    .single()
+                    .partSeconds,
+            ).containsExactly(Section.ANAPANA, 600L, Section.VIPASSANA, 120L, Section.METTA, 0L)
             assertThat(controller.status.value).isEqualTo(PlayerStatus.Idle)
         }
 
