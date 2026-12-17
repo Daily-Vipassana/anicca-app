@@ -55,11 +55,12 @@ class HomeScreenTest {
         local: String,
         minutes: Long,
         id: String = local,
+        source: SittingSource = SittingSource.PLAYER,
     ) = Sitting(
         id = id,
         startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
         timeSatSeconds = minutes * 60,
-        source = SittingSource.PLAYER,
+        source = source,
     )
 
     /** The mockup week: Monday to Thursday sat, five weeks before that too, today not yet. */
@@ -184,15 +185,23 @@ class HomeScreenTest {
     fun `sitting cards show when, title and time, newest first`() {
         show(listOf(sitting("2026-12-17T06:05", 61), sitting("2026-12-17T19:30", 60)))
 
-        compose.onNodeWithText("Yesterday at 7:30 PM").assertIsDisplayed()
+        compose.onNodeWithText("Yesterday at 7:30 PM · Tracked in-app").assertIsDisplayed()
         compose.onNodeWithText("Evening Sitting").assertIsDisplayed()
         compose.onNodeWithText("1h").assertIsDisplayed()
-        compose.onNodeWithText("Yesterday at 6:05 AM").assertIsDisplayed()
+        compose.onNodeWithText("Yesterday at 6:05 AM · Tracked in-app").assertIsDisplayed()
         compose.onNodeWithText("Morning Sitting").assertIsDisplayed()
         compose.onNodeWithText("1h 1m").assertIsDisplayed()
         val evening = compose.onNodeWithText("Evening Sitting").getUnclippedBoundsInRoot().top
         val morning = compose.onNodeWithText("Morning Sitting").getUnclippedBoundsInRoot().top
         assertThat(evening).isLessThan(morning)
+    }
+
+    @Test
+    fun `a sitting added manually says so on its date line`() {
+        show(listOf(sitting("2026-12-17T19:30", 45, source = SittingSource.MANUAL)))
+
+        compose.onNodeWithText("Yesterday at 7:30 PM · Added manually").assertIsDisplayed()
+        compose.onNodeWithText("Tracked in-app", substring = true).assertDoesNotExist()
     }
 
     @Test

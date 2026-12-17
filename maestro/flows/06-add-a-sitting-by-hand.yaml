@@ -38,5 +38,7 @@ name: 06 - Add a sitting by hand
     visible: "1h 15m"
     timeout: 10000
 - assertVisible: "Progress"
+# The card says the sitting was added manually (design/mockups/session-source)
+- assertVisible: "Today at .* · Added manually"
 - takeScreenshot: 06-home-added
 - stopRecording
