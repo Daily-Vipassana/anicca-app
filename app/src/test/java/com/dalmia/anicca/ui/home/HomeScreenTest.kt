@@ -357,8 +357,8 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `the more button on a card opens a menu with Edit and Delete`() {
-        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
+    fun `the more button on a sitting added by hand opens a menu with Edit and Delete`() {
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc", source = SittingSource.MANUAL)))
 
         compose.onNodeWithTag(HomeTags.more("abc")).assertHasClickAction()
         compose.onNodeWithContentDescription("More for this sitting").performClick()
@@ -369,8 +369,23 @@ class HomeScreenTest {
     }
 
     @Test
+    fun `the more button on a sitting tracked in the app offers Delete but no Edit`() {
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc", source = SittingSource.PLAYER)))
+
+        compose.onNodeWithTag(HomeTags.more("abc")).performClick()
+
+        compose.onNodeWithText("Delete").assertIsDisplayed()
+        compose.onNodeWithText("Edit").assertDoesNotExist()
+    }
+
+    @Test
     fun `Edit in the menu opens the edit form for that sitting`() {
-        show(mockupWeek)
+        show(
+            listOf(
+                sitting("2026-12-17T06:05", 61, id = "thu-morning"),
+                sitting("2026-12-17T19:30", 60, id = "thu-evening", source = SittingSource.MANUAL),
+            ),
+        )
 
         compose.onNodeWithTag(HomeTags.more("thu-evening")).performClick()
         compose.onNodeWithText("Edit").performClick()
