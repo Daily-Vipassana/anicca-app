@@ -414,7 +414,11 @@ private fun SittingCard(
                 Spacer(Modifier.height(AppSpace.XS))
                 Text(card.time, style = CardTime, color = AppColors.Ink)
             }
-            MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
+            MoreMenu(
+                id = card.id,
+                onEdit = onEdit.takeIf { card.source == SittingSource.MANUAL },
+                onDelete = onDelete,
+            )
         }
         Image(
             painterResource(
@@ -454,11 +458,11 @@ private fun SittingCard(
 /** The time on a sitting card: the same size as the time on the paused card. */
 private val CardTime = AppType.CardTitle.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
-/** The ⋯ on a sitting card and its flat Edit / Delete menu. */
+/** The ⋯ on a sitting card and its flat Edit / Delete menu. Edit shows only when [onEdit] is set. */
 @Composable
 private fun MoreMenu(
     id: String,
-    onEdit: () -> Unit,
+    onEdit: (() -> Unit)?,
     onDelete: () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
@@ -491,16 +495,18 @@ private fun MoreMenu(
             shadowElevation = AppElevation.None,
             border = BorderStroke(AppSize.Hairline, AppColors.Hairline),
         ) {
-            MenuRow(
-                icon = R.drawable.ic_edit,
-                label = stringResource(R.string.home_edit),
-                color = AppColors.Ink,
-                onClick = {
-                    open = false
-                    onEdit()
-                },
-            )
-            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+            if (onEdit != null) {
+                MenuRow(
+                    icon = R.drawable.ic_edit,
+                    label = stringResource(R.string.home_edit),
+                    color = AppColors.Ink,
+                    onClick = {
+                        open = false
+                        onEdit()
+                    },
+                )
+                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+            }
             MenuRow(
                 icon = R.drawable.ic_delete,
                 label = stringResource(R.string.home_delete),

@@ -59,4 +59,9 @@ name: 02 - Sitting screen and share
 # The card says the sitting was tracked in the app (design/mockups/session-source)
 - assertVisible: "Today at .* · Tracked in-app"
 - takeScreenshot: 02-home
+# ⋯ on a tracked sitting offers Delete but no Edit
+- tapOn: "More for this sitting"
+- assertVisible: "Delete"
+- assertNotVisible: "Edit"
+- takeScreenshot: 02-menu
 - stopRecording
