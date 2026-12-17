@@ -3,6 +3,7 @@ package com.dalmia.anicca.ui.sitting
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -151,5 +152,61 @@ class SittingScreenTest {
         show("deleted", listOf(sitting("other", "2026-12-18T06:02", 1800)))
 
         assertThat(navigator.visited).containsExactly("home")
+    }
+
+    /** Holds the clock still, so the petals can be checked while they fall. */
+    private fun showWithClockStopped(sittings: List<Sitting>): StateRestorationTester {
+        compose.mainClock.autoAdvance = false
+        container.sittings.all.value = sittings
+        val restore = StateRestorationTester(compose)
+        restore.setContent {
+            CompositionLocalProvider(LocalAppContainer provides container) {
+                AniccaTheme { SittingRoute(navigator, "today") }
+            }
+        }
+        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeByFrame()
+        return restore
+    }
+
+    private val today = listOf(sitting("today", "2026-12-18T06:02", 1800))
+
+    @Test
+    fun `petals fall when the sitting screen opens`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithTag(SittingTags.PETALS).assertExists()
+    }
+
+    @Test
+    fun `petals are gone after 3 seconds`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(3_200)
+
+        compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
+    }
+
+    @Test
+    fun `Done still works while the petals fall`() {
+        showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(500)
+
+        compose.onNodeWithText("Done").performClick()
+
+        assertThat(navigator.visited).containsExactly("home")
+    }
+
+    @Test
+    fun `petals do not fall again when the screen comes back`() {
+        val restore = showWithClockStopped(today)
+        compose.mainClock.advanceTimeBy(3_200)
+
+        restore.emulateSavedInstanceStateRestore()
+        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeByFrame()
+
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithTag(SittingTags.PETALS).assertDoesNotExist()
     }
 }

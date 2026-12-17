@@ -6,7 +6,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
@@ -14,7 +17,10 @@ import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 
-/** One sitting, after it ends or when opened from Home. If it no longer exists (deleted), goes home. */
+/**
+ * One sitting, right after a timed sitting ends (only the player opens this screen).
+ * Petals fall once when it opens. If the sitting no longer exists (deleted), goes home.
+ */
 @Composable
 fun SittingRoute(
     navigator: AppNavigator,
@@ -33,12 +39,16 @@ fun SittingRoute(
         Box(modifier.fillMaxSize().background(AppColors.Surface))
         return
     }
-    SittingScreen(
-        state = sittingState(sitting, loaded, container.clock.instant(), container.clock.zone),
-        // The back arrow leaves the sitting the same way Done does, as in the mockups.
-        onBack = navigator::home,
-        onShare = { navigator.share(id) },
-        onDone = navigator::home,
-        modifier = modifier,
-    )
+    // Saved, so coming back from Share or turning the phone does not play the petals again.
+    var petalsPlayed by rememberSaveable { mutableStateOf(false) }
+    Box(modifier.fillMaxSize()) {
+        SittingScreen(
+            state = sittingState(sitting, loaded, container.clock.instant(), container.clock.zone),
+            // The back arrow leaves the sitting the same way Done does, as in the mockups.
+            onBack = navigator::home,
+            onShare = { navigator.share(id) },
+            onDone = navigator::home,
+        )
+        if (!petalsPlayed) Petals(onDone = { petalsPlayed = true }, Modifier.fillMaxSize())
+    }
 }
