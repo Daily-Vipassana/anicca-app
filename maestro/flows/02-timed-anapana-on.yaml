@@ -5,6 +5,12 @@ name: 02 - Timed sitting, Anapana on
 - launchApp
 - startRecording: 02-timed-anapana-on
 - tapOn: "Sit"
+# Sit remembers the switch: turn it back on if an earlier flow left it off.
+- runFlow:
+    when:
+      visible: "55 min"
+    commands:
+      - tapOn: "Start with Anapana"
 - assertVisible: "Start with Anapana"
 - assertVisible: "45 min"
 - assertVisible: "1h 5m"
