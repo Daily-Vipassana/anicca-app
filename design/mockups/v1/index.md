@@ -62,7 +62,8 @@ Open any `.html` file in a browser (no internet needed). PNGs are previews of th
 
 - [Home](png/06-F6Home.png)
 - [After tapping +](png/06-F6Form.png)
-- [After tapping Save](png/06-F6HomeAdded.png)
+- [After tapping Save](png/06-F6Detail.png)
+- [After tapping Done](png/06-F6HomeAdded.png)
 
 ## 7 · Streak and progress
 

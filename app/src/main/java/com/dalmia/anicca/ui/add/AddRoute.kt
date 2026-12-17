@@ -26,7 +26,10 @@ internal val DraftSaver =
         restore = { ManualSittingDraft(LocalDate.ofEpochDay(it[0]), LocalTime.ofSecondOfDay(it[1]), it[2].toInt()) },
     )
 
-/** Add a sitting by hand. ✕ goes back without saving; Save stores it and goes back. */
+/**
+ * Add a sitting by hand. ✕ goes back without saving. Save stores it and opens its screen in place
+ * of this form, as when a timed sitting ends, so the phone's back button there goes home.
+ */
 @Composable
 fun AddRoute(
     navigator: AppNavigator,
@@ -59,6 +62,7 @@ fun AddRoute(
                     container.sittings.save(sitting)
                     container.analytics.log(AppEvent.SITTING_ADDED, minutesSat(sitting.timeSatSeconds))
                     navigator.back()
+                    navigator.sitting(sitting.id)
                 }
             }
         },
