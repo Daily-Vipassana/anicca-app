@@ -16,17 +16,16 @@ fun timeOfDay(
     zone: ZoneId,
 ): TimeOfDay = if (startedAt.atZone(zone).toLocalTime() < NOON) TimeOfDay.MORNING else TimeOfDay.EVENING
 
-/** "Morning Sitting" before noon, "Afternoon Sitting" from noon, "Evening Sitting" from 4 PM, local time. */
+/** "Morning Sitting", "Afternoon Sitting", "Evening Sitting" or "Night Sitting": the same times as the share image. */
 fun sittingTitle(
     startedAt: Instant,
     zone: ZoneId,
 ): String =
-    startedAt.atZone(zone).toLocalTime().let { time ->
-        when {
-            time < NOON -> "Morning Sitting"
-            time < EVENING_STARTS -> "Afternoon Sitting"
-            else -> "Evening Sitting"
-        }
+    when (partOfDay(startedAt, zone)) {
+        PartOfDay.MORNING -> "Morning Sitting"
+        PartOfDay.AFTERNOON -> "Afternoon Sitting"
+        PartOfDay.EVENING -> "Evening Sitting"
+        PartOfDay.NIGHT -> "Night Sitting"
     }
 
 /**
@@ -54,9 +53,7 @@ fun sittingWhen(
     return "$dayText at ${started.format(CLOCK)}"
 }
 
-/** Shared with the share image, so both use the same name for the afternoon. */
-internal val NOON: LocalTime = LocalTime.NOON
-internal val EVENING_STARTS: LocalTime = LocalTime.of(16, 0)
+private val NOON: LocalTime = LocalTime.NOON
 private const val DAYS_IN_A_WEEK = 7L
 private val CLOCK = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
 private val MONTH_DAY = DateTimeFormatter.ofPattern("MMMM d", Locale.ENGLISH)

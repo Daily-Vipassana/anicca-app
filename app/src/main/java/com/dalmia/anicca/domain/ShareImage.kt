@@ -4,7 +4,7 @@ import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
 
-/** Part of the day a session started in, local time. Sets the share image's headline and colours. */
+/** Part of the day a session started in, local time. Sets a sitting's title, and the share image's headline and colours. */
 enum class PartOfDay { MORNING, AFTERNOON, EVENING, NIGHT }
 
 /** The colours of the share image: one per part of day, plus gold (streak milestone) and deep green (medal). */
@@ -26,7 +26,7 @@ fun partOfDay(
     val time = startedAt.atZone(zone).toLocalTime()
     return when {
         time < MORNING_STARTS -> PartOfDay.NIGHT
-        time < NOON -> PartOfDay.MORNING
+        time < AFTERNOON_STARTS -> PartOfDay.MORNING
         time < EVENING_STARTS -> PartOfDay.AFTERNOON
         time < NIGHT_STARTS -> PartOfDay.EVENING
         else -> PartOfDay.NIGHT
@@ -114,6 +114,8 @@ private fun PartOfDay.theme(): ShareTheme =
 private val STREAK_MILESTONES = setOf(4, 10, 25, 52)
 
 private val MORNING_STARTS = LocalTime.of(4, 0)
+private val AFTERNOON_STARTS = LocalTime.of(12, 0)
+private val EVENING_STARTS = LocalTime.of(16, 0)
 private val NIGHT_STARTS = LocalTime.of(20, 0)
 
 private const val SECONDS_PER_MINUTE = 60L
