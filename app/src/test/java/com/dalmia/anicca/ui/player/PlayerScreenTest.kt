@@ -7,19 +7,33 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.AppContainer
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
+import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.TimedSession
+import com.dalmia.anicca.player.Bowls
 import com.dalmia.anicca.player.PlayerStatus
+import com.dalmia.anicca.player.SittingController
+import com.dalmia.anicca.player.SittingHost
+import com.dalmia.anicca.player.SittingPlayer
+import com.dalmia.anicca.testing.FakeAnalytics
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.testing.FakeSittingPlayer
+import com.dalmia.anicca.testing.FakeSittingRepository
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.test.TestScope
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.time.Clock
 import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 @RunWith(AndroidJUnit4::class)
 class PlayerScreenTest {
@@ -47,11 +61,15 @@ class PlayerScreenTest {
     }
 
     private fun showRoute(
-        player: FakeSittingPlayer,
+        player: SittingPlayer,
         navigator: FakeNavigator,
     ) {
+        val container =
+            object : AppContainer by FakeAppContainer() {
+                override val player = player
+            }
         compose.setContent {
-            CompositionLocalProvider(LocalAppContainer provides FakeAppContainer(player = player)) {
+            CompositionLocalProvider(LocalAppContainer provides container) {
                 AniccaTheme { PlayerRoute(navigator) }
             }
         }
@@ -145,6 +163,45 @@ class PlayerScreenTest {
     }
 
     @Test
+    fun `tapping FINISH ten times while it saves keeps one sitting and opens it`() {
+        val stored = FakeSittingRepository()
+        val hold = CompletableDeferred<Unit>()
+        val slow =
+            object : SittingRepository by stored {
+                override suspend fun add(sitting: Sitting) {
+                    hold.await()
+                    stored.add(sitting)
+                }
+            }
+        var now = Instant.parse("2026-12-14T06:00:00Z")
+        val clock =
+            object : Clock() {
+                override fun getZone() = ZoneOffset.UTC
+
+                override fun withZone(zone: ZoneId?) = this
+
+                override fun instant() = now
+            }
+        val player =
+            SittingController(clock, slow, SilentBowls, NoHost, TestScope(), FakeAnalytics())
+        player.start(SittingPlan(startWithAnapana = true))
+        now = now.plusSeconds(25 * 60)
+        player.pause()
+        val navigator = FakeNavigator()
+        showRoute(player, navigator)
+
+        repeat(10) { compose.onNodeWithText("FINISH").performClick() }
+        hold.complete(Unit)
+        compose.waitForIdle()
+
+        val id =
+            stored.all.value
+                .single()
+                .id
+        assertThat(navigator.visited.filter { it.startsWith("sitting:") }).containsExactly("sitting:$id")
+    }
+
+    @Test
     fun `when the sitting completes its screen opens`() {
         val player = FakeSittingPlayer()
         player.current.value = PlayerStatus.Completed("done-7")
@@ -154,5 +211,19 @@ class PlayerScreenTest {
         compose.waitForIdle()
 
         assertThat(navigator.visited).containsExactly("sitting:done-7")
+    }
+
+    private object SilentBowls : Bowls {
+        override fun playFull() = Unit
+
+        override fun playSoft() = Unit
+
+        override fun stop() = Unit
+    }
+
+    private object NoHost : SittingHost {
+        override fun keepAlive() = Unit
+
+        override fun release() = Unit
     }
 }
