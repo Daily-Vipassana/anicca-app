@@ -37,9 +37,6 @@ class SittingController(
 
     private var ticker: Job? = null
 
-    /** True while the ended sitting is being saved. Every command is ignored, so it is saved only once. */
-    private var saving = false
-
     override fun start(plan: SittingPlan) {
         val now = clock.instant()
         state.value = PlayerStatus.Active(startedAt = now, session = TimedSession.start(plan, now.toEpochMilli()))
@@ -105,9 +102,8 @@ class SittingController(
     ) {
         if (step.completed) {
             stopTicking()
-            state.value = active.copy(session = step.session)
+            state.value = active.copy(session = step.session, saving = true)
             bowls.playFull()
-            saving = true
             scope.launch {
                 val id = save(active, step.session)
                 analytics.log(AppEvent.SITTING_FINISHED, minutesSat(step.session.timeSatSeconds))
@@ -125,7 +121,7 @@ class SittingController(
         session: TimedSession,
     ): String {
         val id = newId()
-        saving = true
+        state.value = active.copy(session = session, saving = true)
         try {
             sittings.add(
                 Sitting(
@@ -138,7 +134,7 @@ class SittingController(
                 ),
             )
         } finally {
-            saving = false
+            state.value = active.copy(session = session)
         }
         return id
     }
@@ -159,7 +155,7 @@ class SittingController(
         ticker = null
     }
 
-    private fun active() = (state.value as? PlayerStatus.Active)?.takeUnless { saving }
+    private fun active() = (state.value as? PlayerStatus.Active)?.takeUnless { it.saving }
 
     private fun nowMs() = clock.millis()
 

@@ -1,11 +1,17 @@
 package com.dalmia.anicca.ui.player
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.AppContainer
 import com.dalmia.anicca.LocalAppContainer
@@ -55,9 +61,10 @@ class PlayerScreenTest {
     private fun showScreen(
         session: TimedSession,
         endSheet: Boolean = false,
+        saving: Boolean = false,
         actions: PlayerActions = PlayerActions(),
     ) {
-        compose.setContent { AniccaTheme { PlayerScreen(session, endSheet, actions) } }
+        compose.setContent { AniccaTheme { PlayerScreen(session, saving, endSheet, actions) } }
     }
 
     private fun showRoute(
@@ -112,6 +119,37 @@ class PlayerScreenTest {
         compose.onNodeWithText("RESUME").assertIsDisplayed()
         compose.onNodeWithText("FINISH").assertIsDisplayed()
         compose.onNode(hasContentDescription("Pause")).assertDoesNotExist()
+    }
+
+    @Test
+    fun `while saving there is only a spinner, nothing to tap`() {
+        showScreen(session(anapana = true, atMs = minutes(25), paused = true), saving = true)
+
+        compose.onNode(hasContentDescription("Saving")).assertIsDisplayed()
+        compose.onNodeWithText("25:00").assertIsDisplayed()
+        compose.onAllNodes(hasClickAction()).assertCountEquals(0)
+    }
+
+    @Test
+    fun `nothing on the screen moves when saving starts`() {
+        val saving = mutableStateOf(false)
+        val paused = session(anapana = true, atMs = minutes(25), paused = true)
+        compose.setContent { AniccaTheme { PlayerScreen(paused, saving.value, false, PlayerActions()) } }
+
+        fun places() = listOf("Paused", "TIME SAT").map { compose.onNodeWithText(it).getUnclippedBoundsInRoot() }
+        val before = places()
+        saving.value = true
+        compose.waitForIdle()
+
+        assertThat(places()).isEqualTo(before)
+    }
+
+    @Test
+    fun `when the time runs out there is only a spinner until it is saved`() {
+        showScreen(session(anapana = true, atMs = minutes(24)), saving = true)
+
+        compose.onNode(hasContentDescription("Saving")).assertIsDisplayed()
+        compose.onAllNodes(hasClickAction()).assertCountEquals(0)
     }
 
     @Test
@@ -190,7 +228,8 @@ class PlayerScreenTest {
         val navigator = FakeNavigator()
         showRoute(player, navigator)
 
-        repeat(10) { compose.onNodeWithText("FINISH").performClick() }
+        compose.onNodeWithText("FINISH").performTouchInput { repeat(10) { click() } }
+        compose.onNode(hasContentDescription("Saving")).assertIsDisplayed()
         hold.complete(Unit)
         compose.waitForIdle()
 

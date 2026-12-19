@@ -255,6 +255,24 @@ class SittingControllerTest {
         }
 
     @Test
+    fun `if saving fails the sitting is still there, paused`() =
+        scope.runTest {
+            val failing =
+                object : SittingRepository by sittings {
+                    override suspend fun add(sitting: Sitting) = error("signed out")
+                }
+            val controller = SittingController(clock, failing, bowls, host, scope, analytics)
+            controller.start(SittingPlan(startWithAnapana = true))
+            minutes(12)
+
+            assertThat(runCatching { controller.finish() }.isFailure).isTrue()
+
+            val active = controller.status.value as PlayerStatus.Active
+            assertThat(active.saving).isFalse()
+            assertThat(active.session.isPaused).isTrue()
+        }
+
+    @Test
     fun `tapping Finish as the time runs out keeps one sitting`() =
         scope.runTest {
             controller.start(SittingPlan(startWithAnapana = false))
