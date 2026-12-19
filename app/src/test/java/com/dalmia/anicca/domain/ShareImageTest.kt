@@ -126,9 +126,10 @@ class ShareImageTest {
     }
 
     @Test
-    fun `under a minute shows 1m`() {
-        assertThat(formatShareTime(0)).isEqualTo("1m")
-        assertThat(formatShareTime(59)).isEqualTo("1m")
+    fun `under a minute shows the seconds`() {
+        assertThat(formatShareTime(34)).isEqualTo("34s")
+        assertThat(formatShareTime(59)).isEqualTo("59s")
+        assertThat(formatShareTime(60)).isEqualTo("1m")
     }
 
     @Test

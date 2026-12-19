@@ -63,6 +63,9 @@ object AppType {
     val Overline = style(12, 600, letterSpacing = 1.5)
     val Tab = style(11, 600)
     val FlameNumber = style(15, 700, tabular = true)
+
+    /** The smallest the number on a flame gets when it has to shrink to fit. */
+    val FlameNumberMin = 8.sp
     val FlameNumberLarge = style(25, 700, tabular = true)
     val ShareTime = style(78, 700, lineHeight = 1.05, tabular = true)
     val ShareHeadline = style(25, 600)

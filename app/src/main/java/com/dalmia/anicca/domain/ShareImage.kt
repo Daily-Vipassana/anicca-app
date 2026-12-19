@@ -33,10 +33,11 @@ fun partOfDay(
     }
 }
 
-/** "1h", "45m", "1h 15m": no zero parts, no seconds, at least "1m". */
+/** "1h", "45m", "1h 15m": no zero parts, and seconds only under a minute ("34s"). */
 fun formatShareTime(totalSeconds: Long): String {
     require(totalSeconds >= 0) { "Duration cannot be negative" }
-    val totalMinutes = maxOf(totalSeconds / SECONDS_PER_MINUTE, 1L)
+    if (totalSeconds < SECONDS_PER_MINUTE) return "${totalSeconds}s"
+    val totalMinutes = totalSeconds / SECONDS_PER_MINUTE
     val hours = totalMinutes / MINUTES_PER_HOUR
     val minutes = totalMinutes % MINUTES_PER_HOUR
     return when {
