@@ -8,7 +8,7 @@ import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-/** Morning before noon local time, evening from noon. Decides the title and the sky (dawn or dusk). */
+/** Morning before noon local time, evening from noon. Decides the sky (dawn or dusk). */
 enum class TimeOfDay { MORNING, EVENING }
 
 fun timeOfDay(
@@ -16,14 +16,17 @@ fun timeOfDay(
     zone: ZoneId,
 ): TimeOfDay = if (startedAt.atZone(zone).toLocalTime() < NOON) TimeOfDay.MORNING else TimeOfDay.EVENING
 
-/** "Morning Sitting" or "Evening Sitting". */
+/** "Morning Sitting" before noon, "Afternoon Sitting" from noon, "Evening Sitting" from 4 PM, local time. */
 fun sittingTitle(
     startedAt: Instant,
     zone: ZoneId,
 ): String =
-    when (timeOfDay(startedAt, zone)) {
-        TimeOfDay.MORNING -> "Morning Sitting"
-        TimeOfDay.EVENING -> "Evening Sitting"
+    startedAt.atZone(zone).toLocalTime().let { time ->
+        when {
+            time < NOON -> "Morning Sitting"
+            time < EVENING_STARTS -> "Afternoon Sitting"
+            else -> "Evening Sitting"
+        }
     }
 
 /**
@@ -51,7 +54,9 @@ fun sittingWhen(
     return "$dayText at ${started.format(CLOCK)}"
 }
 
-private val NOON: LocalTime = LocalTime.NOON
+/** Shared with the share image, so both use the same name for the afternoon. */
+internal val NOON: LocalTime = LocalTime.NOON
+internal val EVENING_STARTS: LocalTime = LocalTime.of(16, 0)
 private const val DAYS_IN_A_WEEK = 7L
 private val CLOCK = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
 private val MONTH_DAY = DateTimeFormatter.ofPattern("MMMM d", Locale.ENGLISH)
