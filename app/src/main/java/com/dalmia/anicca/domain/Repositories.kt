@@ -9,6 +9,10 @@ interface SittingRepository {
 
     fun sitting(id: String): Flow<Sitting?>
 
+    /** Saves a new sitting. */
+    suspend fun add(sitting: Sitting)
+
+    /** Saves changes to a sitting already stored. */
     suspend fun save(sitting: Sitting)
 
     suspend fun delete(id: String)

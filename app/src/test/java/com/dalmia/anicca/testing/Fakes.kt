@@ -103,6 +103,8 @@ class FakeSittingRepository : SittingRepository {
 
     override fun sitting(id: String): Flow<Sitting?> = all.map { list -> list.firstOrNull { it.id == id } }
 
+    override suspend fun add(sitting: Sitting) = save(sitting)
+
     override suspend fun save(sitting: Sitting) {
         all.value = all.value.filterNot { it.id == sitting.id } + sitting
     }

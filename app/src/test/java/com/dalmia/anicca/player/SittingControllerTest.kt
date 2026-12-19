@@ -2,12 +2,17 @@ package com.dalmia.anicca.player
 
 import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.Section
+import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
+import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAnalytics
 import com.dalmia.anicca.testing.FakeSittingRepository
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -218,6 +223,49 @@ class SittingControllerTest {
             assertThat(analytics.logged)
                 .containsExactly(AppEvent.SITTING_STARTED to null, AppEvent.SITTING_ENDED_SAVED to 12L)
                 .inOrder()
+        }
+
+    @Test
+    fun `tapping Finish many times while it saves keeps one sitting`() =
+        scope.runTest {
+            var ids = 0
+            val hold = CompletableDeferred<Unit>()
+            val slow =
+                object : SittingRepository by sittings {
+                    override suspend fun add(sitting: Sitting) {
+                        hold.await()
+                        sittings.add(sitting)
+                    }
+                }
+            val controller =
+                SittingController(clock, slow, bowls, host, scope, analytics, newId = { "s${++ids}" })
+            controller.start(SittingPlan(startWithAnapana = true))
+            minutes(12)
+            controller.pause()
+
+            val taps = List(10) { async { controller.finish() } }
+            runCurrent()
+            controller.resume()
+            controller.discard()
+            hold.complete(Unit)
+
+            assertThat(taps.awaitAll().filterNotNull()).containsExactly("s1")
+            assertThat(sittings.all.value.map { it.id }).containsExactly("s1")
+            assertThat(controller.status.value).isEqualTo(PlayerStatus.Idle)
+        }
+
+    @Test
+    fun `tapping Finish as the time runs out keeps one sitting`() =
+        scope.runTest {
+            controller.start(SittingPlan(startWithAnapana = false))
+            minutes(66)
+            controller.tick()
+
+            assertThat(controller.finish()).isNull()
+            runCurrent()
+
+            assertThat(sittings.all.value).hasSize(1)
+            assertThat(controller.status.value).isEqualTo(PlayerStatus.Completed("s1"))
         }
 
     @Test

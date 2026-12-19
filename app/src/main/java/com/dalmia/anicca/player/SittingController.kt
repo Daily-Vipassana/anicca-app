@@ -37,6 +37,9 @@ class SittingController(
 
     private var ticker: Job? = null
 
+    /** True while the ended sitting is being saved. Every command is ignored, so it is saved only once. */
+    private var saving = false
+
     override fun start(plan: SittingPlan) {
         val now = clock.instant()
         state.value = PlayerStatus.Active(startedAt = now, session = TimedSession.start(plan, now.toEpochMilli()))
@@ -104,6 +107,7 @@ class SittingController(
             stopTicking()
             state.value = active.copy(session = step.session)
             bowls.playFull()
+            saving = true
             scope.launch {
                 val id = save(active, step.session)
                 analytics.log(AppEvent.SITTING_FINISHED, minutesSat(step.session.timeSatSeconds))
@@ -121,16 +125,21 @@ class SittingController(
         session: TimedSession,
     ): String {
         val id = newId()
-        sittings.save(
-            Sitting(
-                id = id,
-                startedAt = active.startedAt,
-                timeSatSeconds = session.timeSatSeconds,
-                source = SittingSource.PLAYER,
-                startWithAnapana = session.plan.startWithAnapana,
-                partSeconds = session.partSeconds,
-            ),
-        )
+        saving = true
+        try {
+            sittings.add(
+                Sitting(
+                    id = id,
+                    startedAt = active.startedAt,
+                    timeSatSeconds = session.timeSatSeconds,
+                    source = SittingSource.PLAYER,
+                    startWithAnapana = session.plan.startWithAnapana,
+                    partSeconds = session.partSeconds,
+                ),
+            )
+        } finally {
+            saving = false
+        }
         return id
     }
 
@@ -150,7 +159,7 @@ class SittingController(
         ticker = null
     }
 
-    private fun active() = state.value as? PlayerStatus.Active
+    private fun active() = (state.value as? PlayerStatus.Active)?.takeUnless { saving }
 
     private fun nowMs() = clock.millis()
 
