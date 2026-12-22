@@ -21,7 +21,8 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 - **Other features:** + to add a sitting by hand; Progress screen; streak calendar (view only).
 - **Account and profile:** Google sign-in; profile with photo, name, email, log out, morning/evening reminders (on/off + time), and delete account.
 - **Sharing:** a share image via the Android Sharesheet.
-- **Not in v1:** guided recordings, backup/restore, courses, other languages, widget, social, finder.
+- **Home screen widget:** the weekly streak and this week's days, 4 × 2, follows the app theme.
+- **Not in v1:** guided recordings, backup/restore, courses, other languages, social, finder.
 
 ## 3. Architecture
 

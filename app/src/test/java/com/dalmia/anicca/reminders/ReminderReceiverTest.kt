@@ -25,8 +25,9 @@ class ReminderReceiverTest {
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
         ).forEach { action ->
+            // The home screen widget listens for clock changes too.
             assertThat(receiversFor(action).map { it.activityInfo.name })
-                .containsExactly(ReminderReceiver::class.java.name)
+                .contains(ReminderReceiver::class.java.name)
         }
     }
 

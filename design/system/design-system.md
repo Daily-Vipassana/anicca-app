@@ -118,6 +118,17 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **When:** top of Home, always.
 - **Rule:** any sitting in a week keeps the streak. There are no goals.
 
+**Home screen widget**
+- Flame holding the week count, "N week streak", and 7 day circles of one size:
+  - done: orange with a white tick,
+  - missed: grey filled,
+  - days to come: grey ring,
+  - today: orange ring, with an extra orange ring around it once done. Today's letter is bold.
+- Size 4 × 2, not resizable.
+- 16 px corners like other Android widgets (the one exception to 4 px).
+- Tap opens Home. Follows Profile → Theme.
+- **Mockups:** `design/mockups/home-widget/`.
+
 **Streak banner**
 - Orange (`accent`), the white fire icon (`assets/icons/streak-fire.svg`) and white bold text: "N week streak", always in weeks ("52 week streak", not years).
 - **Sitting screen:** full width, directly under the sky. **Home card:** a small 4 px banner inside the card, above Achievements. **Share image:** a full-width strip along the bottom edge.

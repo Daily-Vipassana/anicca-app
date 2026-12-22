@@ -35,10 +35,12 @@ import com.dalmia.anicca.player.SittingController
 import com.dalmia.anicca.player.SittingPlayer
 import com.dalmia.anicca.player.SoundPoolBowls
 import com.dalmia.anicca.reminders.AndroidNotificationAccess
+import com.dalmia.anicca.widget.StreakWidget
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.time.Clock
 
@@ -104,6 +106,15 @@ class DefaultAppContainer(
         CloudSettingsSync(auth, FirestoreSettingsDocs(FirebaseFirestore.getInstance()), context.settingsStore)
             .also { appScope.launch { it.run() } }
     override val settingsSync: SettingsSync = cloudSettings
+
+    init {
+        // Keeps the home screen widget in step while the app runs: saves, edits, deletes, sign-out,
+        // sittings from another phone and theme changes all come through here.
+        appScope.launch {
+            combine(sittings.sittings(), themeSettings.mode(), ::Pair)
+                .collect { (list, mode) -> StreakWidget.show(context, list, mode) }
+        }
+    }
 
     // Started, not resumed: permission answers arrive before the screen is resumed again.
     override val notifications: NotificationAccess = AndroidNotificationAccess(context, startedActivity)
