@@ -82,12 +82,12 @@ class ShareScreenTest {
     }
 
     @Test
-    fun `the image shows the headline, time, one line, achievements and app name`() {
+    fun `the image shows the headline, time, achievements, streak banner and app name`() {
         show()
 
         compose.onNodeWithText("Morning Vipassana").assertIsDisplayed()
         compose.onNodeWithText("30m").assertIsDisplayed()
-        compose.onNodeWithText("🔥 1 week streak").assertIsDisplayed()
+        compose.onNodeWithText("1 week streak").assertIsDisplayed()
         compose.onNodeWithText("Achievements").assertIsDisplayed()
         compose.onNodeWithText("First sitting").assertIsDisplayed()
         compose.onNodeWithText("Anicca").assertIsDisplayed()
@@ -96,10 +96,9 @@ class ShareScreenTest {
     /** Shows the card itself with [achievements], so the test does not depend on the achievement rules. */
     private fun showCard(
         achievements: List<Achievement>,
-        streakBanner: String? = null,
+        streakBanner: String? = "6 week streak",
     ) {
-        val line = if (streakBanner == null) "🔥 6 week streak" else null
-        val image = ShareImage(ShareTheme.DAWN, "Morning Vipassana", "1h 5m", line, achievements, streakBanner)
+        val image = ShareImage(ShareTheme.DAWN, "Morning Vipassana", "1h 5m", achievements, streakBanner)
         compose.setContent { AniccaTheme { ShareCard(image, Modifier.testTag(ShareTags.CARD)) } }
     }
 
@@ -126,7 +125,7 @@ class ShareScreenTest {
         compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(3)
         insideCard(compose.onNodeWithText("+2"))
         insideCard(compose.onNodeWithContentDescription("5 achievements"))
-        compose.onNodeWithText("🔥 6 week streak").assertIsDisplayed()
+        compose.onNodeWithText("6 week streak").assertIsDisplayed()
         compose.onNodeWithText("1h 5m").assertIsDisplayed()
     }
 
@@ -147,13 +146,12 @@ class ShareScreenTest {
     }
 
     @Test
-    fun `a milestone image has the streak banner along its bottom edge and no streak line`() {
+    fun `the streak banner runs along the bottom edge of the image`() {
         showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakBanner = "10 week streak")
 
         val card = compose.onNodeWithTag(ShareTags.CARD).getUnclippedBoundsInRoot()
         val banner = compose.onNodeWithTag(STREAK_BANNER_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
         compose.onNodeWithText("10 week streak").assertIsDisplayed()
-        compose.onNodeWithText("🔥 6 week streak").assertDoesNotExist()
         insideCard(compose.onNodeWithText("Longest sitting this month"))
         assertThat(banner.bottom).isEqualTo(card.bottom)
         assertThat(banner.left).isEqualTo(card.left)
@@ -161,10 +159,9 @@ class ShareScreenTest {
     }
 
     @Test
-    fun `an image that is not a milestone keeps the streak line and has no banner`() {
-        showCard(emptyList())
+    fun `an image with no streak has no banner`() {
+        showCard(emptyList(), streakBanner = null)
 
-        compose.onNodeWithText("🔥 6 week streak").assertIsDisplayed()
         compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
     }
 

@@ -115,8 +115,9 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 
 **Streak banner**
 - Orange (`accent`), the white fire icon (`assets/icons/streak-fire.svg`) and white bold text: "4 week streak", "10 week streak", "25 week streak", then "1 year streak", "2 year streak" and so on.
-- **Sitting screen:** full width, directly under the sky. **Home card:** a small 4 px banner inside the card, above Achievements. **Share image:** a full-width strip along the bottom edge, in place of the streak line.
-- **When:** only on the first sitting of a week (earliest first) when the weekly streak at that week reaches 4, 10 or 25 weeks, or any multiple of 52. Counted only from sittings up to that week, so later sittings never change it.
+- **Sitting screen:** full width, directly under the sky. **Home card:** a small 4 px banner inside the card, above Achievements. **Share image:** a full-width strip along the bottom edge.
+- **When, sitting screen and Home card:** only on the first sitting of a week (earliest first) when the weekly streak at that week reaches 4, 10 or 25 weeks, or any multiple of 52. Counted only from sittings up to that week, so later sittings never change it.
+- **When, share image:** on every sitting, with the weekly streak at that sitting ("6 week streak"; "1 year streak" at each multiple of 52).
 - **Mockups:** `design/mockups/streak-banner/`.
 
 **Sitting card**
@@ -198,7 +199,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Mockups:** row 10.
 
 **Share card**
-- One 4:5 image (1080 × 1350): a gradient by time of day (deep green for a gold longest medal), a sun/moon circle top left, the diya and "Anicca" top right, then "Morning Vipassana", the time and one line in white. A streak milestone puts the streak banner along the bottom edge in place of the line. Rules: `design/mockups/share-image/index.md`.
+- One 4:5 image (1080 × 1350): a gradient by time of day (deep green for a gold longest medal), a sun/moon circle top left, the diya and "Anicca" top right, then "Morning Vipassana", the time and any achievements in white, and the streak banner along the bottom edge. Rules: `design/mockups/share-image/index.md`.
 - Below the card: Share (primary, opens the Android Sharesheet) and Save image (secondary).
 
 **Sky hero (sitting screen)**

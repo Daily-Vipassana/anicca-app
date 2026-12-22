@@ -10,17 +10,14 @@ enum class PartOfDay { MORNING, AFTERNOON, EVENING, NIGHT }
 /** The colours of the share image: one per part of day, plus deep green (gold longest medal). */
 enum class ShareTheme { DAWN, DAY, DUSK, NIGHT, DEEP }
 
-/**
- * What the share image says, e.g. DAWN, "Morning Vipassana", "1h", "🔥 6 week streak".
- * A streak milestone has [streakBanner] (e.g. "10 week streak") in place of [line].
- */
+/** What the share image says, e.g. DAWN, "Morning Vipassana", "1h", the badges, "6 week streak". */
 data class ShareImage(
     val theme: ShareTheme,
     val headline: String,
     val time: String,
-    val line: String?,
     val achievements: List<Achievement>,
-    val streakBanner: String? = null,
+    /** The weekly streak at this sitting, e.g. "6 week streak" or "1 year streak". Null with no streak. */
+    val streakBanner: String?,
 )
 
 /** Morning 04:00–11:59, Afternoon 12:00–15:59, Evening 16:00–19:59, Night 20:00–03:59. */
@@ -64,27 +61,15 @@ fun shareImage(
     // Every gold badge is a longest one.
     val goldLongest = achievements.any { it.kind.look == AchievementLook.GOLD }
     val part = partOfDay(sitting.startedAt, zone)
-    val bannerWeeks = streakBannersBySitting(withThis, zone)[sitting.id]
+    val streakWeeks = weeklyStreak(upToThis, sitting.startedAt, zone)
     return ShareImage(
         theme = if (goldLongest) ShareTheme.DEEP else part.theme(),
         headline = part.headline(),
         time = formatShareTime(sitting.timeSatSeconds),
-        line =
-            if (bannerWeeks == null) {
-                shareLine(weeklyStreak(upToThis, sitting.startedAt, zone), upToThis.size)
-            } else {
-                null
-            },
         achievements = achievements,
-        streakBanner = bannerWeeks?.let(::streakBannerText),
+        streakBanner = streakWeeks.takeIf { it > 0 }?.let(::streakBannerText),
     )
 }
-
-/** The streak, or with no streak the sessions so far. */
-internal fun shareLine(
-    streakWeeks: Int,
-    sessionsSoFar: Int,
-): String = if (streakWeeks >= 1) "🔥 $streakWeeks week streak" else "$sessionsSoFar sessions so far"
 
 private fun PartOfDay.headline(): String =
     when (this) {

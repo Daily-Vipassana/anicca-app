@@ -25,4 +25,4 @@ Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are prev
 - Orange banner, the white fire icon, white bold text.
 - Sitting screen: full width, directly under the sky. The Streak number next to Time is gone.
 - Home card: a small banner with 4 px corners, above Achievements. The streak card at the top of Home does not change.
-- Share image: a full-width strip along the bottom edge, below the achievements. It replaces the "🔥 N week streak" line. No sitting's image turns gold any more.
+- Share image: a full-width strip along the bottom edge, below the achievements, on every sitting, not only milestones: "6 week streak", "1 year streak". It replaces the "🔥 N week streak" line. No sitting's image turns gold any more. (Aman, 2026-12-22: the share image shows the streak the same way on every sitting.)

@@ -11,8 +11,7 @@ One image, no Story/Post choice. Android's share menu does the rest.
 - Headline: "Morning / Afternoon / Evening / Night Vipassana", from the session's start time: Morning 4 AM–noon, Afternoon noon–4 PM, Evening 4–8 PM, Night 8 PM–4 AM.
 - Colours follow the same four times of day. One special look: deep green for a gold "Longest" medal.
 - Time: "1h", "45m", "1h 15m" (no zero parts). Seconds show only under a minute: "34s".
-- One bottom line: 🔥 N week streak, or "N sessions so far" with no streak.
-- A streak milestone has no line. It gets the orange streak banner along the bottom edge instead. See `design/mockups/streak-banner/`.
+- No bottom line. The weekly streak is the orange banner along the bottom edge ("6 week streak", "1 year streak"), on every image. See `design/mockups/streak-banner/`.
 - Small sun/moon circle top left, small diya + "Anicca" top right. White text, darker at the bottom so it always reads.
 - 4:5 image (1080 × 1350).
 - No "sit" wording anywhere on the image.

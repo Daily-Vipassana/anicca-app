@@ -90,8 +90,8 @@ private fun ShareTheme.colors(): ShareColors =
 
 /**
  * The share image (4:5): a gradient that darkens toward the bottom, a sun/moon circle top left,
- * the diya and "Anicca" top right, and the headline, time, one line and any achievements at the bottom in white.
- * A streak milestone has an orange banner along the bottom edge in place of the line.
+ * the diya and "Anicca" top right, the headline, time and any achievements in white,
+ * then the orange streak banner along the bottom edge.
  * Drawn on screen and, scaled up, into the shared PNG.
  */
 @Composable
@@ -122,10 +122,8 @@ fun ShareCard(
             Text(image.headline, style = AppType.ShareHeadline, color = AppColors.DarkText)
             Spacer(Modifier.height(AppSpace.SM))
             Text(image.time, style = AppType.ShareTime, color = AppColors.DarkText)
-            Spacer(Modifier.height(AppSpace.LG))
-            image.line?.let { Text(it, style = AppType.ShareLine, color = AppColors.DarkText) }
             if (image.achievements.isNotEmpty()) {
-                Spacer(Modifier.height(AppSpace.SM))
+                Spacer(Modifier.height(AppSpace.LG))
                 BadgeRow(image.achievements, AppSize.BadgeShare, onShareImage = true)
             }
         }

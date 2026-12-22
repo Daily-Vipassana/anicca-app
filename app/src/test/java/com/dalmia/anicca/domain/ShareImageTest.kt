@@ -139,7 +139,7 @@ class ShareImageTest {
         assertThat(shareImage(s, listOf(s), zone).time).isEqualTo("1h 15m")
     }
 
-    // Bottom line and theme
+    // Streak banner and theme
 
     @Test
     fun `the first session ever shows a one week streak and the first session badge`() {
@@ -147,7 +147,7 @@ class ShareImageTest {
 
         val image = shareImage(first, listOf(first), zone)
 
-        assertThat(image.line).isEqualTo("🔥 1 week streak")
+        assertThat(image.streakBanner).isEqualTo("1 week streak")
         assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
         assertThat(image.achievements).containsExactly(
             Achievement(AchievementKind.FIRST_SITTING),
@@ -162,7 +162,7 @@ class ShareImageTest {
 
         val image = shareImage(today, all, zone)
 
-        assertThat(image.line).isEqualTo("🔥 6 week streak")
+        assertThat(image.streakBanner).isEqualTo("6 week streak")
     }
 
     @Test
@@ -172,18 +172,17 @@ class ShareImageTest {
 
         val image = shareImage(tuesday, listOf(monday, tuesday), zone)
 
-        assertThat(image.line).isEqualTo("🔥 1 week streak")
+        assertThat(image.streakBanner).isEqualTo("1 week streak")
     }
 
     @Test
-    fun `the first session of the week that makes a 10 week streak has the banner and no line`() {
+    fun `the first session of the week that makes a 10 week streak has a 10 week banner`() {
         val today = sitting("today", "2026-12-15T06:00")
         val all = earlierWeeks(9) + today
 
         val image = shareImage(today, all, zone)
 
         assertThat(image.streakBanner).isEqualTo("10 week streak")
-        assertThat(image.line).isNull()
         assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
     }
 
@@ -201,26 +200,24 @@ class ShareImageTest {
     }
 
     @Test
-    fun `a streak that is not a milestone keeps the line and has no banner`() {
+    fun `a streak that is not a milestone still has the banner`() {
         val today = sitting("today", "2026-12-15T06:00")
 
         val image = shareImage(today, earlierWeeks(4) + today, zone)
 
-        assertThat(image.line).isEqualTo("🔥 5 week streak")
-        assertThat(image.streakBanner).isNull()
+        assertThat(image.streakBanner).isEqualTo("5 week streak")
         assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
     }
 
     @Test
-    fun `the second session in a milestone week is not a milestone again`() {
+    fun `the second session in a milestone week shows the same streak`() {
         val first = sitting("first", "2026-12-14T06:00", minutes = 60)
         val second = sitting("second", "2026-12-15T06:00", minutes = 30)
         val all = earlierWeeks(9) + first + second
 
         val image = shareImage(second, all, zone)
 
-        assertThat(image.line).isEqualTo("🔥 10 week streak")
-        assertThat(image.streakBanner).isNull()
+        assertThat(image.streakBanner).isEqualTo("10 week streak")
     }
 
     @Test
@@ -259,13 +256,13 @@ class ShareImageTest {
     }
 
     @Test
-    fun `a gold longest medal keeps the streak line`() {
+    fun `a gold longest medal keeps the streak banner`() {
         val today = sitting("today", "2026-12-15T06:00", minutes = 90)
         val all = earlierWeeks(5) + sitting("dec14", "2026-12-14T06:00", minutes = 30) + today
 
         val image = shareImage(today, all, zone)
 
-        assertThat(image.line).isEqualTo("🔥 6 week streak")
+        assertThat(image.streakBanner).isEqualTo("6 week streak")
         assertThat(image.theme).isEqualTo(ShareTheme.DEEP)
     }
 
@@ -324,14 +321,17 @@ class ShareImageTest {
 
         val image = shareImage(today, listOf(earlier), zone)
 
-        assertThat(image.line).isEqualTo("🔥 1 week streak")
+        assertThat(image.streakBanner).isEqualTo("1 week streak")
         assertThat(image.theme).isEqualTo(ShareTheme.NIGHT)
     }
 
     @Test
-    fun `with no streak the line counts the sessions so far`() {
-        val line = shareLine(streakWeeks = 0, sessionsSoFar = 48)
+    fun `the second session of the 52nd week reads 1 year`() {
+        val first = sitting("first", "2026-12-14T06:00")
+        val second = sitting("second", "2026-12-15T06:00")
 
-        assertThat(line).isEqualTo("48 sessions so far")
+        val image = shareImage(second, earlierWeeks(51) + first + second, zone)
+
+        assertThat(image.streakBanner).isEqualTo("1 year streak")
     }
 }
