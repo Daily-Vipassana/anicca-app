@@ -384,15 +384,16 @@ class StreakTest {
 
     @Test
     fun `two sittings at the same time are ordered by id`() {
-        val sittings = weeksInARow(3) + sat("2026-12-21T06:00", id = "b") + sat("2026-12-21T06:00", id = "a")
+        val sittings = weeksInARow(3) + sat("2026-12-21T06:00", id = "b0") + sat("2026-12-21T06:00", id = "a1")
 
-        assertThat(bannerWeeks(sittings, "a")).isEqualTo(4)
-        assertThat(bannerWeeks(sittings, "b")).isNull()
+        assertThat(bannerWeeks(sittings, "a1")).isEqualTo(4)
+        assertThat(bannerWeeks(sittings, "b0")).isNull()
     }
 
     @Test
     fun `a week with no sitting starts the count again`() {
-        val sittings = weeksInARow(4).filterNot { it.id == "2026-12-07T06:00" }
+        // Three weeks, a week with nothing, then one more: a 1 week streak, not 4.
+        val sittings = weeksInARow(5).filterNot { it.id == "2026-12-07T06:00" }
 
         assertThat(streakBannersBySitting(sittings, zone)).isEmpty()
     }
