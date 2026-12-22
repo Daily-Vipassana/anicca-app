@@ -107,7 +107,7 @@ class SittingService : Service() {
             }
         return NotificationCompat
             .Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification_flame)
+            .setSmallIcon(R.drawable.ic_notification_diya)
             .setContentTitle(if (paused) getString(R.string.player_paused) else title)
             .setContentIntent(open)
             .setOngoing(true)
