@@ -43,6 +43,25 @@ fun WelcomeRoute(
         }
     }
 
+    // Home, or the language screen when the account has none saved, once the account's settings are in.
+    suspend fun openApp() {
+        container.settingsSync.awaitLoaded()
+        if (container.themeSettings.language().first() != null) {
+            navigator.home()
+        } else {
+            choosingLanguage = true
+        }
+    }
+
+    // The account's language arriving after sign-in restarts the app in it, back on this screen,
+    // and stops the sign-in below before it opens Home. Already signed in here means that happened.
+    LaunchedEffect(Unit) {
+        if (auth.user.first() != null) {
+            signingIn = true
+            openApp()
+        }
+    }
+
     if (choosingLanguage) {
         LanguageRoute(navigator, modifier)
         return
@@ -59,12 +78,7 @@ fun WelcomeRoute(
                     // The spinner stays until Home replaces this screen. On a new phone, the
                     // account's settings arrive first, so Home opens with the right tips and theme.
                     SignInResult.SignedIn -> {
-                        container.settingsSync.awaitLoaded()
-                        if (container.themeSettings.language().first() != null) {
-                            navigator.home()
-                        } else {
-                            choosingLanguage = true
-                        }
+                        openApp()
                     }
 
                     SignInResult.Cancelled -> {
