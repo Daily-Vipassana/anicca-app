@@ -89,6 +89,10 @@ data class ProfileState(
     /** The "Delete your account?" dialog, or null when it is closed. */
     val deleteDialog: DeleteDialog? = null,
     val theme: ThemeMode = ThemeMode.DEVICE,
+    /** True when the sessions are stored only on this phone. */
+    val phoneOnly: Boolean = false,
+    /** The dialog that moves the sessions, or null when it is closed. */
+    val storageDialog: StorageDialog? = null,
     /** The code of the language the app shows, see [Languages]. */
     val language: String = Languages.ENGLISH,
 )
@@ -99,15 +103,25 @@ data class DeleteDialog(
     @param:StringRes val error: Int? = null,
 )
 
+/** The dialog that moves the sessions to this phone ([toPhone]) or to the account. [busy] and [error] as in [DeleteDialog]. */
+data class StorageDialog(
+    val toPhone: Boolean,
+    val busy: Boolean = false,
+    @param:StringRes val error: Int? = null,
+)
+
 object ProfileTags {
     const val DELETE_CONFIRM = "profile_delete_confirm"
     const val LOG_OUT_CONFIRM = "profile_log_out_confirm"
+    const val STORAGE_CONFIRM = "profile_storage_confirm"
 }
 
 /**
- * Profile: photo, name, email, the theme, the language and the two reminders. Contribute, Logout and Delete account sit in the three-dots menu.
+ * Profile: photo, name, email, the theme, the language, the two reminders and where the sessions are stored.
+ * Contribute, Logout and Delete account sit in the three-dots menu.
  * Contribute opens the website; Logout and Delete account each ask first.
  * The photo is the same Google photo as the Home avatar, with the first letter underneath.
+ * The storage switch only asks; it changes once the sessions have moved.
  */
 @Composable
 fun ProfileScreen(
@@ -121,6 +135,9 @@ fun ProfileScreen(
     onDeleteConfirm: () -> Unit,
     onThemePicked: (ThemeMode) -> Unit,
     onLanguagePicked: (String) -> Unit,
+    onPhoneOnlyToggle: (Boolean) -> Unit,
+    onStorageCancel: () -> Unit,
+    onStorageConfirm: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var picking by remember { mutableStateOf<ReminderSlot?>(null) }
@@ -206,6 +223,18 @@ fun ProfileScreen(
                         onTimeClick = { picking = slot },
                     )
                 }
+                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+                Text(
+                    stringResource(R.string.profile_data_storage),
+                    style = AppType.Title.copy(fontWeight = FontWeight.Bold),
+                    color = AppColors.Ink,
+                    modifier = Modifier.fillMaxWidth().padding(top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.XS),
+                )
+                SwitchRow(
+                    label = stringResource(R.string.profile_phone_only),
+                    checked = state.phoneOnly,
+                    onToggle = onPhoneOnlyToggle,
+                )
             }
         }
 
@@ -264,6 +293,20 @@ fun ProfileScreen(
                 confirmColor = AppColors.Destructive,
                 onCancel = onDeleteCancel,
                 onConfirm = onDeleteConfirm,
+                busy = it.busy,
+                error = it.error,
+            )
+        }
+
+        state.storageDialog?.let {
+            ConfirmDialog(
+                tag = ProfileTags.STORAGE_CONFIRM,
+                title = if (it.toPhone) R.string.profile_to_phone_title else R.string.profile_to_cloud_title,
+                text = if (it.toPhone) R.string.profile_to_phone_text else R.string.profile_to_cloud_text,
+                confirm = if (it.toPhone) R.string.profile_move else R.string.profile_upload,
+                confirmColor = AppColors.Accent,
+                onCancel = onStorageCancel,
+                onConfirm = onStorageConfirm,
                 busy = it.busy,
                 error = it.error,
             )
@@ -486,6 +529,43 @@ private fun ReminderSlot.label(): Int =
         ReminderSlot.EVENING -> R.string.profile_evening
     }
 
+/** A label with a switch at the end; tapping anywhere on the row calls [onToggle]. A long label wraps beside the switch. */
+@Composable
+private fun SwitchRow(
+    label: String,
+    checked: Boolean,
+    onToggle: (Boolean) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = AppSpace.MD)
+            .heightIn(min = AppSize.TouchMin)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onToggle),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            label,
+            style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
+            color = AppColors.Ink,
+            modifier = Modifier.weight(1f).padding(end = AppSpace.LG),
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = null,
+            colors =
+                SwitchDefaults.colors(
+                    checkedThumbColor = AppColors.Surface,
+                    checkedTrackColor = AppColors.Accent,
+                    checkedBorderColor = AppColors.Accent,
+                    uncheckedThumbColor = AppColors.Surface,
+                    uncheckedTrackColor = AppColors.SwitchOffLight,
+                    uncheckedBorderColor = AppColors.SwitchOffLight,
+                ),
+        )
+    }
+}
+
 @Composable
 private fun ReminderRow(
     name: String,
@@ -494,30 +574,7 @@ private fun ReminderRow(
     onTimeClick: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(top = AppSpace.MD)
-                .heightIn(min = AppSize.TouchMin)
-                .toggleable(value = reminder.enabled, role = Role.Switch, onValueChange = onToggle),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(name, style = AppType.Body.copy(fontWeight = FontWeight.SemiBold), color = AppColors.Ink)
-            Switch(
-                checked = reminder.enabled,
-                onCheckedChange = null,
-                colors =
-                    SwitchDefaults.colors(
-                        checkedThumbColor = AppColors.Surface,
-                        checkedTrackColor = AppColors.Accent,
-                        checkedBorderColor = AppColors.Accent,
-                        uncheckedThumbColor = AppColors.Surface,
-                        uncheckedTrackColor = AppColors.SwitchOffLight,
-                        uncheckedBorderColor = AppColors.SwitchOffLight,
-                    ),
-            )
-        }
+        SwitchRow(label = name, checked = reminder.enabled, onToggle = onToggle)
         if (reminder.enabled) {
             ChoiceBox(
                 text = clockTime(LocalResources.current, reminder.time),

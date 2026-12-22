@@ -1,6 +1,7 @@
 package com.dalmia.anicca.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.edit
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ThemeMode
@@ -85,6 +86,7 @@ class CloudSettingsSyncTest {
             sit.saveStartWithAnapana(false)
             reminders.save(ReminderSettings(morning = Reminder(enabled = true, time = LocalTime.of(5, 45))))
             DataStoreThemeSettingsRepository(store).save(ThemeMode.DARK)
+            store.edit { it[CloudOrPhoneSittingRepository.PHONE_ONLY] = true }
             DataStoreThemeSettingsRepository(store).saveLanguage("hi")
 
             assertThat(docs.puts.reduce { all, next -> all + next })
@@ -99,6 +101,8 @@ class CloudSettingsSyncTest {
                     345,
                     "theme_mode",
                     "dark",
+                    "sittings_phone_only",
+                    true,
                     "language",
                     "hi",
                 )

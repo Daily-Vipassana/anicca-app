@@ -21,8 +21,8 @@
     <string name="profile_delete_text">你的账号和所有数据将被永久删除</string>
     <string name="profile_cancel">取消</string>
     <string name="profile_delete">删除</string>
-    <string name="profile_delete_no_connection">没有网络连接，请重试</string>
-    <string name="profile_delete_failed">出了点问题，请重试</string>
+    <string name="profile_no_connection">没有网络连接，请重试</string>
+    <string name="profile_failed">出了点问题，请重试</string>
     <string name="reminder_channel">提醒</string>
     <string name="reminder_morning_title">你的早上静坐</string>
     <string name="reminder_morning_body">在一天开始前，给自己一小时</string>
@@ -32,4 +32,12 @@
         <item quantity="other">保持连续 %1$d 周</item>
     </plurals>
     <string name="reminder_streak_body">今天坐一次就能继续保持</string>
+    <string name="profile_data_storage">数据存储</string>
+    <string name="profile_phone_only">所有禅修记录只保存在手机上</string>
+    <string name="profile_to_phone_title">把禅修记录移到这部手机？</string>
+    <string name="profile_to_phone_text">禅修记录不会备份到你的账号，所以在新设备上登录或卸载应用后会丢失</string>
+    <string name="profile_move">移动</string>
+    <string name="profile_to_cloud_title">把禅修记录上传到你的账号？</string>
+    <string name="profile_to_cloud_text">禅修记录会备份到你的账号，所以即使在新设备上登录或卸载应用也会保留</string>
+    <string name="profile_upload">上传</string>
 </resources>

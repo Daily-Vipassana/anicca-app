@@ -21,8 +21,8 @@
     <string name="profile_delete_text">ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱟᱨ ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱡᱤᱭᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱴᱟᱣᱜᱼᱟ</string>
     <string name="profile_cancel">ᱵᱟᱹᱫ</string>
     <string name="profile_delete">ᱢᱮᱴᱟᱣ</string>
-    <string name="profile_delete_no_connection">ᱡᱚᱱᱚᱲ ᱵᱟᱹᱱᱩᱜᱼᱟ, ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ</string>
-    <string name="profile_delete_failed">ᱡᱟᱦᱟᱸᱱᱟᱜ ᱵᱷᱩᱞ ᱦᱩᱭᱮᱱᱟ, ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ</string>
+    <string name="profile_no_connection">ᱡᱚᱱᱚᱲ ᱵᱟᱹᱱᱩᱜᱼᱟ, ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ</string>
+    <string name="profile_failed">ᱡᱟᱦᱟᱸᱱᱟᱜ ᱵᱷᱩᱞ ᱦᱩᱭᱮᱱᱟ, ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ</string>
     <string name="reminder_channel">ᱩᱭᱦᱟᱹᱨ</string>
     <string name="reminder_morning_title">ᱟᱢᱟᱜ ᱥᱮᱛᱟᱜ ᱫᱷᱭᱟᱱ</string>
     <string name="reminder_morning_body">ᱫᱤᱱ ᱮᱛᱦᱚᱵ ᱞᱟᱦᱟ ᱨᱮ, ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱜᱷᱚᱬᱴᱟ</string>
@@ -34,4 +34,12 @@
         <item quantity="other">ᱟᱢᱟᱜ %1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱫᱚᱦᱚ ᱢᱮ</item>
     </plurals>
     <string name="reminder_streak_body">ᱛᱮᱦᱮᱧ ᱢᱤᱫ ᱫᱷᱭᱟᱱ ᱫᱚ ᱱᱚᱶᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱫᱚᱦᱚᱭᱟ</string>
+    <string name="profile_data_storage">ᱰᱮᱴᱟ ᱥᱴᱚᱨᱮᱡ</string>
+    <string name="profile_phone_only">ᱡᱷᱚᱛᱚ ᱫᱷᱭᱟᱱ ᱮᱥᱠᱟᱨ ᱯᱷᱚᱱ ᱨᱮ ᱫᱚᱦᱚᱭ ᱢᱮ</string>
+    <string name="profile_to_phone_title">ᱫᱷᱭᱟᱱ ᱠᱚ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱛᱮ ᱤᱫᱤ ᱟᱢ ᱥᱮ?</string>
+    <string name="profile_to_phone_text">ᱫᱷᱭᱟᱱ ᱠᱚᱣᱟᱜ ᱵᱮᱠᱟᱯ ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱵᱟᱝ ᱛᱟᱦᱮᱸᱱᱟ, ᱚᱱᱟᱛᱮ ᱱᱟᱶᱟ ᱰᱤᱵᱟᱤᱥ ᱨᱮ ᱞᱚᱜ ᱤᱱ ᱥᱮ ᱮᱯ ᱟᱱᱤᱱᱥᱴᱚᱞ ᱠᱟᱛᱮ ᱩᱱᱠᱩ ᱟᱫᱚᱜᱼᱟ</string>
+    <string name="profile_move">ᱤᱫᱤ ᱢᱮ</string>
+    <string name="profile_to_cloud_title">ᱫᱷᱭᱟᱱ ᱠᱚ ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱟᱯᱞᱚᱰ ᱟᱢ ᱥᱮ?</string>
+    <string name="profile_to_cloud_text">ᱫᱷᱭᱟᱱ ᱠᱚᱣᱟᱜ ᱵᱮᱠᱟᱯ ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ, ᱚᱱᱟᱛᱮ ᱱᱟᱶᱟ ᱰᱤᱵᱟᱤᱥ ᱨᱮ ᱞᱚᱜ ᱤᱱ ᱥᱮ ᱮᱯ ᱟᱱᱤᱱᱥᱴᱚᱞ ᱠᱟᱛᱮ ᱦᱚᱸ ᱩᱱᱠᱩ ᱛᱟᱦᱮᱸᱱᱟ</string>
+    <string name="profile_upload">ᱟᱯᱞᱚᱰ ᱢᱮ</string>
 </resources>

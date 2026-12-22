@@ -7,9 +7,9 @@
 | Language/UI | Kotlin, Jetpack Compose, Material 3 (restyled) | Standard native Android; needed later for the widget |
 | Build | AGP 9 (built-in Kotlin), Gradle version catalog `gradle/libs.versions.toml` | One place for versions |
 | Timer | Foreground service + bowl sounds | Keeps time and rings the bowls with the screen off |
-| Sittings | Firestore, with its built-in offline copy | The cloud is the main copy, so sittings survive sign-out, reinstalls and new phones; the offline copy keeps the app working without a network |
-| Settings | DataStore on the phone, copied to Firestore at `users/{uid}` | Reminders, the tips, "Start with Anapana" and the theme follow the account to a new phone. The phone keeps its own copy so reminders can be set again after a restart with no network |
-| Phone-only data | Room (paused sitting) | Only makes sense on the phone it was set on |
+| Sittings | Firestore, with its built-in offline copy, or Room for people who keep them only on the phone | The cloud is the main copy, so sittings survive sign-out, reinstalls and new phones; the offline copy keeps the app working without a network. A switch on Profile keeps them only on the phone instead |
+| Settings | DataStore on the phone, copied to Firestore at `users/{uid}` | Reminders, the tips, "Start with Anapana", the theme and whether sittings are kept only on the phone follow the account to a new phone. The phone keeps its own copy so reminders can be set again after a restart with no network |
+| Phone-only data | Room (paused sitting, and sittings kept only on the phone) | The paused sitting only makes sense on the phone it was set on |
 | Account | Firebase Auth (Google) | Sign-in; every sitting belongs to one account |
 | Reminders | `AlarmManager` exact alarms + notification channel | Reliable morning and evening times |
 | Sharing | `Intent.ACTION_SEND` + `createChooser` | Native Sharesheet; no third-party SDKs |
@@ -23,7 +23,7 @@ ui (Compose screens, ViewModels)
 domain (pure Kotlin rules)  ◄── player reports played time / sections
   ▲
   │  implemented by
-data (Firestore sittings, Room paused sitting, repositories)
+data (Firestore sittings, Room paused sitting and phone-only sittings, repositories)
 ```
 
 - **`domain`**
@@ -40,12 +40,16 @@ data (Firestore sittings, Room paused sitting, repositories)
     - medal rules
   - Needs ≥80% coverage. In practice, aim for close to 100%.
 - **`data`**
-  - Sittings: `CloudSittingRepository` on Firestore (`FirestoreSittingDocs`), at `users/{uid}/sittings/{sittingId}`.
+  - Sittings: `CloudOrPhoneSittingRepository` on Firestore (`FirestoreSittingDocs`), at `users/{uid}/sittings/{sittingId}`.
     - Firestore keeps its own copy on the phone. Offline, reads come from it and writes queue there, then go to the cloud when the phone is online. So writes never wait for the network.
     - Signed out, there are no sittings. Signing back in brings them back.
     - Conflicts: last write wins, per sitting ID.
-  - Room keeps only the paused sitting.
-  - Settings: each repository (reminders, tips, "Start with Anapana", theme) reads and writes DataStore. `CloudSettingsSync` copies them to and from `users/{uid}` (`data/CloudSettings.kt`).
+  - Sittings kept only on the phone: the same repository reads and writes Room (`RoomSittingDocs`, the `sittings` table, one row per sitting with its account id) when the synced setting `sittings_phone_only` is on.
+    - Moving either way checks for a connection, copies every sitting to the new place, turns the setting on or off, then deletes them from the old place. Nothing already in the new place is deleted: when a sitting is in both places, the newer copy is kept. Saves wait for a move to finish (one lock).
+    - Sittings found in the cloud while the setting is on are moved to the phone at the next app start, keeping the newer copy of each. They come from a move whose last delete failed, or from a save made after signing back in, before the settings arrived.
+    - Logging out hides them; signing back in shows them again. Delete account deletes them from both places.
+  - Room also keeps the paused sitting.
+  - Settings: each repository (reminders, tips, "Start with Anapana", theme, and `CloudOrPhoneSittingRepository` for keeping sittings only on the phone) reads and writes DataStore. `CloudSettingsSync` copies them to and from `users/{uid}` (`data/CloudSettings.kt`).
     - The cloud wins when its document arrives. A change on the phone is then sent up.
     - With no document yet, the phone's settings are sent up, but only once the server itself says there is none.
     - Signing in waits up to 3 seconds for the settings before Home opens. Logging out clears them from the phone.

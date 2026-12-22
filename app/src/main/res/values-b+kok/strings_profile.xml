@@ -21,8 +21,8 @@
     <string name="profile_delete_text">तुमचें खातें आनी सगळो डेटा कायमचो काडून उडयतले</string>
     <string name="profile_cancel">रद्द करात</string>
     <string name="profile_delete">काडून उडयात</string>
-    <string name="profile_delete_no_connection">इंटरनेट ना, परत यत्न करात</string>
-    <string name="profile_delete_failed">कांय तरी चुकलें, परत यत्न करात</string>
+    <string name="profile_no_connection">इंटरनेट ना, परत यत्न करात</string>
+    <string name="profile_failed">कांय तरी चुकलें, परत यत्न करात</string>
     <string name="reminder_channel">उगडास</string>
     <string name="reminder_morning_title">तुमचें सकाळचें ध्यान</string>
     <string name="reminder_morning_body">दीस सुरू जावचे आदीं एक वर तुमच्याखातीर</string>
@@ -33,4 +33,12 @@
         <item quantity="other">सलग %1$d सप्तक, अशेंच चालू दवरात</item>
     </plurals>
     <string name="reminder_streak_body">आयज एक फावट ध्यान केल्यार हें चालू उरतलें</string>
+    <string name="profile_data_storage">डेटा स्टोरेज</string>
+    <string name="profile_phone_only">सगळीं ध्यानां फकत फोनाचेर दवरात</string>
+    <string name="profile_to_phone_title">ध्यानां ह्या फोनाचेर व्हरूंक जाय?</string>
+    <string name="profile_to_phone_text">ध्यानांचो बॅकअप तुमच्या खात्यांत आसचो ना, देखून नव्या डिव्हायसाचेर लॉग इन केल्यार वा ॲप अनइंस्टॉल केल्यार तीं ना जातलीं</string>
+    <string name="profile_move">व्हरात</string>
+    <string name="profile_to_cloud_title">ध्यानां तुमच्या खात्यांत अपलोड करूंक जाय?</string>
+    <string name="profile_to_cloud_text">ध्यानांचो बॅकअप तुमच्या खात्यांत आसतलो, देखून नव्या डिव्हायसाचेर लॉग इन केल्यार वा ॲप अनइंस्टॉल केल्यारूय तीं उरतलीं</string>
+    <string name="profile_upload">अपलोड करात</string>
 </resources>

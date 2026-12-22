@@ -21,8 +21,8 @@
     <string name="profile_delete_text">भवतः खातं सर्वः दत्तांशः च स्थायिरूपेण अपाक्रियेते</string>
     <string name="profile_cancel">निरस्यतु</string>
     <string name="profile_delete">अपाकरोतु</string>
-    <string name="profile_delete_no_connection">सम्पर्कः नास्ति, पुनः प्रयततु</string>
-    <string name="profile_delete_failed">किञ्चित् दोषः जातः, पुनः प्रयततु</string>
+    <string name="profile_no_connection">सम्पर्कः नास्ति, पुनः प्रयततु</string>
+    <string name="profile_failed">किञ्चित् दोषः जातः, पुनः प्रयततु</string>
     <string name="reminder_channel">स्मारकाणि</string>
     <string name="reminder_morning_title">भवतः प्रातःकालीनं ध्यानम्</string>
     <string name="reminder_morning_body">दिनारम्भात् पूर्वं स्वस्मै एका होरा</string>
@@ -32,4 +32,12 @@
         <item quantity="other">निरन्तरं %1$d सप्ताहाः, एवमेव अनुवर्तताम्</item>
     </plurals>
     <string name="reminder_streak_body">अद्य एकं ध्यानम् एतत् अनुवर्तयति</string>
+    <string name="profile_data_storage">दत्तांशसङ्ग्रहः</string>
+    <string name="profile_phone_only">सर्वाणि ध्यानानि केवलं दूरवाण्यां रक्षतु</string>
+    <string name="profile_to_phone_title">ध्यानानि अस्यां दूरवाण्यां नयतु?</string>
+    <string name="profile_to_phone_text">ध्यानानां प्रतिलिपिः भवतः खाते न भविष्यति, अतः नूतने उपकरणे प्रवेशे कृते अथवा अनुप्रयोगे अपसारिते तानि नश्यन्ति</string>
+    <string name="profile_move">नयतु</string>
+    <string name="profile_to_cloud_title">ध्यानानि स्वखाते आरोपयतु?</string>
+    <string name="profile_to_cloud_text">ध्यानानां प्रतिलिपिः भवतः खाते भविष्यति, अतः नूतने उपकरणे प्रवेशे कृते अथवा अनुप्रयोगे अपसारिते अपि तानि तिष्ठन्ति</string>
+    <string name="profile_upload">आरोपयतु</string>
 </resources>

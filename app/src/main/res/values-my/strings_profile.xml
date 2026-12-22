@@ -21,8 +21,8 @@
     <string name="profile_delete_text">သင့်အကောင့်နှင့် ဒေတာအားလုံးကို အပြီးတိုင် ဖျက်ပါမည်</string>
     <string name="profile_cancel">မလုပ်တော့ပါ</string>
     <string name="profile_delete">ဖျက်ရန်</string>
-    <string name="profile_delete_no_connection">ချိတ်ဆက်မှု မရှိပါ၊ ထပ်စမ်းကြည့်ပါ</string>
-    <string name="profile_delete_failed">တစ်ခုခု မှားသွားသည်၊ ထပ်စမ်းကြည့်ပါ</string>
+    <string name="profile_no_connection">ချိတ်ဆက်မှု မရှိပါ၊ ထပ်စမ်းကြည့်ပါ</string>
+    <string name="profile_failed">တစ်ခုခု မှားသွားသည်၊ ထပ်စမ်းကြည့်ပါ</string>
     <string name="reminder_channel">သတိပေးချက်များ</string>
     <string name="reminder_morning_title">သင့်နံနက် တရားထိုင်ချိန်</string>
     <string name="reminder_morning_body">နေ့မစမီ ကိုယ့်အတွက် တစ်နာရီ</string>
@@ -32,4 +32,12 @@
         <item quantity="other">%1$d ပတ် ဆက်တိုက်ကို ထိန်းထားပါ</item>
     </plurals>
     <string name="reminder_streak_body">ယနေ့ တစ်ကြိမ်ထိုင်လျှင် ဆက်ရှိနေမည်</string>
+    <string name="profile_data_storage">ဒေတာ သိမ်းဆည်းမှု</string>
+    <string name="profile_phone_only">တရားထိုင်ချိန်များ အားလုံးကို ဖုန်းထဲတွင်သာ သိမ်းရန်</string>
+    <string name="profile_to_phone_title">တရားထိုင်ချိန်များကို ဤဖုန်းသို့ ရွှေ့မလား</string>
+    <string name="profile_to_phone_text">တရားထိုင်ချိန်များကို သင့်အကောင့်တွင် အရန်မသိမ်းထားသဖြင့် စက်အသစ်တွင် ဝင်ရောက်လျှင် သို့မဟုတ် အက်ပ်ကို ဖြုတ်လျှင် ပျောက်သွားမည်</string>
+    <string name="profile_move">ရွှေ့ရန်</string>
+    <string name="profile_to_cloud_title">တရားထိုင်ချိန်များကို သင့်အကောင့်သို့ တင်မလား</string>
+    <string name="profile_to_cloud_text">တရားထိုင်ချိန်များကို သင့်အကောင့်တွင် အရန်သိမ်းထားသဖြင့် စက်အသစ်တွင် ဝင်ရောက်လျှင် သို့မဟုတ် အက်ပ်ကို ဖြုတ်လျှင်ပင် ကျန်ရှိနေမည်</string>
+    <string name="profile_upload">တင်ရန်</string>
 </resources>

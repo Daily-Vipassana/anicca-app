@@ -21,8 +21,8 @@
     <string name="profile_delete_text">तुमचे खाते आणि सर्व माहिती कायमची हटवली जाईल</string>
     <string name="profile_cancel">रद्द करा</string>
     <string name="profile_delete">हटवा</string>
-    <string name="profile_delete_no_connection">इंटरनेट नाही, पुन्हा प्रयत्न करा</string>
-    <string name="profile_delete_failed">काहीतरी चुकले, पुन्हा प्रयत्न करा</string>
+    <string name="profile_no_connection">इंटरनेट नाही, पुन्हा प्रयत्न करा</string>
+    <string name="profile_failed">काहीतरी चुकले, पुन्हा प्रयत्न करा</string>
     <string name="reminder_channel">स्मरणपत्रे</string>
     <string name="reminder_morning_title">तुमचे सकाळचे ध्यान</string>
     <string name="reminder_morning_body">दिवस सुरू होण्यापूर्वी एक तास स्वतःसाठी</string>
@@ -33,4 +33,12 @@
         <item quantity="other">सलग %1$d आठवडे, असेच सुरू ठेवा</item>
     </plurals>
     <string name="reminder_streak_body">आज एकदा ध्यान केल्याने हे सुरू राहील</string>
+    <string name="profile_data_storage">डेटा स्टोरेज</string>
+    <string name="profile_phone_only">सर्व ध्याने फक्त फोनवर ठेवा</string>
+    <string name="profile_to_phone_title">ध्याने या फोनवर हलवायची?</string>
+    <string name="profile_to_phone_text">ध्यानांचा बॅकअप तुमच्या खात्यात राहणार नाही, त्यामुळे नवीन डिव्हाइसवर लॉग इन केल्यास किंवा ॲप अनइंस्टॉल केल्यास ती हरवतील</string>
+    <string name="profile_move">हलवा</string>
+    <string name="profile_to_cloud_title">ध्याने तुमच्या खात्यात अपलोड करायची?</string>
+    <string name="profile_to_cloud_text">ध्यानांचा बॅकअप तुमच्या खात्यात राहील, त्यामुळे नवीन डिव्हाइसवर लॉग इन केले किंवा ॲप अनइंस्टॉल केले तरी ती राहतील</string>
+    <string name="profile_upload">अपलोड करा</string>
 </resources>

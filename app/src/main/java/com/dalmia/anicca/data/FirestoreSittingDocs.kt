@@ -14,7 +14,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * [SittingDocs] on Firestore. Firestore keeps its own copy on the phone, so reads work offline
  * and writes show up at once and are sent when the phone is online. That's why [put] and
- * [remove] don't wait for the server. [removeAll] does (see [SittingDocs.removeAll]).
+ * [remove] don't wait for the server. [fetchAll], [putAll] and [removeAll] do.
  *
  * Who may read and write what is set by `firestore.rules` at the repo root.
  */
@@ -46,22 +46,48 @@ class FirestoreSittingDocs(
             awaitClose { listener.remove() }
         }
 
-    override fun put(
+    override suspend fun put(
         uid: String,
         doc: SittingDoc,
     ) {
         sittings(uid).document(doc.id).set(doc.toMap())
     }
 
-    override fun remove(
+    override suspend fun remove(
         uid: String,
         id: String,
     ) {
         sittings(uid).document(id).delete()
     }
 
-    override suspend fun removeAll(uid: String) {
-        withTimeoutOrNull(REMOVE_ALL_TIMEOUT_MS) {
+    override suspend fun fetchAll(uid: String): List<SittingDoc> =
+        withServer("Reading sittings") {
+            // A sitting saved offline and not yet sent is not on the server yet.
+            db.waitForPendingWrites().await()
+            sittings(uid)
+                .get(Source.SERVER)
+                .await()
+                .documents
+                .mapNotNull { it.toSittingDoc() }
+        }
+
+    override suspend fun putAll(
+        uid: String,
+        docs: List<SittingDoc>,
+    ) = withServer("Saving sittings") {
+        docs.chunked(MAX_BATCH).forEach { chunk ->
+            db
+                .batch()
+                .apply { chunk.forEach { set(sittings(uid).document(it.id), it.toMap()) } }
+                .commit()
+                .await()
+        }
+    }
+
+    override suspend fun removeAll(uid: String) =
+        withServer("Deleting sittings") {
+            // Otherwise a sitting saved offline and not yet sent would reach the cloud after the delete.
+            db.waitForPendingWrites().await()
             sittings(uid).get(Source.SERVER).await().documents.chunked(MAX_BATCH).forEach { chunk ->
                 db
                     .batch()
@@ -69,8 +95,7 @@ class FirestoreSittingDocs(
                     .commit()
                     .await()
             }
-        } ?: error("Deleting sittings timed out")
-    }
+        }
 
     private fun sittings(uid: String): CollectionReference = db.collection("users").document(uid).collection("sittings")
 }
@@ -78,8 +103,13 @@ class FirestoreSittingDocs(
 /** Firestore takes at most 500 writes in one batch. */
 private const val MAX_BATCH = 500
 
-/** A dropped connection fails the delete instead of leaving the person waiting forever. */
-private const val REMOVE_ALL_TIMEOUT_MS = 20_000L
+/** A dropped connection fails the call instead of leaving the person waiting forever. */
+private const val SERVER_TIMEOUT_MS = 20_000L
+
+private suspend fun <T : Any> withServer(
+    what: String,
+    block: suspend () -> T,
+): T = withTimeoutOrNull(SERVER_TIMEOUT_MS) { block() } ?: error("$what timed out")
 
 /**
  * A failed listen (for example just after signing out) keeps the last list on screen instead

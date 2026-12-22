@@ -12,7 +12,7 @@ interface AccountSteps {
     /** Ends a sitting that is playing, without saving it. */
     fun stopSitting()
 
-    /** Deletes every sitting in the cloud, and waits for the server to confirm. */
+    /** Deletes every sitting, in the cloud and on this phone, and waits for the server to confirm. */
     suspend fun deleteSittings()
 
     /** Deletes the settings in the cloud, and waits for the server to confirm. */
@@ -21,7 +21,7 @@ interface AccountSteps {
     /** Deletes the account itself. */
     suspend fun deleteUser()
 
-    /** Removes everything this app keeps on the phone. */
+    /** Removes what this app keeps on the phone, except sittings another account keeps only on the phone. */
     suspend fun wipePhone()
 }
 

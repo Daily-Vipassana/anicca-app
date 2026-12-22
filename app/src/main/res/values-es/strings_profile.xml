@@ -21,8 +21,8 @@
     <string name="profile_delete_text">Tu cuenta y todos tus datos se eliminarán para siempre</string>
     <string name="profile_cancel">Cancelar</string>
     <string name="profile_delete">Eliminar</string>
-    <string name="profile_delete_no_connection">Sin conexión, inténtalo de nuevo</string>
-    <string name="profile_delete_failed">Algo salió mal, inténtalo de nuevo</string>
+    <string name="profile_no_connection">Sin conexión, inténtalo de nuevo</string>
+    <string name="profile_failed">Algo salió mal, inténtalo de nuevo</string>
     <string name="reminder_channel">Recordatorios</string>
     <string name="reminder_morning_title">Tu meditación de la mañana</string>
     <string name="reminder_morning_body">Una hora para ti, antes de que empiece el día</string>
@@ -34,4 +34,12 @@
         <item quantity="other">Mantén tu racha de %1$d semanas</item>
     </plurals>
     <string name="reminder_streak_body">Una meditación hoy la mantiene</string>
+    <string name="profile_data_storage">Almacenamiento de datos</string>
+    <string name="profile_phone_only">Guardar todas las sesiones de meditación solo en el teléfono</string>
+    <string name="profile_to_phone_title">¿Mover las sesiones a este teléfono?</string>
+    <string name="profile_to_phone_text">Las sesiones no se guardan en tu cuenta, así que se pierden si inicias sesión en otro dispositivo o desinstalas la app</string>
+    <string name="profile_move">Mover</string>
+    <string name="profile_to_cloud_title">¿Subir las sesiones a tu cuenta?</string>
+    <string name="profile_to_cloud_text">Las sesiones se guardan en tu cuenta, así que se conservan aunque inicies sesión en otro dispositivo o desinstales la app</string>
+    <string name="profile_upload">Subir</string>
 </resources>

@@ -21,8 +21,8 @@
     <string name="profile_delete_text">계정과 모든 데이터가 영구적으로 삭제됩니다</string>
     <string name="profile_cancel">취소</string>
     <string name="profile_delete">삭제</string>
-    <string name="profile_delete_no_connection">연결되지 않았습니다. 다시 시도하세요</string>
-    <string name="profile_delete_failed">문제가 발생했습니다. 다시 시도하세요</string>
+    <string name="profile_no_connection">연결되지 않았습니다. 다시 시도하세요</string>
+    <string name="profile_failed">문제가 발생했습니다. 다시 시도하세요</string>
     <string name="reminder_channel">알림</string>
     <string name="reminder_morning_title">아침 명상 시간입니다</string>
     <string name="reminder_morning_body">하루를 시작하기 전, 나를 위한 한 시간</string>
@@ -32,4 +32,12 @@
         <item quantity="other">%1$d주 연속 기록을 이어가세요</item>
     </plurals>
     <string name="reminder_streak_body">오늘 한 번 명상하면 기록이 이어집니다</string>
+    <string name="profile_data_storage">데이터 저장</string>
+    <string name="profile_phone_only">모든 명상을 이 휴대전화에만 저장</string>
+    <string name="profile_to_phone_title">명상을 이 휴대전화로 옮길까요?</string>
+    <string name="profile_to_phone_text">명상이 계정에 백업되지 않으므로 새 기기에서 로그인하거나 앱을 삭제하면 사라집니다</string>
+    <string name="profile_move">옮기기</string>
+    <string name="profile_to_cloud_title">명상을 계정에 업로드할까요?</string>
+    <string name="profile_to_cloud_text">명상이 계정에 백업되므로 새 기기에서 로그인하거나 앱을 삭제해도 남아 있습니다</string>
+    <string name="profile_upload">업로드</string>
 </resources>

@@ -21,8 +21,8 @@
     <string name="profile_delete_text">नोंथाङनि एकाउन्ट आरो गासै डेटा सोरबाबो खोमोरनाय जागोन</string>
     <string name="profile_cancel">नेवसि</string>
     <string name="profile_delete">खोमोर</string>
-    <string name="profile_delete_no_connection">कानेक्सन गैया, फिन नाजा</string>
-    <string name="profile_delete_failed">माबा गोरोन्थि जाबाय, फिन नाजा</string>
+    <string name="profile_no_connection">कानेक्सन गैया, फिन नाजा</string>
+    <string name="profile_failed">माबा गोरोन्थि जाबाय, फिन नाजा</string>
     <string name="reminder_channel">गोसोखांहोनाय</string>
     <string name="reminder_morning_title">नोंथाङनि फुङानि ध्यान</string>
     <string name="reminder_morning_body">सान जागायनायनि सिगां गावनि थाखाय मोनसे घन्टा</string>
@@ -33,4 +33,12 @@
         <item quantity="other">नोंथाङनि %1$d हप्ता सारिखौ लाखि</item>
     </plurals>
     <string name="reminder_streak_body">दिनै मोनसे ध्याननो सारिखौ सालाय लांगोन</string>
+    <string name="profile_data_storage">डेटा स्टरेज</string>
+    <string name="profile_phone_only">गासै ध्यानखौ फोनावल थिन</string>
+    <string name="profile_to_phone_title">ध्यानफोरखौ बे फोनाव लाबोनो?</string>
+    <string name="profile_to_phone_text">ध्यानफोरनि बेकआप नोंथाङनि एकाउन्टाव थाया, बेनिखाय गोदान डिभाइसाव लग इन खालामोब्ला एबा एपखौ आनइनस्टल खालामोब्ला बेफोरखौ गोमानाय जागोन</string>
+    <string name="profile_move">लाबो</string>
+    <string name="profile_to_cloud_title">ध्यानफोरखौ नोंथाङनि एकाउन्टाव आपलड खालामनो?</string>
+    <string name="profile_to_cloud_text">ध्यानफोरनि बेकआप नोंथाङनि एकाउन्टाव थागोन, बेनिखाय गोदान डिभाइसाव लग इन खालामोब्लाबो एबा एपखौ आनइनस्टल खालामोब्लाबो बेफोरा थागोन</string>
+    <string name="profile_upload">आपलड खालाम</string>
 </resources>

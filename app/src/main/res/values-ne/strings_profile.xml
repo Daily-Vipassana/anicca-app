@@ -21,8 +21,8 @@
     <string name="profile_delete_text">तपाईंको खाता र सबै डेटा सधैँका लागि मेटिनेछ</string>
     <string name="profile_cancel">रद्द गर्नुहोस्</string>
     <string name="profile_delete">मेटाउनुहोस्</string>
-    <string name="profile_delete_no_connection">इन्टरनेट छैन, फेरि प्रयास गर्नुहोस्</string>
-    <string name="profile_delete_failed">केही गडबड भयो, फेरि प्रयास गर्नुहोस्</string>
+    <string name="profile_no_connection">इन्टरनेट छैन, फेरि प्रयास गर्नुहोस्</string>
+    <string name="profile_failed">केही गडबड भयो, फेरि प्रयास गर्नुहोस्</string>
     <string name="reminder_channel">रिमाइन्डर</string>
     <string name="reminder_morning_title">तपाईंको बिहानको ध्यान</string>
     <string name="reminder_morning_body">दिन सुरु हुनुअघि आफ्नै लागि एक घण्टा</string>
@@ -33,4 +33,12 @@
         <item quantity="other">लगातार %1$d हप्ता, यसलाई जारी राख्नुहोस्</item>
     </plurals>
     <string name="reminder_streak_body">आज एक पटक ध्यान गर्दा यो जारी रहन्छ</string>
+    <string name="profile_data_storage">डेटा भण्डारण</string>
+    <string name="profile_phone_only">सबै ध्यान फोनमा मात्र राख्नुहोस्</string>
+    <string name="profile_to_phone_title">ध्यानहरू यो फोनमा सार्ने?</string>
+    <string name="profile_to_phone_text">ध्यानहरूको ब्याकअप तपाईंको खातामा हुँदैन, त्यसैले नयाँ डिभाइसमा लग इन गर्दा वा एप अनइन्स्टल गर्दा ती हराउँछन्</string>
+    <string name="profile_move">सार्नुहोस्</string>
+    <string name="profile_to_cloud_title">ध्यानहरू आफ्नो खातामा अपलोड गर्ने?</string>
+    <string name="profile_to_cloud_text">ध्यानहरूको ब्याकअप तपाईंको खातामा हुन्छ, त्यसैले नयाँ डिभाइसमा लग इन गर्दा वा एप अनइन्स्टल गर्दा पनि ती रहन्छन्</string>
+    <string name="profile_upload">अपलोड गर्नुहोस्</string>
 </resources>

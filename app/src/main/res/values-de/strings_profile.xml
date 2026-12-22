@@ -21,8 +21,8 @@
     <string name="profile_delete_text">Ihr Konto und alle Ihre Daten werden endgültig gelöscht</string>
     <string name="profile_cancel">Abbrechen</string>
     <string name="profile_delete">Löschen</string>
-    <string name="profile_delete_no_connection">Keine Verbindung, bitte erneut versuchen</string>
-    <string name="profile_delete_failed">Etwas ist schiefgelaufen, bitte erneut versuchen</string>
+    <string name="profile_no_connection">Keine Verbindung, bitte erneut versuchen</string>
+    <string name="profile_failed">Etwas ist schiefgelaufen, bitte erneut versuchen</string>
     <string name="reminder_channel">Erinnerungen</string>
     <string name="reminder_morning_title">Ihre Morgenmeditation</string>
     <string name="reminder_morning_body">Eine Stunde für sich, bevor der Tag beginnt</string>
@@ -33,4 +33,12 @@
         <item quantity="other">Halten Sie Ihre %1$d-Wochen-Serie</item>
     </plurals>
     <string name="reminder_streak_body">Eine Meditation heute hält sie am Laufen</string>
+    <string name="profile_data_storage">Datenspeicher</string>
+    <string name="profile_phone_only">Alle Meditationen nur auf dem Telefon speichern</string>
+    <string name="profile_to_phone_title">Meditationen auf dieses Telefon verschieben?</string>
+    <string name="profile_to_phone_text">Meditationen werden nicht in Ihrem Konto gesichert und gehen daher verloren, wenn Sie sich auf einem neuen Gerät anmelden oder die App deinstallieren</string>
+    <string name="profile_move">Verschieben</string>
+    <string name="profile_to_cloud_title">Meditationen in Ihr Konto hochladen?</string>
+    <string name="profile_to_cloud_text">Meditationen werden in Ihrem Konto gesichert und bleiben daher erhalten, auch wenn Sie sich auf einem neuen Gerät anmelden oder die App deinstallieren</string>
+    <string name="profile_upload">Hochladen</string>
 </resources>

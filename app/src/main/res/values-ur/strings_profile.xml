@@ -21,8 +21,8 @@
     <string name="profile_delete_text">آپ کا اکاؤنٹ اور سارا ڈیٹا ہمیشہ کے لیے حذف ہو جائے گا</string>
     <string name="profile_cancel">منسوخ کریں</string>
     <string name="profile_delete">حذف کریں</string>
-    <string name="profile_delete_no_connection">کنکشن نہیں ہے، دوبارہ کوشش کریں</string>
-    <string name="profile_delete_failed">کچھ غلط ہو گیا، دوبارہ کوشش کریں</string>
+    <string name="profile_no_connection">کنکشن نہیں ہے، دوبارہ کوشش کریں</string>
+    <string name="profile_failed">کچھ غلط ہو گیا، دوبارہ کوشش کریں</string>
     <string name="reminder_channel">یاد دہانیاں</string>
     <string name="reminder_morning_title">آپ کا صبح کا مراقبہ</string>
     <string name="reminder_morning_body">دن شروع ہونے سے پہلے ایک گھنٹہ اپنے لیے</string>
@@ -33,4 +33,12 @@
         <item quantity="other">اپنا %1$d ہفتے کا سلسلہ قائم رکھیں</item>
     </plurals>
     <string name="reminder_streak_body">آج ایک مراقبہ اسے جاری رکھے گا</string>
+    <string name="profile_data_storage">ڈیٹا اسٹوریج</string>
+    <string name="profile_phone_only">سب مراقبے صرف فون پر رکھیں</string>
+    <string name="profile_to_phone_title">مراقبے اس فون پر منتقل کریں؟</string>
+    <string name="profile_to_phone_text">مراقبوں کا بیک اپ آپ کے اکاؤنٹ میں نہیں ہوگا، اس لیے نئے ڈیوائس پر لاگ ان کرنے یا ایپ ان انسٹال کرنے پر یہ ضائع ہو جائیں گے</string>
+    <string name="profile_move">منتقل کریں</string>
+    <string name="profile_to_cloud_title">مراقبے اپنے اکاؤنٹ میں اپ لوڈ کریں؟</string>
+    <string name="profile_to_cloud_text">مراقبوں کا بیک اپ آپ کے اکاؤنٹ میں ہوگا، اس لیے نئے ڈیوائس پر لاگ ان کرنے یا ایپ ان انسٹال کرنے پر بھی یہ محفوظ رہیں گے</string>
+    <string name="profile_upload">اپ لوڈ کریں</string>
 </resources>

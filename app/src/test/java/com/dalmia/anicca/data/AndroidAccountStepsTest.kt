@@ -70,6 +70,22 @@ class AndroidAccountStepsTest {
         }
 
     @Test
+    fun `wiping the phone keeps the sittings another account keeps only on the phone`() =
+        runTest {
+            val settings =
+                PreferenceDataStoreFactory.create(
+                    scope = backgroundScope,
+                ) { File(folder.root, "s.preferences_pb") }
+            val phone = RoomSittingDocs(db.sittingDao())
+            val other = SittingDoc("o", 1L, 3_600L, SOURCE_MANUAL, null, 1L, 1L)
+            phone.put("other-account", other)
+
+            wipePhone(context, db, settings)
+
+            assertThat(phone.fetchAll("other-account")).containsExactly(other)
+        }
+
+    @Test
     fun `a network with internet counts as online`() {
         val connectivity = context.getSystemService(ConnectivityManager::class.java)
         val internet = ShadowNetworkCapabilities.newInstance()

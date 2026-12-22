@@ -21,8 +21,8 @@
     <string name="profile_delete_text">নহাক্কী একাউন্ত অমসুং দেতা পুম্নমক মতম পুম্বগীদমক মুত্থৎকনি</string>
     <string name="profile_cancel">কেন্সেল</string>
     <string name="profile_delete">মুত্থৎলু</string>
-    <string name="profile_delete_no_connection">কনেক্সন লৈতে, অমুক হোৎনবিয়ু</string>
-    <string name="profile_delete_failed">করিগুম্বা অমা শোয়রে, অমুক হোৎনবিয়ু</string>
+    <string name="profile_no_connection">কনেক্সন লৈতে, অমুক হোৎনবিয়ু</string>
+    <string name="profile_failed">করিগুম্বা অমা শোয়রে, অমুক হোৎনবিয়ু</string>
     <string name="reminder_channel">নিংশিংহনবা</string>
     <string name="reminder_morning_title">নহাক্কী অয়ুক্কী ধ্যান</string>
     <string name="reminder_morning_body">নুমিৎ হৌদ্রিঙৈদা নশাগীদমক পুং অমা</string>
@@ -32,4 +32,12 @@
         <item quantity="other">নহাক্কী হপ্তা %1$d মখা তানবা থম্মু</item>
     </plurals>
     <string name="reminder_streak_body">ঙসি ধ্যান অমনা মখা চত্থনগনি</string>
+    <string name="profile_data_storage">দেতা স্তোরেজ</string>
+    <string name="profile_phone_only">ধ্যান পুম্নমক ফোনদা খক্তা থম্মু</string>
+    <string name="profile_to_phone_title">ধ্যানশিং ফোন অসিদা পুথোকপ্রা?</string>
+    <string name="profile_to_phone_text">ধ্যানশিংগী বেকঅপ নহাক্কী একাউন্ততা লৈরোই, মরম অদুনা অনৌবা দিভাইসতা লোগ ইন তৌবা নত্রগা এপ অনইনস্তোল তৌবা মতমদা মখোয় মাংগনি</string>
+    <string name="profile_move">পুথোকউ</string>
+    <string name="profile_to_cloud_title">ধ্যানশিং নহাক্কী একাউন্ততা অপলোদ তৌগদ্রা?</string>
+    <string name="profile_to_cloud_text">ধ্যানশিংগী বেকঅপ নহাক্কী একাউন্ততা লৈগনি, মরম অদুনা অনৌবা দিভাইসতা লোগ ইন তৌরবসু নত্রগা এপ অনইনস্তোল তৌরবসু মখোয় লৈগনি</string>
+    <string name="profile_upload">অপলোদ তৌ</string>
 </resources>

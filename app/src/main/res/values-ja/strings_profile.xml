@@ -21,8 +21,8 @@
     <string name="profile_delete_text">アカウントとすべてのデータが完全に削除されます</string>
     <string name="profile_cancel">キャンセル</string>
     <string name="profile_delete">削除</string>
-    <string name="profile_delete_no_connection">接続がありません。もう一度お試しください</string>
-    <string name="profile_delete_failed">問題が発生しました。もう一度お試しください</string>
+    <string name="profile_no_connection">接続がありません。もう一度お試しください</string>
+    <string name="profile_failed">問題が発生しました。もう一度お試しください</string>
     <string name="reminder_channel">リマインダー</string>
     <string name="reminder_morning_title">朝の瞑想の時間です</string>
     <string name="reminder_morning_body">一日が始まる前に、自分のための1時間を</string>
@@ -32,4 +32,12 @@
         <item quantity="other">%1$d週連続を続けましょう</item>
     </plurals>
     <string name="reminder_streak_body">今日1回瞑想すれば連続記録が続きます</string>
+    <string name="profile_data_storage">データの保存先</string>
+    <string name="profile_phone_only">すべての瞑想をこの電話にだけ保存する</string>
+    <string name="profile_to_phone_title">瞑想をこの電話に移しますか？</string>
+    <string name="profile_to_phone_text">瞑想はアカウントにバックアップされないため、新しい端末でログインしたりアプリをアンインストールしたりすると失われます</string>
+    <string name="profile_move">移す</string>
+    <string name="profile_to_cloud_title">瞑想をアカウントにアップロードしますか？</string>
+    <string name="profile_to_cloud_text">瞑想はアカウントにバックアップされるため、新しい端末でログインしたりアプリをアンインストールしたりしても残ります</string>
+    <string name="profile_upload">アップロード</string>
 </resources>

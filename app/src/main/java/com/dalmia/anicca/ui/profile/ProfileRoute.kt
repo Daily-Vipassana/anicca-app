@@ -21,6 +21,7 @@ import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.DeleteAccountResult
 import com.dalmia.anicca.domain.Languages
+import com.dalmia.anicca.domain.MoveResult
 import com.dalmia.anicca.domain.NotificationRules
 import com.dalmia.anicca.domain.NotificationStep
 import com.dalmia.anicca.domain.ReminderSettings
@@ -114,6 +115,11 @@ fun ProfileRoute(
 
     var deleteDialog by remember { mutableStateOf<DeleteDialog?>(null) }
 
+    val storage = container.sittingStorage
+    val phoneOnlyFlow = remember(storage) { storage.phoneOnly() }
+    val phoneOnly by phoneOnlyFlow.collectAsStateWithLifecycle(initialValue = false)
+    var storageDialog by remember { mutableStateOf<StorageDialog?>(null) }
+
     val current = settings ?: return
     ProfileScreen(
         state =
@@ -125,6 +131,9 @@ fun ProfileRoute(
                 deleteDialog = deleteDialog,
                 theme = theme,
                 language = language,
+                // The saved setting turns on before a move to the phone ends: the switch waits for the move.
+                phoneOnly = storageDialog?.takeIf { it.busy }?.let { !it.toPhone } ?: phoneOnly,
+                storageDialog = storageDialog,
             ),
         onBack = navigator::back,
         onToggle = { slot, on ->
@@ -176,13 +185,33 @@ fun ProfileRoute(
                     when (result) {
                         DeleteAccountResult.Deleted -> null.also { navigator.welcome() }
                         DeleteAccountResult.Cancelled -> DeleteDialog()
-                        DeleteAccountResult.NoConnection -> DeleteDialog(error = R.string.profile_delete_no_connection)
-                        DeleteAccountResult.Failed -> DeleteDialog(error = R.string.profile_delete_failed)
+                        DeleteAccountResult.NoConnection -> DeleteDialog(error = R.string.profile_no_connection)
+                        DeleteAccountResult.Failed -> DeleteDialog(error = R.string.profile_failed)
                     }
             }
         },
         onThemePicked = { scope.launch { container.themeSettings.save(it) } },
         onLanguagePicked = { scope.launch { container.themeSettings.saveLanguage(it) } },
+        onPhoneOnlyToggle = { storageDialog = StorageDialog(toPhone = it) },
+        onStorageCancel = { storageDialog = null },
+        onStorageConfirm = {
+            storageDialog?.let { open ->
+                storageDialog = open.copy(busy = true, error = null)
+                scope.launch {
+                    // Rotating the phone must not stop the move halfway.
+                    val result =
+                        withContext(NonCancellable) {
+                            if (open.toPhone) storage.moveToPhone() else storage.moveToCloud()
+                        }
+                    storageDialog =
+                        when (result) {
+                            MoveResult.Moved -> null
+                            MoveResult.NoConnection -> open.copy(error = R.string.profile_no_connection)
+                            MoveResult.Failed -> open.copy(error = R.string.profile_failed)
+                        }
+                }
+            }
+        },
         modifier = modifier,
     )
 }

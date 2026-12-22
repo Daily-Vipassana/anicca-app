@@ -8,8 +8,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.datastore.preferences.preferencesDataStore
 import com.dalmia.anicca.data.AndroidAccountSteps
 import com.dalmia.anicca.data.AppDatabase
+import com.dalmia.anicca.data.CloudOrPhoneSittingRepository
 import com.dalmia.anicca.data.CloudSettingsSync
-import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
 import com.dalmia.anicca.data.DataStoreSitSettingsRepository
 import com.dalmia.anicca.data.DataStoreThemeSettingsRepository
@@ -19,6 +19,8 @@ import com.dalmia.anicca.data.FirestoreSettingsDocs
 import com.dalmia.anicca.data.FirestoreSittingDocs
 import com.dalmia.anicca.data.GoogleAuthRepository
 import com.dalmia.anicca.data.RoomPausedSittingRepository
+import com.dalmia.anicca.data.RoomSittingDocs
+import com.dalmia.anicca.data.hasInternet
 import com.dalmia.anicca.domain.AccountSteps
 import com.dalmia.anicca.domain.Analytics
 import com.dalmia.anicca.domain.AuthRepository
@@ -28,6 +30,7 @@ import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SettingsSync
 import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.SittingStorage
 import com.dalmia.anicca.domain.ThemeSettingsRepository
 import com.dalmia.anicca.domain.TipsRepository
 import com.dalmia.anicca.player.ServiceSittingHost
@@ -50,6 +53,9 @@ import java.time.ZoneId
 interface AppContainer {
     val clock: Clock
     val sittings: SittingRepository
+
+    /** Whether the sittings are saved in the cloud or only on this phone, and moving them. */
+    val sittingStorage: SittingStorage
     val pausedSitting: PausedSittingRepository
     val auth: AuthRepository
     val reminderSettings: ReminderSettingsRepository
@@ -100,9 +106,21 @@ class DefaultAppContainer(
     private val googleAuth = GoogleAuthRepository(context, currentActivity)
     override val auth: AuthRepository = googleAuth
 
-    /** Sittings live in the cloud; Firestore's own copy on the phone covers offline use. */
-    private val sittingDocs = FirestoreSittingDocs(FirebaseFirestore.getInstance())
-    override val sittings: SittingRepository = CloudSittingRepository(auth, sittingDocs, clock)
+    /**
+     * Sittings live in the cloud, where Firestore's own copy on the phone covers offline use, or
+     * only on this phone when the person picks that on Profile.
+     */
+    private val cloudOrPhoneSittings =
+        CloudOrPhoneSittingRepository(
+            auth,
+            FirestoreSittingDocs(FirebaseFirestore.getInstance()),
+            RoomSittingDocs(database.sittingDao()),
+            context.settingsStore,
+            { hasInternet(context) },
+            clock,
+        )
+    override val sittings: SittingRepository = cloudOrPhoneSittings
+    override val sittingStorage: SittingStorage = cloudOrPhoneSittings
     override val pausedSitting: PausedSittingRepository = RoomPausedSittingRepository(database.pausedSittingDao())
     override val reminderSettings: ReminderSettingsRepository =
         DataStoreReminderSettingsRepository(context.settingsStore)
@@ -112,6 +130,10 @@ class DefaultAppContainer(
 
     /** Lives as long as the app, so a sitting keeps going when its screen closes. */
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    init {
+        appScope.launch { cloudOrPhoneSittings.moveLeftoverCloudSittings() }
+    }
 
     private val cloudSettings =
         CloudSettingsSync(auth, FirestoreSettingsDocs(FirebaseFirestore.getInstance()), context.settingsStore)

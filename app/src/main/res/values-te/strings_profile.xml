@@ -21,8 +21,8 @@
     <string name="profile_delete_text">మీ ఖాతా, మీ డేటా అంతా శాశ్వతంగా తొలగించబడుతుంది</string>
     <string name="profile_cancel">రద్దు చేయి</string>
     <string name="profile_delete">తొలగించు</string>
-    <string name="profile_delete_no_connection">కనెక్షన్ లేదు, మళ్ళీ ప్రయత్నించండి</string>
-    <string name="profile_delete_failed">ఏదో తప్పు జరిగింది, మళ్ళీ ప్రయత్నించండి</string>
+    <string name="profile_no_connection">కనెక్షన్ లేదు, మళ్ళీ ప్రయత్నించండి</string>
+    <string name="profile_failed">ఏదో తప్పు జరిగింది, మళ్ళీ ప్రయత్నించండి</string>
     <string name="reminder_channel">రిమైండర్‌లు</string>
     <string name="reminder_morning_title">మీ ఉదయం ధ్యానం</string>
     <string name="reminder_morning_body">రోజు మొదలయ్యే ముందు, మీ కోసం ఒక గంట</string>
@@ -33,4 +33,12 @@
         <item quantity="other">మీ %1$d వారాల వరుసను కొనసాగించండి</item>
     </plurals>
     <string name="reminder_streak_body">ఈరోజు ఒక ధ్యానం వరుసను కొనసాగిస్తుంది</string>
+    <string name="profile_data_storage">డేటా నిల్వ</string>
+    <string name="profile_phone_only">అన్ని ధ్యానాలను ఫోన్‌లో మాత్రమే ఉంచండి</string>
+    <string name="profile_to_phone_title">ధ్యానాలను ఈ ఫోన్‌కు తరలించాలా?</string>
+    <string name="profile_to_phone_text">ధ్యానాలు మీ ఖాతాలో బ్యాకప్ అవ్వవు, కాబట్టి కొత్త పరికరంలో లాగిన్ అయితే లేదా యాప్‌ను అన్‌ఇన్‌స్టాల్ చేస్తే అవి పోతాయి</string>
+    <string name="profile_move">తరలించు</string>
+    <string name="profile_to_cloud_title">ధ్యానాలను మీ ఖాతాకు అప్‌లోడ్ చేయాలా?</string>
+    <string name="profile_to_cloud_text">ధ్యానాలు మీ ఖాతాలో బ్యాకప్ అవుతాయి, కాబట్టి కొత్త పరికరంలో లాగిన్ అయినా లేదా యాప్‌ను అన్‌ఇన్‌స్టాల్ చేసినా అవి ఉంటాయి</string>
+    <string name="profile_upload">అప్‌లోడ్ చేయి</string>
 </resources>

@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.MoveResult
 import com.dalmia.anicca.domain.NotificationState
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
@@ -701,5 +702,191 @@ class ProfileScreenTest {
         hold.complete(Unit)
         compose.waitForIdle()
         assertThat(navigator.visited).containsExactly("welcome")
+    }
+
+    private fun tap(text: String) {
+        compose.onNodeWithText(text).performClick()
+        compose.waitForIdle()
+    }
+
+    /** The switch sits at the bottom of Profile, below the fold. */
+    private fun tapPhoneOnly() {
+        compose.onNodeWithText(PHONE_ONLY).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `data storage shows its switch, off on a new install`() {
+        showRoute()
+
+        compose
+            .onNodeWithText(PHONE_ONLY)
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsOff()
+        compose.onNodeWithText("Data storage").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the switch is on when the sessions are stored only on the phone`() {
+        container.sittingStorage.phoneOnly.value = true
+
+        showRoute()
+
+        compose.onNodeWithText(PHONE_ONLY).assertIsOn()
+    }
+
+    @Test
+    fun `turning the switch on asks to move the sessions and moves nothing yet`() {
+        showRoute()
+
+        tapPhoneOnly()
+
+        compose.onNodeWithText("Move sessions to this phone?").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Sessions are not backed up to your account, so they are lost if you log in to a new device or uninstall the app",
+            ).assertIsDisplayed()
+        compose.onNodeWithText("Move").assertIsDisplayed()
+        assertThat(container.sittingStorage.moves).isEmpty()
+    }
+
+    @Test
+    fun `cancel on the move dialog closes it and leaves the switch off`() {
+        showRoute()
+        tapPhoneOnly()
+
+        tap("Cancel")
+
+        compose.onNodeWithTag(ProfileTags.STORAGE_CONFIRM).assertDoesNotExist()
+        compose.onNodeWithText(PHONE_ONLY).assertIsOff()
+        assertThat(container.sittingStorage.moves).isEmpty()
+    }
+
+    @Test
+    fun `move sends the sessions to the phone, closes the dialog and turns the switch on`() {
+        showRoute()
+        tapPhoneOnly()
+
+        tap("Move")
+
+        assertThat(container.sittingStorage.moves).containsExactly("toPhone")
+        compose.onNodeWithTag(ProfileTags.STORAGE_CONFIRM).assertDoesNotExist()
+        compose.onNodeWithText(PHONE_ONLY).assertIsOn()
+    }
+
+    @Test
+    fun `turning the switch off asks to upload the sessions and moves nothing yet`() {
+        container.sittingStorage.phoneOnly.value = true
+        showRoute()
+
+        tapPhoneOnly()
+
+        compose.onNodeWithText("Upload sessions to your account?").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Sessions are backed up to your account, so they are kept even if you log in to a new device or uninstall the app",
+            ).assertIsDisplayed()
+        compose.onNodeWithText("Upload").assertIsDisplayed()
+        assertThat(container.sittingStorage.moves).isEmpty()
+    }
+
+    @Test
+    fun `upload sends the sessions to the account, closes the dialog and turns the switch off`() {
+        container.sittingStorage.phoneOnly.value = true
+        showRoute()
+        tapPhoneOnly()
+
+        tap("Upload")
+
+        assertThat(container.sittingStorage.moves).containsExactly("toCloud")
+        compose.onNodeWithTag(ProfileTags.STORAGE_CONFIRM).assertDoesNotExist()
+        compose.onNodeWithText(PHONE_ONLY).assertIsOff()
+    }
+
+    @Test
+    fun `moving with no connection says so and leaves the switch as it was`() {
+        container.sittingStorage.result = MoveResult.NoConnection
+        showRoute()
+        tapPhoneOnly()
+
+        tap("Move")
+
+        compose.onNodeWithText("No connection, try again").assertIsDisplayed()
+        compose.onNodeWithTag(ProfileTags.STORAGE_CONFIRM).assertExists()
+        compose.onNodeWithText(PHONE_ONLY).assertIsOff()
+    }
+
+    @Test
+    fun `a failed move says something went wrong`() {
+        container.sittingStorage.result = MoveResult.Failed
+        container.sittingStorage.phoneOnly.value = true
+        showRoute()
+        tapPhoneOnly()
+
+        tap("Upload")
+
+        compose.onNodeWithText("Something went wrong, try again").assertIsDisplayed()
+        compose.onNodeWithTag(ProfileTags.STORAGE_CONFIRM).assertExists()
+        compose.onNodeWithText(PHONE_ONLY).assertIsOn()
+    }
+
+    @Test
+    fun `tapping move again clears the message and tries again`() {
+        container.sittingStorage.result = MoveResult.NoConnection
+        showRoute()
+        tapPhoneOnly()
+        tap("Move")
+        container.sittingStorage.result = MoveResult.Moved
+        val again = CompletableDeferred<Unit>()
+        container.sittingStorage.hold = again
+
+        tap("Move")
+
+        // The message goes as soon as Move is tapped, not when the move ends.
+        compose.onNodeWithText("No connection, try again").assertDoesNotExist()
+        again.complete(Unit)
+        compose.waitForIdle()
+        assertThat(container.sittingStorage.moves).containsExactly("toPhone", "toPhone")
+        compose.onNodeWithText(PHONE_ONLY).assertIsOn()
+    }
+
+    @Test
+    fun `while moving, cancel does not close the dialog`() {
+        val moving = CompletableDeferred<Unit>()
+        container.sittingStorage.hold = moving
+        showRoute()
+        tapPhoneOnly()
+        tap("Move")
+
+        tap("Cancel")
+
+        compose.onNodeWithTag(ProfileTags.STORAGE_CONFIRM).assertExists()
+        // The spinner shows while moving.
+        compose
+            .onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo))
+            .assertExists()
+        moving.complete(Unit)
+        compose.waitForIdle()
+        compose.onNodeWithTag(ProfileTags.STORAGE_CONFIRM).assertDoesNotExist()
+        compose.onNodeWithText(PHONE_ONLY).assertIsOn()
+    }
+
+    @Test
+    fun `while moving, the switch keeps its old position`() {
+        val moving = CompletableDeferred<Unit>()
+        container.sittingStorage.hold = moving
+        showRoute()
+        tapPhoneOnly()
+        tap("Move")
+
+        compose.onNodeWithText(PHONE_ONLY).assertIsOff()
+        moving.complete(Unit)
+        compose.waitForIdle()
+        compose.onNodeWithText(PHONE_ONLY).assertIsOn()
+    }
+
+    private companion object {
+        const val PHONE_ONLY = "Store all meditation sessions only on the phone"
     }
 }

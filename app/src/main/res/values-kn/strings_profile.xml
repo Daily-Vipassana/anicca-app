@@ -21,8 +21,8 @@
     <string name="profile_delete_text">ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ</string>
     <string name="profile_cancel">ರದ್ದುಮಾಡಿ</string>
     <string name="profile_delete">ಅಳಿಸಿ</string>
-    <string name="profile_delete_no_connection">ಸಂಪರ್ಕವಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
-    <string name="profile_delete_failed">ಏನೋ ತಪ್ಪಾಗಿದೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="profile_no_connection">ಸಂಪರ್ಕವಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="profile_failed">ಏನೋ ತಪ್ಪಾಗಿದೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="reminder_channel">ಜ್ಞಾಪನೆಗಳು</string>
     <string name="reminder_morning_title">ನಿಮ್ಮ ಬೆಳಿಗ್ಗೆಯ ಧ್ಯಾನ</string>
     <string name="reminder_morning_body">ದಿನ ಆರಂಭವಾಗುವ ಮುನ್ನ, ನಿಮಗಾಗಿ ಒಂದು ಗಂಟೆ</string>
@@ -33,4 +33,12 @@
         <item quantity="other">ನಿಮ್ಮ %1$d ವಾರಗಳ ಸರಣಿ ಮುಂದುವರಿಸಿ</item>
     </plurals>
     <string name="reminder_streak_body">ಇಂದು ಒಂದು ಧ್ಯಾನ ಸರಣಿಯನ್ನು ಮುಂದುವರಿಸುತ್ತದೆ</string>
+    <string name="profile_data_storage">ಡೇಟಾ ಸಂಗ್ರಹಣೆ</string>
+    <string name="profile_phone_only">ಎಲ್ಲಾ ಧ್ಯಾನಗಳನ್ನು ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರಿಸಿ</string>
+    <string name="profile_to_phone_title">ಧ್ಯಾನಗಳನ್ನು ಈ ಫೋನ್‌ಗೆ ಸರಿಸಬೇಕೆ?</string>
+    <string name="profile_to_phone_text">ಧ್ಯಾನಗಳ ಬ್ಯಾಕಪ್ ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಇರುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಹೊಸ ಸಾಧನದಲ್ಲಿ ಲಾಗ್ ಇನ್ ಮಾಡಿದರೆ ಅಥವಾ ಆ್ಯಪ್ ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದರೆ ಅವು ಕಳೆದುಹೋಗುತ್ತವೆ</string>
+    <string name="profile_move">ಸರಿಸಿ</string>
+    <string name="profile_to_cloud_title">ಧ್ಯಾನಗಳನ್ನು ನಿಮ್ಮ ಖಾತೆಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಕೆ?</string>
+    <string name="profile_to_cloud_text">ಧ್ಯಾನಗಳ ಬ್ಯಾಕಪ್ ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೊಸ ಸಾಧನದಲ್ಲಿ ಲಾಗ್ ಇನ್ ಮಾಡಿದರೂ ಅಥವಾ ಆ್ಯಪ್ ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದರೂ ಅವು ಉಳಿಯುತ್ತವೆ</string>
+    <string name="profile_upload">ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
 </resources>

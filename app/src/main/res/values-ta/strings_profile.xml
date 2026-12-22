@@ -21,8 +21,8 @@
     <string name="profile_delete_text">உங்கள் கணக்கும் எல்லாத் தரவும் நிரந்தரமாக நீக்கப்படும்</string>
     <string name="profile_cancel">ரத்துசெய்</string>
     <string name="profile_delete">நீக்கு</string>
-    <string name="profile_delete_no_connection">இணைப்பு இல்லை, மீண்டும் முயலவும்</string>
-    <string name="profile_delete_failed">ஏதோ தவறு நடந்தது, மீண்டும் முயலவும்</string>
+    <string name="profile_no_connection">இணைப்பு இல்லை, மீண்டும் முயலவும்</string>
+    <string name="profile_failed">ஏதோ தவறு நடந்தது, மீண்டும் முயலவும்</string>
     <string name="reminder_channel">நினைவூட்டல்கள்</string>
     <string name="reminder_morning_title">உங்கள் காலை தியானம்</string>
     <string name="reminder_morning_body">நாள் தொடங்கும் முன், உங்களுக்காக ஒரு மணி நேரம்</string>
@@ -33,4 +33,12 @@
         <item quantity="other">உங்கள் %1$d வாரத் தொடரைத் தொடருங்கள்</item>
     </plurals>
     <string name="reminder_streak_body">இன்று ஒரு தியானம் தொடரைத் தொடர வைக்கும்</string>
+    <string name="profile_data_storage">தரவுச் சேமிப்பு</string>
+    <string name="profile_phone_only">எல்லாத் தியானங்களையும் ஃபோனில் மட்டும் வைக்கவும்</string>
+    <string name="profile_to_phone_title">தியானங்களை இந்த ஃபோனுக்கு நகர்த்தவா?</string>
+    <string name="profile_to_phone_text">தியானங்கள் உங்கள் கணக்கில் காப்புப் பிரதி எடுக்கப்படாது, எனவே புதிய சாதனத்தில் உள்நுழைந்தால் அல்லது ஆப்ஸை நீக்கினால் அவை இழக்கப்படும்</string>
+    <string name="profile_move">நகர்த்து</string>
+    <string name="profile_to_cloud_title">தியானங்களை உங்கள் கணக்கில் பதிவேற்றவா?</string>
+    <string name="profile_to_cloud_text">தியானங்கள் உங்கள் கணக்கில் காப்புப் பிரதி எடுக்கப்படும், எனவே புதிய சாதனத்தில் உள்நுழைந்தாலும் ஆப்ஸை நீக்கினாலும் அவை இருக்கும்</string>
+    <string name="profile_upload">பதிவேற்று</string>
 </resources>

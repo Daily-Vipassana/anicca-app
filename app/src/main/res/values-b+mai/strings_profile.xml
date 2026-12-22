@@ -21,8 +21,8 @@
     <string name="profile_delete_text">अहाँक खाता आ सब डेटा सदाक लेल मेटा देल जाएत</string>
     <string name="profile_cancel">रद्द करू</string>
     <string name="profile_delete">मेटाउ</string>
-    <string name="profile_delete_no_connection">कनेक्शन नहि अछि, फेर प्रयास करू</string>
-    <string name="profile_delete_failed">किछु गड़बड़ भेल, फेर प्रयास करू</string>
+    <string name="profile_no_connection">कनेक्शन नहि अछि, फेर प्रयास करू</string>
+    <string name="profile_failed">किछु गड़बड़ भेल, फेर प्रयास करू</string>
     <string name="reminder_channel">रिमाइंडर</string>
     <string name="reminder_morning_title">अहाँक भोरक ध्यान</string>
     <string name="reminder_morning_body">दिन शुरू होएबासँ पहिने अपना लेल एक घंटा</string>
@@ -32,4 +32,12 @@
         <item quantity="other">अपन %1$d सप्ताहक सिलसिला बनौने राखू</item>
     </plurals>
     <string name="reminder_streak_body">आइ एक ध्यानसँ सिलसिला चलैत रहत</string>
+    <string name="profile_data_storage">डेटा स्टोरेज</string>
+    <string name="profile_phone_only">सब ध्यान केवल फोन पर राखू</string>
+    <string name="profile_to_phone_title">ध्यान एहि फोन पर लऽ जाउ?</string>
+    <string name="profile_to_phone_text">ध्यानक बैकअप अहाँक खातामे नहि रहत, तेँ नव डिवाइस पर लॉग इन केलापर वा ऐप अनइंस्टॉल केलापर ओ हेरा जाएत</string>
+    <string name="profile_move">लऽ जाउ</string>
+    <string name="profile_to_cloud_title">ध्यान अपन खातामे अपलोड करू?</string>
+    <string name="profile_to_cloud_text">ध्यानक बैकअप अहाँक खातामे रहत, तेँ नव डिवाइस पर लॉग इन केलापर वा ऐप अनइंस्टॉल केलापरो ओ बचल रहत</string>
+    <string name="profile_upload">अपलोड करू</string>
 </resources>

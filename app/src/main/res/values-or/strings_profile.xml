@@ -21,8 +21,8 @@
     <string name="profile_delete_text">ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଓ ସମସ୍ତ ଡାଟା ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ ହୋଇଯିବ</string>
     <string name="profile_cancel">ବାତିଲ କରନ୍ତୁ</string>
     <string name="profile_delete">ଡିଲିଟ କରନ୍ତୁ</string>
-    <string name="profile_delete_no_connection">ସଂଯୋଗ ନାହିଁ, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
-    <string name="profile_delete_failed">କିଛି ଭୁଲ ହେଲା, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="profile_no_connection">ସଂଯୋଗ ନାହିଁ, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="profile_failed">କିଛି ଭୁଲ ହେଲା, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
     <string name="reminder_channel">ସ୍ମାରକ</string>
     <string name="reminder_morning_title">ଆପଣଙ୍କ ସକାଳ ସାଧନା</string>
     <string name="reminder_morning_body">ଦିନ ଆରମ୍ଭ ହେବା ପୂର୍ବରୁ, ନିଜ ପାଇଁ ଏକ ଘଣ୍ଟା</string>
@@ -33,4 +33,12 @@
         <item quantity="other">ଆପଣଙ୍କ %1$d ସପ୍ତାହର ଧାରା ଜାରି ରଖନ୍ତୁ</item>
     </plurals>
     <string name="reminder_streak_body">ଆଜି ଗୋଟିଏ ସାଧନା ଏହାକୁ ଜାରି ରଖିବ</string>
+    <string name="profile_data_storage">ଡାଟା ଷ୍ଟୋରେଜ</string>
+    <string name="profile_phone_only">ସମସ୍ତ ଧ୍ୟାନ ସାଧନା କେବଳ ଫୋନରେ ରଖନ୍ତୁ</string>
+    <string name="profile_to_phone_title">ଧ୍ୟାନ ସାଧନା ଏହି ଫୋନକୁ ନେବେ?</string>
+    <string name="profile_to_phone_text">ଧ୍ୟାନ ସାଧନାର ବ୍ୟାକଅପ ଆପଣଙ୍କ ଆକାଉଣ୍ଟରେ ରହିବ ନାହିଁ, ତେଣୁ ନୂଆ ଡିଭାଇସରେ ଲଗ ଇନ କଲେ କିମ୍ବା ଆପ ଅନଇନଷ୍ଟଲ କଲେ ସେଗୁଡ଼ିକ ହଜିଯିବ</string>
+    <string name="profile_move">ନିଅନ୍ତୁ</string>
+    <string name="profile_to_cloud_title">ଧ୍ୟାନ ସାଧନା ଆପଣଙ୍କ ଆକାଉଣ୍ଟକୁ ଅପଲୋଡ କରିବେ?</string>
+    <string name="profile_to_cloud_text">ଧ୍ୟାନ ସାଧନାର ବ୍ୟାକଅପ ଆପଣଙ୍କ ଆକାଉଣ୍ଟରେ ରହିବ, ତେଣୁ ନୂଆ ଡିଭାଇସରେ ଲଗ ଇନ କଲେ କିମ୍ବା ଆପ ଅନଇନଷ୍ଟଲ କଲେ ମଧ୍ୟ ସେଗୁଡ଼ିକ ରହିବ</string>
+    <string name="profile_upload">ଅପଲୋଡ କରନ୍ତୁ</string>
 </resources>

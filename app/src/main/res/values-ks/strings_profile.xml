@@ -21,8 +21,8 @@
     <string name="profile_delete_text">تُہُنٛد اکاؤنٹ تہٕ سورُے ڈیٹا گژھِ ہمیشہ خٲطرٕ ڈیلیٹ</string>
     <string name="profile_cancel">منسوخ کٔرِو</string>
     <string name="profile_delete">ڈیلیٹ کٔرِو</string>
-    <string name="profile_delete_no_connection">کنکشن چھُنہٕ، دوبارٕ کوشش کٔرِو</string>
-    <string name="profile_delete_failed">کینٛہہ گوٚو غلط، دوبارٕ کوشش کٔرِو</string>
+    <string name="profile_no_connection">کنکشن چھُنہٕ، دوبارٕ کوشش کٔرِو</string>
+    <string name="profile_failed">کینٛہہ گوٚو غلط، دوبارٕ کوشش کٔرِو</string>
     <string name="reminder_channel">یاد دِہانی</string>
     <string name="reminder_morning_title">تُہُنٛد صُبحُک مراقبہٕ</string>
     <string name="reminder_morning_body">دۄہ شروع گژھنہٕ برونٛہہ اَکھ گَنٹہٕ پانس خٲطرٕ</string>
@@ -33,4 +33,12 @@
         <item quantity="other">پنُن %1$d ہفتن ہُنٛد سِلسِلہٕ تھٲوِو قٲیِم</item>
     </plurals>
     <string name="reminder_streak_body">اَز اَکھ مراقبہٕ تھاوِ یہ جٲری</string>
+    <string name="profile_data_storage">ڈیٹا سٹوریج</string>
+    <string name="profile_phone_only">سٲری مراقبہٕ صرف فونس پیٹھ تھٲوِو</string>
+    <string name="profile_to_phone_title">مراقبہٕ یتھ فونس پیٹھ نِیٚو؟</string>
+    <string name="profile_to_phone_text">مراقبن ہُنٛد بیک اپ چھُ نہٕ تُہٕنٛدِس اکاؤنٹس منٛز آسان، اَمہِ موجوٗب نوِس ڈیوائسس پیٹھ لاگ اِن کرنہٕ یا ایپ اَن اِنسٹال کرنہٕ ستۍ گژھن یِم رٲوِتھ</string>
+    <string name="profile_move">نِیٚو</string>
+    <string name="profile_to_cloud_title">مراقبہٕ پنٕنِس اکاؤنٹس منٛز اپ لوڈ کرٕو؟</string>
+    <string name="profile_to_cloud_text">مراقبن ہُنٛد بیک اپ آسہِ تُہٕنٛدِس اکاؤنٹس منٛز، اَمہِ موجوٗب نوِس ڈیوائسس پیٹھ لاگ اِن کرنہٕ یا ایپ اَن اِنسٹال کرنہٕ ستۍ تہِ روزن یِم</string>
+    <string name="profile_upload">اپ لوڈ کرِو</string>
 </resources>

@@ -21,8 +21,8 @@
     <string name="profile_delete_text">บัญชีและข้อมูลทั้งหมดของคุณจะถูกลบอย่างถาวร</string>
     <string name="profile_cancel">ยกเลิก</string>
     <string name="profile_delete">ลบ</string>
-    <string name="profile_delete_no_connection">ไม่มีการเชื่อมต่อ ลองอีกครั้ง</string>
-    <string name="profile_delete_failed">เกิดข้อผิดพลาด ลองอีกครั้ง</string>
+    <string name="profile_no_connection">ไม่มีการเชื่อมต่อ ลองอีกครั้ง</string>
+    <string name="profile_failed">เกิดข้อผิดพลาด ลองอีกครั้ง</string>
     <string name="reminder_channel">การแจ้งเตือน</string>
     <string name="reminder_morning_title">การนั่งสมาธิตอนเช้าของคุณ</string>
     <string name="reminder_morning_body">หนึ่งชั่วโมงเพื่อตัวคุณเอง ก่อนเริ่มวันใหม่</string>
@@ -32,4 +32,12 @@
         <item quantity="other">รักษาความต่อเนื่อง %1$d สัปดาห์ไว้</item>
     </plurals>
     <string name="reminder_streak_body">นั่งสมาธิวันนี้สักครั้งเพื่อให้ต่อเนื่อง</string>
+    <string name="profile_data_storage">การเก็บข้อมูล</string>
+    <string name="profile_phone_only">เก็บการนั่งสมาธิทั้งหมดไว้ในโทรศัพท์เท่านั้น</string>
+    <string name="profile_to_phone_title">ย้ายการนั่งสมาธิมาไว้ในโทรศัพท์เครื่องนี้ไหม</string>
+    <string name="profile_to_phone_text">การนั่งสมาธิจะไม่ได้สำรองไว้ในบัญชีของคุณ จึงจะหายไปถ้าคุณเข้าสู่ระบบในอุปกรณ์ใหม่หรือถอนการติดตั้งแอป</string>
+    <string name="profile_move">ย้าย</string>
+    <string name="profile_to_cloud_title">อัปโหลดการนั่งสมาธิไปยังบัญชีของคุณไหม</string>
+    <string name="profile_to_cloud_text">การนั่งสมาธิจะสำรองไว้ในบัญชีของคุณ จึงยังอยู่แม้คุณเข้าสู่ระบบในอุปกรณ์ใหม่หรือถอนการติดตั้งแอป</string>
+    <string name="profile_upload">อัปโหลด</string>
 </resources>

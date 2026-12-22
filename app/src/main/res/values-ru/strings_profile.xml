@@ -21,8 +21,8 @@
     <string name="profile_delete_text">Ваш аккаунт и все данные будут удалены навсегда</string>
     <string name="profile_cancel">Отмена</string>
     <string name="profile_delete">Удалить</string>
-    <string name="profile_delete_no_connection">Нет соединения, попробуйте ещё раз</string>
-    <string name="profile_delete_failed">Что-то пошло не так, попробуйте ещё раз</string>
+    <string name="profile_no_connection">Нет соединения, попробуйте ещё раз</string>
+    <string name="profile_failed">Что-то пошло не так, попробуйте ещё раз</string>
     <string name="reminder_channel">Напоминания</string>
     <string name="reminder_morning_title">Ваша утренняя медитация</string>
     <string name="reminder_morning_body">Один час для себя, пока не начался день</string>
@@ -35,4 +35,12 @@
         <item quantity="other">Сохраните серию: %1$d недели подряд</item>
     </plurals>
     <string name="reminder_streak_body">Одна медитация сегодня продлит её</string>
+    <string name="profile_data_storage">Хранение данных</string>
+    <string name="profile_phone_only">Хранить все сеансы медитации только на телефоне</string>
+    <string name="profile_to_phone_title">Перенести сеансы на этот телефон?</string>
+    <string name="profile_to_phone_text">Сеансы не сохраняются в вашем аккаунте, поэтому они пропадут, если вы войдёте на новом устройстве или удалите приложение</string>
+    <string name="profile_move">Перенести</string>
+    <string name="profile_to_cloud_title">Загрузить сеансы в ваш аккаунт?</string>
+    <string name="profile_to_cloud_text">Сеансы сохраняются в вашем аккаунте, поэтому они останутся, даже если вы войдёте на новом устройстве или удалите приложение</string>
+    <string name="profile_upload">Загрузить</string>
 </resources>

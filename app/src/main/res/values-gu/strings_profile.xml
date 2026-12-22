@@ -21,8 +21,8 @@
     <string name="profile_delete_text">તમારું એકાઉન્ટ અને તમારો બધો ડેટા કાયમ માટે કાઢી નાખવામાં આવશે</string>
     <string name="profile_cancel">રદ કરો</string>
     <string name="profile_delete">કાઢી નાખો</string>
-    <string name="profile_delete_no_connection">કનેક્શન નથી, ફરી પ્રયાસ કરો</string>
-    <string name="profile_delete_failed">કંઈક ખોટું થયું, ફરી પ્રયાસ કરો</string>
+    <string name="profile_no_connection">કનેક્શન નથી, ફરી પ્રયાસ કરો</string>
+    <string name="profile_failed">કંઈક ખોટું થયું, ફરી પ્રયાસ કરો</string>
     <string name="reminder_channel">રિમાઇન્ડર</string>
     <string name="reminder_morning_title">તમારી સવારની સાધના</string>
     <string name="reminder_morning_body">દિવસ શરૂ થાય તે પહેલાં, પોતાના માટે એક કલાક</string>
@@ -33,4 +33,12 @@
         <item quantity="other">તમારો %1$d અઠવાડિયાનો સિલસિલો ચાલુ રાખો</item>
     </plurals>
     <string name="reminder_streak_body">આજે એક સાધના તેને ચાલુ રાખશે</string>
+    <string name="profile_data_storage">ડેટા સ્ટોરેજ</string>
+    <string name="profile_phone_only">બધી ધ્યાન સાધના ફક્ત ફોન પર રાખો</string>
+    <string name="profile_to_phone_title">ધ્યાન સાધના આ ફોન પર ખસેડવી છે?</string>
+    <string name="profile_to_phone_text">ધ્યાન સાધનાનો બેકઅપ તમારા એકાઉન્ટમાં નહીં રહે, તેથી નવા ડિવાઇસ પર લૉગ ઇન કરવાથી કે ઍપ અનઇન્સ્ટૉલ કરવાથી તે ખોવાઈ જશે</string>
+    <string name="profile_move">ખસેડો</string>
+    <string name="profile_to_cloud_title">ધ્યાન સાધના તમારા એકાઉન્ટમાં અપલોડ કરવી છે?</string>
+    <string name="profile_to_cloud_text">ધ્યાન સાધનાનો બેકઅપ તમારા એકાઉન્ટમાં રહેશે, તેથી નવા ડિવાઇસ પર લૉગ ઇન કરવાથી કે ઍપ અનઇન્સ્ટૉલ કરવાથી પણ તે સચવાઈ રહેશે</string>
+    <string name="profile_upload">અપલોડ કરો</string>
 </resources>
