@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.time.DayOfWeek
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.TextStyle
@@ -58,7 +59,12 @@ class StreakWidget : AppWidgetProvider() {
                 // Firestore answers from the phone's copy, but a cold start can still hang: keep what is shown then.
                 val sittings = withTimeoutOrNull(READ_TIMEOUT_MS) { container.sittings.sittings().first() }
                 val mode = container.themeSettings.mode().first()
-                if (sittings != null) show(context, sittings, mode)
+                if (sittings != null) {
+                    show(context, sittings, mode)
+                } else {
+                    // Try again soon, so a slow start just after midnight does not leave yesterday showing.
+                    scheduleRefresh(context, Instant.now().plus(RETRY_AFTER))
+                }
             } finally {
                 pending.finish()
             }
@@ -68,6 +74,7 @@ class StreakWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_REFRESH = "com.dalmia.anicca.widget.REFRESH"
         private const val READ_TIMEOUT_MS = 8_000L
+        private val RETRY_AFTER = Duration.ofMinutes(15)
         private const val BIG_NUMBER = 100
         private const val FLAME_NUMBER_SP = 18f
         private const val FLAME_NUMBER_SMALL_SP = 13f
@@ -125,7 +132,7 @@ class StreakWidget : AppWidgetProvider() {
             // Read fresh, so a new time zone is picked up.
             val zone = ZoneId.systemDefault()
             manager.updateAppWidget(ids, views(context, widgetState(sittings, now, zone), mode))
-            scheduleMidnight(context, nextMidnight(now, zone))
+            scheduleRefresh(context, nextMidnight(now, zone))
         }
 
         internal fun views(
@@ -192,7 +199,7 @@ class StreakWidget : AppWidgetProvider() {
             Intent(context, StreakWidget::class.java).setAction(ACTION_REFRESH)
 
         /** Not exact and not waking the phone: the widget only needs to be right by the time someone looks. */
-        private fun scheduleMidnight(
+        private fun scheduleRefresh(
             context: Context,
             at: Instant,
         ) {
