@@ -16,7 +16,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
    - One 4 px corner radius for every rectangle.
    - Anything round (switches, dots, avatars, big buttons) is fully round.
 2. **One accent:** orange `#FC5200`.
-   - Use it only for the next thing to tap and for "your progress": the Sit button, primary buttons, the current section, the streak flame, this week's bar, switches that are on.
+   - Use it only for the next thing to tap and for "your progress": the Sit button, primary buttons, the current section, the streak flame, the latest bar on Progress charts, switches that are on.
    - Never use orange for decoration.
 3. **Black for sitting:** the Sit and player screens are pure black with white text. This keeps them calm in a dark room and saves battery on OLED.
    - **Dark theme:** every light screen also has a dark grey version (`color.night` in `tokens.json`). The Sit and player screens stay black in both themes, and so does the share image.
@@ -66,9 +66,10 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 | dark.background | `#000000` | `AppColors.DarkBackground` | Sit and player |
 | dark.hairline | `#33322F` | `AppColors.DarkHairline` | Dividers and tracks on black |
 | dark.textDim | `#D6D5D0` | `AppColors.DarkTextDim` | Paused time only |
-| status.done | `#22A35A` | `AppColors.Done` | Green tick |
-| status.destructive | `#B42318` | `AppColors.Destructive` | Red fills with white text: Delete in a confirm dialog, the sign-in error |
+| status.done | `#22A35A` | `AppColors.Done` | Green tick, the up arrow on Progress |
+| status.destructive | `#B42318` | `AppColors.Destructive` | Red fills with white text: Delete in a confirm dialog, the sign-in error, the down arrow on Progress |
 | status.destructiveText | `#B42318` (dark theme `#F97066`) | `AppColors.DestructiveText` | Red text and the bin icon |
+| chart.heat1 … heat4 | `#FDC3A6`, `#FDA97F`, `#FC5200`, `#C9502B` | `AppColors.Heat1` … `Heat4` | Day shades on the Progress calendar and year grid. A day with no time uses `hairlineFaint` |
 | medal.fill / border | `#FFF4D6` / `#E8B12C` | `AppColors.MedalFill` / `MedalBorder` | Achievement card |
 
 **Type:** Inter, bundled in `assets/fonts/` (SIL OFL). Numbers that change (timers, durations, counts) use tabular figures.
@@ -114,7 +115,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
   - a row of 7 day bubbles. A bubble's size grows with the minutes sat that day (12–30 px). Today is a 24 px orange ring until you sit. Future days are a small `#ECEBE7` dot.
 - Tapping it opens the streak calendar.
 - With no streak, the flame is grey (`streak-flame-empty.svg`).
-- **When:** top of Home, always.
+- **When:** top of Home, always, and on Progress All time once there is a session.
 - **Rule:** any sitting in a week keeps the streak. There are no goals.
 
 **Streak banner**
@@ -218,6 +219,40 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - Under Time: one 12 px bar split by the time in each part, then a row per part (a colour square, the part name, its time), with hairlines between rows.
 - Part colours: Anapana `chart.barPast`, Vipassana `accent`, Metta `inkSoft`. A part with no time is left out.
 - **When:** a timed sitting with part times. A sitting added by hand, or saved before part times were kept, shows nothing here.
+
+**Progress**
+- Four tabs at the top: All time, Week, Month, Year. All time opens first.
+- **Period row** (Week, Month, Year): ‹ on the left, the period's name in the middle, › on the right.
+  - Names: "Dec 21 - 27", "Nov 30 - Dec 6" for a week across two months, "Dec 28 - Jan 3" across two years, "December", "2026". A month in an earlier year adds the year: "December 2025".
+  - › is hidden on the current period. ‹ is hidden on the period of the first session.
+- **Totals card** (every tab): "Total time" in large type, then Sessions, Days and Average, two to a row.
+  - Week, Month and Year: an arrow and a percentage next to each number, compared with the whole period before. Arrows: a white arrow in a green circle (`status.done`) for up, a white arrow in a red circle (`status.destructive`) for down.
+  - No arrow when the period before had no sessions, or when the number is the same. All time has no arrows.
+- **All time:**
+  - The streak card from Home. Its arrow opens the streak calendar.
+  - Hours per month and Average session length: each has one bar per month since the first session, an orange line through the top of each bar, the first and latest values at its ends, and the percentage from the first month to the latest.
+- **Week:**
+  - Time each day: one bar per day with its time on top. A dashed line and a dark tag show the average time per day over the last 12 weeks.
+  - Hours per week: the last 12 weeks, with the same dashed line and tag.
+  - Morning and evening: a dot for each day with a session before noon (sun) and from noon (moon).
+  - Time per practice: Anapana, Vipassana and Metta for the week, in the part colours.
+- **Month:**
+  - Time each day: a calendar, each day shaded by time, with a Less to More key. Today is outlined.
+  - Hours per month: the last 12 months, with the average tag.
+  - Morning and evening, and Time per practice, as on Week.
+  - Session length: how many sessions fall in each length. Lengths with no sessions are hidden.
+- **Year:**
+  - Hours per year: one bar per year, with the hours on top. No average line.
+  - Total time over the year: this year's running total against last year's.
+  - Time each day: a small square for every day of the year, shaded by time.
+- **Day shades:** no time `hairlineFaint`, under 45m `heat1`, 45m to 1h 15m `heat2`, 1h 15m to 2h `heat3`, 2h or more `heat4`.
+- **Everywhere:**
+  - Hours per week, month and year show only when at least 2 weeks, months or years have sessions.
+  - Nothing is drawn for days after today.
+  - Time per practice counts only sessions timed in the app. A part under a minute is left out. The card is hidden when a period has none.
+  - Times are written as "2h 40m", "37m", "181h".
+  - A bar's time label is left out under a minute.
+- **Mockups:** `design/mockups/progress/`.
 
 ## 4. Assets
 

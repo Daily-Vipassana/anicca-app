@@ -4,20 +4,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
-import com.dalmia.anicca.domain.nextMidnight
+import com.dalmia.anicca.ui.common.rememberNow
 import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Home: the streak, a paused sitting if there is one, then every sitting, newest first. */
@@ -34,18 +29,8 @@ fun HomeRoute(
     // Starts as seen, so the tips never flash up while the saved answer is read.
     val tipsSeen by remember(container) { container.tips.seen() }.collectAsStateWithLifecycle(true)
 
-    // "Today", the week bubbles and the streak depend on the date: refresh when the app comes back
-    // and at each local midnight while Home stays open.
     val clock = container.clock
-    var now by remember(clock) { mutableStateOf(clock.instant()) }
-    LifecycleResumeEffect(clock) {
-        now = clock.instant()
-        onPauseOrDispose {}
-    }
-    LaunchedEffect(now) {
-        delay(nextMidnight(now, clock.zone).toEpochMilli() - now.toEpochMilli())
-        now = clock.instant()
-    }
+    val now = rememberNow(clock)
 
     val loaded = sittings
     if (loaded == null) {

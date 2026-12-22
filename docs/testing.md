@@ -60,6 +60,11 @@ One file per row on the mockup canvas:
 | `15-nav-tips.yaml` | First time on Home: three tips → Next → Next → Done. On an account that has seen them, checks they stay hidden |
 | `16-open-a-session-from-home.yaml` | Tap a card → its sitting screen → Done → Home |
 | `16-pick-a-theme.yaml` | Profile → Theme → Dark, kept after a restart → back to Device |
+| `17-progress-all-time.yaml` | Add two sessions by hand → Progress → All time totals → streak card → calendar → back → monthly charts → delete both |
+| `18-progress-week.yaml` | Add two sessions by hand → Progress → Week → back one week → delete both |
+| `19-progress-month.yaml` | Add two sessions by hand → Progress → Month → calendar → back one month → delete both |
+| `20-progress-year.yaml` | Add two sessions by hand → Progress → Year → day squares → back one year → delete both |
+| `21-progress-new-person.yaml` | Progress → Week → add a session by hand → one more under Sessions → delete it |
 
 Each flow records a video.
 

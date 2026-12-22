@@ -1,54 +1,154 @@
 package com.dalmia.anicca.ui.progress
 
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
-import com.dalmia.anicca.domain.ProgressStats
-import com.dalmia.anicca.domain.Sitting
-import com.dalmia.anicca.domain.barHeights
-import com.dalmia.anicca.domain.chartMonths
-import com.dalmia.anicca.domain.formatSittingDuration
-import com.dalmia.anicca.domain.progressStats
+import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.Period
+import com.dalmia.anicca.ui.common.rememberNow
 import com.dalmia.anicca.ui.nav.AppNavigator
-import kotlinx.coroutines.flow.map
-import java.time.Clock
-import java.time.format.TextStyle
-import java.util.Locale
+import com.dalmia.anicca.ui.nav.BottomBar
+import com.dalmia.anicca.ui.nav.Tab
+import com.dalmia.anicca.ui.theme.AppColors
+import com.dalmia.anicca.ui.theme.AppShape
+import com.dalmia.anicca.ui.theme.AppSize
+import com.dalmia.anicca.ui.theme.AppSpace
+import com.dalmia.anicca.ui.theme.AppType
+import kotlinx.coroutines.launch
 
-/** Progress: reads every sitting and shows this week, the last 12 weeks and all time. */
+/** The tabs at the top of Progress. All time has no period. */
+internal enum class ProgressTab(
+    @param:StringRes val label: Int,
+    val period: Period?,
+) {
+    ALL_TIME(R.string.progress_tab_all_time, null),
+    WEEK(R.string.progress_tab_week, Period.WEEK),
+    MONTH(R.string.progress_tab_month, Period.MONTH),
+    YEAR(R.string.progress_tab_year, Period.YEAR),
+}
+
+/** Progress: All time, Week, Month and Year, worked out from every session. All time opens first. */
 @Composable
 fun ProgressRoute(
     navigator: AppNavigator,
     modifier: Modifier = Modifier,
 ) {
     val container = LocalAppContainer.current
-    val clock = container.clock
-    val stateFlow =
-        remember(container) {
-            container.sittings.sittings().map { progressState(it, clock) }
-        }
-    val state by stateFlow.collectAsStateWithLifecycle(initialValue = null)
+    val sittings by remember(container) { container.sittings.sittings() }.collectAsStateWithLifecycle(null)
+    val now = rememberNow(container.clock)
+    val zone = container.clock.zone
+    var tab by rememberSaveable { mutableStateOf(ProgressTab.ALL_TIME) }
+    // How many weeks, months or years before the current one the tab shows. A new tab starts at the current one.
+    var back by rememberSaveable { mutableIntStateOf(0) }
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
 
-    ProgressScreen(state = state, onHome = navigator::home, onSit = navigator::sit, modifier = modifier)
+    Column(modifier.fillMaxSize().background(AppColors.Background)) {
+        Header(tab) { picked ->
+            tab = picked
+            back = 0
+            scope.launch { scroll.scrollTo(0) }
+        }
+        val loaded = sittings
+        val period = tab.period
+        Box(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scroll)
+                .padding(AppSpace.MD),
+        ) {
+            if (loaded != null) {
+                if (period == null) {
+                    AllTimeCards(loaded, now, zone, onStreak = navigator::calendar)
+                } else {
+                    PeriodCards(
+                        period,
+                        loaded,
+                        now.atZone(zone).toLocalDate(),
+                        zone,
+                        back,
+                        onBack = { back++ },
+                        onNext = { back-- },
+                    )
+                }
+            }
+        }
+        BottomBar(Tab.PROGRESS, onHome = navigator::home, onSit = navigator::sit, onProgress = {})
+    }
 }
 
-private fun progressState(
-    sittings: List<Sitting>,
-    clock: Clock,
-): ProgressState = progressStats(sittings, clock.instant(), clock.zone).toState(Locale.getDefault())
-
-/** Formats the numbers for the screen. No rules here: they live in domain/ProgressStats. */
-internal fun ProgressStats.toState(locale: Locale): ProgressState =
-    ProgressState(
-        weekTime = formatSittingDuration(thisWeek.timeSatSeconds),
-        weekSittings = thisWeek.sittings.toString(),
-        weekDays = thisWeek.days.toString(),
-        bars = barHeights(weeks),
-        months = chartMonths(weeks).map { it.getDisplayName(TextStyle.SHORT, locale) },
-        allTime = formatSittingDuration(allTime.timeSatSeconds),
-        allSittings = allTime.sittings.toString(),
-        average = formatSittingDuration(allTime.averageSeconds),
-    )
+/** The white bar: "Progress", then All time, Week, Month and Year. The selected one is ink with white text. */
+@Composable
+private fun Header(
+    selected: ProgressTab,
+    onSelect: (ProgressTab) -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(AppColors.Surface)
+            .statusBarsPadding()
+            .padding(horizontal = AppSpace.LG, vertical = AppSpace.MD),
+    ) {
+        Text(stringResource(R.string.progress_title), style = AppType.Title, color = AppColors.Ink)
+        Spacer(Modifier.height(AppSpace.MD))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(AppSize.TouchMin)
+                .border(AppSize.Hairline, AppColors.Hairline, AppShape.Base)
+                .padding(AppSpace.XS / 2)
+                .selectableGroup(),
+        ) {
+            ProgressTab.entries.forEach { tab ->
+                val isSelected = tab == selected
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(AppShape.Base)
+                        .then(if (isSelected) Modifier.background(AppColors.Ink) else Modifier)
+                        .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(tab) }),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        stringResource(tab.label),
+                        style = SmallBold,
+                        color = if (isSelected) AppColors.Surface else AppColors.Ink,
+                    )
+                }
+            }
+        }
+    }
+}

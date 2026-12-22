@@ -58,9 +58,14 @@ Many old students stop practising after their 10-day course. This app makes dail
 - Fields: date, start time, duration. Save is at the top right.
 
 ### Progress
-- This week: time, sittings, days.
-- A 12-week bar chart.
-- All time: total time, sittings, average.
+- Four tabs: All time, Week, Month, Year. All time opens first.
+- Week, Month and Year have a row to go back and forward one period at a time, from the first session to now.
+- Every tab starts with the totals: total time, sessions, days and average. Week, Month and Year show a green arrow up or a red arrow down, with a percentage, against the whole period before.
+- All time: the weekly streak card, hours per month and average session length since the first session.
+- Week: time each day, hours per week, morning and evening, and time per practice (Anapana, Vipassana, Metta).
+- Month: a calendar with each day shaded by time, hours per month, morning and evening, time per practice, and how many sessions fall in each length.
+- Year: hours per year, this year's running total against last year's, and a small square for every day of the year, shaded by time.
+- Nothing is drawn for days after today. Full rules: `design/mockups/progress/index.md`.
 
 ### Profile
 - Google photo, name, email, logout.
@@ -83,7 +88,7 @@ Many old students stop practising after their 10-day course. This app makes dail
 - Course and seva history (10-day, 20-day, …)
 - Hindi and other languages
 - Home-screen widget (streak + minutes per day)
-- Daily streaks and a heatmap
+- Daily streaks
 - Yearly recap
 
 **Social**

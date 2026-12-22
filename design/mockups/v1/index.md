@@ -72,6 +72,7 @@ Open any `.html` file in a browser (no internet needed). PNGs are previews of th
 - [Home](png/07-F7Home.png)
 - [After tapping the streak](png/07-F7Calendar.png)
 - [After tapping Progress](png/07-F8Progress.png)
+  - Replaced by `design/mockups/progress/`
 
 ## 8 · Profile, reminders and log out
 

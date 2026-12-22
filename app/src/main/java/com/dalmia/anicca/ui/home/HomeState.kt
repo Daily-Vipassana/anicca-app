@@ -2,7 +2,6 @@ package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.Achievement
-import com.dalmia.anicca.domain.DayKind
 import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
@@ -10,34 +9,17 @@ import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.domain.achievementsBySitting
-import com.dalmia.anicca.domain.daysThisWeek
 import com.dalmia.anicca.domain.formatSectionClock
 import com.dalmia.anicca.domain.formatSittingDuration
-import com.dalmia.anicca.domain.homeBubbleSize
 import com.dalmia.anicca.domain.sittingTitle
 import com.dalmia.anicca.domain.sittingWhen
 import com.dalmia.anicca.domain.streakBannerText
 import com.dalmia.anicca.domain.streakBannersBySitting
 import com.dalmia.anicca.domain.timeOfDay
-import com.dalmia.anicca.domain.weeklyStreak
+import com.dalmia.anicca.ui.common.StreakCardState
+import com.dalmia.anicca.ui.common.streakCardState
 import java.time.Instant
 import java.time.ZoneId
-
-/** How a day bubble is drawn. */
-enum class BubbleStyle { SAT, TODAY_RING, EMPTY, FUTURE }
-
-@Immutable
-data class DayBubble(
-    val size: Int,
-    val style: BubbleStyle,
-    val isToday: Boolean,
-)
-
-@Immutable
-data class StreakCardState(
-    val weeks: Int,
-    val days: List<DayBubble>,
-)
 
 @Immutable
 data class SittingCardState(
@@ -77,30 +59,12 @@ fun homeState(
     now: Instant,
     zone: ZoneId,
 ): HomeState {
-    val week = daysThisWeek(sittings, now, zone)
     val achievements = achievementsBySitting(sittings, zone)
     val banners = streakBannersBySitting(sittings, zone)
     return HomeState(
         initial = user?.initial().orEmpty(),
         photoUrl = user?.photoUrl,
-        streak =
-            StreakCardState(
-                weeks = weeklyStreak(sittings, now, zone),
-                days =
-                    week.map { day ->
-                        DayBubble(
-                            size = homeBubbleSize(day),
-                            style =
-                                when {
-                                    day.sat -> BubbleStyle.SAT
-                                    day.kind == DayKind.TODAY -> BubbleStyle.TODAY_RING
-                                    day.kind == DayKind.FUTURE -> BubbleStyle.FUTURE
-                                    else -> BubbleStyle.EMPTY
-                                },
-                            isToday = day.kind == DayKind.TODAY,
-                        )
-                    },
-            ),
+        streak = streakCardState(sittings, now, zone),
         pausedTimeSat = paused?.let { formatSectionClock(it.timeSatSeconds) },
         cards =
             sittings.sortedByDescending { it.startedAt }.map {

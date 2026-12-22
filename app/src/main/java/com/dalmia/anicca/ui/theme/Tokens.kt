@@ -130,6 +130,12 @@ object AppColors {
     val BarPast = Color(0xFFFDC3A6)
     val BarCurrent = Color(0xFFFC5200)
 
+    // Day shades on the Progress month calendar and year grid, from no time to the most.
+    val Heat1 = Color(0xFFFDC3A6)
+    val Heat2 = Color(0xFFFDA97F)
+    val Heat3 = Color(0xFFFC5200)
+    val Heat4 = Color(0xFFC9502B)
+
     // The share image: a top → middle → bottom gradient and the sun/moon circle, per look.
     val ShareDawnTop = Color(0xFFC9952F)
     val ShareDawnMiddle = Color(0xFF8F5F14)
@@ -222,6 +228,9 @@ object AppSize {
     val ShareCircle = 50.dp
     val ShareLogoWidth = 14.dp
     val ShareLogoHeight = 17.dp
+    val DayCell = 36.dp
+    val ChartLine = 3.dp
+    val ChartDashedLine = 1.5.dp
 }
 
 object AppShape {

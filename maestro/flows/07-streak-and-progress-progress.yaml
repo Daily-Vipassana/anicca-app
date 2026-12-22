@@ -1,5 +1,6 @@
 # Mockup row 7 · Streak and progress (design/mockups/v1/07-streak-and-progress.html), last screen: Home → Progress
 # Signs in first: the emulator needs a Google account added in Settings (see 01-sign-in.yaml).
+# Progress now opens on All time (design/mockups/progress/01-all-time.html); 17 to 20 cover each tab, and 21 covers a new person.
 appId: com.dalmia.anicca.debug
 name: 07 - Streak and progress - Progress
 ---
@@ -17,13 +18,15 @@ name: 07 - Streak and progress - Progress
     optional: true
 - tapOn: "Progress"
 - extendedWaitUntil:
-    visible: "This week"
-    timeout: 5000
-- assertVisible: "Last 12 weeks"
-- assertVisible: "Hours a week"
-- assertVisible: "All time"
+    visible: "Total time"
+    timeout: 10000
+- assertVisible:
+    selected: true
+    containsChild: "All time"
+- assertVisible: "Sessions"
+- assertVisible: "Days"
 - assertVisible: "Average"
 - takeScreenshot: 07-progress
 - tapOn: "Home"
-- assertNotVisible: "This week"
+- assertNotVisible: "Total time"
 - stopRecording

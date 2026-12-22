@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,7 +31,6 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -43,12 +41,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.Achievement
-import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.TimeOfDay
-import com.dalmia.anicca.domain.formatSittingDuration
-import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.achievements.Badge
 import com.dalmia.anicca.ui.achievements.label
+import com.dalmia.anicca.ui.common.PartSplit
 import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.theme.AppColors
@@ -128,7 +124,7 @@ fun SittingScreen(
                 Stat(stringResource(R.string.sitting_time), state.time)
                 if (state.parts.isNotEmpty()) {
                     Spacer(Modifier.height(AppSpace.XL))
-                    PartSplit(state.parts)
+                    PartSplit(state.parts, Modifier.testTag(SittingTags.PARTS))
                 }
                 if (state.achievements.isNotEmpty()) {
                     Spacer(Modifier.height(AppSpace.XL))
@@ -209,54 +205,6 @@ private fun Stat(
         )
     }
 }
-
-/** The colour of each part in the split. */
-@Composable
-@ReadOnlyComposable
-private fun Section.color(): Color =
-    when (this) {
-        Section.ANAPANA -> AppColors.BarPast
-        Section.VIPASSANA -> AppColors.Accent
-        Section.METTA -> AppColors.InkSoft
-    }
-
-/** One bar split by the time in each part, then a row per part with its time. */
-@Composable
-private fun PartSplit(
-    parts: List<Pair<Section, Long>>,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier.testTag(SittingTags.PARTS)) {
-        Row(
-            Modifier.fillMaxWidth().height(AppSpace.MD).clip(AppShape.Base),
-            horizontalArrangement = Arrangement.spacedBy(AppSpace.XS / 2),
-        ) {
-            parts.forEach { (section, seconds) ->
-                Box(Modifier.weight(seconds.toFloat()).fillMaxHeight().background(section.color()))
-            }
-        }
-        Spacer(Modifier.height(AppSpace.SM))
-        parts.forEachIndexed { index, (section, seconds) ->
-            if (index > 0) HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = AppSize.TouchMin),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(AppSpace.MD).clip(AppShape.Base).background(section.color()))
-                Spacer(Modifier.width(AppSpace.MD))
-                Text(
-                    stringResource(section.label()),
-                    style = AppType.Title,
-                    color = AppColors.Ink,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(formatSittingDuration(seconds), style = PartTime, color = AppColors.Ink)
-            }
-        }
-    }
-}
-
-private val PartTime = AppType.Title.copy(fontFeatureSettings = "tnum")
 
 /** "Achievements", then a row per badge with its name. */
 @Composable
