@@ -1,0 +1,210 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Asked by iOS before the app first saves a share image to Photos",
+      "extractionState": "manual",
+      "localizations": {
+        "as": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca-ই আপোনাৰ ধ্যানৰ ছবি Photosত সাঁচি থয়"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca আপনার ধ্যানের ছবি Photos-এ সংরক্ষণ করে"
+          }
+        },
+        "brx": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca-आ नोंनि ध्याननि सावगारिफोरखौ Photosआव थिना दोनो"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca speichert Bilder deiner Meditation in Fotos"
+          }
+        },
+        "doi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca तुंदे ध्यान दियां तस्वीरां Photos च सेव करदा ऐ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca saves your session images to Photos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca guarda las imágenes de tus sesiones en Fotos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca enregistre les images de vos séances dans Photos"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca તમારી સાધનાની છબીઓ Photosમાં સાચવે છે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca आपके ध्यान की इमेज फ़ोटो में सेव करता है"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca は瞑想の画像を写真に保存します"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca ನಿಮ್ಮ ಧ್ಯಾನದ ಚಿತ್ರಗಳನ್ನು Photos ಗೆ ಉಳಿಸುತ್ತದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca가 명상 이미지를 사진에 저장합니다"
+          }
+        },
+        "kok": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca तुमच्या ध्यानाचे फोटो Photos हांगा सांबाळटा"
+          }
+        },
+        "ks": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca چھُ تُہنٛد مراقبہٕ کیٛن تصویرن Photos منٛز محفوظ کران"
+          }
+        },
+        "mai": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca अहाँक ध्यानक छवि Photos मे सहेजैत अछि"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca നിങ്ങളുടെ ധ്യാനത്തിന്റെ ചിത്രങ്ങൾ Photos-ൽ സേവ് ചെയ്യുന്നു"
+          }
+        },
+        "mni": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca-না নহাক্কী ধ্যানগী ফোতোশিং Photosতা সেভ তৌই"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca तुमच्या ध्यानाच्या इमेज Photos मध्ये जतन करते"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca သည် သင့်တရားအားထုတ်မှု ပုံများကို ဓာတ်ပုံများထဲ သိမ်းပေးသည်"
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca ले तपाईंको ध्यानका तस्बिरहरू Photos मा सेभ गर्छ"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca ଆପଣଙ୍କ ସାଧନାର ଛବି Photos ରେ ସେଭ କରେ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca ਤੁਹਾਡੀ ਸਾਧਨਾ ਦੀਆਂ ਤਸਵੀਰਾਂ Photos ਵਿੱਚ ਸੰਭਾਲਦਾ ਹੈ"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Anicca salva as imagens das suas sessões em Fotos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca сохраняет картинки ваших сеансов в Фото"
+          }
+        },
+        "sa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca भवतः ध्यानस्य चित्राणि Photos-मध्ये रक्षति"
+          }
+        },
+        "sat": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca ᱫᱚ ᱟᱢᱟᱜ ᱫᱷᱭᱟᱱ ᱨᱤᱱ ᱪᱤᱛᱟᱹᱨ ᱠᱚ Photos ᱨᱮ ᱥᱟᱺᱪᱟᱣ ᱮᱫᱟᱭ"
+          }
+        },
+        "sd": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca توهان جي مراقبي جون تصويرون Photos ۾ محفوظ ڪري ٿو"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca உங்கள் தியானப் படங்களை Photos-இல் சேமிக்கிறது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca మీ ధ్యాన చిత్రాలను Photos లో సేవ్ చేస్తుంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca บันทึกภาพการทำสมาธิของคุณลงในรูปภาพ"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca آپ کے مراقبے کی تصاویر Photos میں محفوظ کرتا ہے"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anicca 会将你的冥想图片保存到“照片”"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -8,6 +8,7 @@ The Xcode project for the iPhone app and its home screen widget. Open `iosApp.xc
 | `KotlinMultiplatformLinkedPackage/` | Made by Gradle, do not edit. It links the Firebase iOS SDK and Google Sign-In into the app |
 | `AniccaWidget/` | The home screen widget (SwiftUI and WidgetKit, as Apple requires) |
 | `AniccaWidgetTests/` | Tests for the widget's day and streak rules, its words, and pictures of its four mockup states |
+| `Anicca/InfoPlist.xcstrings` | The Photos permission question in all 33 languages. `Info.plist` lists the same languages under `CFBundleLocalizations`, so iOS shows its own screens in the app's language and Settings → Anicca has a Language row |
 | `Sounds/` | The two bowl sounds, copied into the app |
 | `scripts/gen_widget_resources.py` | Writes the widget's colours and words from the Android sources |
 | `scripts/add_sign_in_url_scheme.sh` | Build step: copies `REVERSED_CLIENT_ID` from `Anicca/GoogleService-Info.plist` into the built app, so Google's sign-in page can send the person back to the app |

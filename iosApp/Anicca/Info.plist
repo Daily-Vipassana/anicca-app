@@ -4,6 +4,42 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>as</string>
+		<string>bn</string>
+		<string>brx</string>
+		<string>de</string>
+		<string>doi</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>gu</string>
+		<string>hi</string>
+		<string>ja</string>
+		<string>kn</string>
+		<string>ko</string>
+		<string>kok</string>
+		<string>ks</string>
+		<string>mai</string>
+		<string>ml</string>
+		<string>mni</string>
+		<string>mr</string>
+		<string>my</string>
+		<string>ne</string>
+		<string>or</string>
+		<string>pa</string>
+		<string>pt</string>
+		<string>ru</string>
+		<string>sa</string>
+		<string>sat</string>
+		<string>sd</string>
+		<string>ta</string>
+		<string>te</string>
+		<string>th</string>
+		<string>ur</string>
+		<string>zh-Hans</string>
+	</array>
 	<key>GOOGLE_ANALYTICS_ADID_COLLECTION_ENABLED</key>
 	<false/>
 	<key>NSPhotoLibraryAddUsageDescription</key>

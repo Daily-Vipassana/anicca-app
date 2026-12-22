@@ -28,20 +28,20 @@ class UpcomingRemindersTest {
     ) = Reminders.upcoming(reminders, at(now), india, sittings)
 
     @Test
-    fun `before the morning reminder, both reminders are set for each of the next 7 days`() {
+    fun `before the morning reminder, both reminders are set for each of the next 30 days`() {
         val list = upcoming("2026-12-21T05:00")
 
-        assertThat(list).hasSize(14)
+        assertThat(list).hasSize(60)
         assertThat(list.first().at).isEqualTo(at("2026-12-21T06:00"))
-        assertThat(list.last().at).isEqualTo(at("2026-12-27T19:00"))
-        assertThat(list.map { it.date }.distinct()).hasSize(7)
+        assertThat(list.last().at).isEqualTo(at("2027-01-19T19:00"))
+        assertThat(list.map { it.date }.distinct()).hasSize(30)
     }
 
     @Test
     fun `a reminder whose time has passed today is not set for today`() {
         val list = upcoming("2026-12-21T06:00")
 
-        assertThat(list).hasSize(13)
+        assertThat(list).hasSize(59)
         assertThat(list.first().slot).isEqualTo(ReminderSlot.EVENING)
         assertThat(list.first().date).isEqualTo(LocalDate(2026, 12, 21))
     }
@@ -53,7 +53,7 @@ class UpcomingRemindersTest {
         val mornings = list.filter { it.slot == ReminderSlot.MORNING }.map { it.date }
         assertThat(mornings).doesNotContain(LocalDate(2026, 12, 21))
         assertThat(mornings).contains(LocalDate(2026, 12, 22))
-        assertThat(list.filter { it.slot == ReminderSlot.EVENING }).hasSize(7)
+        assertThat(list.filter { it.slot == ReminderSlot.EVENING }).hasSize(30)
     }
 
     @Test

@@ -32,6 +32,8 @@ import platform.MediaPlayer.MPNowPlayingInfoPropertyElapsedPlaybackTime
 import platform.MediaPlayer.MPNowPlayingInfoPropertyPlaybackRate
 import platform.MediaPlayer.MPRemoteCommandCenter
 import platform.MediaPlayer.MPRemoteCommandHandlerStatusSuccess
+import platform.UIKit.UIApplication
+import platform.UIKit.beginReceivingRemoteControlEvents
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 import kotlin.math.abs
@@ -65,6 +67,8 @@ class IosSittingAudio(
 
     init {
         scope.launch { player.status.collect { sync(it) } }
+        // Lets iPhone show the sitting on the lock screen and in Control Center.
+        UIApplication.sharedApplication.beginReceivingRemoteControlEvents()
         val commands = MPRemoteCommandCenter.sharedCommandCenter()
         commands.playCommand.addTargetWithHandler {
             player.resume()

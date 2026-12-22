@@ -18,7 +18,7 @@ class IosRemindersTest {
     fun `clearing covers both reminders from yesterday to the last day set ahead`() {
         val ids = idsToClear(today)
 
-        assertEquals(18, ids.size)
+        assertEquals(64, ids.size)
         assertTrue(reminderId(ReminderSlot.MORNING, LocalDate(2026, 12, 20)) in ids)
         assertTrue(reminderId(ReminderSlot.EVENING, LocalDate(2026, 12, 28)) in ids)
     }

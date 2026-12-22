@@ -49,6 +49,8 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.rememberResourceEnvironment
+import platform.Foundation.NSCalendar
+import platform.Foundation.NSCalendarIdentifierGregorian
 import platform.Foundation.NSDateComponents
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
@@ -261,6 +263,9 @@ private suspend fun request(
     val local = reminder.at.toLocalDateTime(zone)
     val time =
         NSDateComponents().apply {
+            // The numbers are Western-calendar ones: say so, or a phone set to another calendar (Buddhist, in
+            // Thailand) reads 2026 as its own year and the reminder is in the past.
+            calendar = NSCalendar(calendarIdentifier = NSCalendarIdentifierGregorian)
             year = local.year.toLong()
             month = local.month.ordinal.toLong() + 1
             day = local.day.toLong()

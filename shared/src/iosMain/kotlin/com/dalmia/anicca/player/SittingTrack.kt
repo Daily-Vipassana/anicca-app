@@ -50,7 +50,8 @@ fun bowlsFrom(
     positionMs: Long,
 ): List<BowlAt> =
     bowlsOnTrack(plan)
-        .filter { it.atMs > positionMs - LATE_MS }
+        // Only the start bowl may be late: a bowl just behind a resume has already rung.
+        .filter { it.atMs >= positionMs || (it.atMs == 0L && positionMs < LATE_MS) }
         .map { it.copy(atMs = (it.atMs - positionMs).coerceAtLeast(0)) }
 
 internal const val LATE_MS = 1_000L

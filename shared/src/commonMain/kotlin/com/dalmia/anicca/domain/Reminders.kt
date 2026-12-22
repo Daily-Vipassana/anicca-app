@@ -135,8 +135,11 @@ object Reminders {
         }
     }
 
-    /** How far ahead the iPhone sets its reminders. */
-    const val UPCOMING_DAYS = 7
+    /**
+     * How far ahead the iPhone sets its reminders. 30 days of 2 reminders stays under iPhone's 64 waiting
+     * reminders, and keeps them coming for a month without opening the app.
+     */
+    const val UPCOMING_DAYS = 30
 }
 
 private val NOON = LocalTime(12, 0)

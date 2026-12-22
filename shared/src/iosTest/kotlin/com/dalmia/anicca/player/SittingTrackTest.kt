@@ -32,6 +32,19 @@ class SittingTrackTest {
     }
 
     @Test
+    fun `resuming just after a soft bowl does not ring it again`() {
+        assertEquals(
+            listOf(BowlAt(45 * minute - 300, Bowl.SOFT), BowlAt(55 * minute - 300, Bowl.FULL)),
+            bowlsFrom(withAnapana, 10 * minute + 300),
+        )
+    }
+
+    @Test
+    fun `the start bowl still rings when the sound starts a moment late`() {
+        assertEquals(Bowl.FULL, bowlsFrom(withAnapana, 300).first().bowl)
+    }
+
+    @Test
     fun `the track follows the clock while running`() {
         val session = TimedSession.start(withAnapana, 0)
         assertEquals(12 * minute, trackPositionMs(session, 12 * minute))

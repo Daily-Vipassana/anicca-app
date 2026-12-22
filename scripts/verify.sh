@@ -24,8 +24,8 @@ step "Android lint"
 step "Unit, Robolectric and Compose UI tests (app and shared) + coverage gate"
 ./gradlew --quiet testDebugUnitTest :shared:testAndroidHostTest :app:koverVerifyLogic :app:koverHtmlReportLogic
 
-step "Shared code builds for iPhone"
-./gradlew --quiet :shared:compileKotlinIosSimulatorArm64
+step "Shared code builds and its tests pass for iPhone"
+./gradlew --quiet :shared:iosSimulatorArm64Test
 
 step "Debug APK"
 ./gradlew --quiet assembleDebug

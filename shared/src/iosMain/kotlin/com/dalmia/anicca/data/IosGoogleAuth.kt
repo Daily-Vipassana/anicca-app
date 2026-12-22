@@ -83,7 +83,7 @@ class IosGoogleAuth(
         val user = checkNotNull(firebase.currentUser) { "Not signed in" }
         val google =
             try {
-                quietUser() ?: showPicker()
+                quietOrAsk(::quietUser, ::showPicker)
             } catch (_: SignInCancelled) {
                 return false
             }
@@ -135,7 +135,30 @@ class IosGoogleAuth(
 fun handleSignInUrl(url: NSURL): Boolean = GIDSignIn.sharedInstance.handleURL(url)
 
 /** The person closed Google's page themselves. */
-private class SignInCancelled : Exception()
+internal class SignInCancelled : Exception()
+
+/**
+ * The account already signed in on this phone, or Google's page when there is none, or when it cannot be
+ * used (access removed, password changed, sign-in expired). As on Android, the person can then pick again.
+ * Closing Google's page is passed on as [SignInCancelled].
+ */
+internal suspend fun <T : Any> quietOrAsk(
+    quiet: suspend () -> T?,
+    ask: suspend () -> T,
+): T {
+    val found =
+        try {
+            quiet()
+        } catch (e: SignInCancelled) {
+            throw e
+        } catch (
+            @Suppress("TooGenericExceptionCaught") e: Exception,
+        ) {
+            logWarning("IosGoogleAuth", "The saved Google sign-in could not be used", e)
+            null
+        }
+    return found ?: ask()
+}
 
 /** Google's error for "the person closed the page". */
 internal fun isCancelled(error: NSError): Boolean =
