@@ -42,23 +42,23 @@ class ShareImageTest {
     }
 
     @Test
-    fun `09 59 is still morning`() {
-        assertThat(partAt("09:59")).isEqualTo(PartOfDay.MORNING)
+    fun `11 59 is still morning`() {
+        assertThat(partAt("11:59")).isEqualTo(PartOfDay.MORNING)
     }
 
     @Test
-    fun `10 00 starts the afternoon`() {
-        assertThat(partAt("10:00")).isEqualTo(PartOfDay.AFTERNOON)
+    fun `12 00 starts the afternoon`() {
+        assertThat(partAt("12:00")).isEqualTo(PartOfDay.AFTERNOON)
     }
 
     @Test
-    fun `16 59 is still afternoon`() {
-        assertThat(partAt("16:59")).isEqualTo(PartOfDay.AFTERNOON)
+    fun `15 59 is still afternoon`() {
+        assertThat(partAt("15:59")).isEqualTo(PartOfDay.AFTERNOON)
     }
 
     @Test
-    fun `17 00 starts the evening`() {
-        assertThat(partAt("17:00")).isEqualTo(PartOfDay.EVENING)
+    fun `16 00 starts the evening`() {
+        assertThat(partAt("16:00")).isEqualTo(PartOfDay.EVENING)
     }
 
     @Test

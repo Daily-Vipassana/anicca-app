@@ -37,7 +37,7 @@ Many old students stop practising after their 10-day course. This app makes dail
 ### After a sitting
 - One sitting screen with:
   - a sky picture (dawn or dusk by time of day)
-  - "Morning Sitting" or "Evening Sitting"
+  - "Morning Sitting", "Afternoon Sitting" (from noon), "Evening Sitting" (from 4 PM) or "Night Sitting" (8 PM to 4 AM)
   - Time and Streak
   - an optional gold achievement card (e.g. "Longest sitting this month")
 - Buttons: Share and Done.

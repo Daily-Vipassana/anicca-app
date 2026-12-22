@@ -8,7 +8,7 @@ import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-/** Morning before noon local time, evening from noon. Decides the title and the sky (dawn or dusk). */
+/** Morning before noon local time, evening from noon. Decides the sky (dawn or dusk). */
 enum class TimeOfDay { MORNING, EVENING }
 
 fun timeOfDay(
@@ -16,14 +16,16 @@ fun timeOfDay(
     zone: ZoneId,
 ): TimeOfDay = if (startedAt.atZone(zone).toLocalTime() < NOON) TimeOfDay.MORNING else TimeOfDay.EVENING
 
-/** "Morning Sitting" or "Evening Sitting". */
+/** "Morning Sitting", "Afternoon Sitting", "Evening Sitting" or "Night Sitting": the same times as the share image. */
 fun sittingTitle(
     startedAt: Instant,
     zone: ZoneId,
 ): String =
-    when (timeOfDay(startedAt, zone)) {
-        TimeOfDay.MORNING -> "Morning Sitting"
-        TimeOfDay.EVENING -> "Evening Sitting"
+    when (partOfDay(startedAt, zone)) {
+        PartOfDay.MORNING -> "Morning Sitting"
+        PartOfDay.AFTERNOON -> "Afternoon Sitting"
+        PartOfDay.EVENING -> "Evening Sitting"
+        PartOfDay.NIGHT -> "Night Sitting"
     }
 
 /**

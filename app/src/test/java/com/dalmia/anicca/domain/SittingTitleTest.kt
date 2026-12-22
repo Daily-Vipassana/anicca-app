@@ -14,7 +14,7 @@ class SittingTitleTest {
 
     private fun at(local: String): Instant = LocalDateTime.parse(local).atZone(zone).toInstant()
 
-    // --- Morning or evening ---
+    // --- Morning, afternoon, evening or night ---
 
     @Test
     fun `a sitting before noon is a Morning Sitting`() {
@@ -27,17 +27,31 @@ class SittingTitleTest {
     }
 
     @Test
-    fun `a sitting at noon is an Evening Sitting`() {
-        assertThat(sittingTitle(at("2026-12-18T12:00"), zone)).isEqualTo("Evening Sitting")
+    fun `a sitting from noon is an Afternoon Sitting`() {
+        assertThat(sittingTitle(at("2026-12-18T12:00"), zone)).isEqualTo("Afternoon Sitting")
+        assertThat(sittingTitle(at("2026-12-18T15:59:59"), zone)).isEqualTo("Afternoon Sitting")
     }
 
     @Test
-    fun `a sitting just after midnight is a Morning Sitting`() {
+    fun `a sitting from 4 PM is an Evening Sitting`() {
+        assertThat(sittingTitle(at("2026-12-18T16:00"), zone)).isEqualTo("Evening Sitting")
+        assertThat(sittingTitle(at("2026-12-18T19:59:59"), zone)).isEqualTo("Evening Sitting")
+    }
+
+    @Test
+    fun `a sitting from 8 PM until 4 AM is a Night Sitting`() {
+        assertThat(sittingTitle(at("2026-12-18T20:00"), zone)).isEqualTo("Night Sitting")
+        assertThat(sittingTitle(at("2026-12-18T03:59:59"), zone)).isEqualTo("Night Sitting")
+        assertThat(sittingTitle(at("2026-12-18T04:00"), zone)).isEqualTo("Morning Sitting")
+    }
+
+    @Test
+    fun `a sitting just after midnight has the morning sky`() {
         assertThat(timeOfDay(at("2026-12-18T00:00"), zone)).isEqualTo(TimeOfDay.MORNING)
     }
 
     @Test
-    fun `a sitting late at night is an Evening Sitting`() {
+    fun `a sitting late at night has the evening sky`() {
         assertThat(timeOfDay(at("2026-12-18T23:59"), zone)).isEqualTo(TimeOfDay.EVENING)
     }
 
