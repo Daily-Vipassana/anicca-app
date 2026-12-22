@@ -102,7 +102,7 @@ class SittingController(
     ) {
         if (step.completed) {
             stopTicking()
-            state.value = active.copy(session = step.session)
+            state.value = active.copy(session = step.session, saving = true)
             bowls.playFull()
             scope.launch {
                 val id = save(active, step.session)
@@ -121,16 +121,21 @@ class SittingController(
         session: TimedSession,
     ): String {
         val id = newId()
-        sittings.save(
-            Sitting(
-                id = id,
-                startedAt = active.startedAt,
-                timeSatSeconds = session.timeSatSeconds,
-                source = SittingSource.PLAYER,
-                startWithAnapana = session.plan.startWithAnapana,
-                partSeconds = session.partSeconds,
-            ),
-        )
+        state.value = active.copy(session = session, saving = true)
+        try {
+            sittings.add(
+                Sitting(
+                    id = id,
+                    startedAt = active.startedAt,
+                    timeSatSeconds = session.timeSatSeconds,
+                    source = SittingSource.PLAYER,
+                    startWithAnapana = session.plan.startWithAnapana,
+                    partSeconds = session.partSeconds,
+                ),
+            )
+        } finally {
+            state.value = active.copy(session = session)
+        }
         return id
     }
 
@@ -150,7 +155,7 @@ class SittingController(
         ticker = null
     }
 
-    private fun active() = state.value as? PlayerStatus.Active
+    private fun active() = (state.value as? PlayerStatus.Active)?.takeUnless { it.saving }
 
     private fun nowMs() = clock.millis()
 

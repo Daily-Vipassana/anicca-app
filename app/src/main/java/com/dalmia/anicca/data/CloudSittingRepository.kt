@@ -87,6 +87,12 @@ class CloudSittingRepository(
             if (user == null) flowOf(null) else docs.one(user.id, id).map { it?.toDomain() }
         }
 
+    /** Never looks the sitting up first: for one the phone does not have, that waits for the server. */
+    override suspend fun add(sitting: Sitting) {
+        val now = clock.millis()
+        docs.put(signedInUid(), sitting.toDoc(createdAtMs = now, updatedAtMs = now))
+    }
+
     override suspend fun save(sitting: Sitting) {
         val uid = signedInUid()
         val now = clock.millis()
