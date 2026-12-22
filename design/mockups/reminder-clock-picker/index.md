@@ -1,3 +1,4 @@
+Approved by Aman on 2026-12-22
 # Mockups: Reminder clock picker
 
 Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are previews of the same screens.

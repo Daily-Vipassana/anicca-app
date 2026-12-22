@@ -173,10 +173,11 @@ internal fun DatePickerSheet(
     }
 }
 
-/** Material's time picker on a 12 hour clock. */
+/** Material's time picker on a 12 hour clock. Also picks the reminder times on Profile. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TimePickerSheet(
+    title: String,
     initial: LocalTime,
     onDismiss: () -> Unit,
     onDone: (LocalTime) -> Unit,
@@ -184,7 +185,7 @@ internal fun TimePickerSheet(
     val pickerState =
         rememberTimePickerState(initialHour = initial.hour, initialMinute = initial.minute, is24Hour = false)
     PickerSheet(
-        title = stringResource(R.string.add_start_time),
+        title = title,
         onDismiss = onDismiss,
         onDone = { onDone(LocalTime.of(pickerState.hour, pickerState.minute)) },
     ) {

@@ -11,11 +11,8 @@
     <string name="profile_morning">बिहानको ध्यान</string>
     <string name="profile_evening">साँझको ध्यान</string>
     <string name="profile_change_time">समय बदल्नुहोस्</string>
-    <string name="profile_save">सेभ गर्नुहोस्</string>
     <string name="profile_contribute">योगदान गर्नुहोस्</string>
     <string name="profile_log_out">लगआउट</string>
-    <string name="profile_am">पूर्वाह्न</string>
-    <string name="profile_pm">अपराह्न</string>
     <string name="profile_more">थप विकल्प</string>
     <string name="profile_log_out_title">के तपाईं लगआउट गर्न चाहनुहुन्छ?</string>
     <string name="profile_confirm">पक्का गर्नुहोस्</string>

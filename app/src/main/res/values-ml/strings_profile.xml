@@ -11,11 +11,8 @@
     <string name="profile_morning">രാവിലത്തെ ധ്യാനം</string>
     <string name="profile_evening">വൈകുന്നേരത്തെ ധ്യാനം</string>
     <string name="profile_change_time">സമയം മാറ്റുക</string>
-    <string name="profile_save">സേവ് ചെയ്യുക</string>
     <string name="profile_contribute">സംഭാവന ചെയ്യുക</string>
     <string name="profile_log_out">ലോഗ് ഔട്ട്</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">കൂടുതൽ ഓപ്ഷനുകൾ</string>
     <string name="profile_log_out_title">ലോഗ് ഔട്ട് ചെയ്യണോ?</string>
     <string name="profile_confirm">സ്ഥിരീകരിക്കുക</string>
