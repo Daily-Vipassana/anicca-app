@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/system/assets by design/tools/svg2vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="50dp"
+    android:viewportWidth="40"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M21 1C28 9 37 16 37 31a17 17 0 0 1-34 0c0-8 4-13 8-17 0 5 2 8 5 8 0-8 0-14 5-21z"
+        android:fillColor="#FF000000"/>
+</vector>

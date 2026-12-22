@@ -106,24 +106,12 @@ fun streakCalendar(
     }
 }
 
-/** Size of a day bubble in the Home streak card: 12–30 by minutes sat, a 24 ring for today, else a 6 dot. */
-fun homeBubbleSize(day: DaySat): Int =
-    when {
-        day.sat -> grow(day.secondsSat, HOME_MIN, HOME_MAX)
-        day.kind == DayKind.TODAY -> HOME_TODAY
-        else -> HOME_DOT
-    }
-
 /** Size of a day bubble in the streak calendar: 10–28 by minutes sat, else a 4 dot. */
 fun calendarBubbleSize(day: DaySat): Int =
     if (day.sat) grow(day.secondsSat, CALENDAR_MIN, CALENDAR_MAX) else CALENDAR_DOT
 
 const val CALENDAR_WEEKS = 12
 
-private const val HOME_MIN = 12
-private const val HOME_MAX = 30
-private const val HOME_TODAY = 24
-private const val HOME_DOT = 6
 private const val CALENDAR_MIN = 10
 private const val CALENDAR_MAX = 28
 private const val CALENDAR_DOT = 4

@@ -11,6 +11,8 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.AniccaApp
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.DayMark
+import com.dalmia.anicca.domain.StreakWeek
 import com.dalmia.anicca.domain.ThemeMode
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -21,36 +23,44 @@ class StreakWidgetTest {
     private val app: AniccaApp = ApplicationProvider.getApplicationContext()
 
     private val state =
-        WidgetState(
+        StreakWeek(
             weeks = 6,
             days =
                 listOf(
-                    WidgetDay.DONE,
-                    WidgetDay.DONE_TODAY,
-                    WidgetDay.FUTURE,
-                    WidgetDay.FUTURE,
-                    WidgetDay.FUTURE,
-                    WidgetDay.FUTURE,
-                    WidgetDay.FUTURE,
+                    DayMark.DONE,
+                    DayMark.DONE_TODAY,
+                    DayMark.FUTURE,
+                    DayMark.FUTURE,
+                    DayMark.FUTURE,
+                    DayMark.FUTURE,
+                    DayMark.FUTURE,
                 ),
             dates = (21..27).toList(),
         )
 
-    private fun drawn(state: WidgetState) =
-        StreakWidget.views(app, state, ThemeMode.DEVICE).apply(app, FrameLayout(app))
+    private fun drawn(state: StreakWeek) = StreakWidget.views(app, state, ThemeMode.DEVICE).apply(app, FrameLayout(app))
 
     @Test
-    fun `the widget shows the streak in weeks on the flame and in the title`() {
+    fun `the widget shows the streak in weeks on the fire`() {
         val view = drawn(state)
 
-        assertThat(view.findViewById<TextView>(R.id.widget_title).text.toString()).isEqualTo("6 week streak")
-        assertThat(view.findViewById<TextView>(R.id.widget_flame_number).text.toString()).isEqualTo("6")
+        assertThat(view.findViewById<TextView>(R.id.widget_fire_number).text.toString()).isEqualTo("6")
+        assertThat(view.findViewById<TextView>(R.id.widget_weeks).text.toString()).isEqualTo("Weeks")
+        assertThat(view.findViewById<android.view.View>(R.id.widget_streak).contentDescription)
+            .isEqualTo("6 week streak")
+    }
+
+    @Test
+    fun `a one week streak says Week`() {
+        val view = drawn(state.copy(weeks = 1))
+
+        assertThat(view.findViewById<TextView>(R.id.widget_weeks).text.toString()).isEqualTo("Week")
     }
 
     @Test
     fun `a three digit streak gets a smaller number on the flame`() {
-        val small = drawn(state.copy(weeks = 104)).findViewById<TextView>(R.id.widget_flame_number).textSize
-        val normal = drawn(state).findViewById<TextView>(R.id.widget_flame_number).textSize
+        val small = drawn(state.copy(weeks = 104)).findViewById<TextView>(R.id.widget_fire_number).textSize
+        val normal = drawn(state).findViewById<TextView>(R.id.widget_fire_number).textSize
 
         assertThat(small).isLessThan(normal)
     }
@@ -75,7 +85,7 @@ class StreakWidgetTest {
 
     @Test
     fun `today shows its date until it is done`() {
-        val view = drawn(state.copy(days = listOf(WidgetDay.DONE, WidgetDay.TODAY) + List(5) { WidgetDay.FUTURE }))
+        val view = drawn(state.copy(days = listOf(DayMark.DONE, DayMark.TODAY) + List(5) { DayMark.FUTURE }))
 
         assertThat(view.findViewById<TextView>(R.id.widget_date_1).text.toString()).isEqualTo("22")
     }

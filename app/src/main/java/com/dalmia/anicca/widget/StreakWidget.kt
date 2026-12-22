@@ -21,9 +21,15 @@ import androidx.compose.ui.graphics.toArgb
 import com.dalmia.anicca.AniccaApp
 import com.dalmia.anicca.MainActivity
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.DayMark
 import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.StreakWeek
 import com.dalmia.anicca.domain.ThemeMode
+import com.dalmia.anicca.domain.isDone
+import com.dalmia.anicca.domain.isToday
 import com.dalmia.anicca.domain.nextMidnight
+import com.dalmia.anicca.domain.showsDate
+import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.NightPalette
@@ -76,8 +82,8 @@ class StreakWidget : AppWidgetProvider() {
         private const val READ_TIMEOUT_MS = 8_000L
         private val RETRY_AFTER = Duration.ofMinutes(15)
         private const val BIG_NUMBER = 100
-        private const val FLAME_NUMBER_SP = 18f
-        private const val FLAME_NUMBER_SMALL_SP = 13f
+        private const val FIRE_NUMBER_SP = 19f
+        private const val FIRE_NUMBER_SMALL_SP = 14f
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val REFRESH_ACTIONS =
@@ -131,56 +137,58 @@ class StreakWidget : AppWidgetProvider() {
             if (ids.isEmpty()) return
             // Read fresh, so a new time zone is picked up.
             val zone = ZoneId.systemDefault()
-            manager.updateAppWidget(ids, views(context, widgetState(sittings, now, zone), mode))
+            manager.updateAppWidget(ids, views(context, streakWeek(sittings, now, zone), mode))
             scheduleRefresh(context, nextMidnight(now, zone))
         }
 
         internal fun views(
             context: Context,
-            state: WidgetState,
+            state: StreakWeek,
             mode: ThemeMode,
         ): RemoteViews {
             val themes = Themes.of(context, mode)
             val views = RemoteViews(context.packageName, R.layout.widget_streak)
+            val lit = state.weeks > 0
             views.color(themes, R.id.widget_background, "setColorFilter") { it.surface }
-            views.color(themes, R.id.widget_title, "setTextColor") { it.ink }
-            views.setTextViewText(
-                R.id.widget_title,
-                context.resources.getString(R.string.home_streak, state.weeks),
-            )
-            views.setTextViewText(R.id.widget_flame_number, state.weeks.toString())
+            views.color(themes, R.id.widget_fire, "setColorFilter") { if (lit) AppColors.Accent else it.switchOffLight }
+            views.setTextViewText(R.id.widget_fire_number, state.weeks.toString())
             views.setTextViewTextSize(
-                R.id.widget_flame_number,
+                R.id.widget_fire_number,
                 TypedValue.COMPLEX_UNIT_SP,
-                if (state.weeks >= BIG_NUMBER) FLAME_NUMBER_SMALL_SP else FLAME_NUMBER_SP,
+                if (state.weeks >= BIG_NUMBER) FIRE_NUMBER_SMALL_SP else FIRE_NUMBER_SP,
             )
-            views.flame(context, themes, state.weeks > 0)
+            views.setTextViewText(
+                R.id.widget_weeks,
+                context.resources.getQuantityString(R.plurals.home_streak_weeks, state.weeks),
+            )
+            views.color(themes, R.id.widget_weeks, "setTextColor") { if (lit) it.accentText else it.ink }
+            views.setContentDescription(R.id.widget_streak, context.getString(R.string.home_streak, state.weeks))
+            views.logo(context, themes)
 
             val letters = context.resources.getStringArray(R.array.home_day_letters)
             state.days.forEachIndexed { index, day ->
                 val dayId = DAY_IDS[index]
                 views.setImageViewResource(dayId, day.icon())
                 when (day) {
-                    WidgetDay.TODAY -> views.color(themes, dayId, "setColorFilter") { AppColors.Accent }
-                    WidgetDay.FUTURE -> views.color(themes, dayId, "setColorFilter") { it.futureDay }
-                    WidgetDay.MISSED -> views.color(themes, dayId, "setColorFilter") { it.hairline }
-                    WidgetDay.DONE, WidgetDay.DONE_TODAY -> Unit
+                    DayMark.TODAY -> views.color(themes, dayId, "setColorFilter") { AppColors.Accent }
+                    DayMark.FUTURE -> views.color(themes, dayId, "setColorFilter") { it.futureDay }
+                    DayMark.MISSED -> views.color(themes, dayId, "setColorFilter") { it.hairline }
+                    DayMark.DONE, DayMark.DONE_TODAY -> Unit
                 }
-                // Days still open (today until done, and the days to come) show their date inside the ring.
-                val open = day == WidgetDay.TODAY || day == WidgetDay.FUTURE
-                views.setTextViewText(DATE_IDS[index], if (open) state.dates[index].toString() else "")
+                views.setTextViewText(DATE_IDS[index], if (day.showsDate) state.dates[index].toString() else "")
                 views.color(themes, DATE_IDS[index], "setTextColor") { it.ink }
 
                 val dayName = DayOfWeek.of(index + 1).getDisplayName(TextStyle.FULL, Locale.getDefault())
-                val done = day == WidgetDay.DONE || day == WidgetDay.DONE_TODAY
                 views.setContentDescription(
                     dayId,
-                    context.getString(if (done) R.string.widget_day_done else R.string.widget_day_not_done, dayName),
+                    context.getString(
+                        if (day.isDone) R.string.widget_day_done else R.string.widget_day_not_done,
+                        dayName,
+                    ),
                 )
 
                 val letterId = LETTER_IDS[index]
-                val today = day == WidgetDay.TODAY || day == WidgetDay.DONE_TODAY
-                views.setTextViewText(letterId, if (today) bold(letters[index]) else letters[index])
+                views.setTextViewText(letterId, if (day.isToday) bold(letters[index]) else letters[index])
                 views.color(themes, letterId, "setTextColor") { it.ink }
             }
 
@@ -214,12 +222,12 @@ class StreakWidget : AppWidgetProvider() {
             alarms.set(AlarmManager.RTC, at.toEpochMilli(), pending)
         }
 
-        private fun WidgetDay.icon(): Int =
+        private fun DayMark.icon(): Int =
             when (this) {
-                WidgetDay.DONE -> R.drawable.ic_widget_day_done
-                WidgetDay.DONE_TODAY -> R.drawable.ic_widget_day_done_today
-                WidgetDay.TODAY, WidgetDay.FUTURE -> R.drawable.ic_widget_day_ring
-                WidgetDay.MISSED -> R.drawable.ic_widget_day_missed
+                DayMark.DONE -> R.drawable.ic_day_done
+                DayMark.DONE_TODAY -> R.drawable.ic_day_done_today
+                DayMark.TODAY, DayMark.FUTURE -> R.drawable.ic_day_ring
+                DayMark.MISSED -> R.drawable.ic_day_missed
             }
 
         private fun bold(text: String): CharSequence =
@@ -227,27 +235,21 @@ class StreakWidget : AppWidgetProvider() {
                 setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
 
-        private fun RemoteViews.flame(
+        private fun RemoteViews.logo(
             context: Context,
             themes: Themes,
-            lit: Boolean,
         ) {
             fun res(palette: Palette): Int =
-                when {
-                    lit && palette == NightPalette -> R.drawable.ic_streak_flame_night
-                    lit -> R.drawable.ic_streak_flame
-                    palette == NightPalette -> R.drawable.ic_streak_flame_empty_night
-                    else -> R.drawable.ic_streak_flame_empty
-                }
+                if (palette == NightPalette) R.drawable.ic_logo_diya_night else R.drawable.ic_logo_diya
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 setIcon(
-                    R.id.widget_flame,
+                    R.id.widget_logo,
                     "setImageIcon",
                     Icon.createWithResource(context, res(themes.light)),
                     Icon.createWithResource(context, res(themes.night)),
                 )
             } else {
-                setImageViewResource(R.id.widget_flame, res(themes.light))
+                setImageViewResource(R.id.widget_logo, res(themes.light))
             }
         }
 

@@ -1,15 +1,15 @@
 package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -20,7 +20,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.font.FontWeight
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Achievement
@@ -29,6 +30,7 @@ import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.domain.StreakWeek
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.testing.FakeAppContainer
@@ -36,7 +38,7 @@ import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
-import com.dalmia.anicca.ui.common.StreakCardState
+import com.dalmia.anicca.ui.common.StreakCardTags
 import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
@@ -155,7 +157,7 @@ class HomeScreenTest {
     fun `shows the streak and no count of days this week`() {
         show(mockupWeek)
 
-        compose.onNodeWithText("6 week streak").assertIsDisplayed()
+        compose.onNodeWithContentDescription("6 week streak").assertIsDisplayed()
         compose.onNodeWithTag(HomeTags.STREAK_CARD).assert(!hasText("this week", substring = true))
     }
 
@@ -167,23 +169,110 @@ class HomeScreenTest {
         compose
             .onNodeWithTag(HomeTags.STREAK_CARD)
             .assertIsDisplayed()
-            .assertTextContains("1 week streak")
+            .assert(hasContentDescription("1 week streak"))
             .assert(!hasText("this week", substring = true))
     }
 
     @Test
-    fun `day bubbles grow with minutes, today is a ring and later days are dots`() {
+    fun `the streak card shows the week count in the fire with Weeks under it`() {
         show(mockupWeek)
 
-        // Thursday: 2 hours 1 minute, the biggest bubble.
-        compose.onNodeWithTag(HomeTags.day(3), useUnmergedTree = true).assertWidthIsEqualTo(30.dp)
-        // Monday: 62 minutes.
-        compose.onNodeWithTag(HomeTags.day(0), useUnmergedTree = true).assertWidthIsEqualTo(21.dp)
-        // Friday is today, not sat yet.
-        compose.onNodeWithTag(HomeTags.day(4), useUnmergedTree = true).assertWidthIsEqualTo(24.dp)
-        // Saturday and Sunday are still to come.
-        compose.onNodeWithTag(HomeTags.day(5), useUnmergedTree = true).assertHeightIsEqualTo(6.dp)
-        compose.onNodeWithTag(HomeTags.day(6), useUnmergedTree = true).assertHeightIsEqualTo(6.dp)
+        compose.onNode(inCard("6"), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(inCard("Weeks"), useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `the fire is read out as 6 week streak, not as the number and Weeks`() {
+        show(mockupWeek)
+
+        compose.onNode(hasTestTag(StreakCardTags.CARD) and hasContentDescription("6 week streak")).assertIsDisplayed()
+        compose.onNode(hasTestTag(StreakCardTags.CARD) and hasText("Weeks")).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a one week streak says Week under the fire`() {
+        show(listOf(sitting("2026-12-18T06:00", 30)))
+
+        compose.onNode(inCard("Week"), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(inCard("Weeks"), useUnmergedTree = true).assertDoesNotExist()
+        compose.onNode(hasTestTag(StreakCardTags.CARD) and hasContentDescription("1 week streak")).assertIsDisplayed()
+        // The Week tab on Progress stays the only thing read out as "Week".
+        compose.onNode(hasTestTag(StreakCardTags.CARD) and hasText("Week")).assertDoesNotExist()
+    }
+
+    @Test
+    fun `done days show no date, today and the days to come show their date`() {
+        show(mockupWeek)
+
+        // Monday 14 and Thursday 17 were sat: a tick, no date.
+        compose
+            .onNode(
+                hasText("14") and hasAnyAncestor(hasTestTag(HomeTags.day(0))),
+                useUnmergedTree = true,
+            ).assertDoesNotExist()
+        compose
+            .onNode(
+                hasText("17") and hasAnyAncestor(hasTestTag(HomeTags.day(3))),
+                useUnmergedTree = true,
+            ).assertDoesNotExist()
+        // Friday 18 is today, not sat yet; Saturday 19 and Sunday 20 are still to come.
+        compose
+            .onNode(
+                hasText("18") and hasAnyAncestor(hasTestTag(HomeTags.day(4))),
+                useUnmergedTree = true,
+            ).assertExists()
+        compose
+            .onNode(
+                hasText("19") and hasAnyAncestor(hasTestTag(HomeTags.day(5))),
+                useUnmergedTree = true,
+            ).assertExists()
+        compose
+            .onNode(
+                hasText("20") and hasAnyAncestor(hasTestTag(HomeTags.day(6))),
+                useUnmergedTree = true,
+            ).assertExists()
+    }
+
+    @Test
+    fun `each day says whether it was done`() {
+        show(mockupWeek)
+
+        compose.onNodeWithTag(HomeTags.day(0), useUnmergedTree = true).assertContentDescriptionEquals("Monday, done")
+        compose
+            .onNodeWithTag(
+                HomeTags.day(4),
+                useUnmergedTree = true,
+            ).assertContentDescriptionEquals("Friday, not done")
+        compose
+            .onNodeWithTag(
+                HomeTags.day(6),
+                useUnmergedTree = true,
+            ).assertContentDescriptionEquals("Sunday, not done")
+    }
+
+    @Test
+    fun `only today's letter is bold`() {
+        show(mockupWeek)
+
+        assertThat(letterWeight("F")).isEqualTo(FontWeight.Bold)
+        assertThat(letterWeight("M")).isEqualTo(FontWeight.Normal)
+    }
+
+    private fun inCard(text: String) = hasText(text) and hasAnyAncestor(hasTestTag(StreakCardTags.CARD))
+
+    private fun letterWeight(letter: String): FontWeight? {
+        val layouts = mutableListOf<TextLayoutResult>()
+        val measured =
+            compose
+                .onNode(inCard(letter), useUnmergedTree = true)
+                .fetchSemanticsNode()
+                .config[SemanticsActions.GetTextLayoutResult]
+                .action
+                ?.invoke(layouts)
+        assertThat(measured).isTrue()
+        return layouts
+            .single()
+            .layoutInput.style.fontWeight
     }
 
     @Test
@@ -275,12 +364,16 @@ class HomeScreenTest {
     fun `with no sittings it shows a grey streak, the dawn picture and a clear start button`() {
         show()
 
-        compose.onNodeWithText("0 week streak").assertIsDisplayed()
+        compose.onNodeWithContentDescription("0 week streak").assertIsDisplayed()
         compose.onNodeWithTag(HomeTags.STREAK_CARD).assert(!hasText("this week", substring = true))
         compose.onNodeWithText("Begin your practice").assertIsDisplayed()
         compose.onNodeWithText("One hour for yourself").assertIsDisplayed()
         compose.onNodeWithText("Start your first sitting").assertIsDisplayed()
-        compose.onNodeWithTag(HomeTags.day(4), useUnmergedTree = true).assertWidthIsEqualTo(24.dp)
+        compose
+            .onNodeWithTag(
+                HomeTags.day(4),
+                useUnmergedTree = true,
+            ).assertContentDescriptionEquals("Friday, not done")
     }
 
     @Test
@@ -367,7 +460,7 @@ class HomeScreenTest {
     fun `tapping the streak opens the calendar`() {
         show(mockupWeek)
 
-        compose.onNodeWithText("6 week streak").performClick()
+        compose.onNodeWithContentDescription("6 week streak").performClick()
 
         assertThat(navigator.visited).containsExactly("calendar")
     }
@@ -498,8 +591,7 @@ class HomeScreenTest {
     @Test
     fun `confirming Delete removes the sitting and updates the streak`() {
         show(mockupWeek)
-        // Wednesday: 45 minutes.
-        compose.onNodeWithTag(HomeTags.day(2), useUnmergedTree = true).assertWidthIsEqualTo(19.dp)
+        compose.onNodeWithTag(HomeTags.day(2), useUnmergedTree = true).assertContentDescriptionEquals("Wednesday, done")
 
         compose.onNodeWithTag(HomeTags.more("2026-12-16T06:00")).performClick()
         compose.onNodeWithText("Delete").performClick()
@@ -510,8 +602,11 @@ class HomeScreenTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Delete this sitting?").assertDoesNotExist()
-        // Wednesday is now an empty dot.
-        compose.onNodeWithTag(HomeTags.day(2), useUnmergedTree = true).assertWidthIsEqualTo(6.dp)
+        compose
+            .onNodeWithTag(
+                HomeTags.day(2),
+                useUnmergedTree = true,
+            ).assertContentDescriptionEquals("Wednesday, not done")
         assertThat(
             container.sittings.all.value
                 .map { it.id },
@@ -556,7 +651,7 @@ class HomeScreenTest {
                 achievements = achievements,
                 streakBanner = streakBanner,
             )
-        val state = HomeState("A", null, StreakCardState(6, emptyList()), null, listOf(card))
+        val state = HomeState("A", null, StreakWeek(6, emptyList(), emptyList()), null, listOf(card))
         compose.setContent {
             AniccaTheme {
                 HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})

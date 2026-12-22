@@ -57,10 +57,10 @@ import com.dalmia.anicca.domain.runningTotalByMonth
 import com.dalmia.anicca.domain.secondsPerDay
 import com.dalmia.anicca.domain.secondsPerPeriod
 import com.dalmia.anicca.domain.showsChart
+import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.domain.totals
 import com.dalmia.anicca.ui.common.PartSplit
 import com.dalmia.anicca.ui.common.StreakCard
-import com.dalmia.anicca.ui.common.streakCardState
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -92,7 +92,7 @@ internal fun AllTimeCards(
 ) {
     val today = now.atZone(zone).toLocalDate()
     val all = remember(sittings) { totals(sittings, zone) }
-    val streak = remember(sittings, now) { streakCardState(sittings, now, zone) }
+    val streak = remember(sittings, now) { streakWeek(sittings, now, zone) }
     val months = remember(sittings, today) { monthsSinceFirst(sittings, today, zone) }
     val hours =
         remember(sittings, months) {
