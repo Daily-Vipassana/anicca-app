@@ -36,7 +36,6 @@ data class DayBubble(
 @Immutable
 data class StreakCardState(
     val weeks: Int,
-    val daysSat: Int,
     val days: List<DayBubble>,
 )
 
@@ -87,7 +86,6 @@ fun homeState(
         streak =
             StreakCardState(
                 weeks = weeklyStreak(sittings, now, zone),
-                daysSat = week.count { it.sat },
                 days =
                     week.map { day ->
                         DayBubble(

@@ -14,7 +14,7 @@ name: 07 - Streak calendar from Home
     timeout: 15000
 # The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
 - tapOn: "Skip"
-- assertVisible: "0 days this week"
+- assertNotVisible: "0 days this week"
 - assertVisible: "Begin your practice"
 - takeScreenshot: 07-home
 - tapOn: "0 week streak"
@@ -42,7 +42,7 @@ name: 07 - Streak calendar from Home
 - extendedWaitUntil:
     visible: "1 week streak"
     timeout: 5000
-- assertVisible: "1 day this week"
+- assertNotVisible: "1 day this week"
 - assertNotVisible: "Begin your practice"
 - takeScreenshot: 07-home-after-sitting
 - stopRecording
