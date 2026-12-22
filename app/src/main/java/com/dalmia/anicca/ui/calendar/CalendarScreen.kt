@@ -1,12 +1,12 @@
 package com.dalmia.anicca.ui.calendar
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -24,22 +23,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.dalmia.anicca.R
-import com.dalmia.anicca.ui.common.StreakFlame
+import com.dalmia.anicca.ui.common.WeekFire
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import java.time.DayOfWeek
+import java.time.format.TextStyle
 
 /** Test tags. */
 object CalendarTags {
@@ -82,9 +84,16 @@ fun CalendarScreen(
             Modifier.fillMaxWidth().padding(top = AppSpace.XS),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            StreakFlame(state.streakWeeks, large = true)
+            WeekFire(state.streakWeeks, large = true)
             Spacer(Modifier.height(AppSpace.MD))
-            Text(stringResource(R.string.home_streak, state.streakWeeks), style = AppType.Stat, color = AppColors.Ink)
+            // The number is in the fire, so the words under it leave it out. Screen readers still hear "2 week streak".
+            val spoken = stringResource(R.string.home_streak, state.streakWeeks)
+            Text(
+                stringResource(R.string.calendar_streak),
+                style = AppType.Stat,
+                color = AppColors.Ink,
+                modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
+            )
         }
         Spacer(Modifier.height(AppSpace.XL))
         Row(Modifier.fillMaxWidth().padding(bottom = AppSpace.SM)) {
@@ -97,7 +106,6 @@ fun CalendarScreen(
                     modifier = Modifier.weight(1f),
                 )
             }
-            Spacer(Modifier.width(AppSize.CalendarFlameColumn))
         }
         HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
         state.weeks.forEachIndexed { weekIndex, week ->
@@ -110,37 +118,62 @@ fun CalendarScreen(
 @Composable
 private fun WeekRow(
     weekIndex: Int,
-    week: CalendarWeekRow,
+    days: List<DotStyle>,
 ) {
+    val locale = LocalLocale.current.platformLocale
     Row(
         Modifier.fillMaxWidth().height(AppSize.CalendarRow).testTag(CalendarTags.week(weekIndex)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        week.days.forEachIndexed { dayIndex, dot ->
+        days.forEachIndexed { dayIndex, style ->
+            val day = DayOfWeek.of(dayIndex + 1).getDisplayName(TextStyle.FULL, locale)
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                Box(
-                    Modifier
-                        .testTag(CalendarTags.day(weekIndex, dayIndex))
-                        .size(dot.size.dp)
-                        .clip(AppShape.Pill)
-                        .background(
-                            when (dot.style) {
-                                DotStyle.SAT -> AppColors.Accent
-                                DotStyle.EMPTY -> AppColors.Hairline
-                                DotStyle.FUTURE -> AppColors.HairlineFaint
-                            },
-                        ),
-                )
+                Day(style, day, Modifier.testTag(CalendarTags.day(weekIndex, dayIndex)))
             }
         }
-        Box(Modifier.width(AppSize.CalendarFlameColumn), contentAlignment = Alignment.Center) {
-            if (week.keptStreak) {
-                Image(
-                    painterResource(R.drawable.ic_flame_small),
-                    contentDescription = stringResource(R.string.calendar_week_kept),
-                    modifier = Modifier.size(AppSize.WeekFlameWidth, AppSize.WeekFlameHeight),
-                )
+    }
+}
+
+/** A day sat is one circle: orange for morning, ink for evening, half and half for both. Else a small dot. */
+@Composable
+private fun Day(
+    style: DotStyle,
+    day: String,
+    modifier: Modifier = Modifier,
+) {
+    val spoken =
+        when (style) {
+            DotStyle.MORNING -> stringResource(R.string.calendar_day_morning, day)
+            DotStyle.EVENING -> stringResource(R.string.calendar_day_evening, day)
+            DotStyle.BOTH -> stringResource(R.string.calendar_day_both, day)
+            DotStyle.EMPTY, DotStyle.FUTURE -> null
+        }
+    val circle =
+        modifier.size(AppSize.CalendarDay).clip(AppShape.Pill).semantics {
+            if (spoken != null) contentDescription = spoken
+        }
+    when (style) {
+        DotStyle.MORNING -> {
+            Box(circle.background(AppColors.Accent))
+        }
+
+        DotStyle.EVENING -> {
+            Box(circle.background(AppColors.Ink))
+        }
+
+        DotStyle.BOTH -> {
+            Row(circle) {
+                Box(Modifier.weight(1f).fillMaxHeight().background(AppColors.Accent))
+                Box(Modifier.weight(1f).fillMaxHeight().background(AppColors.Ink))
             }
+        }
+
+        DotStyle.EMPTY -> {
+            Box(modifier.size(AppSize.CalendarDot).clip(AppShape.Pill).background(AppColors.Hairline))
+        }
+
+        DotStyle.FUTURE -> {
+            Box(modifier.size(AppSize.CalendarDot).clip(AppShape.Pill).background(AppColors.HairlineFaint))
         }
     }
 }

@@ -3,32 +3,20 @@ package com.dalmia.anicca.ui.calendar
 import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.DayKind
 import com.dalmia.anicca.domain.Sitting
-import com.dalmia.anicca.domain.calendarBubbleSize
+import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.streakCalendar
 import com.dalmia.anicca.domain.weeklyStreak
 import java.time.Instant
 import java.time.ZoneId
 
-/** How a calendar dot is drawn. */
-enum class DotStyle { SAT, EMPTY, FUTURE }
-
-@Immutable
-data class CalendarDot(
-    val size: Int,
-    val style: DotStyle,
-)
-
-@Immutable
-data class CalendarWeekRow(
-    val days: List<CalendarDot>,
-    val keptStreak: Boolean,
-)
+/** How a calendar day is drawn: a circle for when it was sat, else a small dot. */
+enum class DotStyle { MORNING, EVENING, BOTH, EMPTY, FUTURE }
 
 @Immutable
 data class CalendarState(
     val streakWeeks: Int,
-    /** This week first. */
-    val weeks: List<CalendarWeekRow>,
+    /** This week first, Monday to Sunday. */
+    val weeks: List<List<DotStyle>>,
 )
 
 /** Turns saved sittings into the 12-week streak calendar. All rules come from `domain`. */
@@ -41,20 +29,16 @@ fun calendarState(
         streakWeeks = weeklyStreak(sittings, now, zone),
         weeks =
             streakCalendar(sittings, now, zone).map { week ->
-                CalendarWeekRow(
-                    days =
-                        week.days.map { day ->
-                            CalendarDot(
-                                size = calendarBubbleSize(day),
-                                style =
-                                    when {
-                                        day.sat -> DotStyle.SAT
-                                        day.kind == DayKind.FUTURE -> DotStyle.FUTURE
-                                        else -> DotStyle.EMPTY
-                                    },
-                            )
-                        },
-                    keptStreak = week.keptStreak,
-                )
+                week.days.map { day ->
+                    val morning = TimeOfDay.MORNING in day.times
+                    val evening = TimeOfDay.EVENING in day.times
+                    when {
+                        morning && evening -> DotStyle.BOTH
+                        morning -> DotStyle.MORNING
+                        evening -> DotStyle.EVENING
+                        day.kind == DayKind.FUTURE -> DotStyle.FUTURE
+                        else -> DotStyle.EMPTY
+                    }
+                }
             },
     )
