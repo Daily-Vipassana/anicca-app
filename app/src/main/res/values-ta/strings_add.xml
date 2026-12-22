@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">தியானத்தைச் சேர்க்கவும்</string>
+    <string name="edit_title">தியானத்தைத் திருத்தவும்</string>
+    <string name="add_save">சேமி</string>
+    <string name="add_close">மூடு</string>
+    <string name="add_date">தேதி</string>
+    <string name="add_start_time">தொடக்க நேரம்</string>
+    <string name="add_duration">நேர அளவு</string>
+    <string name="add_done">முடிந்தது</string>
+    <string name="add_hours">மணி நேரம்</string>
+    <string name="add_minutes">நிமிடங்கள்</string>
+    <string name="add_fewer_hours">மணி நேரத்தைக் குறை</string>
+    <string name="add_more_hours">மணி நேரத்தைக் கூட்டு</string>
+    <string name="add_fewer_minutes">நிமிடங்களைக் குறை</string>
+    <string name="add_more_minutes">நிமிடங்களைக் கூட்டு</string>
+</resources>

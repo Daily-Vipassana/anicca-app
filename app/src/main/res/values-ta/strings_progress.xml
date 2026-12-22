@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">முன்னேற்றம்</string>
+    <string name="progress_tab_all_time">எல்லாக் காலமும்</string>
+    <string name="progress_tab_week">வாரம்</string>
+    <string name="progress_tab_month">மாதம்</string>
+    <string name="progress_tab_year">ஆண்டு</string>
+    <string name="progress_previous">முந்தையது</string>
+    <string name="progress_next">அடுத்தது</string>
+    <string name="progress_total_time">மொத்த நேரம்</string>
+    <string name="progress_sessions">தியானங்கள்</string>
+    <string name="progress_days">நாட்கள்</string>
+    <string name="progress_average">சராசரி</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">அதிகரிப்பு</string>
+    <string name="progress_down">குறைவு</string>
+    <string name="progress_hours_per_week">வாரத்திற்கு மணி நேரம்</string>
+    <string name="progress_hours_per_month">மாதத்திற்கு மணி நேரம்</string>
+    <string name="progress_hours_per_year">ஆண்டுக்கு மணி நேரம்</string>
+    <string name="progress_average_length">சராசரி தியான நேரம்</string>
+    <string name="progress_time_each_day">ஒவ்வொரு நாளின் நேரம்</string>
+    <string name="progress_morning_evening">காலையும் மாலையும்</string>
+    <string name="progress_time_per_practice">பயிற்சி வாரியான நேரம்</string>
+    <string name="progress_session_length">தியான நேர அளவு</string>
+    <string name="progress_year_total">ஆண்டு முழுவதும் மொத்த நேரம்</string>
+    <string name="progress_this_year">இந்த ஆண்டு</string>
+    <string name="progress_last_year">கடந்த ஆண்டு</string>
+    <string name="progress_less">குறைவு</string>
+    <string name="progress_more">அதிகம்</string>
+    <string name="progress_under_30m">30 நிமிடத்திற்குக் கீழ்</string>
+    <string name="progress_30m_to_45m">30 முதல் 45 நிமி</string>
+    <string name="progress_45m_to_1h">45 நிமி முதல் 1 மணி</string>
+    <string name="progress_1h_to_2h">1 முதல் 2 மணி</string>
+    <string name="progress_2h_or_more">2 மணி அல்லது அதிகம்</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">戻る</string>
+    <string name="profile_reminders">リマインダー</string>
+    <string name="profile_theme">テーマ</string>
+    <string name="profile_theme_light">ライト</string>
+    <string name="profile_theme_dark">ダーク</string>
+    <string name="profile_theme_device">端末の設定</string>
+    <string name="profile_language">言語</string>
+    <string name="profile_change_language">言語を変更</string>
+    <string name="profile_morning">朝の瞑想</string>
+    <string name="profile_evening">夜の瞑想</string>
+    <string name="profile_change_time">時刻を変更</string>
+    <string name="profile_save">保存</string>
+    <string name="profile_contribute">協力する</string>
+    <string name="profile_log_out">ログアウト</string>
+    <string name="profile_am">午前</string>
+    <string name="profile_pm">午後</string>
+    <string name="profile_more">その他のオプション</string>
+    <string name="profile_log_out_title">ログアウトしますか？</string>
+    <string name="profile_confirm">確認</string>
+    <string name="profile_delete_account">アカウントを削除</string>
+    <string name="profile_delete_title">アカウントを削除しますか？</string>
+    <string name="profile_delete_text">アカウントとすべてのデータが完全に削除されます</string>
+    <string name="profile_cancel">キャンセル</string>
+    <string name="profile_delete">削除</string>
+    <string name="profile_delete_no_connection">接続がありません。もう一度お試しください</string>
+    <string name="profile_delete_failed">問題が発生しました。もう一度お試しください</string>
+    <string name="reminder_channel">リマインダー</string>
+    <string name="reminder_morning_title">朝の瞑想の時間です</string>
+    <string name="reminder_morning_body">一日が始まる前に、自分のための1時間を</string>
+    <string name="reminder_evening_title">夜の瞑想の時間です</string>
+    <string name="reminder_evening_body">静かな1時間で一日を締めくくりましょう</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">%1$d週連続を続けましょう</item>
+    </plurals>
+    <string name="reminder_streak_body">今日1回瞑想すれば連続記録が続きます</string>
+</resources>

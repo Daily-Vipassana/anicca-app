@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">مراقبہٕ شٲمِل کٔرِو</string>
+    <string name="edit_title">مراقبس منٛز ترمیم</string>
+    <string name="add_save">محفوظ کٔرِو</string>
+    <string name="add_close">بنٛد کٔرِو</string>
+    <string name="add_date">تأریخ</string>
+    <string name="add_start_time">شروع گژھنُک وَقت</string>
+    <string name="add_duration">مُدَت</string>
+    <string name="add_done">مکمل</string>
+    <string name="add_hours">گَنٹہٕ</string>
+    <string name="add_minutes">مِنَٹ</string>
+    <string name="add_fewer_hours">کَم گَنٹہٕ</string>
+    <string name="add_more_hours">زیادٕ گَنٹہٕ</string>
+    <string name="add_fewer_minutes">کَم مِنَٹ</string>
+    <string name="add_more_minutes">زیادٕ مِنَٹ</string>
+</resources>

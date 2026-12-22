@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">जौगाखांनाय</string>
+    <string name="progress_tab_all_time">गासै समाव</string>
+    <string name="progress_tab_week">हप्ता</string>
+    <string name="progress_tab_month">दान</string>
+    <string name="progress_tab_year">बोसोर</string>
+    <string name="progress_previous">सिगांनि</string>
+    <string name="progress_next">उननि</string>
+    <string name="progress_total_time">गासै समाव</string>
+    <string name="progress_sessions">ध्यान</string>
+    <string name="progress_days">सान</string>
+    <string name="progress_average">औसत</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">बांबाय</string>
+    <string name="progress_down">खमायबाय</string>
+    <string name="progress_hours_per_week">हप्ताफ्रोमबो घन्टा</string>
+    <string name="progress_hours_per_month">दानफ्रोमबो घन्टा</string>
+    <string name="progress_hours_per_year">बोसोरफ्रोमबो घन्टा</string>
+    <string name="progress_average_length">ध्याननि औसत समाव</string>
+    <string name="progress_time_each_day">सानफ्रोमबोनि समाव</string>
+    <string name="progress_morning_evening">फुङा आरो बेलासि</string>
+    <string name="progress_time_per_practice">अभ्यास बादि समाव</string>
+    <string name="progress_session_length">ध्याननि समाव</string>
+    <string name="progress_year_total">बोसोर गासैनि गासै समाव</string>
+    <string name="progress_this_year">बे बोसोर</string>
+    <string name="progress_last_year">सिगांनि बोसोर</string>
+    <string name="progress_less">खमसि</string>
+    <string name="progress_more">बांसिन</string>
+    <string name="progress_under_30m">30 मि निफ्राय खमसि</string>
+    <string name="progress_30m_to_45m">30 मि निफ्राय 45 मि</string>
+    <string name="progress_45m_to_1h">45 मि निफ्राय 1 घं</string>
+    <string name="progress_1h_to_2h">1 घं निफ्राय 2 घं</string>
+    <string name="progress_2h_or_more">2 घं एबा बांसिन</string>
+</resources>

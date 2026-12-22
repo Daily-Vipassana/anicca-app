@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">Достижения</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d достижение</item>
+        <item quantity="few">%1$d достижения</item>
+        <item quantity="many">%1$d достижений</item>
+        <item quantity="other">%1$d достижения</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">Самая долгая медитация месяца</string>
+    <string name="achievement_longest_year">Самая долгая медитация года</string>
+    <string name="achievement_longest_ever">Самая долгая медитация за всё время</string>
+    <string name="achievement_longest_anapana_month">Самая долгая Анапана месяца</string>
+    <string name="achievement_longest_anapana_year">Самая долгая Анапана года</string>
+    <string name="achievement_longest_anapana_ever">Самая долгая Анапана за всё время</string>
+    <string name="achievement_longest_vipassana_month">Самая долгая Випассана месяца</string>
+    <string name="achievement_longest_vipassana_year">Самая долгая Випассана года</string>
+    <string name="achievement_longest_vipassana_ever">Самая долгая Випассана за всё время</string>
+    <string name="achievement_longest_metta_month">Самая долгая Метта месяца</string>
+    <string name="achievement_longest_metta_year">Самая долгая Метта года</string>
+    <string name="achievement_longest_metta_ever">Самая долгая Метта за всё время</string>
+    <string name="achievement_second_longest_month">2-я по длительности медитация месяца</string>
+    <string name="achievement_third_longest_month">3-я по длительности медитация месяца</string>
+    <string name="achievement_first_sitting">Первая медитация</string>
+    <string name="achievement_first_hour">Первый час</string>
+    <string name="achievement_first_two_hours">Первые 2 часа</string>
+    <string name="achievement_first_no_skips">Первая медитация без пропусков</string>
+    <string name="achievement_morning_and_evening">Утром и вечером</string>
+    <string name="achievement_twice_daily_week">Дважды в день всю неделю</string>
+    <string name="achievement_every_day_week">Каждый день на этой неделе</string>
+    <string name="achievement_most_days_month">Больше всего дней за месяц</string>
+    <string name="achievement_most_sittings_month">Больше всего медитаций за месяц</string>
+    <string name="achievement_hours_10">10 часов медитации</string>
+    <string name="achievement_hours_50">50 часов медитации</string>
+    <string name="achievement_hours_100">100 часов медитации</string>
+    <string name="achievement_hours_500">500 часов медитации</string>
+    <string name="achievement_hours_1000">1000 часов медитации</string>
+    <string name="achievement_sittings_100">100 медитаций</string>
+    <string name="achievement_sittings_365">365 медитаций</string>
+    <string name="achievement_sittings_1000">1000 медитаций</string>
+    <string name="achievement_metta_hours_10">10 часов Метты</string>
+    <string name="achievement_metta_hours_100">100 часов Метты</string>
+    <string name="achievement_back_after_break">Снова после перерыва</string>
+    <string name="achievement_months_1">1 месяц практики</string>
+    <string name="achievement_months_3">3 месяца практики</string>
+    <string name="achievement_months_6">6 месяцев практики</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d год практики</item>
+        <item quantity="few">%1$d года практики</item>
+        <item quantity="many">%1$d лет практики</item>
+        <item quantity="other">%1$d года практики</item>
+    </plurals>
+</resources>

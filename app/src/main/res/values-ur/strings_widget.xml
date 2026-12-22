@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">آپ کا ہفتہ وار سلسلہ اور اس ہفتے کے دن</string>
+    <string name="widget_day_done">%1$s، مکمل</string>
+    <string name="widget_day_not_done">%1$s، مکمل نہیں</string>
+</resources>

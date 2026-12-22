@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">നേട്ടങ്ങൾ</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d നേട്ടം</item>
+        <item quantity="other">%1$d നേട്ടങ്ങൾ</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">ഈ മാസത്തെ ഏറ്റവും നീണ്ട ധ്യാനം</string>
+    <string name="achievement_longest_year">ഈ വർഷത്തെ ഏറ്റവും നീണ്ട ധ്യാനം</string>
+    <string name="achievement_longest_ever">ഇതുവരെയുള്ള ഏറ്റവും നീണ്ട ധ്യാനം</string>
+    <string name="achievement_longest_anapana_month">ഈ മാസത്തെ ഏറ്റവും നീണ്ട ആനാപാന</string>
+    <string name="achievement_longest_anapana_year">ഈ വർഷത്തെ ഏറ്റവും നീണ്ട ആനാപാന</string>
+    <string name="achievement_longest_anapana_ever">ഇതുവരെയുള്ള ഏറ്റവും നീണ്ട ആനാപാന</string>
+    <string name="achievement_longest_vipassana_month">ഈ മാസത്തെ ഏറ്റവും നീണ്ട വിപസ്സന</string>
+    <string name="achievement_longest_vipassana_year">ഈ വർഷത്തെ ഏറ്റവും നീണ്ട വിപസ്സന</string>
+    <string name="achievement_longest_vipassana_ever">ഇതുവരെയുള്ള ഏറ്റവും നീണ്ട വിപസ്സന</string>
+    <string name="achievement_longest_metta_month">ഈ മാസത്തെ ഏറ്റവും നീണ്ട മെത്ത</string>
+    <string name="achievement_longest_metta_year">ഈ വർഷത്തെ ഏറ്റവും നീണ്ട മെത്ത</string>
+    <string name="achievement_longest_metta_ever">ഇതുവരെയുള്ള ഏറ്റവും നീണ്ട മെത്ത</string>
+    <string name="achievement_second_longest_month">ഈ മാസത്തെ രണ്ടാമത്തെ നീണ്ട ധ്യാനം</string>
+    <string name="achievement_third_longest_month">ഈ മാസത്തെ മൂന്നാമത്തെ നീണ്ട ധ്യാനം</string>
+    <string name="achievement_first_sitting">ആദ്യ ധ്യാനം</string>
+    <string name="achievement_first_hour">ആദ്യ മണിക്കൂർ</string>
+    <string name="achievement_first_two_hours">ആദ്യ 2 മണിക്കൂർ</string>
+    <string name="achievement_first_no_skips">ഒന്നും ഒഴിവാക്കാത്ത ആദ്യ ധ്യാനം</string>
+    <string name="achievement_morning_and_evening">രാവിലെയും വൈകുന്നേരവും</string>
+    <string name="achievement_twice_daily_week">ഒരാഴ്ച ദിവസവും രണ്ടുതവണ</string>
+    <string name="achievement_every_day_week">ഈ ആഴ്ച എല്ലാ ദിവസവും</string>
+    <string name="achievement_most_days_month">ഒരു മാസത്തിൽ ഏറ്റവും കൂടുതൽ ദിവസങ്ങൾ</string>
+    <string name="achievement_most_sittings_month">ഒരു മാസത്തിൽ ഏറ്റവും കൂടുതൽ ധ്യാനങ്ങൾ</string>
+    <string name="achievement_hours_10">10 മണിക്കൂർ ധ്യാനം</string>
+    <string name="achievement_hours_50">50 മണിക്കൂർ ധ്യാനം</string>
+    <string name="achievement_hours_100">100 മണിക്കൂർ ധ്യാനം</string>
+    <string name="achievement_hours_500">500 മണിക്കൂർ ധ്യാനം</string>
+    <string name="achievement_hours_1000">1,000 മണിക്കൂർ ധ്യാനം</string>
+    <string name="achievement_sittings_100">100 ധ്യാനങ്ങൾ</string>
+    <string name="achievement_sittings_365">365 ധ്യാനങ്ങൾ</string>
+    <string name="achievement_sittings_1000">1,000 ധ്യാനങ്ങൾ</string>
+    <string name="achievement_metta_hours_10">10 മണിക്കൂർ മെത്ത</string>
+    <string name="achievement_metta_hours_100">100 മണിക്കൂർ മെത്ത</string>
+    <string name="achievement_back_after_break">ഇടവേളയ്ക്ക് ശേഷം വീണ്ടും</string>
+    <string name="achievement_months_1">1 മാസത്തെ പരിശീലനം</string>
+    <string name="achievement_months_3">3 മാസത്തെ പരിശീലനം</string>
+    <string name="achievement_months_6">6 മാസത്തെ പരിശീലനം</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d വർഷത്തെ പരിശീലനം</item>
+        <item quantity="other">%1$d വർഷത്തെ പരിശീലനം</item>
+    </plurals>
+</resources>

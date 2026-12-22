@@ -48,4 +48,9 @@
     <string name="calendar_day_morning">%1$s, morning</string>
     <string name="calendar_day_evening">%1$s, evening</string>
     <string name="calendar_day_both">%1$s, morning and evening</string>
+    <!-- On a session card and the share image. "week" stays singular in English, as in the mockups. -->
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d week streak</item>
+        <item quantity="other">%1$d week streak</item>
+    </plurals>
 </resources>

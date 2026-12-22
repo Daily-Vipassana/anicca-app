@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">अपनी भाशा चुनो</string>
+    <string name="language_continue">अग्गें चलो</string>
+    <string name="language_search">खोज</string>
+    <string name="language_none">कोई भाशा नेईं लब्भी</string>
+    <string name="language_clear_search">खोज साफ करो</string>
+</resources>

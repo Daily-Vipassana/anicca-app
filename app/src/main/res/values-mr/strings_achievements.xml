@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">उपलब्धी</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d उपलब्धी</item>
+        <item quantity="other">%1$d उपलब्धी</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">या महिन्यातील सर्वात मोठे ध्यान</string>
+    <string name="achievement_longest_year">या वर्षातील सर्वात मोठे ध्यान</string>
+    <string name="achievement_longest_ever">आजवरचे सर्वात मोठे ध्यान</string>
+    <string name="achievement_longest_anapana_month">या महिन्यातील सर्वात मोठे आनापान</string>
+    <string name="achievement_longest_anapana_year">या वर्षातील सर्वात मोठे आनापान</string>
+    <string name="achievement_longest_anapana_ever">आजवरचे सर्वात मोठे आनापान</string>
+    <string name="achievement_longest_vipassana_month">या महिन्यातील सर्वात मोठी विपश्यना</string>
+    <string name="achievement_longest_vipassana_year">या वर्षातील सर्वात मोठी विपश्यना</string>
+    <string name="achievement_longest_vipassana_ever">आजवरची सर्वात मोठी विपश्यना</string>
+    <string name="achievement_longest_metta_month">या महिन्यातील सर्वात मोठी मैत्री</string>
+    <string name="achievement_longest_metta_year">या वर्षातील सर्वात मोठी मैत्री</string>
+    <string name="achievement_longest_metta_ever">आजवरची सर्वात मोठी मैत्री</string>
+    <string name="achievement_second_longest_month">या महिन्यातील दुसरे सर्वात मोठे ध्यान</string>
+    <string name="achievement_third_longest_month">या महिन्यातील तिसरे सर्वात मोठे ध्यान</string>
+    <string name="achievement_first_sitting">पहिले ध्यान</string>
+    <string name="achievement_first_hour">पहिला तास</string>
+    <string name="achievement_first_two_hours">पहिले 2 तास</string>
+    <string name="achievement_first_no_skips">काहीही न वगळता पहिले ध्यान</string>
+    <string name="achievement_morning_and_evening">सकाळ आणि संध्याकाळ</string>
+    <string name="achievement_twice_daily_week">आठवडाभर रोज दोनदा</string>
+    <string name="achievement_every_day_week">या आठवड्यात रोज</string>
+    <string name="achievement_most_days_month">एका महिन्यात सर्वाधिक दिवस</string>
+    <string name="achievement_most_sittings_month">एका महिन्यात सर्वाधिक ध्यान</string>
+    <string name="achievement_hours_10">10 तास ध्यान</string>
+    <string name="achievement_hours_50">50 तास ध्यान</string>
+    <string name="achievement_hours_100">100 तास ध्यान</string>
+    <string name="achievement_hours_500">500 तास ध्यान</string>
+    <string name="achievement_hours_1000">1,000 तास ध्यान</string>
+    <string name="achievement_sittings_100">100 वेळा ध्यान</string>
+    <string name="achievement_sittings_365">365 वेळा ध्यान</string>
+    <string name="achievement_sittings_1000">1,000 वेळा ध्यान</string>
+    <string name="achievement_metta_hours_10">10 तास मैत्री</string>
+    <string name="achievement_metta_hours_100">100 तास मैत्री</string>
+    <string name="achievement_back_after_break">विश्रांतीनंतर पुन्हा</string>
+    <string name="achievement_months_1">1 महिन्याचा अभ्यास</string>
+    <string name="achievement_months_3">3 महिन्यांचा अभ्यास</string>
+    <string name="achievement_months_6">6 महिन्यांचा अभ्यास</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d वर्षाचा अभ्यास</item>
+        <item quantity="other">%1$d वर्षांचा अभ्यास</item>
+    </plurals>
+</resources>

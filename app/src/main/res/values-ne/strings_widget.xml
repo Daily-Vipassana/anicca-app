@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">तपाईंका लगातार हप्ता र यो हप्ताका दिन</string>
+    <string name="widget_day_done">%1$s, भयो</string>
+    <string name="widget_day_not_done">%1$s, भएन</string>
+</resources>

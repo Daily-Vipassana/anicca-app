@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">နောက်သို့</string>
+    <string name="profile_reminders">သတိပေးချက်များ</string>
+    <string name="profile_theme">အပြင်အဆင်</string>
+    <string name="profile_theme_light">အလင်း</string>
+    <string name="profile_theme_dark">အမှောင်</string>
+    <string name="profile_theme_device">စက်အတိုင်း</string>
+    <string name="profile_language">ဘာသာစကား</string>
+    <string name="profile_change_language">ဘာသာစကား ပြောင်းရန်</string>
+    <string name="profile_morning">နံနက် တရားထိုင်ချိန်</string>
+    <string name="profile_evening">ညနေ တရားထိုင်ချိန်</string>
+    <string name="profile_change_time">အချိန်ပြောင်းရန်</string>
+    <string name="profile_save">သိမ်းရန်</string>
+    <string name="profile_contribute">ပါဝင်ကူညီရန်</string>
+    <string name="profile_log_out">ထွက်ရန်</string>
+    <string name="profile_am">နံနက်</string>
+    <string name="profile_pm">ညနေ</string>
+    <string name="profile_more">နောက်ထပ် ရွေးချယ်စရာများ</string>
+    <string name="profile_log_out_title">ထွက်လိုပါသလား</string>
+    <string name="profile_confirm">အတည်ပြုရန်</string>
+    <string name="profile_delete_account">အကောင့် ဖျက်ရန်</string>
+    <string name="profile_delete_title">သင့်အကောင့်ကို ဖျက်မလား</string>
+    <string name="profile_delete_text">သင့်အကောင့်နှင့် ဒေတာအားလုံးကို အပြီးတိုင် ဖျက်ပါမည်</string>
+    <string name="profile_cancel">မလုပ်တော့ပါ</string>
+    <string name="profile_delete">ဖျက်ရန်</string>
+    <string name="profile_delete_no_connection">ချိတ်ဆက်မှု မရှိပါ၊ ထပ်စမ်းကြည့်ပါ</string>
+    <string name="profile_delete_failed">တစ်ခုခု မှားသွားသည်၊ ထပ်စမ်းကြည့်ပါ</string>
+    <string name="reminder_channel">သတိပေးချက်များ</string>
+    <string name="reminder_morning_title">သင့်နံနက် တရားထိုင်ချိန်</string>
+    <string name="reminder_morning_body">နေ့မစမီ ကိုယ့်အတွက် တစ်နာရီ</string>
+    <string name="reminder_evening_title">သင့်ညနေ တရားထိုင်ချိန်</string>
+    <string name="reminder_evening_body">တည်ငြိမ်သော တစ်နာရီဖြင့် နေ့ကို အဆုံးသတ်ပါ</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">%1$d ပတ် ဆက်တိုက်ကို ထိန်းထားပါ</item>
+    </plurals>
+    <string name="reminder_streak_body">ယနေ့ တစ်ကြိမ်ထိုင်လျှင် ဆက်ရှိနေမည်</string>
+</resources>

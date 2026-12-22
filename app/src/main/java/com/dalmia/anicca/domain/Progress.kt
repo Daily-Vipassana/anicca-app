@@ -3,9 +3,7 @@ package com.dalmia.anicca.domain
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter.ofPattern
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /*
@@ -226,32 +224,6 @@ fun firstSessionDate(
     sittings: List<Sitting>,
     zone: ZoneId,
 ): LocalDate? = sittings.minOfOrNull { it.localDate(zone) }
-
-/**
- * The name of the period starting on [start]: "Dec 21 - 27", "Nov 30 - Dec 6" or "Dec 28 - Jan 3" for a week;
- * "December" for a month, "December 2025" when not in [today]'s year; "2026" for a year.
- */
-fun periodLabel(
-    period: Period,
-    start: LocalDate,
-    today: LocalDate,
-    locale: Locale,
-): String =
-    when (period) {
-        Period.WEEK -> {
-            val end = period.endOf(start)
-            val endPattern = if (end.month == start.month) "d" else "MMM d"
-            "${start.format(ofPattern("MMM d", locale))} - ${end.format(ofPattern(endPattern, locale))}"
-        }
-
-        Period.MONTH -> {
-            start.format(ofPattern(if (start.year == today.year) "LLLL" else "LLLL yyyy", locale))
-        }
-
-        Period.YEAR -> {
-            start.year.toString()
-        }
-    }
 
 /** Weeks the average line on Time each day looks back over. */
 private const val AVERAGE_WEEKS = 12L

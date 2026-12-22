@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">হল্লু</string>
+    <string name="sitting_share">শেয়র তৌ</string>
+    <string name="sitting_done">লোইরে</string>
+    <string name="sitting_time">মতম</string>
+    <string name="share_title">শেয়র তৌ</string>
+    <string name="share_close">থিংলু</string>
+    <string name="share_share">শেয়র তৌ</string>
+    <string name="share_save">ফোতো সেভ তৌ</string>
+    <string name="share_saved">গেলেরিদা সেভ তৌরে</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca-গা লোয়ননা নুমিৎ খুদিংগী বিপশ্যনা অভ্যাস চত্থরি, অরিবা সাধকশিংগীদমক্তা শেল য়াদবা এপ অমা\n%1$s</string>
+    <string name="sitting_title_morning">অয়ুক্কী ধ্যান</string>
+    <string name="sitting_title_afternoon">নুংথিলগী ধ্যান</string>
+    <string name="sitting_title_evening">নুমিদাংগী ধ্যান</string>
+    <string name="sitting_title_night">অহিংগী ধ্যান</string>
+    <string name="share_headline_morning">অয়ুক্কী বিপশ্যনা</string>
+    <string name="share_headline_afternoon">নুংথিলগী বিপশ্যনা</string>
+    <string name="share_headline_evening">নুমিদাংগী বিপশ্যনা</string>
+    <string name="share_headline_night">অহিংগী বিপশ্যনা</string>
+</resources>

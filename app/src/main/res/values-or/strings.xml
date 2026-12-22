@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">ହୋମ</string>
+    <string name="tab_sit">ବସନ୍ତୁ</string>
+    <string name="tab_progress">ପ୍ରଗତି</string>
+    <string name="duration_hours">%1$s ଘ</string>
+    <string name="duration_minutes">%1$d ମି</string>
+    <string name="duration_seconds">%1$d ସେ</string>
+    <string name="day_today">ଆଜି</string>
+    <string name="day_yesterday">ଗତକାଲି</string>
+    <string name="day_at_time">%1$s, %2$s ରେ</string>
+</resources>

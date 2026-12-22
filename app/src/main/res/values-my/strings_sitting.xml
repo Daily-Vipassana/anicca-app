@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">နောက်သို့</string>
+    <string name="sitting_share">မျှဝေရန်</string>
+    <string name="sitting_done">ပြီးပြီ</string>
+    <string name="sitting_time">အချိန်</string>
+    <string name="share_title">မျှဝေရန်</string>
+    <string name="share_close">ပိတ်ရန်</string>
+    <string name="share_share">မျှဝေရန်</string>
+    <string name="share_save">ပုံ သိမ်းရန်</string>
+    <string name="share_saved">ဓာတ်ပုံပြခန်းတွင် သိမ်းပြီး</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca ဖြင့် နေ့စဉ် ဝိပဿနာ ကျင့်စဉ်ကို ထိန်းသိမ်းနေပါသည်၊ ကျောင်းသားဟောင်းများအတွက် အခမဲ့ အက်ပ်\n%1$s</string>
+    <string name="sitting_title_morning">နံနက် တရားထိုင်ချိန်</string>
+    <string name="sitting_title_afternoon">နေ့လယ် တရားထိုင်ချိန်</string>
+    <string name="sitting_title_evening">ညနေ တရားထိုင်ချိန်</string>
+    <string name="sitting_title_night">ည တရားထိုင်ချိန်</string>
+    <string name="share_headline_morning">နံနက် ဝိပဿနာ</string>
+    <string name="share_headline_afternoon">နေ့လယ် ဝိပဿနာ</string>
+    <string name="share_headline_evening">ညနေ ဝိပဿနာ</string>
+    <string name="share_headline_night">ည ဝိပဿနာ</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">တိုးတက်မှု</string>
+    <string name="progress_tab_all_time">အားလုံး</string>
+    <string name="progress_tab_week">ပတ်</string>
+    <string name="progress_tab_month">လ</string>
+    <string name="progress_tab_year">နှစ်</string>
+    <string name="progress_previous">ယခင်</string>
+    <string name="progress_next">နောက်</string>
+    <string name="progress_total_time">စုစုပေါင်းအချိန်</string>
+    <string name="progress_sessions">အကြိမ်</string>
+    <string name="progress_days">ရက်</string>
+    <string name="progress_average">ပျမ်းမျှ</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">တက်</string>
+    <string name="progress_down">ကျ</string>
+    <string name="progress_hours_per_week">တစ်ပတ်လျှင် နာရီ</string>
+    <string name="progress_hours_per_month">တစ်လလျှင် နာရီ</string>
+    <string name="progress_hours_per_year">တစ်နှစ်လျှင် နာရီ</string>
+    <string name="progress_average_length">ပျမ်းမျှ ထိုင်ချိန်</string>
+    <string name="progress_time_each_day">နေ့စဉ် အချိန်</string>
+    <string name="progress_morning_evening">နံနက်နှင့် ညနေ</string>
+    <string name="progress_time_per_practice">ကျင့်စဉ်အလိုက် အချိန်</string>
+    <string name="progress_session_length">ထိုင်ချိန် အရှည်</string>
+    <string name="progress_year_total">တစ်နှစ်တာ စုစုပေါင်းအချိန်</string>
+    <string name="progress_this_year">ယခုနှစ်</string>
+    <string name="progress_last_year">ယမန်နှစ်</string>
+    <string name="progress_less">နည်း</string>
+    <string name="progress_more">များ</string>
+    <string name="progress_under_30m">30 မိနစ်အောက်</string>
+    <string name="progress_30m_to_45m">30 မှ 45 မိနစ်</string>
+    <string name="progress_45m_to_1h">45 မိနစ်မှ 1 နာရီ</string>
+    <string name="progress_1h_to_2h">1 မှ 2 နာရီ</string>
+    <string name="progress_2h_or_more">2 နာရီနှင့်အထက်</string>
+</resources>

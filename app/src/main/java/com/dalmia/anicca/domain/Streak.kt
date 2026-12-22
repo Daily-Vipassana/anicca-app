@@ -100,9 +100,6 @@ fun streakBannersBySitting(
     return banners
 }
 
-/** "10 week streak". Always in weeks, also past a year ("52 week streak"). */
-fun streakBannerText(weeks: Int): String = "$weeks week streak"
-
 /** This week, Monday to Sunday. */
 fun daysThisWeek(
     sittings: List<Sitting>,

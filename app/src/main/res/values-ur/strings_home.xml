@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">خود مراقبہ شامل کریں</string>
+    <string name="home_profile">آپ کی پروفائل</string>
+    <string name="home_streak" tools:ignore="PluralsCandidate">%1$d ہفتے کا سلسلہ</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">ہفتہ</item>
+        <item quantity="other">ہفتے</item>
+    </plurals>
+    <string name="home_open_calendar">سلسلے کا کیلنڈر کھولیں</string>
+    <string name="home_paused">رکا ہوا مراقبہ</string>
+    <string name="home_paused_time">%1$s مراقبہ</string>
+    <string name="home_delete">حذف کریں</string>
+    <string name="home_resume">جاری رکھیں</string>
+    <string name="home_empty_title">اپنی مشق شروع کریں</string>
+    <string name="home_empty_hint">ایک گھنٹہ اپنے لیے</string>
+    <string name="home_empty_start">اپنا پہلا مراقبہ شروع کریں</string>
+    <string-array name="home_day_letters">
+        <item>پ</item>
+        <item>م</item>
+        <item>ب</item>
+        <item>ج</item>
+        <item>ج</item>
+        <item>ہ</item>
+        <item>ا</item>
+    </string-array>
+    <string name="home_more">اس مراقبے کے مزید اختیارات</string>
+    <string name="home_edit">ترمیم</string>
+    <string name="home_when_tracked">%1$s · ایپ میں ریکارڈ</string>
+    <string name="home_when_manual">%1$s · خود شامل کیا</string>
+    <string name="home_open_sitting">مراقبہ کھولیں</string>
+    <string name="home_duration">دورانیہ</string>
+    <string name="home_delete_title">یہ مراقبہ حذف کریں؟</string>
+    <string name="home_delete_text">اسے واپس نہیں لایا جا سکتا</string>
+    <string name="home_cancel">منسوخ کریں</string>
+    <string name="home_tip_home">آپ کے سب مراقبے</string>
+    <string name="home_tip_sit">نیا مراقبہ شروع کریں</string>
+    <string name="home_tip_progress">وقت کے ساتھ اپنی پیش رفت دیکھیں</string>
+    <string name="home_tip_skip">چھوڑیں</string>
+    <string name="home_tip_next">اگلا</string>
+    <string name="home_tip_done">ہو گیا</string>
+    <string name="calendar_back">واپس</string>
+    <string name="calendar_streak">ہفتے کا سلسلہ</string>
+    <string name="calendar_day_morning">%1$s، صبح</string>
+    <string name="calendar_day_evening">%1$s، شام</string>
+    <string name="calendar_day_both">%1$s، صبح اور شام</string>
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d ہفتے کا سلسلہ</item>
+        <item quantity="other">%1$d ہفتوں کا سلسلہ</item>
+    </plurals>
+</resources>

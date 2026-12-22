@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">சாதனைகள்</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d சாதனை</item>
+        <item quantity="other">%1$d சாதனைகள்</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">இந்த மாதத்தின் நீண்ட தியானம்</string>
+    <string name="achievement_longest_year">இந்த ஆண்டின் நீண்ட தியானம்</string>
+    <string name="achievement_longest_ever">இதுவரை நீண்ட தியானம்</string>
+    <string name="achievement_longest_anapana_month">இந்த மாதத்தின் நீண்ட ஆனாபானா</string>
+    <string name="achievement_longest_anapana_year">இந்த ஆண்டின் நீண்ட ஆனாபானா</string>
+    <string name="achievement_longest_anapana_ever">இதுவரை நீண்ட ஆனாபானா</string>
+    <string name="achievement_longest_vipassana_month">இந்த மாதத்தின் நீண்ட விபஸ்ஸனா</string>
+    <string name="achievement_longest_vipassana_year">இந்த ஆண்டின் நீண்ட விபஸ்ஸனா</string>
+    <string name="achievement_longest_vipassana_ever">இதுவரை நீண்ட விபஸ்ஸனா</string>
+    <string name="achievement_longest_metta_month">இந்த மாதத்தின் நீண்ட மெத்தா</string>
+    <string name="achievement_longest_metta_year">இந்த ஆண்டின் நீண்ட மெத்தா</string>
+    <string name="achievement_longest_metta_ever">இதுவரை நீண்ட மெத்தா</string>
+    <string name="achievement_second_longest_month">இந்த மாதத்தின் 2வது நீண்ட தியானம்</string>
+    <string name="achievement_third_longest_month">இந்த மாதத்தின் 3வது நீண்ட தியானம்</string>
+    <string name="achievement_first_sitting">முதல் தியானம்</string>
+    <string name="achievement_first_hour">முதல் ஒரு மணி நேரம்</string>
+    <string name="achievement_first_two_hours">முதல் 2 மணி நேரம்</string>
+    <string name="achievement_first_no_skips">எதையும் தவிர்க்காத முதல் தியானம்</string>
+    <string name="achievement_morning_and_evening">காலையும் மாலையும்</string>
+    <string name="achievement_twice_daily_week">ஒரு வாரம் தினமும் இருமுறை</string>
+    <string name="achievement_every_day_week">இந்த வாரம் தினமும்</string>
+    <string name="achievement_most_days_month">ஒரு மாதத்தில் அதிக நாட்கள்</string>
+    <string name="achievement_most_sittings_month">ஒரு மாதத்தில் அதிக தியானங்கள்</string>
+    <string name="achievement_hours_10">10 மணி நேர தியானம்</string>
+    <string name="achievement_hours_50">50 மணி நேர தியானம்</string>
+    <string name="achievement_hours_100">100 மணி நேர தியானம்</string>
+    <string name="achievement_hours_500">500 மணி நேர தியானம்</string>
+    <string name="achievement_hours_1000">1,000 மணி நேர தியானம்</string>
+    <string name="achievement_sittings_100">100 தியானங்கள்</string>
+    <string name="achievement_sittings_365">365 தியானங்கள்</string>
+    <string name="achievement_sittings_1000">1,000 தியானங்கள்</string>
+    <string name="achievement_metta_hours_10">10 மணி நேர மெத்தா</string>
+    <string name="achievement_metta_hours_100">100 மணி நேர மெத்தா</string>
+    <string name="achievement_back_after_break">இடைவெளிக்குப் பின் மீண்டும்</string>
+    <string name="achievement_months_1">1 மாத பயிற்சி</string>
+    <string name="achievement_months_3">3 மாத பயிற்சி</string>
+    <string name="achievement_months_6">6 மாத பயிற்சி</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d ஆண்டு பயிற்சி</item>
+        <item quantity="other">%1$d ஆண்டுகள் பயிற்சி</item>
+    </plurals>
+</resources>

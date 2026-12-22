@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">達成</string>
+    <plurals name="achievements_count">
+        <item quantity="other">%1$d 件の達成</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">今月最長の瞑想</string>
+    <string name="achievement_longest_year">今年最長の瞑想</string>
+    <string name="achievement_longest_ever">過去最長の瞑想</string>
+    <string name="achievement_longest_anapana_month">今月最長のアーナーパーナ</string>
+    <string name="achievement_longest_anapana_year">今年最長のアーナーパーナ</string>
+    <string name="achievement_longest_anapana_ever">過去最長のアーナーパーナ</string>
+    <string name="achievement_longest_vipassana_month">今月最長のヴィパッサナー</string>
+    <string name="achievement_longest_vipassana_year">今年最長のヴィパッサナー</string>
+    <string name="achievement_longest_vipassana_ever">過去最長のヴィパッサナー</string>
+    <string name="achievement_longest_metta_month">今月最長のメッター</string>
+    <string name="achievement_longest_metta_year">今年最長のメッター</string>
+    <string name="achievement_longest_metta_ever">過去最長のメッター</string>
+    <string name="achievement_second_longest_month">今月2番目に長い瞑想</string>
+    <string name="achievement_third_longest_month">今月3番目に長い瞑想</string>
+    <string name="achievement_first_sitting">初めての瞑想</string>
+    <string name="achievement_first_hour">初めての1時間</string>
+    <string name="achievement_first_two_hours">初めての2時間</string>
+    <string name="achievement_first_no_skips">初めてスキップなしの瞑想</string>
+    <string name="achievement_morning_and_evening">朝と夜</string>
+    <string name="achievement_twice_daily_week">1週間、毎日2回</string>
+    <string name="achievement_every_day_week">今週は毎日</string>
+    <string name="achievement_most_days_month">1か月で最多の日数</string>
+    <string name="achievement_most_sittings_month">1か月で最多の回数</string>
+    <string name="achievement_hours_10">瞑想10時間</string>
+    <string name="achievement_hours_50">瞑想50時間</string>
+    <string name="achievement_hours_100">瞑想100時間</string>
+    <string name="achievement_hours_500">瞑想500時間</string>
+    <string name="achievement_hours_1000">瞑想1,000時間</string>
+    <string name="achievement_sittings_100">瞑想100回</string>
+    <string name="achievement_sittings_365">瞑想365回</string>
+    <string name="achievement_sittings_1000">瞑想1,000回</string>
+    <string name="achievement_metta_hours_10">メッター10時間</string>
+    <string name="achievement_metta_hours_100">メッター100時間</string>
+    <string name="achievement_back_after_break">お休みのあとで再開</string>
+    <string name="achievement_months_1">実践1か月</string>
+    <string name="achievement_months_3">実践3か月</string>
+    <string name="achievement_months_6">実践6か月</string>
+    <plurals name="achievement_years">
+        <item quantity="other">実践%1$d年</item>
+    </plurals>
+</resources>

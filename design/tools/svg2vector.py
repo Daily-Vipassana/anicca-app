@@ -117,7 +117,10 @@ def convert(svg: Path, name: str):
         f'    android:width="{num(round(w, 1))}dp"\n'
         f'    android:height="{num(round(h, 1))}dp"\n'
         f'    android:viewportWidth="{vb[2]}"\n'
-        f'    android:viewportHeight="{vb[3]}">\n'
+        f'    android:viewportHeight="{vb[3]}"'
+        # Arrows that point the reading direction flip for right-to-left languages.
+        + ('\n    android:autoMirrored="true"' if name in {"ic_back", "ic_chevron_right"} else "")
+        + ">\n"
         f"{body}</vector>\n"
     )
     (OUT / f"{name}.xml").write_text(xml)

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">আপোনাৰ ভাষা বাছক</string>
+    <string name="language_continue">আগবাঢ়ক</string>
+    <string name="language_search">সন্ধান কৰক</string>
+    <string name="language_none">কোনো ভাষা পোৱা নাই</string>
+    <string name="language_clear_search">সন্ধান মচক</string>
+</resources>

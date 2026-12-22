@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">ᱞᱟᱦᱟᱱᱛᱤ</string>
+    <string name="progress_tab_all_time">ᱡᱷᱚᱛᱚ ᱚᱠᱛᱚ</string>
+    <string name="progress_tab_week">ᱦᱟᱯᱛᱟ</string>
+    <string name="progress_tab_month">ᱪᱟᱸᱫᱚ</string>
+    <string name="progress_tab_year">ᱥᱮᱨᱢᱟ</string>
+    <string name="progress_previous">ᱞᱟᱦᱟ</string>
+    <string name="progress_next">ᱛᱟᱭᱚᱢ</string>
+    <string name="progress_total_time">ᱢᱩᱴ ᱚᱠᱛᱚ</string>
+    <string name="progress_sessions">ᱫᱷᱭᱟᱱ</string>
+    <string name="progress_days">ᱫᱤᱱ</string>
+    <string name="progress_average">ᱜᱚᱲ</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">ᱪᱮᱛᱟᱱ</string>
+    <string name="progress_down">ᱞᱟᱛᱟᱨ</string>
+    <string name="progress_hours_per_week">ᱡᱷᱚᱛᱚ ᱦᱟᱯᱛᱟ ᱨᱮ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="progress_hours_per_month">ᱡᱷᱚᱛᱚ ᱪᱟᱸᱫᱚ ᱨᱮ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="progress_hours_per_year">ᱡᱷᱚᱛᱚ ᱥᱮᱨᱢᱟ ᱨᱮ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="progress_average_length">ᱫᱷᱭᱟᱱ ᱨᱮᱭᱟᱜ ᱜᱚᱲ ᱡᱤᱞᱤᱧ</string>
+    <string name="progress_time_each_day">ᱡᱷᱚᱛᱚ ᱫᱤᱱ ᱨᱮᱭᱟᱜ ᱚᱠᱛᱚ</string>
+    <string name="progress_morning_evening">ᱥᱮᱛᱟᱜ ᱟᱨ ᱟᱭᱩᱵ</string>
+    <string name="progress_time_per_practice">ᱥᱟᱫᱷᱚᱱᱟ ᱞᱮᱠᱟᱛᱮ ᱚᱠᱛᱚ</string>
+    <string name="progress_session_length">ᱫᱷᱭᱟᱱ ᱨᱮᱭᱟᱜ ᱡᱤᱞᱤᱧ</string>
+    <string name="progress_year_total">ᱥᱮᱨᱢᱟ ᱡᱷᱚᱛᱚ ᱨᱮᱭᱟᱜ ᱢᱩᱴ ᱚᱠᱛᱚ</string>
+    <string name="progress_this_year">ᱱᱚᱶᱟ ᱥᱮᱨᱢᱟ</string>
+    <string name="progress_last_year">ᱞᱟᱦᱟ ᱥᱮᱨᱢᱟ</string>
+    <string name="progress_less">ᱠᱚᱢ</string>
+    <string name="progress_more">ᱟᱹᱰᱤ</string>
+    <string name="progress_under_30m">30 ᱢᱤ ᱠᱷᱚᱱ ᱠᱚᱢ</string>
+    <string name="progress_30m_to_45m">30 ᱢᱤ ᱠᱷᱚᱱ 45 ᱢᱤ</string>
+    <string name="progress_45m_to_1h">45 ᱢᱤ ᱠᱷᱚᱱ 1 ᱜᱷ</string>
+    <string name="progress_1h_to_2h">1 ᱜᱷ ᱠᱷᱚᱱ 2 ᱜᱷ</string>
+    <string name="progress_2h_or_more">2 ᱜᱷ ᱥᱮ ᱟᱹᱰᱤ</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">मागे</string>
+    <string name="sitting_share">शेअर करा</string>
+    <string name="sitting_done">झाले</string>
+    <string name="sitting_time">वेळ</string>
+    <string name="share_title">शेअर करा</string>
+    <string name="share_close">बंद करा</string>
+    <string name="share_share">शेअर करा</string>
+    <string name="share_save">इमेज जतन करा</string>
+    <string name="share_saved">गॅलरीत जतन केले</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca सोबत माझा रोजचा विपश्यना अभ्यास सुरू आहे, जुन्या साधकांसाठी एक मोफत ॲप\n%1$s</string>
+    <string name="sitting_title_morning">सकाळचे ध्यान</string>
+    <string name="sitting_title_afternoon">दुपारचे ध्यान</string>
+    <string name="sitting_title_evening">संध्याकाळचे ध्यान</string>
+    <string name="sitting_title_night">रात्रीचे ध्यान</string>
+    <string name="share_headline_morning">सकाळची विपश्यना</string>
+    <string name="share_headline_afternoon">दुपारची विपश्यना</string>
+    <string name="share_headline_evening">संध्याकाळची विपश्यना</string>
+    <string name="share_headline_night">रात्रीची विपश्यना</string>
+</resources>

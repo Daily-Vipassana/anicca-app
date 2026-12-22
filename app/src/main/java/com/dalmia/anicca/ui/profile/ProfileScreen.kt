@@ -10,6 +10,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -59,12 +61,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.Languages
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
 import com.dalmia.anicca.domain.ThemeMode
+import com.dalmia.anicca.ui.common.LanguageList
 import com.dalmia.anicca.ui.common.UserAvatar
+import com.dalmia.anicca.ui.common.clockTime
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppElevation
 import com.dalmia.anicca.ui.theme.AppShape
@@ -83,6 +88,8 @@ data class ProfileState(
     /** The "Delete your account?" dialog, or null when it is closed. */
     val deleteDialog: DeleteDialog? = null,
     val theme: ThemeMode = ThemeMode.DEVICE,
+    /** The code of the language the app shows, see [Languages]. */
+    val language: String = Languages.ENGLISH,
 )
 
 /** The delete-account dialog: [busy] while the account is being deleted, [error] a message from the last try. */
@@ -97,7 +104,7 @@ object ProfileTags {
 }
 
 /**
- * Profile: photo, name, email, the two reminders and the theme. Contribute, Logout and Delete account sit in the three-dots menu.
+ * Profile: photo, name, email, the theme, the language and the two reminders. Contribute, Logout and Delete account sit in the three-dots menu.
  * Contribute opens the website; Logout and Delete account each ask first.
  * The photo is the same Google photo as the Home avatar, with the first letter underneath.
  */
@@ -112,9 +119,11 @@ fun ProfileScreen(
     onDeleteCancel: () -> Unit,
     onDeleteConfirm: () -> Unit,
     onThemePicked: (ThemeMode) -> Unit,
+    onLanguagePicked: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var picking by remember { mutableStateOf<ReminderSlot?>(null) }
+    var pickingLanguage by remember { mutableStateOf(false) }
     var confirmLogOut by remember { mutableStateOf(false) }
 
     Box(modifier.fillMaxSize().background(AppColors.Surface)) {
@@ -157,6 +166,32 @@ fun ProfileScreen(
                 Spacer(Modifier.height(AppSpace.XXL + AppSpace.SM))
                 HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
                 Text(
+                    stringResource(R.string.profile_theme),
+                    style = AppType.Title.copy(fontWeight = FontWeight.Bold),
+                    color = AppColors.Ink,
+                    modifier = Modifier.fillMaxWidth().padding(top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.MD),
+                )
+                ThemeChoice(selected = state.theme, onPick = onThemePicked)
+                Text(
+                    stringResource(R.string.profile_language),
+                    style = AppType.Title.copy(fontWeight = FontWeight.Bold),
+                    color = AppColors.Ink,
+                    modifier = Modifier.fillMaxWidth().padding(top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.MD),
+                )
+                val languageName =
+                    Languages.all
+                        .firstOrNull { it.code == state.language }
+                        ?.ownName
+                        .orEmpty()
+                ChoiceBox(
+                    text = languageName,
+                    description = stringResource(R.string.profile_change_language),
+                    onClick = { pickingLanguage = true },
+                    modifier = Modifier.align(Alignment.Start),
+                )
+                Spacer(Modifier.height(AppSpace.LG + AppSpace.XS))
+                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+                Text(
                     stringResource(R.string.profile_reminders),
                     style = AppType.Title.copy(fontWeight = FontWeight.Bold),
                     color = AppColors.Ink,
@@ -170,28 +205,37 @@ fun ProfileScreen(
                         onTimeClick = { picking = slot },
                     )
                 }
-                Text(
-                    stringResource(R.string.profile_theme),
-                    style = AppType.Title.copy(fontWeight = FontWeight.Bold),
-                    color = AppColors.Ink,
-                    modifier = Modifier.fillMaxWidth().padding(top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.MD),
-                )
-                ThemeChoice(selected = state.theme, onPick = onThemePicked)
-                Spacer(Modifier.height(AppSpace.LG + AppSpace.XS))
-                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
             }
         }
 
         picking?.let { slot ->
-            TimePickerSheet(
-                title = stringResource(slot.label()),
-                initial = Reminders.reminderFor(state.settings, slot).time,
-                onSave = {
-                    onTimePicked(slot, it)
-                    picking = null
-                },
-                onDismiss = { picking = null },
-            )
+            Sheet(title = stringResource(slot.label()), onDismiss = { picking = null }) {
+                TimePicker(
+                    initial = Reminders.reminderFor(state.settings, slot).time,
+                    onSave = {
+                        onTimePicked(slot, it)
+                        picking = null
+                    },
+                )
+            }
+        }
+
+        if (pickingLanguage) {
+            Sheet(
+                title = stringResource(R.string.profile_language),
+                onDismiss = { pickingLanguage = false },
+                modifier = Modifier.fillMaxHeight(LANGUAGE_SHEET_HEIGHT),
+            ) {
+                // Saving restarts the screen in the new language.
+                LanguageList(
+                    selected = state.language,
+                    onPick = {
+                        onLanguagePicked(it)
+                        pickingLanguage = false
+                    },
+                    modifier = Modifier.padding(top = AppSpace.LG).weight(1f),
+                )
+            }
         }
 
         if (confirmLogOut) {
@@ -474,41 +518,56 @@ private fun ReminderRow(
             )
         }
         if (reminder.enabled) {
-            val time = Reminders.formatTime(reminder.time)
-            val changeTime = stringResource(R.string.profile_change_time)
-            Row(
-                Modifier
-                    .padding(top = AppSpace.SM)
-                    .heightIn(min = AppSize.TouchMin)
-                    .clip(AppShape.Base)
-                    .border(AppSize.Hairline, AppColors.Ink, AppShape.Base)
-                    .clickable(role = Role.Button, onClick = onTimeClick)
-                    .semantics { contentDescription = "$changeTime, $name" }
-                    .padding(horizontal = AppSpace.MD),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppSpace.SM),
-            ) {
-                Text(time, style = AppType.Label.copy(fontWeight = FontWeight.SemiBold), color = AppColors.Ink)
-                Icon(
-                    painterResource(R.drawable.ic_chevron_down),
-                    contentDescription = null,
-                    tint = AppColors.Ink,
-                    modifier = Modifier.size(AppSpace.LG),
-                )
-            }
+            ChoiceBox(
+                text = clockTime(LocalResources.current, reminder.time),
+                description = "${stringResource(R.string.profile_change_time)}, $name",
+                onClick = onTimeClick,
+                modifier = Modifier.padding(top = AppSpace.SM),
+            )
         }
         Spacer(Modifier.height(AppSpace.MD))
-        HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
     }
 }
 
-/** The bottom sheet over a light screen, for picking a reminder time. */
+/** An outlined box with the current value and a down arrow, such as a reminder time. Tapping it opens a sheet to change it. */
 @Composable
-private fun TimePickerSheet(
+private fun ChoiceBox(
+    text: String,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier
+            .heightIn(min = AppSize.TouchMin)
+            .clip(AppShape.Base)
+            .border(AppSize.Hairline, AppColors.Ink, AppShape.Base)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = description }
+            .padding(horizontal = AppSpace.MD),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpace.SM),
+    ) {
+        Text(text, style = AppType.Label.copy(fontWeight = FontWeight.SemiBold), color = AppColors.Ink)
+        Icon(
+            painterResource(R.drawable.ic_chevron_down),
+            contentDescription = null,
+            tint = AppColors.Ink,
+            modifier = Modifier.size(AppSpace.LG),
+        )
+    }
+}
+
+/** How much of the screen the language sheet covers, so the list has room and Profile still shows above it. */
+private const val LANGUAGE_SHEET_HEIGHT = 0.85f
+
+/** The bottom sheet over a light screen, for picking a reminder time or the language. */
+@Composable
+private fun Sheet(
     title: String,
-    initial: LocalTime,
-    onSave: (LocalTime) -> Unit,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     BackHandler(onBack = onDismiss)
     Box(
@@ -519,7 +578,7 @@ private fun TimePickerSheet(
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
-            Modifier
+            modifier
                 .fillMaxWidth()
                 .clip(AppShape.SheetTop)
                 .background(AppColors.Surface)
@@ -530,10 +589,7 @@ private fun TimePickerSheet(
                 .padding(top = AppSpace.XL, bottom = AppSpace.XXL),
         ) {
             Text(title, style = AppType.SheetTitle, color = AppColors.Ink)
-            TimePicker(
-                initial = initial,
-                onSave = onSave,
-            )
+            content()
         }
     }
 }

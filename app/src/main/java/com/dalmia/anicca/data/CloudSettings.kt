@@ -56,7 +56,7 @@ data class SettingsSnapshot(
 private val BOOLEANS =
     listOf("nav_tips_seen", "morning_enabled", "evening_enabled", "sit_start_with_anapana").map(::booleanPreferencesKey)
 private val INTS = listOf("morning_minute_of_day", "evening_minute_of_day").map(::intPreferencesKey)
-private val STRINGS = listOf("theme_mode").map(::stringPreferencesKey)
+private val STRINGS = listOf("theme_mode", "language").map(::stringPreferencesKey)
 
 /** The synced settings saved on the phone. A setting never changed is left out. */
 internal fun Preferences.syncedFields(): Map<String, Any> =

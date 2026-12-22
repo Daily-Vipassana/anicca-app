@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">ଆପଣଙ୍କ ସାପ୍ତାହିକ ଧାରା ଓ ଏହି ସପ୍ତାହର ଦିନ</string>
+    <string name="widget_day_done">%1$s, ହୋଇଗଲା</string>
+    <string name="widget_day_not_done">%1$s, ହୋଇନାହିଁ</string>
+</resources>

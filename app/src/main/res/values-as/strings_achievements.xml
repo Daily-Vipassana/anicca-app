@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">সাফল্য</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$dটা সাফল্য</item>
+        <item quantity="other">%1$dটা সাফল্য</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">এই মাহৰ আটাইতকৈ দীঘল ধ্যান</string>
+    <string name="achievement_longest_year">এই বছৰৰ আটাইতকৈ দীঘল ধ্যান</string>
+    <string name="achievement_longest_ever">আটাইতকৈ দীঘল ধ্যান</string>
+    <string name="achievement_longest_anapana_month">এই মাহৰ আটাইতকৈ দীঘল আনাপান</string>
+    <string name="achievement_longest_anapana_year">এই বছৰৰ আটাইতকৈ দীঘল আনাপান</string>
+    <string name="achievement_longest_anapana_ever">আটাইতকৈ দীঘল আনাপান</string>
+    <string name="achievement_longest_vipassana_month">এই মাহৰ আটাইতকৈ দীঘল বিপশ্যনা</string>
+    <string name="achievement_longest_vipassana_year">এই বছৰৰ আটাইতকৈ দীঘল বিপশ্যনা</string>
+    <string name="achievement_longest_vipassana_ever">আটাইতকৈ দীঘল বিপশ্যনা</string>
+    <string name="achievement_longest_metta_month">এই মাহৰ আটাইতকৈ দীঘল মৈত্ৰী</string>
+    <string name="achievement_longest_metta_year">এই বছৰৰ আটাইতকৈ দীঘল মৈত্ৰী</string>
+    <string name="achievement_longest_metta_ever">আটাইতকৈ দীঘল মৈত্ৰী</string>
+    <string name="achievement_second_longest_month">এই মাহৰ দ্বিতীয় দীঘল ধ্যান</string>
+    <string name="achievement_third_longest_month">এই মাহৰ তৃতীয় দীঘল ধ্যান</string>
+    <string name="achievement_first_sitting">প্ৰথম ধ্যান</string>
+    <string name="achievement_first_hour">প্ৰথম এক ঘণ্টা</string>
+    <string name="achievement_first_two_hours">প্ৰথম ২ ঘণ্টা</string>
+    <string name="achievement_first_no_skips">একো এৰি নিদিয়া প্ৰথম ধ্যান</string>
+    <string name="achievement_morning_and_evening">পুৱা আৰু সন্ধিয়া</string>
+    <string name="achievement_twice_daily_week">এসপ্তাহ দিনে দুবাৰ</string>
+    <string name="achievement_every_day_week">এই সপ্তাহত প্ৰতিদিন</string>
+    <string name="achievement_most_days_month">এমাহত আটাইতকৈ বেছি দিন</string>
+    <string name="achievement_most_sittings_month">এমাহত আটাইতকৈ বেছি ধ্যান</string>
+    <string name="achievement_hours_10">১০ ঘণ্টা ধ্যান</string>
+    <string name="achievement_hours_50">৫০ ঘণ্টা ধ্যান</string>
+    <string name="achievement_hours_100">১০০ ঘণ্টা ধ্যান</string>
+    <string name="achievement_hours_500">৫০০ ঘণ্টা ধ্যান</string>
+    <string name="achievement_hours_1000">১,০০০ ঘণ্টা ধ্যান</string>
+    <string name="achievement_sittings_100">১০০টা ধ্যান</string>
+    <string name="achievement_sittings_365">৩৬৫টা ধ্যান</string>
+    <string name="achievement_sittings_1000">১,০০০টা ধ্যান</string>
+    <string name="achievement_metta_hours_10">১০ ঘণ্টা মৈত্ৰী</string>
+    <string name="achievement_metta_hours_100">১০০ ঘণ্টা মৈত্ৰী</string>
+    <string name="achievement_back_after_break">বিৰতিৰ পিছত উভতি অহা</string>
+    <string name="achievement_months_1">১ মাহৰ অনুশীলন</string>
+    <string name="achievement_months_3">৩ মাহৰ অনুশীলন</string>
+    <string name="achievement_months_6">৬ মাহৰ অনুশীলন</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d বছৰৰ অনুশীলন</item>
+        <item quantity="other">%1$d বছৰৰ অনুশীলন</item>
+    </plurals>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">기록</string>
+    <string name="progress_tab_all_time">전체</string>
+    <string name="progress_tab_week">주</string>
+    <string name="progress_tab_month">월</string>
+    <string name="progress_tab_year">년</string>
+    <string name="progress_previous">이전</string>
+    <string name="progress_next">다음</string>
+    <string name="progress_total_time">총 시간</string>
+    <string name="progress_sessions">횟수</string>
+    <string name="progress_days">일수</string>
+    <string name="progress_average">평균</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">증가</string>
+    <string name="progress_down">감소</string>
+    <string name="progress_hours_per_week">주별 시간</string>
+    <string name="progress_hours_per_month">월별 시간</string>
+    <string name="progress_hours_per_year">연도별 시간</string>
+    <string name="progress_average_length">평균 명상 시간</string>
+    <string name="progress_time_each_day">날마다의 시간</string>
+    <string name="progress_morning_evening">아침과 저녁</string>
+    <string name="progress_time_per_practice">수행별 시간</string>
+    <string name="progress_session_length">명상 길이</string>
+    <string name="progress_year_total">연간 총 시간</string>
+    <string name="progress_this_year">올해</string>
+    <string name="progress_last_year">작년</string>
+    <string name="progress_less">적음</string>
+    <string name="progress_more">많음</string>
+    <string name="progress_under_30m">30분 미만</string>
+    <string name="progress_30m_to_45m">30~45분</string>
+    <string name="progress_45m_to_1h">45분~1시간</string>
+    <string name="progress_1h_to_2h">1~2시간</string>
+    <string name="progress_2h_or_more">2시간 이상</string>
+</resources>

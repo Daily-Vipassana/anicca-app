@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">ਹੋਮ</string>
+    <string name="tab_sit">ਬੈਠੋ</string>
+    <string name="tab_progress">ਤਰੱਕੀ</string>
+    <string name="duration_hours">%1$s ਘੰ</string>
+    <string name="duration_minutes">%1$d ਮਿੰ</string>
+    <string name="duration_seconds">%1$d ਸ</string>
+    <string name="day_today">ਅੱਜ</string>
+    <string name="day_yesterday">ਕੱਲ੍ਹ</string>
+    <string name="day_at_time">%1$s, %2$s ਵਜੇ</string>
+</resources>

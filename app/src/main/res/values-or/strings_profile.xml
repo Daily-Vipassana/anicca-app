@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">ପଛକୁ</string>
+    <string name="profile_reminders">ସ୍ମାରକ</string>
+    <string name="profile_theme">ଥିମ</string>
+    <string name="profile_theme_light">ଲାଇଟ୍</string>
+    <string name="profile_theme_dark">ଡାର୍କ</string>
+    <string name="profile_theme_device">ଡିଭାଇସ</string>
+    <string name="profile_language">ଭାଷା</string>
+    <string name="profile_change_language">ଭାଷା ବଦଳାନ୍ତୁ</string>
+    <string name="profile_morning">ସକାଳ ସାଧନା</string>
+    <string name="profile_evening">ସନ୍ଧ୍ୟା ସାଧନା</string>
+    <string name="profile_change_time">ସମୟ ବଦଳାନ୍ତୁ</string>
+    <string name="profile_save">ସେଭ କରନ୍ତୁ</string>
+    <string name="profile_contribute">ଯୋଗଦାନ କରନ୍ତୁ</string>
+    <string name="profile_log_out">ଲଗଆଉଟ</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">ଅଧିକ ବିକଳ୍ପ</string>
+    <string name="profile_log_out_title">ଆପଣ ଲଗଆଉଟ କରିବାକୁ ଚାହାଁନ୍ତି କି?</string>
+    <string name="profile_confirm">ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="profile_delete_account">ଆକାଉଣ୍ଟ ଡିଲିଟ କରନ୍ତୁ</string>
+    <string name="profile_delete_title">ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ କରିବେ?</string>
+    <string name="profile_delete_text">ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଓ ସମସ୍ତ ଡାଟା ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ ହୋଇଯିବ</string>
+    <string name="profile_cancel">ବାତିଲ କରନ୍ତୁ</string>
+    <string name="profile_delete">ଡିଲିଟ କରନ୍ତୁ</string>
+    <string name="profile_delete_no_connection">ସଂଯୋଗ ନାହିଁ, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="profile_delete_failed">କିଛି ଭୁଲ ହେଲା, ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="reminder_channel">ସ୍ମାରକ</string>
+    <string name="reminder_morning_title">ଆପଣଙ୍କ ସକାଳ ସାଧନା</string>
+    <string name="reminder_morning_body">ଦିନ ଆରମ୍ଭ ହେବା ପୂର୍ବରୁ, ନିଜ ପାଇଁ ଏକ ଘଣ୍ଟା</string>
+    <string name="reminder_evening_title">ଆପଣଙ୍କ ସନ୍ଧ୍ୟା ସାଧନା</string>
+    <string name="reminder_evening_body">ଏକ ଘଣ୍ଟାର ସ୍ଥିରତା ସହ ଦିନ ଶେଷ କରନ୍ତୁ</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">ଆପଣଙ୍କ %1$d ସପ୍ତାହର ଧାରା ଜାରି ରଖନ୍ତୁ</item>
+        <item quantity="other">ଆପଣଙ୍କ %1$d ସପ୍ତାହର ଧାରା ଜାରି ରଖନ୍ତୁ</item>
+    </plurals>
+    <string name="reminder_streak_body">ଆଜି ଗୋଟିଏ ସାଧନା ଏହାକୁ ଜାରି ରଖିବ</string>
+</resources>

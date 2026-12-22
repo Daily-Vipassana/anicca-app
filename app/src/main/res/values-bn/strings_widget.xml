@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">আপনার সাপ্তাহিক ধারা ও এই সপ্তাহের দিনগুলো</string>
+    <string name="widget_day_done">%1$s, হয়েছে</string>
+    <string name="widget_day_not_done">%1$s, হয়নি</string>
+</resources>

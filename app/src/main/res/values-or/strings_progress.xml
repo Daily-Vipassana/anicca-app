@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">ପ୍ରଗତି</string>
+    <string name="progress_tab_all_time">ସବୁ ସମୟ</string>
+    <string name="progress_tab_week">ସପ୍ତାହ</string>
+    <string name="progress_tab_month">ମାସ</string>
+    <string name="progress_tab_year">ବର୍ଷ</string>
+    <string name="progress_previous">ପୂର୍ବବର୍ତ୍ତୀ</string>
+    <string name="progress_next">ପରବର୍ତ୍ତୀ</string>
+    <string name="progress_total_time">ମୋଟ ସମୟ</string>
+    <string name="progress_sessions">ସାଧନା</string>
+    <string name="progress_days">ଦିନ</string>
+    <string name="progress_average">ହାରାହାରି</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">ବଢ଼ିଛି</string>
+    <string name="progress_down">କମିଛି</string>
+    <string name="progress_hours_per_week">ସପ୍ତାହ ପ୍ରତି ଘଣ୍ଟା</string>
+    <string name="progress_hours_per_month">ମାସ ପ୍ରତି ଘଣ୍ଟା</string>
+    <string name="progress_hours_per_year">ବର୍ଷ ପ୍ରତି ଘଣ୍ଟା</string>
+    <string name="progress_average_length">ସାଧନାର ହାରାହାରି ଅବଧି</string>
+    <string name="progress_time_each_day">ପ୍ରତିଦିନର ସମୟ</string>
+    <string name="progress_morning_evening">ସକାଳ ଓ ସନ୍ଧ୍ୟା</string>
+    <string name="progress_time_per_practice">ପ୍ରତି ଅଭ୍ୟାସର ସମୟ</string>
+    <string name="progress_session_length">ସାଧନାର ଅବଧି</string>
+    <string name="progress_year_total">ବର୍ଷସାରା ମୋଟ ସମୟ</string>
+    <string name="progress_this_year">ଏହି ବର୍ଷ</string>
+    <string name="progress_last_year">ଗତ ବର୍ଷ</string>
+    <string name="progress_less">କମ</string>
+    <string name="progress_more">ଅଧିକ</string>
+    <string name="progress_under_30m">30 ମି ରୁ କମ</string>
+    <string name="progress_30m_to_45m">30 ମି ରୁ 45 ମି</string>
+    <string name="progress_45m_to_1h">45 ମି ରୁ 1 ଘ</string>
+    <string name="progress_1h_to_2h">1 ଘ ରୁ 2 ଘ</string>
+    <string name="progress_2h_or_more">2 ଘ କିମ୍ବା ଅଧିକ</string>
+</resources>

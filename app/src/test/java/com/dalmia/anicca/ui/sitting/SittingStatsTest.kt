@@ -13,6 +13,7 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDateTime
@@ -31,7 +32,8 @@ class SittingStatsTest {
         val today = LocalDateTime.parse("2026-12-18T06:00").atZone(ZoneOffset.UTC)
         val weekly =
             (0L until 104L).map { Sitting("w$it", today.minusWeeks(it).toInstant(), 4500, SittingSource.MANUAL) }
-        val state = sittingState(weekly.first(), weekly, today.toInstant(), ZoneOffset.UTC)
+        val res = RuntimeEnvironment.getApplication().resources
+        val state = sittingState(weekly.first(), weekly, today.toInstant(), ZoneOffset.UTC, res)
         compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onShare = {}, onDone = {}) } }
 
         assertThat(layoutOf("104 week streak").lineCount).isEqualTo(1)

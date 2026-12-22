@@ -25,15 +25,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.ManualSittingDraft
 import com.dalmia.anicca.domain.ManualSittingProblem
-import com.dalmia.anicca.domain.formatManualDate
 import com.dalmia.anicca.domain.formatManualDuration
-import com.dalmia.anicca.domain.formatManualTime
+import com.dalmia.anicca.domain.manualDay
+import com.dalmia.anicca.ui.common.clockTime
+import com.dalmia.anicca.ui.common.durationUnits
+import com.dalmia.anicca.ui.common.manualDay
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -53,9 +56,6 @@ data class AddSittingState(
     /** True when changing a saved sitting: the title says "Edit sitting". */
     val editing: Boolean = false,
 ) {
-    val dateText: String get() = formatManualDate(draft.date, today)
-    val timeText: String get() = formatManualTime(draft.startTime)
-    val durationText: String get() = formatManualDuration(draft.durationMinutes)
     val canSave: Boolean get() = problem == null && !saving
 }
 
@@ -74,6 +74,7 @@ fun AddSittingScreen(
 ) {
     var open by rememberSaveable { mutableStateOf<Picker?>(null) }
 
+    val res = LocalResources.current
     Column(modifier.fillMaxSize().background(AppColors.Background)) {
         TopBar(editing = state.editing, canSave = state.canSave, onClose = onClose, onSave = onSave)
         Column(
@@ -85,20 +86,20 @@ fun AddSittingScreen(
         ) {
             FormRow(
                 label = stringResource(R.string.add_date),
-                value = state.dateText,
+                value = manualDay(res, manualDay(state.draft.date, state.today)),
                 onClick = { open = Picker.DATE },
             )
             HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
             FormRow(
                 label = stringResource(R.string.add_start_time),
-                value = state.timeText,
+                value = clockTime(res, state.draft.startTime),
                 isProblem = state.problem == ManualSittingProblem.IN_THE_FUTURE,
                 onClick = { open = Picker.TIME },
             )
             HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
             FormRow(
                 label = stringResource(R.string.add_duration),
-                value = state.durationText,
+                value = formatManualDuration(state.draft.durationMinutes, durationUnits(res)),
                 isProblem =
                     state.problem == ManualSittingProblem.NO_DURATION ||
                         state.problem == ManualSittingProblem.TOO_LONG,

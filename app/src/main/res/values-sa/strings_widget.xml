@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">भवतः निरन्तराः सप्ताहाः अस्य सप्ताहस्य दिनानि च</string>
+    <string name="widget_day_done">%1$s, सम्पन्नम्</string>
+    <string name="widget_day_not_done">%1$s, असम्पन्नम्</string>
+</resources>

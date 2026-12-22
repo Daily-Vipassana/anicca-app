@@ -12,6 +12,7 @@
 - [ ] Each changed flow → Maestro flow in `maestro/flows/`
 - [ ] `scripts/verify.sh` passes locally
 - [ ] Screen changes checked in light and dark (Profile → Theme)
+- [ ] New or changed text is translated in every language, ids listed below
 
 ## Try it on the emulator
 <!-- Steps for Aman: check out the branch in Android Studio → Run → … -->
@@ -28,3 +29,5 @@
 
 ## Notes
 <!-- New dependencies and why. Anything Aman should decide. -->
+
+New or changed string ids: <!-- comma-separated, or "none" -->

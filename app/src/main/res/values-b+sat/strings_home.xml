@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">ᱟᱡ ᱛᱮ ᱫᱷᱭᱟᱱ ᱥᱮᱞᱮᱫ ᱢᱮ</string>
+    <string name="home_profile">ᱟᱢᱟᱜ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ</string>
+    <string name="home_streak">%1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">ᱦᱟᱯᱛᱟ</item>
+        <item quantity="two">ᱦᱟᱯᱛᱟ</item>
+        <item quantity="other">ᱦᱟᱯᱛᱟ</item>
+    </plurals>
+    <string name="home_open_calendar">ᱞᱟᱜᱟᱛᱟᱨ ᱠᱮᱞᱮᱱᱰᱟᱨ ᱠᱷᱩᱞᱟᱹᱭ ᱢᱮ</string>
+    <string name="home_paused">ᱛᱤᱝᱜᱩ ᱫᱷᱭᱟᱱ</string>
+    <string name="home_paused_time">%1$s ᱫᱷᱭᱟᱱ</string>
+    <string name="home_delete">ᱢᱮᱴᱟᱣ</string>
+    <string name="home_resume">ᱫᱚᱦᱲᱟ ᱮᱛᱦᱚᱵ</string>
+    <string name="home_empty_title">ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱᱟ ᱮᱛᱦᱚᱵ ᱢᱮ</string>
+    <string name="home_empty_hint">ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="home_empty_start">ᱟᱢᱟᱜ ᱯᱩᱭᱞᱩ ᱫᱷᱭᱟᱱ ᱮᱛᱦᱚᱵ ᱢᱮ</string>
+    <string-array name="home_day_letters">
+        <item>ᱚ</item>
+        <item>ᱵ</item>
+        <item>ᱥ</item>
+        <item>ᱥ</item>
+        <item>ᱡ</item>
+        <item>ᱧ</item>
+        <item>ᱥ</item>
+    </string-array>
+    <string name="home_more">ᱱᱚᱶᱟ ᱫᱷᱭᱟᱱ ᱞᱟᱹᱜᱤᱫ ᱟᱨᱦᱚᱸ</string>
+    <string name="home_edit">ᱥᱟᱯᱲᱟᱣ</string>
+    <string name="home_when_tracked">%1$s · ᱮᱯ ᱨᱮ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ</string>
+    <string name="home_when_manual">%1$s · ᱟᱡ ᱛᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱᱟ</string>
+    <string name="home_open_sitting">ᱫᱷᱭᱟᱱ ᱠᱷᱩᱞᱟᱹᱭ ᱢᱮ</string>
+    <string name="home_duration">ᱡᱤᱞᱤᱧ</string>
+    <string name="home_delete_title">ᱱᱚᱶᱟ ᱫᱷᱭᱟᱱ ᱢᱮᱴᱟᱣ ᱟᱢ ᱥᱮ?</string>
+    <string name="home_delete_text">ᱱᱚᱶᱟ ᱫᱚ ᱵᱟᱝ ᱨᱩᱣᱟᱹᱲ ᱜᱟᱱᱚᱜᱼᱟ</string>
+    <string name="home_cancel">ᱵᱟᱹᱫ</string>
+    <string name="home_tip_home">ᱟᱢᱟᱜ ᱡᱷᱚᱛᱚ ᱫᱷᱭᱟᱱ</string>
+    <string name="home_tip_sit">ᱱᱟᱶᱟ ᱫᱷᱭᱟᱱ ᱮᱛᱦᱚᱵ ᱢᱮ</string>
+    <string name="home_tip_progress">ᱚᱠᱛᱚ ᱥᱟᱶ ᱟᱢᱟᱜ ᱞᱟᱦᱟᱱᱛᱤ ᱧᱮᱞ ᱢᱮ</string>
+    <string name="home_tip_skip">ᱟᱲᱟᱜ</string>
+    <string name="home_tip_next">ᱛᱟᱭᱚᱢ</string>
+    <string name="home_tip_done">ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="calendar_back">ᱨᱩᱣᱟᱹᱲ</string>
+    <string name="calendar_streak">ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ</string>
+    <string name="calendar_day_morning">%1$s, ᱥᱮᱛᱟᱜ</string>
+    <string name="calendar_day_evening">%1$s, ᱟᱭᱩᱵ</string>
+    <string name="calendar_day_both">%1$s, ᱥᱮᱛᱟᱜ ᱟᱨ ᱟᱭᱩᱵ</string>
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ</item>
+        <item quantity="two">%1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ</item>
+        <item quantity="other">%1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ</item>
+    </plurals>
+</resources>

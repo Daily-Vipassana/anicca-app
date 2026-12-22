@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">کامیٲبی</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d کامیٲبی</item>
+        <item quantity="other">%1$d کامیٲبی</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">یَتھ رٮ۪تس سارِوٕے کھوتہٕ زیٛوٗٹھ مراقبہٕ</string>
+    <string name="achievement_longest_year">یَتھ ؤرِیس سارِوٕے کھوتہٕ زیٛوٗٹھ مراقبہٕ</string>
+    <string name="achievement_longest_ever">اَز تام سارِوٕے کھوتہٕ زیٛوٗٹھ مراقبہٕ</string>
+    <string name="achievement_longest_anapana_month">یَتھ رٮ۪تس سارِوٕے کھوتہٕ زیٛوٗٹھ آناپانا</string>
+    <string name="achievement_longest_anapana_year">یَتھ ؤرِیس سارِوٕے کھوتہٕ زیٛوٗٹھ آناپانا</string>
+    <string name="achievement_longest_anapana_ever">اَز تام سارِوٕے کھوتہٕ زیٛوٗٹھ آناپانا</string>
+    <string name="achievement_longest_vipassana_month">یَتھ رٮ۪تس سارِوٕے کھوتہٕ زیٛوٗٹھ وپاسنا</string>
+    <string name="achievement_longest_vipassana_year">یَتھ ؤرِیس سارِوٕے کھوتہٕ زیٛوٗٹھ وپاسنا</string>
+    <string name="achievement_longest_vipassana_ever">اَز تام سارِوٕے کھوتہٕ زیٛوٗٹھ وپاسنا</string>
+    <string name="achievement_longest_metta_month">یَتھ رٮ۪تس سارِوٕے کھوتہٕ زیٛوٗٹھ میتا</string>
+    <string name="achievement_longest_metta_year">یَتھ ؤرِیس سارِوٕے کھوتہٕ زیٛوٗٹھ میتا</string>
+    <string name="achievement_longest_metta_ever">اَز تام سارِوٕے کھوتہٕ زیٛوٗٹھ میتا</string>
+    <string name="achievement_second_longest_month">یَتھ رٮ۪تس دوٚیِم زیٛوٗٹھ مراقبہٕ</string>
+    <string name="achievement_third_longest_month">یَتھ رٮ۪تس تریِیِم زیٛوٗٹھ مراقبہٕ</string>
+    <string name="achievement_first_sitting">گۄڈنیُک مراقبہٕ</string>
+    <string name="achievement_first_hour">گۄڈنیُک گَنٹہٕ</string>
+    <string name="achievement_first_two_hours">گۄڈنیٚکۍ 2 گَنٹہٕ</string>
+    <string name="achievement_first_no_skips">کینٛہہ ترٲوِتھ بغٲر گۄڈنیُک مراقبہٕ</string>
+    <string name="achievement_morning_and_evening">صُبح تہٕ شام</string>
+    <string name="achievement_twice_daily_week">اَکھ ہفتہ روز زٕ لٹہٕ</string>
+    <string name="achievement_every_day_week">یَتھ ہفتس پرٛتھ دۄہ</string>
+    <string name="achievement_most_days_month">اَکِس رٮ۪تس منٛز سارِوٕے کھوتہٕ زیادٕ دۄہ</string>
+    <string name="achievement_most_sittings_month">اَکِس رٮ۪تس منٛز سارِوٕے کھوتہٕ زیادٕ مراقبہٕ</string>
+    <string name="achievement_hours_10">10 گَنٹہٕ مراقبہٕ</string>
+    <string name="achievement_hours_50">50 گَنٹہٕ مراقبہٕ</string>
+    <string name="achievement_hours_100">100 گَنٹہٕ مراقبہٕ</string>
+    <string name="achievement_hours_500">500 گَنٹہٕ مراقبہٕ</string>
+    <string name="achievement_hours_1000">1,000 گَنٹہٕ مراقبہٕ</string>
+    <string name="achievement_sittings_100">100 مراقبہٕ</string>
+    <string name="achievement_sittings_365">365 مراقبہٕ</string>
+    <string name="achievement_sittings_1000">1,000 مراقبہٕ</string>
+    <string name="achievement_metta_hours_10">10 گَنٹہٕ میتا</string>
+    <string name="achievement_metta_hours_100">100 گَنٹہٕ میتا</string>
+    <string name="achievement_back_after_break">وقفہٕ پَتہٕ واپسی</string>
+    <string name="achievement_months_1">1 رٮ۪تھ مشق</string>
+    <string name="achievement_months_3">3 رٮ۪تھ مشق</string>
+    <string name="achievement_months_6">6 رٮ۪تھ مشق</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d ؤری مشق</item>
+        <item quantity="other">%1$d ؤری مشق</item>
+    </plurals>
+</resources>

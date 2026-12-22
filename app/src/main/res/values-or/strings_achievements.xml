@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">ସଫଳତା</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d ସଫଳତା</item>
+        <item quantity="other">%1$d ସଫଳତା</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">ଏହି ମାସର ସବୁଠାରୁ ଲମ୍ବା ସାଧନା</string>
+    <string name="achievement_longest_year">ଏହି ବର୍ଷର ସବୁଠାରୁ ଲମ୍ବା ସାଧନା</string>
+    <string name="achievement_longest_ever">ଏଯାବତ୍‌ର ସବୁଠାରୁ ଲମ୍ବା ସାଧନା</string>
+    <string name="achievement_longest_anapana_month">ଏହି ମାସର ସବୁଠାରୁ ଲମ୍ବା ଆନାପାନ</string>
+    <string name="achievement_longest_anapana_year">ଏହି ବର୍ଷର ସବୁଠାରୁ ଲମ୍ବା ଆନାପାନ</string>
+    <string name="achievement_longest_anapana_ever">ଏଯାବତ୍‌ର ସବୁଠାରୁ ଲମ୍ବା ଆନାପାନ</string>
+    <string name="achievement_longest_vipassana_month">ଏହି ମାସର ସବୁଠାରୁ ଲମ୍ବା ବିପଶ୍ୟନା</string>
+    <string name="achievement_longest_vipassana_year">ଏହି ବର୍ଷର ସବୁଠାରୁ ଲମ୍ବା ବିପଶ୍ୟନା</string>
+    <string name="achievement_longest_vipassana_ever">ଏଯାବତ୍‌ର ସବୁଠାରୁ ଲମ୍ବା ବିପଶ୍ୟନା</string>
+    <string name="achievement_longest_metta_month">ଏହି ମାସର ସବୁଠାରୁ ଲମ୍ବା ମୈତ୍ରୀ</string>
+    <string name="achievement_longest_metta_year">ଏହି ବର୍ଷର ସବୁଠାରୁ ଲମ୍ବା ମୈତ୍ରୀ</string>
+    <string name="achievement_longest_metta_ever">ଏଯାବତ୍‌ର ସବୁଠାରୁ ଲମ୍ବା ମୈତ୍ରୀ</string>
+    <string name="achievement_second_longest_month">ଏହି ମାସର ଦ୍ୱିତୀୟ ସବୁଠାରୁ ଲମ୍ବା ସାଧନା</string>
+    <string name="achievement_third_longest_month">ଏହି ମାସର ତୃତୀୟ ସବୁଠାରୁ ଲମ୍ବା ସାଧନା</string>
+    <string name="achievement_first_sitting">ପ୍ରଥମ ସାଧନା</string>
+    <string name="achievement_first_hour">ପ୍ରଥମ ଘଣ୍ଟା</string>
+    <string name="achievement_first_two_hours">ପ୍ରଥମ 2 ଘଣ୍ଟା</string>
+    <string name="achievement_first_no_skips">କିଛି ନ ଛାଡ଼ି ପ୍ରଥମ ସାଧନା</string>
+    <string name="achievement_morning_and_evening">ସକାଳ ଓ ସନ୍ଧ୍ୟା</string>
+    <string name="achievement_twice_daily_week">ଏକ ସପ୍ତାହ ଦିନକୁ ଦୁଇଥର</string>
+    <string name="achievement_every_day_week">ଏହି ସପ୍ତାହ ପ୍ରତିଦିନ</string>
+    <string name="achievement_most_days_month">ଗୋଟିଏ ମାସରେ ସବୁଠାରୁ ଅଧିକ ଦିନ</string>
+    <string name="achievement_most_sittings_month">ଗୋଟିଏ ମାସରେ ସବୁଠାରୁ ଅଧିକ ସାଧନା</string>
+    <string name="achievement_hours_10">10 ଘଣ୍ଟା ସାଧନା</string>
+    <string name="achievement_hours_50">50 ଘଣ୍ଟା ସାଧନା</string>
+    <string name="achievement_hours_100">100 ଘଣ୍ଟା ସାଧନା</string>
+    <string name="achievement_hours_500">500 ଘଣ୍ଟା ସାଧନା</string>
+    <string name="achievement_hours_1000">1,000 ଘଣ୍ଟା ସାଧନା</string>
+    <string name="achievement_sittings_100">100 ସାଧନା</string>
+    <string name="achievement_sittings_365">365 ସାଧନା</string>
+    <string name="achievement_sittings_1000">1,000 ସାଧନା</string>
+    <string name="achievement_metta_hours_10">10 ଘଣ୍ଟା ମୈତ୍ରୀ</string>
+    <string name="achievement_metta_hours_100">100 ଘଣ୍ଟା ମୈତ୍ରୀ</string>
+    <string name="achievement_back_after_break">ବିରତି ପରେ ଫେରିଆସିଲେ</string>
+    <string name="achievement_months_1">1 ମାସର ଅଭ୍ୟାସ</string>
+    <string name="achievement_months_3">3 ମାସର ଅଭ୍ୟାସ</string>
+    <string name="achievement_months_6">6 ମାସର ଅଭ୍ୟାସ</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d ବର୍ଷର ଅଭ୍ୟାସ</item>
+        <item quantity="other">%1$d ବର୍ଷର ଅଭ୍ୟାସ</item>
+    </plurals>
+</resources>
