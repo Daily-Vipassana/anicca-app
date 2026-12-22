@@ -3,10 +3,15 @@ rules_version = '2';
 // Who may read and write what in Firestore. Deploy with `scripts/deploy-rules.sh`.
 // Tests: `scripts/test-rules.sh` (runs these rules on the local Firestore emulator).
 //
-// The only data in the cloud is each person's sittings, at users/{uid}/sittings/{sittingId}.
-// A person can read and change only their own. Everything else is closed.
+// The only data in the cloud is each person's settings, at users/{uid}, and their sittings, at
+// users/{uid}/sittings/{sittingId}. A person can read and change only their own. Everything else is closed.
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidSettings(request.resource.data);
+    }
+
     match /users/{uid}/sittings/{sittingId} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid) && isValidSitting(request.resource.data);
@@ -15,6 +20,28 @@ service cloud.firestore {
 
   function isOwner(uid) {
     return request.auth != null && request.auth.uid == uid;
+  }
+
+  // Same names as the synced settings in the app (data/CloudSettings.kt). Every field may be left out.
+  function isValidSettings(s) {
+    return s.keys().hasOnly(['nav_tips_seen', 'morning_enabled', 'evening_enabled', 'sit_start_with_anapana',
+                            'morning_minute_of_day', 'evening_minute_of_day', 'theme_mode'])
+      && isBoolOrMissing(s, 'nav_tips_seen')
+      && isBoolOrMissing(s, 'morning_enabled')
+      && isBoolOrMissing(s, 'evening_enabled')
+      && isBoolOrMissing(s, 'sit_start_with_anapana')
+      && isMinuteOrMissing(s, 'morning_minute_of_day')
+      && isMinuteOrMissing(s, 'evening_minute_of_day')
+      && (!('theme_mode' in s) || s.theme_mode in ['light', 'dark', 'device']);
+  }
+
+  function isBoolOrMissing(s, name) {
+    return !(name in s) || s[name] is bool;
+  }
+
+  // A time of day as minutes after midnight.
+  function isMinuteOrMissing(s, name) {
+    return !(name in s) || (s[name] is int && s[name] >= 0 && s[name] < 1440);
   }
 
   // Same fields as SittingDoc in the app (data/CloudSittingRepository.kt).

@@ -8,7 +8,7 @@ import com.dalmia.anicca.domain.SitSettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/** Kept on the phone, next to the reminder settings. */
+/** Kept on the phone and copied to the cloud by [CloudSettingsSync]. */
 class DataStoreSitSettingsRepository(
     private val store: DataStore<Preferences>,
 ) : SitSettingsRepository {
