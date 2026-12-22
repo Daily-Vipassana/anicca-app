@@ -53,7 +53,7 @@ import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.LocalPalette
 
 /**
- * The player: the timer, the sections, Skip and Pause; when paused, RESUME and FINISH; the end sheet on top.
+ * The player: the timer, the sections, Skip and Pause; when paused, "Paused" at the top and RESUME and FINISH; the end sheet on top.
  * While [saving], only a spinner in the FINISH button.
  */
 @Composable
@@ -86,7 +86,7 @@ fun PlayerScreen(
                     }
                 }
                 Text(
-                    stringResource(if (paused) R.string.player_paused else R.string.player_headline),
+                    if (paused) stringResource(R.string.player_paused) else "",
                     style = AppType.Title,
                     color = AppColors.DarkText,
                     textAlign = TextAlign.Center,

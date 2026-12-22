@@ -83,11 +83,11 @@ class PlayerScreenTest {
     }
 
     @Test
-    fun `in Anapana it shows the timer with no label, the section progress and Skip to Vipassana`() {
+    fun `in Anapana it shows the timer with no title or label, the section progress and Skip to Vipassana`() {
         showScreen(session(anapana = true, atMs = minutes(3) + 10_000))
 
-        compose.onNodeWithText("Sitting").assertIsDisplayed()
         compose.onNodeWithText("03:10").assertIsDisplayed()
+        compose.onNodeWithText("Sitting").assertDoesNotExist()
         compose.onNodeWithText("TIME SAT").assertDoesNotExist()
         compose.onNodeWithText("3:10 / 10:00").assertIsDisplayed()
         compose.onNodeWithText("45 min").assertIsDisplayed()
