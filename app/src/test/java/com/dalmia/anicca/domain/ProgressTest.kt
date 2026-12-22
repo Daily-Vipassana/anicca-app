@@ -340,40 +340,32 @@ class ProgressTest {
     // Average time per day
 
     @Test
-    fun `someone who started 3 weeks ago gets a daily average over those 3 weeks only`() {
+    fun `the daily average divides by the days with a session, not every day`() {
+        // First session on a Wednesday, then 3 days with a session in the 5 days to Sunday.
         val sessions =
             listOf(
-                session(at(2026, 11, 30), minutes(300)),
-                session(at(2026, 12, 7), minutes(300)),
-                session(at(2026, 12, 14), minutes(300)),
-                session(at(2026, 12, 21), minutes(60)),
+                session(at(2026, 12, 16), minutes(45)),
+                session(at(2026, 12, 17), minutes(44)),
+                session(at(2026, 12, 19), minutes(45)),
             )
 
         val average = dailyAverageSeconds(sessions, thisWeek, zone)
 
-        assertThat(average).isEqualTo(minutes(900) / 21)
+        assertThat(average).isEqualTo(minutes(134) / 3)
     }
 
     @Test
-    fun `the daily average starts on the day of the first session, not on its Monday`() {
-        val wednesday = session(at(2026, 12, 16), minutes(70))
-
-        val average = dailyAverageSeconds(listOf(wednesday), thisWeek, zone)
-
-        assertThat(average).isEqualTo(minutes(14))
-    }
-
-    @Test
-    fun `the daily average spreads the 12 weeks before this week over 84 days`() {
+    fun `two sessions on one day count as one day in the daily average`() {
         val sessions =
             listOf(
-                session(at(2026, 9, 28), minutes(42)),
-                session(at(2026, 12, 20, 23), minutes(42)),
+                session(at(2026, 12, 15, 6), minutes(30)),
+                session(at(2026, 12, 15, 19), minutes(30)),
+                session(at(2026, 12, 16), minutes(60)),
             )
 
         val average = dailyAverageSeconds(sessions, thisWeek, zone)
 
-        assertThat(average).isEqualTo(minutes(84) / 84)
+        assertThat(average).isEqualTo(minutes(60))
     }
 
     @Test
@@ -381,13 +373,14 @@ class ProgressTest {
         val sessions =
             listOf(
                 session(at(2026, 9, 27, 23), minutes(600)),
+                session(at(2026, 9, 28), minutes(40)),
+                session(at(2026, 12, 20, 23), minutes(20)),
                 session(at(2026, 12, 21), minutes(600)),
-                session(at(2026, 12, 1), minutes(84)),
             )
 
         val average = dailyAverageSeconds(sessions, thisWeek, zone)
 
-        assertThat(average).isEqualTo(60)
+        assertThat(average).isEqualTo(minutes(30))
     }
 
     @Test

@@ -147,19 +147,16 @@ fun averageBeforeLast(
 }
 
 /**
- * Average seconds per day over the [AVERAGE_WEEKS] full weeks before the week starting on [weekStart], empty
- * days included. Days before the first session are left out. Null when those days have no sessions, so no
- * average line is drawn.
+ * Average seconds per day with a session, over the [AVERAGE_WEEKS] full weeks before the week starting on
+ * [weekStart]. Days with no session are left out. Null when those weeks have no sessions, so no average line is drawn.
  */
 fun dailyAverageSeconds(
     sittings: List<Sitting>,
     weekStart: LocalDate,
     zone: ZoneId,
 ): Long? {
-    val from = maxOf(weekStart.minusWeeks(AVERAGE_WEEKS), firstSessionDate(sittings, zone) ?: return null)
-    val to = weekStart.minusDays(1)
-    val before = sittings.between(from, to, zone)
-    return if (before.isEmpty()) null else before.sumOf { it.timeSatSeconds } / (ChronoUnit.DAYS.between(from, to) + 1)
+    val before = totals(sittings.between(weekStart.minusWeeks(AVERAGE_WEEKS), weekStart.minusDays(1), zone), zone)
+    return if (before.days == 0) null else before.seconds / before.days
 }
 
 /** Every month from the month of the first session to the month of [today]. Empty when there are no sessions. */
