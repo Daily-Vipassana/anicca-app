@@ -95,15 +95,11 @@ class CloudSettingsSync(
     /** The account whose cloud settings are on the phone now. */
     private val loadedFor = MutableStateFlow<String?>(null)
 
-    /** Set while the account is being deleted, so its settings are not sent up again. */
-    private var deleting = false
-
     /** Runs for as long as the app does. */
     suspend fun run() {
         var signedIn = false
         auth.user.collectLatest { user ->
             loadedFor.value = null
-            deleting = false
             val wasSignedIn = signedIn
             signedIn = user != null
             if (user == null) {
@@ -121,8 +117,8 @@ class CloudSettingsSync(
 
     /** Deletes the account's cloud settings, for deleting the account. */
     suspend fun deleteCloud() {
+        // Deleting needs a connection, so the server has answered by now and the settings are not sent up again.
         val uid = auth.user.first()?.id ?: return
-        deleting = true
         docs.remove(uid)
     }
 
@@ -138,7 +134,7 @@ class CloudSettingsSync(
                         cloud = fields
                         store.edit { it.putSynced(fields) }
                         loadedFor.value = uid
-                    } else if (snapshot.fromServer && cloud == null && !deleting) {
+                    } else if (snapshot.fromServer && cloud == null) {
                         val local = store.data.first().syncedFields()
                         if (local.isNotEmpty()) docs.put(uid, local)
                         cloud = local

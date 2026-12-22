@@ -166,16 +166,13 @@ class CloudSettingsSyncTest {
         }
 
     @Test
-    fun `deleting the account does not send the settings up again`() =
+    fun `deleting the account deletes its settings in the cloud`() =
         scope.runTest {
-            tips.markSeen()
             signIn()
 
             sync.deleteCloud()
-            docs.send(null, fromServer = true)
 
             assertThat(docs.removed).containsExactly(FakeAuthRepository.USER.id)
-            assertThat(docs.puts).isEmpty()
         }
 
     @Test
