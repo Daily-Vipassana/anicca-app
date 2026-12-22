@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.ShareImage
 import com.dalmia.anicca.domain.ShareTheme
+import com.dalmia.anicca.ui.achievements.BadgeRow
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -96,7 +97,7 @@ private fun ShareTheme.colors(): ShareColors =
 
 /**
  * The share image (4:5): a gradient that darkens toward the bottom, a sun/moon circle top left,
- * the diya and "Anicca" top right, and the headline, time and one line at the bottom in white.
+ * the diya and "Anicca" top right, and the headline, time, one line and any achievements at the bottom in white.
  * Drawn on screen and, scaled up, into the shared PNG.
  */
 @Composable
@@ -129,5 +130,9 @@ fun ShareCard(
         Text(image.time, style = AppType.ShareTime, color = AppColors.DarkText)
         Spacer(Modifier.height(AppSpace.LG))
         Text(image.line, style = AppType.ShareLine, color = AppColors.DarkText)
+        if (image.achievements.isNotEmpty()) {
+            Spacer(Modifier.height(AppSpace.SM))
+            BadgeRow(image.achievements, AppSize.BadgeShare, onShareImage = true)
+        }
     }
 }

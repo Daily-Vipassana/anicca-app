@@ -260,26 +260,6 @@ class RemindersTest {
         assertThat(message).isEqualTo(ReminderMessage.Sit(ReminderSlot.MORNING))
     }
 
-    // Streak helper
-
-    @Test
-    fun `the streak includes this week when you sat this week`() {
-        val sittings = listOf(sitting("2026-12-15T06:00"), sitting("2026-12-08T06:00"))
-
-        val weeks = Reminders.streakWeeks(sittings, at("2026-12-16T06:00").atZone(india).toLocalDate(), india)
-
-        assertThat(weeks).isEqualTo(2)
-    }
-
-    @Test
-    fun `many sittings in one week count as one week`() {
-        val sittings = listOf(sitting("2026-12-08T06:00"), sitting("2026-12-09T06:00"), sitting("2026-12-10T19:00"))
-
-        val weeks = Reminders.streakWeeks(sittings, at("2026-12-16T06:00").atZone(india).toLocalDate(), india)
-
-        assertThat(weeks).isEqualTo(1)
-    }
-
     // Settings and the time picker
 
     @Test

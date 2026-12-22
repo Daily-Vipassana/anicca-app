@@ -35,6 +35,12 @@ object AppColors {
     val MedalBorder = Color(0xFFE8B12C)
     val MedalShine = Color(0xFFF6D57A)
     val MedalRibbon = Color(0xFFC9502B)
+    val MedalGold = Color(0xFFF2C14E)
+    val MedalGoldBorder = Color(0xFFB8860B)
+    val MedalSilver = Color(0xFFDADDE1)
+    val MedalSilverBorder = Color(0xFF8E949B)
+    val MedalBronze = Color(0xFFE2A36B)
+    val MedalBronzeBorder = Color(0xFF9C5A27)
 
     val DawnSky = Color(0xFFFFE6D6)
     val DawnSun = Color(0xFFFC5200)
@@ -129,6 +135,9 @@ object AppSize {
     val ChartHeight = 140.dp
     val ChartBarGap = 6.dp
     val MedalIcon = 36.dp
+    val BadgeSmall = 30.dp
+    val BadgeShare = 34.dp
+    val BadgeOutline = 2.dp
     val PetalLength = 18.dp
     val PetalWidth = 12.dp
     val PetalSway = 12.dp

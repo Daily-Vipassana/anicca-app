@@ -45,7 +45,11 @@ fun SittingRoute(
     LaunchedEffect(Unit) { petalsStarted = true }
     Box(modifier.fillMaxSize()) {
         SittingScreen(
-            state = sittingState(sitting, loaded, container.clock.instant(), container.clock.zone),
+            state =
+                remember(
+                    sitting,
+                    loaded,
+                ) { sittingState(sitting, loaded, container.clock.instant(), container.clock.zone) },
             // The back arrow leaves the sitting the same way Done does, as in the mockups.
             onBack = navigator::home,
             onShare = { navigator.share(id) },

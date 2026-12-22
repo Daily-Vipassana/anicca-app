@@ -2,12 +2,10 @@ package com.dalmia.anicca.domain
 
 import java.time.DayOfWeek
 import java.time.Instant
-import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 
 /** Morning = before 12:00 local time, evening = from 12:00. */
@@ -94,38 +92,16 @@ object Reminders {
             }
         if (satInSlot) return null
         if (slot == ReminderSlot.EVENING && today.dayOfWeek == DayOfWeek.SUNDAY) {
-            val weekStart = weekStart(today)
-            val satThisWeek = sittings.any { it.startedAt.atZone(zone).toLocalDate() in weekStart..today }
-            val weeks = streakWeeks(sittings, today, zone)
+            val weekStart = weekStartOf(today)
+            val satThisWeek = sittings.any { it.localDate(zone) in weekStart..today }
+            val weeks = weeklyStreak(sittings, now, zone)
             if (!satThisWeek && weeks > 0) return ReminderMessage.KeepStreak(weeks)
         }
         return ReminderMessage.Sit(slot)
     }
 
-    /**
-     * Weeks in a row (Monday to Sunday) with at least one sitting, counting back from this week,
-     * or from last week when this week has none yet. Kept here so reminders don't depend on other screens.
-     */
-    fun streakWeeks(
-        sittings: List<Sitting>,
-        today: LocalDate,
-        zone: ZoneId,
-    ): Int {
-        val weeks = sittings.map { weekStart(it.startedAt.atZone(zone).toLocalDate()) }.toSet()
-        var week = weekStart(today)
-        if (week !in weeks) week = week.minusWeeks(1)
-        var count = 0
-        while (week in weeks) {
-            count++
-            week = week.minusWeeks(1)
-        }
-        return count
-    }
-
     /** "6:00 AM". */
     fun formatTime(time: LocalTime): String = TIME_FORMAT.format(time)
-
-    private fun weekStart(date: LocalDate): LocalDate = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 
     private val TIME_FORMAT = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
 }

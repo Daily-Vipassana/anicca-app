@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.Immutable
+import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.DayKind
 import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
@@ -8,6 +9,7 @@ import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.User
+import com.dalmia.anicca.domain.achievementsBySitting
 import com.dalmia.anicca.domain.daysThisWeek
 import com.dalmia.anicca.domain.formatSectionClock
 import com.dalmia.anicca.domain.formatSittingDuration
@@ -47,6 +49,8 @@ data class SittingCardState(
     val sky: TimeOfDay,
     /** Time in each part sat, e.g. Anapana to "10m", in sitting order. Empty when the parts are not known. */
     val parts: List<Pair<Section, String>> = emptyList(),
+    /** Every badge this sitting earned, in the order shown. */
+    val achievements: List<Achievement> = emptyList(),
 )
 
 @Immutable
@@ -71,6 +75,7 @@ fun homeState(
     zone: ZoneId,
 ): HomeState {
     val week = daysThisWeek(sittings, now, zone)
+    val achievements = achievementsBySitting(sittings, zone)
     return HomeState(
         initial = user?.initial().orEmpty(),
         photoUrl = user?.photoUrl,
@@ -108,6 +113,7 @@ fun homeState(
                             val seconds = it.partSeconds?.get(section) ?: 0
                             if (seconds > 0) section to formatSittingDuration(seconds) else null
                         },
+                    achievements = achievements[it.id].orEmpty(),
                 )
             },
     )

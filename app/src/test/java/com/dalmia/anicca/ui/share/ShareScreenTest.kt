@@ -2,13 +2,19 @@ package com.dalmia.anicca.ui.share
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -16,11 +22,16 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
+import com.dalmia.anicca.domain.Achievement
+import com.dalmia.anicca.domain.AchievementKind
 import com.dalmia.anicca.domain.AppEvent
+import com.dalmia.anicca.domain.ShareImage
+import com.dalmia.anicca.domain.ShareTheme
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -70,13 +81,64 @@ class ShareScreenTest {
     }
 
     @Test
-    fun `the image shows the headline, time, one line and app name`() {
+    fun `the image shows the headline, time, one line, achievements and app name`() {
         show()
 
         compose.onNodeWithText("Morning Vipassana").assertIsDisplayed()
         compose.onNodeWithText("30m").assertIsDisplayed()
-        compose.onNodeWithText("🌱 First session").assertIsDisplayed()
+        compose.onNodeWithText("🔥 1 week streak").assertIsDisplayed()
+        compose.onNodeWithText("Achievements").assertIsDisplayed()
+        compose.onNodeWithText("First sitting").assertIsDisplayed()
         compose.onNodeWithText("Anicca").assertIsDisplayed()
+    }
+
+    /** Shows the card itself with [achievements], so the test does not depend on the achievement rules. */
+    private fun showCard(achievements: List<Achievement>) {
+        val image = ShareImage(ShareTheme.DAWN, "Morning Vipassana", "1h 5m", "🔥 6 week streak", achievements)
+        compose.setContent { AniccaTheme { ShareCard(image, Modifier.testTag(ShareTags.CARD)) } }
+    }
+
+    /** True when [node] is drawn fully inside the card, not cut off at its bottom edge. */
+    private fun insideCard(node: SemanticsNodeInteraction) {
+        val card = compose.onNodeWithTag(ShareTags.CARD).getUnclippedBoundsInRoot()
+        val bounds = node.assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertThat(bounds.bottom).isAtMost(card.bottom)
+        assertThat(bounds.right).isAtMost(card.right)
+    }
+
+    @Test
+    fun `five achievements fit on the image as three badges and +2`() {
+        showCard(
+            listOf(
+                Achievement(AchievementKind.LONGEST_MONTH),
+                Achievement(AchievementKind.LONGEST_YEAR),
+                Achievement(AchievementKind.FIRST_HOUR),
+                Achievement(AchievementKind.HOURS_100),
+                Achievement(AchievementKind.MONTHS_3),
+            ),
+        )
+
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(3)
+        insideCard(compose.onNodeWithText("+2"))
+        insideCard(compose.onNodeWithContentDescription("5 achievements"))
+        compose.onNodeWithText("🔥 6 week streak").assertIsDisplayed()
+        compose.onNodeWithText("1h 5m").assertIsDisplayed()
+    }
+
+    @Test
+    fun `one achievement with a long name fits on the image`() {
+        showCard(listOf(Achievement(AchievementKind.LONGEST_VIPASSANA_MONTH)))
+
+        insideCard(compose.onNodeWithText("Longest Vipassana this month"))
+        compose.onNodeWithText("Morning Vipassana").assertIsDisplayed()
+    }
+
+    @Test
+    fun `an image with no achievements has no Achievements part`() {
+        showCard(emptyList())
+
+        compose.onNodeWithText("Achievements").assertDoesNotExist()
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(0)
     }
 
     @Test

@@ -65,13 +65,6 @@ fun daysThisWeek(
     return weekDays(weekStartOf(today), today, sittings.byDay(zone))
 }
 
-/** How many different days this week have a sitting. */
-fun daysSatThisWeek(
-    sittings: List<Sitting>,
-    now: Instant,
-    zone: ZoneId,
-): Int = daysThisWeek(sittings, now, zone).count { it.sat }
-
 /** The streak calendar: [weeks] weeks, this week first. */
 fun streakCalendar(
     sittings: List<Sitting>,
@@ -123,7 +116,8 @@ private fun grow(
     return (smallest + minutes / FULL_SIZE_MINUTES * (largest - smallest)).roundToInt()
 }
 
-private fun Sitting.localDate(zone: ZoneId): LocalDate = startedAt.atZone(zone).toLocalDate()
+/** The local day [this] sitting started on. */
+fun Sitting.localDate(zone: ZoneId): LocalDate = startedAt.atZone(zone).toLocalDate()
 
 private fun List<Sitting>.byDay(zone: ZoneId): Map<LocalDate, List<Sitting>> = groupBy { it.localDate(zone) }
 
