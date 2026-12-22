@@ -1,0 +1,44 @@
+# Mockup row 2 · Tap a card to see the session (design/mockups/home-card-medals/01-home-card-medals.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds a session by hand (Today, 1h), then taps its card on Home to open the session screen.
+appId: com.dalmia.anicca.debug
+name: 16 - Open a session from Home
+---
+- launchApp:
+    clearState: true
+- startRecording: 16-open-a-session-from-home
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
+- tapOn: "Skip"
+# A session to open: Home → + → Save (today, 1h) → its screen → Done → Home
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+- takeScreenshot: 16-home
+# Tap the card (on its when-line) → the session screen, the same one shown after a session
+- tapOn: "Today at .* · Added manually"
+- extendedWaitUntil:
+    visible: "Done"
+    timeout: 5000
+- assertNotVisible: "Progress"
+- takeScreenshot: 16-session
+# Done → back on Home with the same card
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 5000
+- assertVisible: "Today at .* · Added manually"
+- takeScreenshot: 16-home-after
+- stopRecording

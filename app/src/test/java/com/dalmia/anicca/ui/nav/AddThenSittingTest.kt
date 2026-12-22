@@ -16,7 +16,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.ui.add.AddRoute
-import com.dalmia.anicca.ui.sitting.SittingRoute
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +40,7 @@ class AddThenSittingTest {
                     NavHost(controller, startDestination = Routes.HOME) {
                         composable(Routes.HOME) { Text("Home screen") }
                         composable(Routes.ADD) { AddRoute(navigator) }
-                        composable(Routes.SITTING) { SittingRoute(navigator, it.arguments?.getString("id").orEmpty()) }
+                        sittingScreen(navigator)
                     }
                     LaunchedEffect(Unit) { navigator.add() }
                 }

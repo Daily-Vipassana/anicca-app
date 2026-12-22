@@ -3,6 +3,7 @@ package com.dalmia.anicca.ui.achievements
 import android.content.res.Resources
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -99,7 +99,7 @@ fun Achievement.label(resources: Resources): String {
     return resources.getString(id)
 }
 
-/** The number drawn on a badge: 1, 2 or 3 on a medal, a total ("100h"), or months or years on a calendar. */
+/** The number drawn on a badge: a total ("100h"), or months or years on a calendar. */
 private fun Achievement.number(): String? =
     when (kind) {
         AchievementKind.HOURS_10, AchievementKind.METTA_HOURS_10 -> {
@@ -151,63 +151,59 @@ private fun Achievement.number(): String? =
         }
 
         else -> {
-            when (kind.look) {
-                AchievementLook.GOLD -> "1"
-                AchievementLook.SILVER -> "2"
-                AchievementLook.BRONZE -> "3"
-                else -> null
-            }
+            null
         }
     }
 
-private val MEDALS = setOf(AchievementLook.GOLD, AchievementLook.SILVER, AchievementLook.BRONZE)
-
-/** Disc and border colours. */
-private fun AchievementLook.colors(): Pair<Color, Color> =
+/** The 1st, 2nd or 3rd badge art: the whole badge with its ribbon below, or the round part only. */
+@DrawableRes
+private fun AchievementLook.medal(whole: Boolean): Int? =
     when (this) {
-        AchievementLook.GOLD -> AppColors.MedalGold to AppColors.MedalGoldBorder
-        AchievementLook.SILVER -> AppColors.MedalSilver to AppColors.MedalSilverBorder
-        AchievementLook.BRONZE -> AppColors.MedalBronze to AppColors.MedalBronzeBorder
-        else -> AppColors.MedalFill to AppColors.MedalBorder
+        AchievementLook.GOLD -> if (whole) R.drawable.ic_medal_gold else R.drawable.ic_medal_gold_round
+        AchievementLook.SILVER -> if (whole) R.drawable.ic_medal_silver else R.drawable.ic_medal_silver_round
+        AchievementLook.BRONZE -> if (whole) R.drawable.ic_medal_bronze else R.drawable.ic_medal_bronze_round
+        else -> null
     }
 
 // Every badge is drawn in a 72 × 72 box, as in the mockup, and scaled to its size.
 private const val DRAWING = 72f
 
 /**
- * One achievement badge: a gold, silver or bronze medal with its number, or a round badge with an icon.
- * [showRibbon] adds the ribbon above a medal (the list on the sitting screen); small rows leave it off.
+ * One achievement badge: the 1st, 2nd or 3rd badge art, or a round badge with an icon.
+ * [whole] draws the 1st, 2nd and 3rd badges with their ribbon (the list on the session screen); rows show the round part.
  */
 @Composable
 fun Badge(
     achievement: Achievement,
     size: Dp,
     modifier: Modifier = Modifier,
-    showRibbon: Boolean = false,
+    whole: Boolean = false,
 ) {
     val look = achievement.kind.look
-    val ribbon = showRibbon && look in MEDALS
-    val (fill, border) = look.colors()
 
     fun part(units: Float) = size * (units / DRAWING)
+    val medal = look.medal(whole)
+    if (medal != null) {
+        // Same width as the round badges' circle; the whole badge is taller, its ribbon hangs below.
+        Image(
+            painterResource(medal),
+            contentDescription = null,
+            modifier = modifier.width(size).padding(horizontal = part(5f)).testTag(AchievementTags.BADGE),
+        )
+        return
+    }
     Box(modifier.size(size).testTag(AchievementTags.BADGE)) {
         Canvas(Modifier.matchParentSize()) {
             val unit = this.size.width / DRAWING
-            val center = Offset(36 * unit, (if (ribbon) 44 else 36) * unit)
-            val radius = (if (ribbon) 24 else 31) * unit
-            if (ribbon) drawPath(ribbonPath(unit), AppColors.Accent)
-            drawCircle(fill, radius, center)
-            drawCircle(border, radius, center, style = Stroke(3 * unit))
+            val center = Offset(36 * unit, 36 * unit)
+            val radius = 31 * unit
+            drawCircle(AppColors.MedalFill, radius, center)
+            drawCircle(AppColors.MedalBorder, radius, center, style = Stroke(3 * unit))
         }
-        Box(
-            Modifier.matchParentSize().offset(y = if (ribbon) part(8f) else part(0f)),
-            contentAlignment = Alignment.Center,
-        ) {
+        Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
             val number = achievement.number()
             when (look) {
-                AchievementLook.GOLD, AchievementLook.SILVER, AchievementLook.BRONZE -> {
-                    BadgeText(number.orEmpty(), part(if (ribbon) 22f else 26f), AppColors.Ink)
-                }
+                AchievementLook.GOLD, AchievementLook.SILVER, AchievementLook.BRONZE -> {}
 
                 AchievementLook.FIRST -> {
                     BadgeIcon(R.drawable.ic_badge_star, part(32f))
@@ -236,21 +232,6 @@ fun Badge(
         }
     }
 }
-
-/** The two ribbon tails above a medal, from the mockup. */
-private fun ribbonPath(unit: Float): Path =
-    Path().apply {
-        moveTo(22 * unit, 4 * unit)
-        lineTo(32 * unit, 4 * unit)
-        lineTo(40 * unit, 26 * unit)
-        lineTo(31 * unit, 30 * unit)
-        close()
-        moveTo(50 * unit, 4 * unit)
-        lineTo(40 * unit, 4 * unit)
-        lineTo(32 * unit, 26 * unit)
-        lineTo(41 * unit, 30 * unit)
-        close()
-    }
 
 @Composable
 private fun BadgeIcon(

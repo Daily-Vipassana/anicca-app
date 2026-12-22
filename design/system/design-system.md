@@ -12,6 +12,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
 
 1. **Strava-like and flat**
    - White cards on a warm light grey. Hairlines separate things, not shadows.
+   - The one exception: session cards on Home are raised with a soft shadow, so they read as something to tap.
    - One 4 px corner radius for every rectangle.
    - Anything round (switches, dots, avatars, big buttons) is fully round.
 2. **One accent:** orange `#FC5200`.
@@ -92,7 +93,7 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 
 **Radius:** `AppShape.Base` = 4 px for everything rectangular. Round items use `AppShape.Pill`.
 
-**Elevation:** none. The design is flat. Sheets sit on a scrim (`rgba(0,0,0,.6)` over black, `.45` over light screens).
+**Elevation:** none, except session cards on Home, which use `card` (3 px) for a soft shadow. Sheets sit on a scrim (`rgba(0,0,0,.6)` over black, `.45` over light screens).
 
 ## 3. Components
 
@@ -122,10 +123,11 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 
 **Sitting card**
 - White card with:
-  - the when-line (`meta`), the title (`cardTitle`), and the time on the right (`stat`),
+  - the title first (`cardTitle`), then the when-line under it (`caption`, ink), and the time on the right (`stat`),
   - a 96 px sky strip below: dawn for morning sittings, dusk for evening ones (`assets/illustrations/sky-strip-*.svg`),
   - optionally, a medal row under the strip,
-  - a ⋯ button (44 px touch area) at the top right, above the time. It opens a small menu: Edit (pencil, ink) and Delete (bin, `#B42318`). The menu is white with a 1 px hairline border, 4 px radius and no shadow. The card itself is not tappable.
+  - a ⋯ button (44 px touch area) at the top right, above the time. It opens a small menu: Edit (pencil, ink) and Delete (bin, `#B42318`). The menu is white with a 1 px hairline border, 4 px radius and no shadow.
+- The card is raised (elevation `card`). Tapping anywhere on it, except ⋯ and Share, opens the session screen, without the falling petals.
 - **When:** the Home feed, one card per sitting, newest first.
   - for a session tracked in-app, a stats row under the title: Duration, then the minutes of each part sat (Anapana, Vipassana, Metta), side by side with hairlines between them. A skipped part is left out. A session added manually, or saved before parts were recorded, shows Duration alone,
 - Nothing else goes on the card: no "skipped" notes.
@@ -133,6 +135,10 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Medal card**
 - `#FFF4D6` fill, 1 px `#E8B12C` border, 4 px radius, the medal icon and one line (e.g. "Longest sitting this month").
 - **When:** only for a real achievement, on the sitting screen and its Home card. It's rare by design, because it is the variable reward.
+- 1st, 2nd and 3rd use the badge from the sensai leaderboard: a thick ring, a lighter centre, the number and a ribbon below
+  - Sitting screen: the whole badge, ribbon included
+  - Home card and share image: the round part only, the same size as the other badges
+- **Mockups:** `design/mockups/home-card-medals/`.
 
 **Day bubble calendar**
 - 12 weeks × 7 days of bubbles sized by minutes.

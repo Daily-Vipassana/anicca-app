@@ -45,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -86,6 +87,8 @@ object HomeTags {
 
     fun share(id: String) = "share-$id"
 
+    fun card(id: String) = "card-$id"
+
     fun day(index: Int) = "day-$index"
 }
 
@@ -102,6 +105,7 @@ fun HomeScreen(
     onEdit: (String) -> Unit,
     onDelete: (String) -> Unit,
     onShare: (String) -> Unit,
+    onOpen: (String) -> Unit,
     showTips: Boolean,
     onTipsDone: () -> Unit,
     modifier: Modifier = Modifier,
@@ -132,6 +136,7 @@ fun HomeScreen(
                             onEdit = { onEdit(card.id) },
                             onDelete = { deleting = card.id },
                             onShare = { onShare(card.id) },
+                            onOpen = { onOpen(card.id) },
                         )
                     }
                 }
@@ -383,12 +388,16 @@ private fun SittingCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onShare: () -> Unit,
+    onOpen: () -> Unit,
 ) {
+    val openLabel = stringResource(R.string.home_open_sitting)
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(AppShape.Base)
-            .background(AppColors.Surface),
+            .testTag(HomeTags.card(card.id))
+            .shadow(AppElevation.Card, AppShape.Base)
+            .background(AppColors.Surface)
+            .clickable(role = Role.Button, onClickLabel = openLabel, onClick = onOpen),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(
@@ -399,6 +408,8 @@ private fun SittingCard(
             ),
         ) {
             Column(Modifier.weight(1f).padding(top = AppSpace.SM)) {
+                Text(card.title, style = AppType.CardTitle, color = AppColors.Ink)
+                Spacer(Modifier.height(AppSpace.XS))
                 Text(
                     stringResource(
                         when (card.source) {
@@ -407,11 +418,9 @@ private fun SittingCard(
                         },
                         card.whenLine,
                     ),
-                    style = AppType.Meta,
+                    style = AppType.Caption,
                     color = AppColors.Ink,
                 )
-                Spacer(Modifier.height(AppSpace.XS))
-                Text(card.title, style = AppType.Title, color = AppColors.Ink)
                 if (card.parts.isEmpty()) {
                     Spacer(Modifier.height(AppSpace.LG))
                     CardStat(stringResource(R.string.home_duration), card.time)
