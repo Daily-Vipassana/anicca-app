@@ -1,16 +1,25 @@
 # iPhone app
 
-The Xcode project for the iPhone app and its home screen widget. Open `iosApp.xcodeproj` in Xcode 26.
+The Xcode project for the iPhone app and its home screen widget. Open `iosApp.xcodeproj` in Xcode 26.2 or later (the Firebase iOS SDK 13 needs it).
 
 | Folder | What is in it |
 |---|---|
-| `Anicca/` | The app. For now it only shows its name. The shared Compose screens from the Gradle module `:shared` go in `AniccaApp.swift`, where the comment marks the spot |
+| `Anicca/` | The app. `AniccaApp.swift` starts Firebase and shows the shared Compose screens from the Gradle module `:shared` full screen. Everything else is in `shared/src/iosMain/` |
+| `KotlinMultiplatformLinkedPackage/` | Made by Gradle, do not edit. It links the Firebase iOS SDK and Google Sign-In into the app |
 | `AniccaWidget/` | The home screen widget (SwiftUI and WidgetKit, as Apple requires) |
 | `AniccaWidgetTests/` | Tests for the widget's day and streak rules, its words, and pictures of its four mockup states |
 | `Sounds/` | The two bowl sounds, copied into the app |
 | `scripts/gen_widget_resources.py` | Writes the widget's colours and words from the Android sources |
+| `scripts/add_sign_in_url_scheme.sh` | Build step: copies `REVERSED_CLIENT_ID` from `Anicca/GoogleService-Info.plist` into the built app, so Google's sign-in page can send the person back to the app |
 
-Targets: `Anicca` (`com.dalmia.anicca`) and `AniccaWidget` (`com.dalmia.anicca.widget`), iPhone only, iOS 14 and later (the lowest Compose Multiplatform 1.13 supports). Both are in the App Group `group.com.dalmia.anicca`.
+Targets: `Anicca` (`com.dalmia.anicca`) and `AniccaWidget` (`com.dalmia.anicca.widget`), iPhone only, iOS 15 and later (the lowest the Firebase iOS SDK 13 and Xcode 27 support). Both are in the App Group `group.com.dalmia.anicca`.
+
+## Firebase and Google sign-in
+
+- `Anicca/GoogleService-Info.plist` is the iPhone app's Firebase file. It is not in git. Without it the app does not start.
+- The Firebase iOS SDK and Google Sign-In come from `shared/build.gradle.kts` (the GitLive libraries and `swiftPMDependencies`). Do not add them in Xcode.
+- The app's build runs `./gradlew :shared:embedAndSignAppleFrameworkForXcode` first, which builds `Shared.framework`.
+- After a change to the iPhone libraries in `shared/build.gradle.kts`, Gradle updates `KotlinMultiplatformLinkedPackage/` and `.swiftpm-locks/` at the repo root. Commit both.
 
 ## Build and test
 

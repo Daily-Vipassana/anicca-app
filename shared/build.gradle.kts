@@ -33,6 +33,15 @@ kotlin {
         }
     }
 
+    // Google's sign-in sheet on the iPhone. The Firebase iOS SDK comes in with the GitLive libraries.
+    swiftPMDependencies {
+        swiftPackage(
+            url = url("https://github.com/google/GoogleSignIn-iOS.git"),
+            version = from("10.1.0"),
+            products = listOf(product("GoogleSignIn")),
+        )
+    }
+
     compilerOptions {
         allWarningsAsErrors.set(true)
     }
@@ -62,6 +71,12 @@ kotlin {
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
+            implementation(libs.gitlive.firebase.auth)
+            implementation(libs.gitlive.firebase.analytics)
+            implementation(libs.gitlive.firebase.crashlytics)
+        }
+        iosTest.dependencies {
+            implementation(kotlin("test"))
         }
         getByName("androidHostTest") {
             // The fakes are also used by app/'s tests (see app/build.gradle.kts).
