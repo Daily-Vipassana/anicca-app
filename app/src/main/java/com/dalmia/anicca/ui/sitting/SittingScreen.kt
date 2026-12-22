@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,8 +19,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
@@ -28,6 +31,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +58,8 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.LightPalette
+import com.dalmia.anicca.ui.theme.LocalPalette
 import com.dalmia.anicca.ui.theme.themedDrawable
 
 /** Test tags, also handy for Maestro. */
@@ -60,6 +68,7 @@ object SittingTags {
     const val ACHIEVEMENTS = "sitting-achievements"
     const val PARTS = "sitting-parts"
     const val PETALS = "sitting-petals"
+    const val STATUS_STRIP = "sitting-status-strip"
 }
 
 /** The sky picture for a time of day: dawn for morning, dusk for evening. */
@@ -81,58 +90,67 @@ fun SittingScreen(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // The sky at the top is light in both themes.
-    StatusBarIcons(dark = true)
-    Column(modifier.fillMaxSize().background(AppColors.Surface)) {
-        Box(Modifier.fillMaxWidth().height(AppSize.SkyHero)) {
-            Image(
-                painterResource(state.sky.skyImage()),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().testTag(SittingTags.SKY),
-            )
+    val scroll = rememberScrollState()
+    val scrolled by remember { derivedStateOf { scroll.value > 0 } }
+    // The sky at the top is light in both themes. Once the page scrolls, the text would run under the clock,
+    // so the strip behind it takes the page colour and the icons follow the theme.
+    StatusBarIcons(dark = !scrolled || LocalPalette.current == LightPalette)
+    Box(modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(AppColors.Surface)) {
+            // Everything above Share and Done scrolls together, the sky included, so Share and Done stay on screen.
+            Column(Modifier.weight(1f).verticalScroll(scroll)) {
+                Box(Modifier.fillMaxWidth().height(AppSize.SkyHero)) {
+                    Image(
+                        painterResource(state.sky.skyImage()),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize().testTag(SittingTags.SKY),
+                    )
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .statusBarsPadding()
+                            .padding(horizontal = AppSpace.SM, vertical = AppSpace.MD),
+                    ) {
+                        RoundButton(R.drawable.ic_back, stringResource(R.string.sitting_back), onBack)
+                    }
+                }
+                state.streakBanner?.let {
+                    StreakBanner(
+                        it,
+                        AppType.Body,
+                        PaddingValues(horizontal = AppSpace.LG, vertical = AppSpace.SM),
+                        Modifier.fillMaxWidth(),
+                    )
+                }
+                Column(Modifier.padding(start = Side, end = Side, top = AppSpace.LG + AppSpace.XS)) {
+                    Text(
+                        state.whenLine,
+                        style = AppType.Meta.copy(fontWeight = FontWeight.Normal),
+                        color = AppColors.Ink,
+                    )
+                    Spacer(Modifier.height(AppSpace.XS))
+                    Text(state.title, style = AppType.ScreenTitle, color = AppColors.Ink)
+                    Spacer(Modifier.height(AppSpace.XL))
+                    Stat(stringResource(R.string.sitting_time), state.time)
+                    if (state.parts.isNotEmpty()) {
+                        Spacer(Modifier.height(AppSpace.XL))
+                        PartSplit(state.parts, Modifier.testTag(SittingTags.PARTS))
+                    }
+                    if (state.achievements.isNotEmpty()) {
+                        Spacer(Modifier.height(AppSpace.XL))
+                        AchievementList(state.achievements)
+                    }
+                    Spacer(Modifier.height(AppSpace.LG))
+                }
+            }
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(horizontal = AppSpace.SM, vertical = AppSpace.MD),
+                    .navigationBarsPadding()
+                    .padding(start = Side, end = Side, bottom = AppSpace.XL),
+                horizontalArrangement = Arrangement.spacedBy(AppSpace.SM),
             ) {
-                RoundButton(R.drawable.ic_back, stringResource(R.string.sitting_back), onBack)
-            }
-        }
-        state.streakBanner?.let {
-            StreakBanner(
-                it,
-                AppType.Body,
-                PaddingValues(horizontal = AppSpace.LG, vertical = AppSpace.SM),
-                Modifier.fillMaxWidth(),
-            )
-        }
-        Column(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(start = Side, end = Side, top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.XL),
-        ) {
-            // Scrolls on a short phone, so Share and Done stay on screen.
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                Text(state.whenLine, style = AppType.Meta.copy(fontWeight = FontWeight.Normal), color = AppColors.Ink)
-                Spacer(Modifier.height(AppSpace.XS))
-                Text(state.title, style = AppType.ScreenTitle, color = AppColors.Ink)
-                Spacer(Modifier.height(AppSpace.XL))
-                Stat(stringResource(R.string.sitting_time), state.time)
-                if (state.parts.isNotEmpty()) {
-                    Spacer(Modifier.height(AppSpace.XL))
-                    PartSplit(state.parts, Modifier.testTag(SittingTags.PARTS))
-                }
-                if (state.achievements.isNotEmpty()) {
-                    Spacer(Modifier.height(AppSpace.XL))
-                    AchievementList(state.achievements)
-                }
-                Spacer(Modifier.height(AppSpace.LG))
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpace.SM)) {
                 Box(
                     Modifier
                         .weight(1f)
@@ -156,6 +174,15 @@ fun SittingScreen(
                     Text(stringResource(R.string.sitting_done), style = ButtonText, color = AppColors.OnAccent)
                 }
             }
+        }
+        if (scrolled) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .windowInsetsTopHeight(WindowInsets.statusBars)
+                    .background(AppColors.Surface)
+                    .testTag(SittingTags.STATUS_STRIP),
+            )
         }
     }
 }
