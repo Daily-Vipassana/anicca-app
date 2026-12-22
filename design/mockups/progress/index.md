@@ -1,4 +1,4 @@
-Light screens approved by Aman on 2026-12-22. Dark screens (the `-dark` pages, added for dark mode from #99): waiting for approval.
+Approved by Aman on 2026-12-22 (light and dark).
 
 # Mockups: Progress, with All time, Week, Month and Year
 

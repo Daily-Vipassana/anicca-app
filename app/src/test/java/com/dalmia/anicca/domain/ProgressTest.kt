@@ -224,11 +224,7 @@ class ProgressTest {
 
         val days = morningEvening(sessions, thisWeek, Period.WEEK.endOf(thisWeek), today, zone)
 
-        assertThat(days)
-            .containsExactly(
-                DayHalves(morning = true, evening = false),
-                DayHalves(morning = false, evening = true),
-            ).inOrder()
+        assertThat(days).containsExactly(setOf(TimeOfDay.MORNING), setOf(TimeOfDay.EVENING)).inOrder()
     }
 
     @Test
@@ -248,8 +244,8 @@ class ProgressTest {
 
         val days = morningEvening(sessions, date(2026, 12, 14), date(2026, 12, 20), today, zone)
 
-        assertThat(days.first()).isEqualTo(DayHalves(morning = true, evening = true))
-        assertThat(days.drop(1).toSet()).containsExactly(DayHalves(morning = false, evening = false))
+        assertThat(days.first()).containsExactly(TimeOfDay.MORNING, TimeOfDay.EVENING)
+        assertThat(days.drop(1).toSet()).containsExactly(emptySet<TimeOfDay>())
     }
 
     // Hours per week, month and year
@@ -430,9 +426,8 @@ class ProgressTest {
     @Test
     fun `hours per month is zero for a month with no sessions`() {
         val sessions = listOf(session(at(2026, 10, 5), minutes(30)), session(at(2026, 12, 1), minutes(20)))
-        val months = listOf(YearMonth.of(2026, 10), YearMonth.of(2026, 11), YearMonth.of(2026, 12))
 
-        val seconds = secondsPerMonth(sessions, months, zone)
+        val seconds = secondsPerPeriod(sessions, Period.MONTH, date(2026, 12, 1), 3, zone)
 
         assertThat(seconds).containsExactly(minutes(30), 0L, minutes(20)).inOrder()
     }

@@ -48,9 +48,9 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import com.dalmia.anicca.R
-import com.dalmia.anicca.domain.DayHalves
 import com.dalmia.anicca.domain.LengthBucket
 import com.dalmia.anicca.domain.Period
+import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -123,24 +123,20 @@ internal fun BarChart(
     Canvas(modifier.fillMaxWidth().height(AppSize.ChartHeight)) {
         val gap = AppSpace.XS.toPx()
         val line = measurer.measure("0", BarLabel).size.height
-        val bottom = size.height - if (below.any { it != null }) line + gap else 0f
-        val tag = average?.let { measurer.measure(progressTime(it, locale), TagValue) }
+        val bottom = size.height - line - gap
+        val tag = average?.let { measurer.measure(progressTime(it, locale), BoldMeta) }
         val tagWord = measurer.measure(averageWord, AppType.Tab)
         val tagWidth = tag?.let { maxOf(it.size.width, tagWord.size.width) + 2 * AppSpace.SM.toPx() } ?: 0f
         val tagHeight = tag?.let { it.size.height + gap } ?: 0f
         val right = if (tag == null) size.width else size.width - tagWidth - AppSpace.SM.toPx()
-        val top =
-            maxOf(
-                // Bar labels may need two rows when neighbouring times are too wide to sit side by side.
-                if (labelBars) {
-                    2 * line + 3 * gap
-                } else if (trend) {
-                    line + 2 * gap
-                } else {
-                    0f
-                },
-                if (tag != null) tagWord.size.height + tagHeight / 2 else 0f,
-            )
+        // Bar labels may need two rows when neighbouring times are too wide to sit side by side.
+        val barsTop =
+            when {
+                labelBars -> 2 * line + 3 * gap
+                trend -> line + 2 * gap
+                else -> 0f
+            }
+        val top = maxOf(barsTop, if (tag != null) tagWord.size.height + tagHeight / 2 else 0f)
         val max = maxOf(values.maxOf { it ?: 0L }, average ?: 0L).coerceAtLeast(1L)
         val barGap = minOf(AppSize.ChartBarGap.toPx(), right / values.size / BAR_GAP_SHARE)
         val barWidth = (right - barGap * (values.size - 1)) / values.size
@@ -212,7 +208,7 @@ internal fun BarChart(
             listOf(0, values.lastIndex).forEach { i ->
                 drawCircle(palette.surface, gap + AppSize.Hairline.toPx(), points[i])
                 drawCircle(AppColors.Accent, gap, points[i])
-                val text = measurer.measure(progressTime(values[i] ?: 0L, locale), EndLabel)
+                val text = measurer.measure(progressTime(values[i] ?: 0L, locale), BoldMeta)
                 val left = if (i == 0) 0f else size.width - text.size.width
                 drawLabel(text, Offset(left, points[i].y - 2 * gap - text.size.height), palette)
             }
@@ -237,7 +233,7 @@ internal fun RunningTotalChart(
     Canvas(modifier.fillMaxWidth().height(AppSize.ChartHeight)) {
         val gap = AppSpace.XS.toPx()
         val bottom = size.height - measurer.measure(letters[0], AppType.Caption).size.height - gap
-        val thisEnd = measurer.measure(progressTime(thisYear.last(), locale), EndLabel)
+        val thisEnd = measurer.measure(progressTime(thisYear.last(), locale), BoldMeta)
         val lastEnd = lastYear?.let { measurer.measure(progressTime(it.last(), locale), AppType.Meta) }
         val right = size.width - maxOf(thisEnd.size.width, lastEnd?.size?.width ?: 0) - AppSpace.SM.toPx()
         val top = thisEnd.size.height / 2f
@@ -435,7 +431,7 @@ internal fun HeatLegend(modifier: Modifier = Modifier) {
 /** Morning and evening for one week: day letters, then a sun row and a moon row of dots. */
 @Composable
 internal fun WeekHalves(
-    halves: List<DayHalves>,
+    halves: List<Set<TimeOfDay>>,
     todayIndex: Int?,
     letters: List<String>,
     modifier: Modifier = Modifier,
@@ -453,20 +449,20 @@ internal fun WeekHalves(
                 )
             }
         }
-        HalfRow(R.drawable.ic_sun, halves.map { it.morning }, DAYS_PER_WEEK, AppSpace.LG)
-        HalfRow(R.drawable.ic_moon, halves.map { it.evening }, DAYS_PER_WEEK, AppSpace.LG)
+        HalfRow(R.drawable.ic_theme_light, halves.map { TimeOfDay.MORNING in it }, DAYS_PER_WEEK, AppSpace.LG)
+        HalfRow(R.drawable.ic_theme_dark, halves.map { TimeOfDay.EVENING in it }, DAYS_PER_WEEK, AppSpace.LG)
     }
 }
 
 /** Morning and evening for one month up to today: two rows of small dots, dates 1, 8, 15, 22, 29 under. */
 @Composable
 internal fun MonthHalves(
-    halves: List<DayHalves>,
+    halves: List<Set<TimeOfDay>>,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier) {
-        HalfRow(R.drawable.ic_sun, halves.map { it.morning }, halves.size, AppSpace.SM)
-        HalfRow(R.drawable.ic_moon, halves.map { it.evening }, halves.size, AppSpace.SM)
+        HalfRow(R.drawable.ic_theme_light, halves.map { TimeOfDay.MORNING in it }, halves.size, AppSpace.SM)
+        HalfRow(R.drawable.ic_theme_dark, halves.map { TimeOfDay.EVENING in it }, halves.size, AppSpace.SM)
         Row {
             Spacer(Modifier.width(IconColumn))
             repeat(halves.size) { i ->
@@ -665,8 +661,7 @@ private val IconColumn = AppSize.Icon + AppSpace.XS
 internal val SmallBold = AppType.Meta.copy(fontWeight = FontWeight.SemiBold)
 internal val BoldCaption = AppType.Caption.copy(fontWeight = FontWeight.Bold)
 private val BarLabel: TextStyle = AppType.Caption.copy(fontWeight = FontWeight.SemiBold)
-private val TagValue = AppType.Meta.copy(fontWeight = FontWeight.Bold)
-private val EndLabel = AppType.Meta.copy(fontWeight = FontWeight.Bold)
+private val BoldMeta = AppType.Meta.copy(fontWeight = FontWeight.Bold)
 
 internal const val DAYS_PER_WEEK = 7
 internal const val MONTHS = 12

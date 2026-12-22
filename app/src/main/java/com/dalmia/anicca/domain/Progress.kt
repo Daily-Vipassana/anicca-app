@@ -3,7 +3,7 @@ package com.dalmia.anicca.domain
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatter.ofPattern
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -93,24 +93,20 @@ fun secondsPerDay(
     }
 }
 
-/** Whether a day had a session before noon ([morning]) and one from noon ([evening]). */
-data class DayHalves(
-    val morning: Boolean,
-    val evening: Boolean,
-)
-
-/** Morning and evening for each day from [from] to [to]. The list stops at [today]: later days are left out. */
+/**
+ * For each day from [from] to [to], whether it had a session in the morning (before noon) and in the evening.
+ * The list stops at [today]: later days are left out.
+ */
 fun morningEvening(
     sittings: List<Sitting>,
     from: LocalDate,
     to: LocalDate,
     today: LocalDate,
     zone: ZoneId,
-): List<DayHalves> {
+): List<Set<TimeOfDay>> {
     val byDay = sittings.byDay(zone)
     return days(from, minOf(to, today)).map { date ->
-        val times = byDay[date].orEmpty().map { timeOfDay(it.startedAt, zone) }
-        DayHalves(morning = TimeOfDay.MORNING in times, evening = TimeOfDay.EVENING in times)
+        byDay[date].orEmpty().map { timeOfDay(it.startedAt, zone) }.toSet()
     }
 }
 
@@ -176,23 +172,13 @@ fun monthsSinceFirst(
     return (0..ChronoUnit.MONTHS.between(first, YearMonth.from(today))).map { first.plusMonths(it) }
 }
 
-/** Total seconds in each of [months]. */
-fun secondsPerMonth(
-    sittings: List<Sitting>,
-    months: List<YearMonth>,
-    zone: ZoneId,
-): List<Long> {
-    val byMonth = sittings.byMonth(zone)
-    return months.map { month -> byMonth[month].orEmpty().sumOf { it.timeSatSeconds } }
-}
-
 /** Average session length in each of [months], 0 for a month with no sessions. */
 fun averageLengthPerMonth(
     sittings: List<Sitting>,
     months: List<YearMonth>,
     zone: ZoneId,
 ): List<Long> {
-    val byMonth = sittings.byMonth(zone)
+    val byMonth = sittings.groupBy { YearMonth.from(it.localDate(zone)) }
     return months.map { month -> totals(byMonth[month].orEmpty(), zone).averageSeconds }
 }
 
@@ -217,13 +203,12 @@ enum class LengthBucket(
 }
 
 /** How many sessions fall in each length, shortest first. Lengths with no sessions are left out. */
-fun lengthBuckets(sittings: List<Sitting>): List<Pair<LengthBucket, Int>> {
-    val counts =
-        sittings
-            .groupingBy { sitting -> LengthBucket.entries.last { sitting.timeSatSeconds >= it.fromSeconds } }
-            .eachCount()
-    return LengthBucket.entries.mapNotNull { bucket -> counts[bucket]?.let { bucket to it } }
-}
+fun lengthBuckets(sittings: List<Sitting>): List<Pair<LengthBucket, Int>> =
+    sittings
+        .groupingBy { sitting -> LengthBucket.entries.last { sitting.timeSatSeconds >= it.fromSeconds } }
+        .eachCount()
+        .toSortedMap()
+        .toList()
 
 /**
  * Total seconds so far at the end of each month of [year], January to [lastMonth] (1 to 12).
@@ -234,7 +219,9 @@ fun runningTotalByMonth(
     year: Int,
     lastMonth: Int,
     zone: ZoneId,
-): List<Long> = secondsPerMonth(sittings, (1..lastMonth).map { YearMonth.of(year, it) }, zone).runningReduce(Long::plus)
+): List<Long> =
+    secondsPerPeriod(sittings, Period.MONTH, LocalDate.of(year, lastMonth, 1), lastMonth, zone)
+        .runningReduce(Long::plus)
 
 /** The day of the earliest session, or null when there are none. */
 fun firstSessionDate(
@@ -256,11 +243,11 @@ fun periodLabel(
         Period.WEEK -> {
             val end = period.endOf(start)
             val endPattern = if (end.month == start.month) "d" else "MMM d"
-            "${start.format(pattern("MMM d", locale))} - ${end.format(pattern(endPattern, locale))}"
+            "${start.format(ofPattern("MMM d", locale))} - ${end.format(ofPattern(endPattern, locale))}"
         }
 
         Period.MONTH -> {
-            start.format(pattern(if (start.year == today.year) "LLLL" else "LLLL yyyy", locale))
+            start.format(ofPattern(if (start.year == today.year) "LLLL" else "LLLL yyyy", locale))
         }
 
         Period.YEAR -> {
@@ -279,13 +266,3 @@ private fun days(
     from: LocalDate,
     to: LocalDate,
 ): List<LocalDate> = (0..ChronoUnit.DAYS.between(from, to)).map { from.plusDays(it) }
-
-private fun List<Sitting>.byMonth(zone: ZoneId): Map<YearMonth, List<Sitting>> =
-    groupBy {
-        YearMonth.from(it.localDate(zone))
-    }
-
-private fun pattern(
-    text: String,
-    locale: Locale,
-): DateTimeFormatter = DateTimeFormatter.ofPattern(text, locale)

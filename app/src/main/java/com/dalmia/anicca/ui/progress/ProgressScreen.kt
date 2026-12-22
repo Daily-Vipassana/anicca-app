@@ -55,7 +55,6 @@ import com.dalmia.anicca.domain.percentChange
 import com.dalmia.anicca.domain.periodLabel
 import com.dalmia.anicca.domain.runningTotalByMonth
 import com.dalmia.anicca.domain.secondsPerDay
-import com.dalmia.anicca.domain.secondsPerMonth
 import com.dalmia.anicca.domain.secondsPerPeriod
 import com.dalmia.anicca.domain.showsChart
 import com.dalmia.anicca.domain.totals
@@ -90,16 +89,18 @@ internal fun AllTimeCards(
     now: Instant,
     zone: ZoneId,
     onStreak: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     val today = now.atZone(zone).toLocalDate()
     val all = remember(sittings) { totals(sittings, zone) }
     val streak = remember(sittings, now) { streakCardState(sittings, now, zone) }
     val months = remember(sittings, today) { monthsSinceFirst(sittings, today, zone) }
-    val hours = remember(sittings, months) { secondsPerMonth(sittings, months, zone) }
+    val hours =
+        remember(sittings, months) {
+            secondsPerPeriod(sittings, Period.MONTH, today.withDayOfMonth(1), months.size, zone)
+        }
     val lengths = remember(sittings, months) { averageLengthPerMonth(sittings, months, zone) }
     val years = months.mapIndexed { i, month -> "${month.year}".takeIf { i == 0 || month.monthValue == 1 } }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
         TotalsCard(all, before = null)
         if (sittings.isNotEmpty()) StreakCard(streak, onClick = onStreak)
         if (showsChart(hours)) TrendCard(R.string.progress_hours_per_month, hours, years)
@@ -120,19 +121,16 @@ internal fun PeriodCards(
     back: Int,
     onBack: () -> Unit,
     onNext: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     val current = period.startOf(today)
     val start = period.shift(current, -back)
     val first = remember(sittings) { firstSessionDate(sittings, zone) }
-    val now = remember(sittings, period, start) { totals(sittings.between(start, period.endOf(start), zone), zone) }
-    val before =
-        remember(sittings, period, start) {
-            val previous = period.shift(start, -1)
-            totals(sittings.between(previous, period.endOf(previous), zone), zone)
-        }
+
+    fun totalsOf(from: LocalDate) = totals(sittings.between(from, period.endOf(from), zone), zone)
+    val now = remember(sittings, period, start) { totalsOf(start) }
+    val before = remember(sittings, period, start) { totalsOf(period.shift(start, -1)) }
     val locale = LocalLocale.current.platformLocale
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
         PeriodRow(
             label = periodLabel(period, start, today, locale),
             onBack = onBack.takeIf { first != null && start > period.startOf(first) },
@@ -143,7 +141,7 @@ internal fun PeriodCards(
             when (period) {
                 Period.WEEK -> WeekCards(sittings, start, today, zone)
                 Period.MONTH -> MonthCards(sittings, start, today, zone)
-                Period.YEAR -> YearCards(sittings, start, today, zone)
+                Period.YEAR -> YearCards(sittings, start, today, zone, firstYear = first?.year ?: start.year)
             }
         }
     }
@@ -161,11 +159,7 @@ private fun WeekCards(
     val dayAverage = remember(sittings, start) { dailyAverageSeconds(sittings, start, zone) }
     val halves = remember(sittings, start, today) { morningEvening(sittings, start, end, today, zone) }
     val parts = remember(sittings, start) { partTotals(sittings.between(start, end, zone)) }
-    val todayIndex =
-        ChronoUnit.DAYS
-            .between(start, today)
-            .toInt()
-            .takeIf { it < DAYS_PER_WEEK }
+    val todayIndex = start.until(today, ChronoUnit.DAYS).toInt().takeIf { it < DAYS_PER_WEEK }
     val letters = stringArrayResource(R.array.home_day_letters).toList()
     Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
         ChartCard(R.string.progress_time_each_day) {
@@ -214,20 +208,15 @@ private fun YearCards(
     start: LocalDate,
     today: LocalDate,
     zone: ZoneId,
+    firstYear: Int,
 ) {
     val year = start.year
-    val firstYear = remember(sittings) { firstSessionDate(sittings, zone)?.year } ?: year
     val years = remember(sittings, start) { secondsPerPeriod(sittings, Period.YEAR, start, year - firstYear + 1, zone) }
     val lastMonth = if (year == today.year) today.monthValue else MONTHS
     val thisYear = remember(sittings, year, lastMonth) { runningTotalByMonth(sittings, year, lastMonth, zone) }
     // Left out in the first year of practice: there is nothing to compare with.
     val lastYear =
-        remember(sittings, year) {
-            runningTotalByMonth(sittings, year - 1, MONTHS, zone).takeIf {
-                it.last() >
-                    0
-            }
-        }
+        remember(sittings, year) { runningTotalByMonth(sittings, year - 1, MONTHS, zone).takeIf { it.last() > 0 } }
     val days =
         remember(sittings, start, today) { secondsPerDay(sittings, start, Period.YEAR.endOf(start), today, zone) }
     val locale = LocalLocale.current.platformLocale
@@ -316,14 +305,7 @@ private fun KeyItem(
                 Offset(size.width, size.height / 2),
                 size.height,
                 cap = if (dashed) StrokeCap.Butt else StrokeCap.Round,
-                pathEffect =
-                    if (dashed) {
-                        PathEffect.dashPathEffect(
-                            floatArrayOf(size.width / 3, size.width / 3),
-                        )
-                    } else {
-                        null
-                    },
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(size.width / 3, size.width / 3)).takeIf { dashed },
             )
         }
         Text(label, style = SmallBold, color = AppColors.Ink)
@@ -465,7 +447,7 @@ private fun Change(
                     .size(if (big) AppSize.ChevronSmall else AppSpace.LG)
                     .clip(AppShape.Pill)
                     .background(if (up) AppColors.Done else AppColors.Destructive)
-                    .rotate(if (up) 0f else HALF_TURN),
+                    .rotate(if (up) 0f else 180f),
             // White on the green or red circle in both themes.
             tint = AppColors.OnAccent,
         )
@@ -513,5 +495,3 @@ private const val RECENT = 12
 
 /** Hours per month names its first, middle and last month. */
 private val MONTH_LABELS = setOf(0, 5, 11)
-
-private const val HALF_TURN = 180f

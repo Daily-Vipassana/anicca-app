@@ -33,7 +33,7 @@ import com.dalmia.anicca.ui.theme.AppType
 /** The colour of each part in the split. */
 @Composable
 @ReadOnlyComposable
-fun Section.color(): Color =
+private fun Section.color(): Color =
     when (this) {
         Section.ANAPANA -> AppColors.BarPast
         Section.VIPASSANA -> AppColors.Accent
