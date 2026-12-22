@@ -1,7 +1,7 @@
 # Mockup row 5 · New person (design/mockups/progress/05-new-person.html), second screen: after the first session, on Week
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
 # The account's own sessions decide what Week shows, so the flow reads the Sessions number on Week,
-# adds a session by hand, and checks the number went up by one.
+# adds a session by hand, checks the number went up by one, then deletes the session.
 # The first screen (no sessions yet) needs an empty account: it shows only right after 14-delete-your-account.yaml.
 appId: com.dalmia.anicca.debug
 name: 21 - Progress - New person
@@ -46,6 +46,9 @@ name: 21 - Progress - New person
 - extendedWaitUntil:
     visible: "Share"
     timeout: 10000
+# Remember when it started, to find its card and delete it at the end
+- copyTextFrom: "Today at [0-9:]+ [AP]M"
+- evalScript: ${output.today = maestro.copiedText}
 - tapOn: "Done"
 - extendedWaitUntil:
     visible: "Progress"
@@ -68,4 +71,20 @@ name: 21 - Progress - New person
 - scrollUntilVisible:
     element: "Morning and evening"
     direction: DOWN
+
+# Delete the sessions this flow added, so the account is left as it was
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Add a sitting by hand"
+    timeout: 5000
+- scrollUntilVisible:
+    element: "${output.today} · Added manually"
+    direction: DOWN
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.today} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.today} · Added manually"
 - stopRecording

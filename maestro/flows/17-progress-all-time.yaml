@@ -2,6 +2,7 @@
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
 # Adds two sessions by hand first, today and on the 1st of last month, so the two monthly charts
 # always have two months to draw, even on a new account.
+# Deletes both at the end.
 appId: com.dalmia.anicca.debug
 name: 17 - Progress - All time
 ---
@@ -27,6 +28,9 @@ name: 17 - Progress - All time
 - extendedWaitUntil:
     visible: "Share"
     timeout: 10000
+# Remember when it started, to find its card and delete it at the end
+- copyTextFrom: "Today at [0-9:]+ [AP]M"
+- evalScript: ${output.today = maestro.copiedText}
 - tapOn: "Done"
 - extendedWaitUntil:
     visible: "Progress"
@@ -44,6 +48,8 @@ name: 17 - Progress - All time
 - extendedWaitUntil:
     visible: "Share"
     timeout: 10000
+- copyTextFrom: "[A-Za-z]+ 1(, [0-9]+)? at [0-9:]+ [AP]M"
+- evalScript: ${output.past = maestro.copiedText}
 - tapOn: "Done"
 - extendedWaitUntil:
     visible: "Progress"
@@ -88,4 +94,31 @@ name: 17 - Progress - All time
     element: "Average session length"
     direction: DOWN
 - takeScreenshot: 17-all-time-end
+
+# Delete the sessions this flow added, so the account is left as it was
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Add a sitting by hand"
+    timeout: 5000
+- scrollUntilVisible:
+    element: "${output.today} · Added manually"
+    direction: DOWN
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.today} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.today} · Added manually"
+- scrollUntilVisible:
+    element: "${output.past} · Added manually"
+    direction: DOWN
+    timeout: 120000
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.past} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.past} · Added manually"
 - stopRecording

@@ -2,6 +2,7 @@
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
 # Adds two sessions by hand first, today and on the 1st of last month, so there is a month before this one
 # to go back to and two months for Hours per month, even on a new account.
+# Deletes both at the end.
 # Time per practice is not checked: it shows only for sessions timed in the app.
 appId: com.dalmia.anicca.debug
 name: 19 - Progress - Month
@@ -28,6 +29,9 @@ name: 19 - Progress - Month
 - extendedWaitUntil:
     visible: "Share"
     timeout: 10000
+# Remember when it started, to find its card and delete it at the end
+- copyTextFrom: "Today at [0-9:]+ [AP]M"
+- evalScript: ${output.today = maestro.copiedText}
 - tapOn: "Done"
 - extendedWaitUntil:
     visible: "Progress"
@@ -45,6 +49,8 @@ name: 19 - Progress - Month
 - extendedWaitUntil:
     visible: "Share"
     timeout: 10000
+- copyTextFrom: "[A-Za-z]+ 1(, [0-9]+)? at [0-9:]+ [AP]M"
+- evalScript: ${output.past = maestro.copiedText}
 - tapOn: "Done"
 - extendedWaitUntil:
     visible: "Progress"
@@ -101,4 +107,31 @@ name: 19 - Progress - Month
 - assertVisible: "Total time"
 - assertVisible: "Time each day"
 - takeScreenshot: 19-month-past
+
+# Delete the sessions this flow added, so the account is left as it was
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Add a sitting by hand"
+    timeout: 5000
+- scrollUntilVisible:
+    element: "${output.today} · Added manually"
+    direction: DOWN
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.today} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.today} · Added manually"
+- scrollUntilVisible:
+    element: "${output.past} · Added manually"
+    direction: DOWN
+    timeout: 120000
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.past} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.past} · Added manually"
 - stopRecording
