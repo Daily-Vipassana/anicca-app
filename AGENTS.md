@@ -152,7 +152,7 @@ Only Aman adds override labels.
 
 ## 12. Don'ts
 
-- Don't commit audio, secrets, keystores, `google-services.json` or `local.properties`.
+- Don't commit audio, secrets, keystores, `google-services.json`, `GoogleService-Info.plist` or `local.properties`.
 - Don't add network calls other than Firebase Auth/Firestore without asking.
 - Don't add analytics or tracking SDKs. Firebase Crashlytics (crash reports) and Google Analytics for Firebase (usage counts) are the only exceptions.
 - Don't show the unofficial disclaimer anywhere except the welcome screen.

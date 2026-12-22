@@ -85,7 +85,7 @@ done
 
 # 6. Secrets and local files must never be committed.
 for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
-  if [[ "$f" =~ (^|/)(local\.properties|google-services\.json|.*\.jks|.*\.keystore|\.env)$ ]]; then
+  if [[ "$f" =~ (^|/)(local\.properties|google-services\.json|GoogleService-Info\.plist|.*\.jks|.*\.keystore|\.env)$ ]]; then
     err "$f must not be committed."
   fi
 done
