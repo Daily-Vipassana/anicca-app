@@ -83,12 +83,12 @@ class PlayerScreenTest {
     }
 
     @Test
-    fun `in Anapana it shows time sat, the section progress and Skip to Vipassana`() {
+    fun `in Anapana it shows the timer with no label, the section progress and Skip to Vipassana`() {
         showScreen(session(anapana = true, atMs = minutes(3) + 10_000))
 
         compose.onNodeWithText("Sitting").assertIsDisplayed()
-        compose.onNodeWithText("TIME SAT").assertIsDisplayed()
         compose.onNodeWithText("03:10").assertIsDisplayed()
+        compose.onNodeWithText("TIME SAT").assertDoesNotExist()
         compose.onNodeWithText("3:10 / 10:00").assertIsDisplayed()
         compose.onNodeWithText("45 min").assertIsDisplayed()
         compose.onNodeWithText("Skip to Vipassana").assertIsDisplayed()
@@ -136,7 +136,7 @@ class PlayerScreenTest {
         val paused = session(anapana = true, atMs = minutes(25), paused = true)
         compose.setContent { AniccaTheme { PlayerScreen(paused, saving.value, false, PlayerActions()) } }
 
-        fun places() = listOf("Paused", "TIME SAT").map { compose.onNodeWithText(it).getUnclippedBoundsInRoot() }
+        fun places() = listOf("Paused", "25:00").map { compose.onNodeWithText(it).getUnclippedBoundsInRoot() }
         val before = places()
         saving.value = true
         compose.waitForIdle()

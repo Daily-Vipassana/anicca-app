@@ -19,7 +19,7 @@ fun formatSittingDuration(totalSeconds: Long): String {
 private const val SECONDS_PER_MINUTE = 60L
 private const val SECONDS_PER_HOUR = 3_600L
 
-/** The big TIME SAT counter: minutes and seconds, minutes always two digits and past 60 if needed, e.g. "03:10", "61:00". */
+/** The big timer on the player: minutes and seconds, minutes always two digits and past 60 if needed, e.g. "03:10", "61:00". */
 fun formatTimer(totalSeconds: Long): String {
     require(totalSeconds >= 0) { "Duration cannot be negative" }
     return "${twoDigits(totalSeconds / SECONDS_PER_MINUTE)}:${twoDigits(totalSeconds % SECONDS_PER_MINUTE)}"

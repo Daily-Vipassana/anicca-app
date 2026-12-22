@@ -53,7 +53,7 @@ import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.LocalPalette
 
 /**
- * The player: TIME SAT, the sections, Skip and Pause; when paused, RESUME and FINISH; the end sheet on top.
+ * The player: the timer, the sections, Skip and Pause; when paused, RESUME and FINISH; the end sheet on top.
  * While [saving], only a spinner in the FINISH button.
  */
 @Composable
@@ -95,12 +95,6 @@ fun PlayerScreen(
                 Spacer(Modifier.size(AppSize.TouchMin))
             }
             Spacer(Modifier.height(AppSpace.XXL))
-            Text(
-                stringResource(R.string.player_time_sat),
-                style = AppType.Overline,
-                color = AppColors.DarkText,
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-            )
             Text(
                 formatTimer(session.timeSatSeconds),
                 style = AppType.TimerHero,
