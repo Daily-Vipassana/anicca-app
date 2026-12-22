@@ -647,7 +647,7 @@ internal fun dayNumberColor(
     when (shade) {
         null, none -> ink
         AppColors.Heat4 -> AppColors.OnAccent
-        else -> LightPalette.ink
+        else -> LightPalette.ink // same in both themes: dark numbers stay readable on the light orange shades
     }
 
 /** [left] moved so [text] stays inside the chart. */
