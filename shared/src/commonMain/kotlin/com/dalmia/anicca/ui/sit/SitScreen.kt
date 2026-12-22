@@ -34,7 +34,6 @@ import com.dalmia.anicca.shared.resources.sit_close
 import com.dalmia.anicca.shared.resources.sit_minutes
 import com.dalmia.anicca.shared.resources.sit_start
 import com.dalmia.anicca.shared.resources.sit_start_with_anapana
-import com.dalmia.anicca.shared.resources.sit_title
 import com.dalmia.anicca.shared.resources.sit_total
 import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.common.durationUnits
@@ -74,14 +73,6 @@ fun SitScreen(
                     tint = AppColors.DarkText,
                 )
             }
-            Text(
-                stringResource(Res.string.sit_title),
-                style = AppType.Title,
-                color = AppColors.DarkText,
-                modifier = Modifier.weight(1f),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            )
-            Spacer(Modifier.size(AppSize.TouchMin))
         }
         Spacer(Modifier.weight(1f))
         HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.DarkHairline)
