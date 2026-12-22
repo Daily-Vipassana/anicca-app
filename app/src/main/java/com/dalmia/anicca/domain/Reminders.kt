@@ -98,29 +98,3 @@ object Reminders {
         return ReminderMessage.Sit(slot)
     }
 }
-
-/** A time as the picker shows it: hour 1–12, minute in quarter hours, AM or PM. */
-data class PickerTime(
-    val hour: Int,
-    val minute: Int,
-    val pm: Boolean,
-) {
-    fun toLocalTime(): LocalTime = LocalTime.of(hour % HOURS + if (pm) HOURS else 0, minute)
-
-    fun stepHour(by: Int): PickerTime = copy(hour = Math.floorMod(hour - 1 + by, HOURS) + 1)
-
-    fun stepMinute(by: Int): PickerTime = copy(minute = Math.floorMod(minute + by * MINUTE_STEP, MINUTES))
-
-    companion object {
-        const val MINUTE_STEP = 15
-        private const val HOURS = 12
-        private const val MINUTES = 60
-
-        fun from(time: LocalTime): PickerTime =
-            PickerTime(
-                hour = (time.hour % HOURS).let { if (it == 0) HOURS else it },
-                minute = time.minute / MINUTE_STEP * MINUTE_STEP,
-                pm = time.hour >= HOURS,
-            )
-    }
-}

@@ -11,11 +11,8 @@
     <string name="profile_morning">နံနက် တရားထိုင်ချိန်</string>
     <string name="profile_evening">ညနေ တရားထိုင်ချိန်</string>
     <string name="profile_change_time">အချိန်ပြောင်းရန်</string>
-    <string name="profile_save">သိမ်းရန်</string>
     <string name="profile_contribute">ပါဝင်ကူညီရန်</string>
     <string name="profile_log_out">ထွက်ရန်</string>
-    <string name="profile_am">နံနက်</string>
-    <string name="profile_pm">ညနေ</string>
     <string name="profile_more">နောက်ထပ် ရွေးချယ်စရာများ</string>
     <string name="profile_log_out_title">ထွက်လိုပါသလား</string>
     <string name="profile_confirm">အတည်ပြုရန်</string>

@@ -11,11 +11,8 @@
     <string name="profile_morning">นั่งสมาธิตอนเช้า</string>
     <string name="profile_evening">นั่งสมาธิตอนเย็น</string>
     <string name="profile_change_time">เปลี่ยนเวลา</string>
-    <string name="profile_save">บันทึก</string>
     <string name="profile_contribute">ร่วมสนับสนุน</string>
     <string name="profile_log_out">ออกจากระบบ</string>
-    <string name="profile_am">ก่อนเที่ยง</string>
-    <string name="profile_pm">หลังเที่ยง</string>
     <string name="profile_more">ตัวเลือกเพิ่มเติม</string>
     <string name="profile_log_out_title">ต้องการออกจากระบบไหม</string>
     <string name="profile_confirm">ยืนยัน</string>

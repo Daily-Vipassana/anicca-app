@@ -277,40 +277,4 @@ class RemindersTest {
         assertThat(changed.evening).isEqualTo(settings.evening)
         assertThat(Reminders.reminderFor(changed, ReminderSlot.MORNING)).isEqualTo(Reminder(true, LocalTime.of(5, 0)))
     }
-
-    @Test
-    fun `the picker shows a morning time as hour, minute and AM`() {
-        assertThat(PickerTime.from(LocalTime.of(6, 0))).isEqualTo(PickerTime(hour = 6, minute = 0, pm = false))
-    }
-
-    @Test
-    fun `the picker shows noon as 12 PM and midnight as 12 AM`() {
-        assertThat(PickerTime.from(LocalTime.NOON)).isEqualTo(PickerTime(hour = 12, minute = 0, pm = true))
-        assertThat(PickerTime.from(LocalTime.MIDNIGHT)).isEqualTo(PickerTime(hour = 12, minute = 0, pm = false))
-    }
-
-    @Test
-    fun `the picker rounds an odd minute down to its quarter hour`() {
-        assertThat(PickerTime.from(LocalTime.of(19, 40))).isEqualTo(PickerTime(hour = 7, minute = 30, pm = true))
-    }
-
-    @Test
-    fun `picker times turn back into clock times`() {
-        assertThat(PickerTime(hour = 7, minute = 15, pm = true).toLocalTime()).isEqualTo(LocalTime.of(19, 15))
-        assertThat(PickerTime(hour = 12, minute = 0, pm = false).toLocalTime()).isEqualTo(LocalTime.MIDNIGHT)
-        assertThat(PickerTime(hour = 12, minute = 45, pm = true).toLocalTime()).isEqualTo(LocalTime.of(12, 45))
-    }
-
-    @Test
-    fun `stepping the hour wraps from 12 to 1 and back`() {
-        assertThat(PickerTime(hour = 12, minute = 0, pm = false).stepHour(1).hour).isEqualTo(1)
-        assertThat(PickerTime(hour = 1, minute = 0, pm = false).stepHour(-1).hour).isEqualTo(12)
-    }
-
-    @Test
-    fun `stepping the minute moves by a quarter hour and wraps`() {
-        assertThat(PickerTime(hour = 6, minute = 45, pm = false).stepMinute(1).minute).isEqualTo(0)
-        assertThat(PickerTime(hour = 6, minute = 0, pm = false).stepMinute(-1).minute).isEqualTo(45)
-        assertThat(PickerTime(hour = 6, minute = 0, pm = false).stepMinute(1).minute).isEqualTo(15)
-    }
 }

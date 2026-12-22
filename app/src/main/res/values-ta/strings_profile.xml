@@ -11,11 +11,8 @@
     <string name="profile_morning">காலை தியானம்</string>
     <string name="profile_evening">மாலை தியானம்</string>
     <string name="profile_change_time">நேரத்தை மாற்று</string>
-    <string name="profile_save">சேமி</string>
     <string name="profile_contribute">பங்களிக்கவும்</string>
     <string name="profile_log_out">வெளியேறு</string>
-    <string name="profile_am">முற்பகல்</string>
-    <string name="profile_pm">பிற்பகல்</string>
     <string name="profile_more">மேலும் விருப்பங்கள்</string>
     <string name="profile_log_out_title">வெளியேற வேண்டுமா?</string>
     <string name="profile_confirm">உறுதிசெய்</string>

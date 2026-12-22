@@ -11,11 +11,8 @@
     <string name="profile_morning">صبح کا مراقبہ</string>
     <string name="profile_evening">شام کا مراقبہ</string>
     <string name="profile_change_time">وقت بدلیں</string>
-    <string name="profile_save">محفوظ کریں</string>
     <string name="profile_contribute">تعاون کریں</string>
     <string name="profile_log_out">لاگ آؤٹ</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">مزید اختیارات</string>
     <string name="profile_log_out_title">کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟</string>
     <string name="profile_confirm">تصدیق کریں</string>

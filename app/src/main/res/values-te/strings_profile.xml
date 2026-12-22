@@ -11,11 +11,8 @@
     <string name="profile_morning">ఉదయం ధ్యానం</string>
     <string name="profile_evening">సాయంత్రం ధ్యానం</string>
     <string name="profile_change_time">సమయం మార్చండి</string>
-    <string name="profile_save">సేవ్ చేయండి</string>
     <string name="profile_contribute">సహకరించండి</string>
     <string name="profile_log_out">లాగ్ అవుట్</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">మరిన్ని ఎంపికలు</string>
     <string name="profile_log_out_title">లాగ్ అవుట్ చేయాలా?</string>
     <string name="profile_confirm">నిర్ధారించండి</string>
