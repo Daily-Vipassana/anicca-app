@@ -2,13 +2,43 @@
 # Signs in first: the emulator needs a Google account added in Settings (see 01-sign-in.yaml).
 # The account keeps its language, so the sign-in language screen shows only the first time:
 # when it does not show, Hindi is picked on Profile instead.
+# The search box and the keyboard can also show a language's name (the keyboard fills in "English"),
+# so each pick hides the keyboard and taps the name below the search box's clear button: the row in the list.
 appId: com.dalmia.anicca.debug
 name: 22 - Pick a language
+# Runs even when a step fails, so the account is never left in Hindi for the other flows
+onFlowComplete:
+  - launchApp
+  - extendedWaitUntil:
+      visible: "Your profile|आपकी प्रोफ़ाइल"
+      timeout: 15000
+      optional: true
+  - runFlow:
+      when:
+        visible: "आपकी प्रोफ़ाइल"
+      commands:
+        - tapOn: "आपकी प्रोफ़ाइल"
+        - tapOn: "भाषा बदलें"
+        - tapOn: "खोजें"
+        - inputText: "Eng"
+        - hideKeyboard
+        - tapOn:
+            text: "English"
+            below: "खोज साफ़ करें"
+        - extendedWaitUntil:
+            visible: "Theme"
+            timeout: 5000
 ---
 - launchApp:
     clearState: true
 - startRecording: 22-language
 - tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Choose an account|Choose your language|Progress|प्रगति"
+    timeout: 20000
+- tapOn:
+    text: ".*@.*"
+    optional: true
 - extendedWaitUntil:
     visible: "Choose your language|Progress|प्रगति"
     timeout: 20000
@@ -21,7 +51,10 @@ name: 22 - Pick a language
       - takeScreenshot: 22-choose-language
       - tapOn: "Search"
       - inputText: "hin"
-      - tapOn: "हिन्दी"
+      - hideKeyboard
+      - tapOn:
+          text: "हिन्दी"
+          below: "Clear search"
       - tapOn: "Continue"
       - extendedWaitUntil:
           visible: "प्रगति"
@@ -44,7 +77,10 @@ name: 22 - Pick a language
       - tapOn: "Change language|भाषा बदलें"
       - tapOn: "Search|खोजें"
       - inputText: "hin"
-      - tapOn: "हिन्दी"
+      - hideKeyboard
+      - tapOn:
+          text: "हिन्दी"
+          below: "Clear search|खोज साफ़ करें"
 - extendedWaitUntil:
     visible: "हिन्दी"
     timeout: 5000
@@ -58,7 +94,10 @@ name: 22 - Pick a language
 - takeScreenshot: 22-language-sheet
 - tapOn: "Search|खोजें"
 - inputText: "Eng"
-- tapOn: "English"
+- hideKeyboard
+- tapOn:
+    text: "English"
+    below: "Clear search|खोज साफ़ करें"
 - extendedWaitUntil:
     visible: "Theme"
     timeout: 5000
