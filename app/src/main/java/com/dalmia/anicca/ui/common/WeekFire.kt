@@ -32,6 +32,7 @@ fun WeekFire(
     modifier: Modifier = Modifier,
 ) {
     val spoken = stringResource(R.string.home_streak, weeks)
+    val fireColour = if (weeks > 0) AppColors.Accent else LocalPalette.current.switchOffLight
     // Read out as one label, "6 week streak", so "Week" here never clashes with the Week tab on Progress.
     Column(
         modifier.clearAndSetSemantics { contentDescription = spoken },
@@ -41,16 +42,7 @@ fun WeekFire(
             Image(
                 painterResource(R.drawable.ic_week_fire),
                 contentDescription = null,
-                colorFilter =
-                    ColorFilter.tint(
-                        if (weeks >
-                            0
-                        ) {
-                            AppColors.Accent
-                        } else {
-                            LocalPalette.current.switchOffLight
-                        },
-                    ),
+                colorFilter = ColorFilter.tint(fireColour),
                 modifier = Modifier.fillMaxSize(),
             )
             Text(
