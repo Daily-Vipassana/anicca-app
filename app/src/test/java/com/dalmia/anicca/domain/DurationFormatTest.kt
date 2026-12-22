@@ -5,44 +5,47 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class DurationFormatTest {
+    /** English units, as in strings.xml. */
+    private val units = DurationUnits({ "${it}h" }, { "${it}m" }, { "${it}s" })
+
     @Test
     fun `a full hour shows hours only`() {
-        assertThat(formatSittingDuration(3_600)).isEqualTo("1h")
+        assertThat(formatSittingDuration(3_600, units)).isEqualTo("1h")
     }
 
     @Test
     fun `whole minutes under an hour show minutes only`() {
-        assertThat(formatSittingDuration(45 * 60)).isEqualTo("45m")
+        assertThat(formatSittingDuration(45 * 60, units)).isEqualTo("45m")
     }
 
     @Test
     fun `an hour with leftover seconds shows hours only`() {
-        assertThat(formatSittingDuration(3_600 + 30)).isEqualTo("1h")
+        assertThat(formatSittingDuration(3_600 + 30, units)).isEqualTo("1h")
     }
 
     @Test
     fun `zero shows zero seconds`() {
-        assertThat(formatSittingDuration(0)).isEqualTo("0s")
+        assertThat(formatSittingDuration(0, units)).isEqualTo("0s")
     }
 
     @Test
     fun `under an hour shows minutes and seconds`() {
-        assertThat(formatSittingDuration(30 * 60 + 52)).isEqualTo("30m 52s")
+        assertThat(formatSittingDuration(30 * 60 + 52, units)).isEqualTo("30m 52s")
     }
 
     @Test
     fun `under a minute shows seconds only`() {
-        assertThat(formatSittingDuration(45)).isEqualTo("45s")
+        assertThat(formatSittingDuration(45, units)).isEqualTo("45s")
     }
 
     @Test
     fun `hours drop the seconds`() {
-        assertThat(formatSittingDuration(3_600 + 61)).isEqualTo("1h 1m")
+        assertThat(formatSittingDuration(3_600 + 61, units)).isEqualTo("1h 1m")
     }
 
     @Test
     fun `negative duration is rejected`() {
-        assertThrows(IllegalArgumentException::class.java) { formatSittingDuration(-1) }
+        assertThrows(IllegalArgumentException::class.java) { formatSittingDuration(-1, units) }
     }
 
     @Test

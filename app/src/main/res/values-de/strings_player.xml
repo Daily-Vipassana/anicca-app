@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">Anapana</string>
+    <string name="section_vipassana">Vipassana</string>
+    <string name="section_metta">Metta</string>
+    <string name="sit_title">Meditieren</string>
+    <string name="sit_close">Schließen</string>
+    <string name="sit_start_with_anapana">Mit Anapana beginnen</string>
+    <string name="sit_total">Gesamt</string>
+    <string name="sit_start">STARTEN</string>
+    <string name="sit_minutes">%1$d min</string>
+    <string name="player_saving">Wird gespeichert</string>
+    <string name="player_paused">Pausiert</string>
+    <string name="player_minimise">Minimieren</string>
+    <string name="player_skip_to">Weiter zu %1$s</string>
+    <string name="player_pause">Pausieren</string>
+    <string name="player_resume">Fortsetzen</string>
+    <string name="player_resume_caps">FORTSETZEN</string>
+    <string name="player_finish_caps">BEENDEN</string>
+    <string name="player_done">Fertig</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">Diese Meditation beenden?</string>
+    <string name="player_end_save">Meditation speichern</string>
+    <string name="player_end_continue">Weiter meditieren</string>
+    <string name="player_end_delete">Meditation löschen</string>
+    <string name="player_notification_channel">Meditation</string>
+    <string name="player_notification_title">Meditation</string>
+    <string name="player_notification_section">Meditation · %1$s</string>
+</resources>

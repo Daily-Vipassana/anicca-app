@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">言語を選択</string>
+    <string name="language_continue">続ける</string>
+    <string name="language_search">検索</string>
+    <string name="language_none">言語が見つかりません</string>
+    <string name="language_clear_search">検索をクリア</string>
+</resources>

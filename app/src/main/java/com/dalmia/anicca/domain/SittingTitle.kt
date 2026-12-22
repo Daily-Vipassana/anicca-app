@@ -1,12 +1,11 @@
 package com.dalmia.anicca.domain
 
+import java.time.DayOfWeek
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 
 /** Morning before noon local time, evening from noon. Decides the sky (dawn or dusk). */
 enum class TimeOfDay { MORNING, EVENING }
@@ -16,45 +15,40 @@ fun timeOfDay(
     zone: ZoneId,
 ): TimeOfDay = if (startedAt.atZone(zone).toLocalTime() < NOON) TimeOfDay.MORNING else TimeOfDay.EVENING
 
-/** "Morning Sitting", "Afternoon Sitting", "Evening Sitting" or "Night Sitting": the same times as the share image. */
-fun sittingTitle(
-    startedAt: Instant,
-    zone: ZoneId,
-): String =
-    when (partOfDay(startedAt, zone)) {
-        PartOfDay.MORNING -> "Morning Sitting"
-        PartOfDay.AFTERNOON -> "Afternoon Sitting"
-        PartOfDay.EVENING -> "Evening Sitting"
-        PartOfDay.NIGHT -> "Night Sitting"
-    }
+/** The day a sitting started, as its card names it. The words live in strings.xml. */
+sealed interface SittingDay {
+    data object Today : SittingDay
 
-/**
- * When a sitting started, for its card: "Today at 6:02 AM", "Yesterday at 7:30 PM",
- * the weekday within the last week ("Thursday at 7:30 PM"), else the date ("December 3 at 6:02 AM",
- * with the year if it isn't this year).
- */
-fun sittingWhen(
+    data object Yesterday : SittingDay
+
+    /** 2 to 6 days ago. */
+    data class Weekday(
+        val day: DayOfWeek,
+    ) : SittingDay
+
+    data class Date(
+        val date: LocalDate,
+        /** Not this year. */
+        val withYear: Boolean,
+    ) : SittingDay
+}
+
+/** Today, yesterday, the weekday within the last week, else the date (with the year if it isn't this year). */
+fun sittingDay(
     startedAt: Instant,
     now: Instant,
     zone: ZoneId,
-): String {
-    val started = startedAt.atZone(zone)
+): SittingDay {
     val today = now.atZone(zone).toLocalDate()
-    val day = started.toLocalDate()
+    val day = startedAt.atZone(zone).toLocalDate()
     val daysAgo = ChronoUnit.DAYS.between(day, today)
-    val dayText =
-        when {
-            daysAgo == 0L -> "Today"
-            daysAgo == 1L -> "Yesterday"
-            daysAgo in 2L until DAYS_IN_A_WEEK -> day.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
-            day.year == today.year -> started.format(MONTH_DAY)
-            else -> started.format(MONTH_DAY_YEAR)
-        }
-    return "$dayText at ${started.format(CLOCK)}"
+    return when {
+        daysAgo == 0L -> SittingDay.Today
+        daysAgo == 1L -> SittingDay.Yesterday
+        daysAgo in 2L until DAYS_IN_A_WEEK -> SittingDay.Weekday(day.dayOfWeek)
+        else -> SittingDay.Date(day, withYear = day.year != today.year)
+    }
 }
 
 private val NOON: LocalTime = LocalTime.NOON
 private const val DAYS_IN_A_WEEK = 7L
-private val CLOCK = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
-private val MONTH_DAY = DateTimeFormatter.ofPattern("MMMM d", Locale.ENGLISH)
-private val MONTH_DAY_YEAR = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)

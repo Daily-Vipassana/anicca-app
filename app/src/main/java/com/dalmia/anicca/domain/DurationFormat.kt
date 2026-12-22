@@ -1,18 +1,30 @@
 package com.dalmia.anicca.domain
 
+/** How to write a number of hours, minutes or seconds, e.g. 15 to "15m". The words live in strings.xml. */
+class DurationUnits(
+    val hours: (Long) -> String,
+    val minutes: (Long) -> String,
+    val seconds: (Long) -> String,
+)
+
 /**
  * Formats a sitting length for cards and stats, e.g. "1h", "1h 15m", "45m", "30m 52s", "45s".
  * Hours drop the seconds; under an hour shows minutes and seconds. Zero parts are left out.
  */
-fun formatSittingDuration(totalSeconds: Long): String {
+fun formatSittingDuration(
+    totalSeconds: Long,
+    units: DurationUnits,
+): String {
     require(totalSeconds >= 0) { "Duration cannot be negative" }
     val hours = totalSeconds / SECONDS_PER_HOUR
     val minutes = (totalSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
     val seconds = totalSeconds % SECONDS_PER_MINUTE
     return when {
-        hours > 0 -> if (minutes > 0) "${hours}h ${minutes}m" else "${hours}h"
-        minutes > 0 -> if (seconds > 0) "${minutes}m ${seconds}s" else "${minutes}m"
-        else -> "${seconds}s"
+        hours > 0 && minutes > 0 -> "${units.hours(hours)} ${units.minutes(minutes)}"
+        hours > 0 -> units.hours(hours)
+        minutes > 0 && seconds > 0 -> "${units.minutes(minutes)} ${units.seconds(seconds)}"
+        minutes > 0 -> units.minutes(minutes)
+        else -> units.seconds(seconds)
     }
 }
 

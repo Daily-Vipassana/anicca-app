@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">Voltar</string>
+    <string name="profile_reminders">Lembretes</string>
+    <string name="profile_theme">Tema</string>
+    <string name="profile_theme_light">Claro</string>
+    <string name="profile_theme_dark">Escuro</string>
+    <string name="profile_theme_device">Dispositivo</string>
+    <string name="profile_language">Idioma</string>
+    <string name="profile_change_language">Alterar idioma</string>
+    <string name="profile_morning">Meditação da manhã</string>
+    <string name="profile_evening">Meditação da noite</string>
+    <string name="profile_change_time">Alterar horário</string>
+    <string name="profile_save">Salvar</string>
+    <string name="profile_contribute">Contribuir</string>
+    <string name="profile_log_out">Sair</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">Mais opções</string>
+    <string name="profile_log_out_title">Quer sair da conta?</string>
+    <string name="profile_confirm">Confirmar</string>
+    <string name="profile_delete_account">Excluir conta</string>
+    <string name="profile_delete_title">Excluir sua conta?</string>
+    <string name="profile_delete_text">Sua conta e todos os seus dados serão excluídos para sempre</string>
+    <string name="profile_cancel">Cancelar</string>
+    <string name="profile_delete">Excluir</string>
+    <string name="profile_no_connection">Sem conexão, tente de novo</string>
+    <string name="profile_failed">Algo deu errado, tente de novo</string>
+    <string name="reminder_channel">Lembretes</string>
+    <string name="reminder_morning_title">Sua meditação da manhã</string>
+    <string name="reminder_morning_body">Uma hora para você, antes de o dia começar</string>
+    <string name="reminder_evening_title">Sua meditação da noite</string>
+    <string name="reminder_evening_body">Encerre o dia com uma hora de quietude</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">Mantenha sua sequência de %1$d semana</item>
+        <item quantity="many">Mantenha sua sequência de %1$d de semanas</item>
+        <item quantity="other">Mantenha sua sequência de %1$d semanas</item>
+    </plurals>
+    <string name="reminder_streak_body">Uma meditação hoje mantém a sequência</string>
+    <string name="profile_data_storage">Armazenamento de dados</string>
+    <string name="profile_phone_only">Guardar todas as sessões de meditação só no telefone</string>
+    <string name="profile_to_phone_title">Mover as sessões para este telefone?</string>
+    <string name="profile_to_phone_text">As sessões não ficam salvas na sua conta, então são perdidas se você entrar em um novo aparelho ou desinstalar o app</string>
+    <string name="profile_move">Mover</string>
+    <string name="profile_to_cloud_title">Enviar as sessões para sua conta?</string>
+    <string name="profile_to_cloud_text">As sessões ficam salvas na sua conta, então são mantidas mesmo se você entrar em um novo aparelho ou desinstalar o app</string>
+    <string name="profile_upload">Enviar</string>
+</resources>

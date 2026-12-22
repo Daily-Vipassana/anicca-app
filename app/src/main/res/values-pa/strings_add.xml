@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ਸਾਧਨਾ ਜੋੜੋ</string>
+    <string name="edit_title">ਸਾਧਨਾ ਬਦਲੋ</string>
+    <string name="add_save">ਸੰਭਾਲੋ</string>
+    <string name="add_close">ਬੰਦ ਕਰੋ</string>
+    <string name="add_date">ਤਾਰੀਖ</string>
+    <string name="add_start_time">ਸ਼ੁਰੂ ਹੋਣ ਦਾ ਸਮਾਂ</string>
+    <string name="add_duration">ਮਿਆਦ</string>
+    <string name="add_done">ਹੋ ਗਿਆ</string>
+    <string name="add_hours">ਘੰਟੇ</string>
+    <string name="add_minutes">ਮਿੰਟ</string>
+    <string name="add_fewer_hours">ਘੱਟ ਘੰਟੇ</string>
+    <string name="add_more_hours">ਵੱਧ ਘੰਟੇ</string>
+    <string name="add_fewer_minutes">ਘੱਟ ਮਿੰਟ</string>
+    <string name="add_more_minutes">ਵੱਧ ਮਿੰਟ</string>
+</resources>

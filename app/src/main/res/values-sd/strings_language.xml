@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">پنهنجي ٻولي چونڊيو</string>
+    <string name="language_continue">جاري رکو</string>
+    <string name="language_search">ڳوليو</string>
+    <string name="language_none">ڪا ٻولي نه ملي</string>
+    <string name="language_clear_search">ڳولا صاف ڪريو</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">आनापान</string>
+    <string name="section_vipassana">विपश्यना</string>
+    <string name="section_metta">मैत्री</string>
+    <string name="sit_title">ध्यानम्</string>
+    <string name="sit_close">पिदधातु</string>
+    <string name="sit_start_with_anapana">आनापानेन आरभताम्</string>
+    <string name="sit_total">आहत्य</string>
+    <string name="sit_start">आरभताम्</string>
+    <string name="sit_minutes">%1$d निमेषाः</string>
+    <string name="player_saving">रक्ष्यते</string>
+    <string name="player_paused">स्थगितम्</string>
+    <string name="player_minimise">लघूकरोतु</string>
+    <string name="player_skip_to">%1$s प्रति गच्छतु</string>
+    <string name="player_pause">स्थगयतु</string>
+    <string name="player_resume">पुनः आरभताम्</string>
+    <string name="player_resume_caps">पुनः आरभताम्</string>
+    <string name="player_finish_caps">समापयतु</string>
+    <string name="player_done">सम्पन्नम्</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">इदं ध्यानं समापयतु?</string>
+    <string name="player_end_save">ध्यानं रक्षतु</string>
+    <string name="player_end_continue">ध्यानम् अनुवर्तताम्</string>
+    <string name="player_end_delete">ध्यानम् अपाकरोतु</string>
+    <string name="player_notification_channel">ध्यानम्</string>
+    <string name="player_notification_title">ध्यानम्</string>
+    <string name="player_notification_section">ध्यानम् · %1$s</string>
+</resources>

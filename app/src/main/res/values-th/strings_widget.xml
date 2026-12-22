@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">ความต่อเนื่องรายสัปดาห์และวันในสัปดาห์นี้ของคุณ</string>
+    <string name="widget_day_done">%1$s เสร็จแล้ว</string>
+    <string name="widget_day_not_done">%1$s ยังไม่เสร็จ</string>
+</resources>

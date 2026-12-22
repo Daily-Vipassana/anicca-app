@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">प्रगतिः</string>
+    <string name="progress_tab_all_time">आरम्भात्</string>
+    <string name="progress_tab_week">सप्ताहः</string>
+    <string name="progress_tab_month">मासः</string>
+    <string name="progress_tab_year">वर्षम्</string>
+    <string name="progress_previous">पूर्वतनम्</string>
+    <string name="progress_next">अग्रिमम्</string>
+    <string name="progress_total_time">आहत्य समयः</string>
+    <string name="progress_sessions">सत्राणि</string>
+    <string name="progress_days">दिनानि</string>
+    <string name="progress_average">सरासरी</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">वृद्धिः</string>
+    <string name="progress_down">ह्रासः</string>
+    <string name="progress_hours_per_week">प्रतिसप्ताहं होराः</string>
+    <string name="progress_hours_per_month">प्रतिमासं होराः</string>
+    <string name="progress_hours_per_year">प्रतिवर्षं होराः</string>
+    <string name="progress_average_length">सत्रस्य सरासरी अवधिः</string>
+    <string name="progress_time_each_day">प्रतिदिनं समयः</string>
+    <string name="progress_morning_evening">प्रातः सायं च</string>
+    <string name="progress_time_per_practice">प्रत्यभ्यासं समयः</string>
+    <string name="progress_session_length">सत्रस्य अवधिः</string>
+    <string name="progress_year_total">वर्षे आहत्य समयः</string>
+    <string name="progress_this_year">अस्मिन् वर्षे</string>
+    <string name="progress_last_year">गतवर्षे</string>
+    <string name="progress_less">न्यूनम्</string>
+    <string name="progress_more">अधिकम्</string>
+    <string name="progress_under_30m">30 नि तः न्यूनम्</string>
+    <string name="progress_30m_to_45m">30 नि तः 45 नि</string>
+    <string name="progress_45m_to_1h">45 नि तः 1 होरा</string>
+    <string name="progress_1h_to_2h">1 होरा तः 2 होरे</string>
+    <string name="progress_2h_or_more">2 होरे अधिकं वा</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">တရားထိုင်ချိန် ထည့်ရန်</string>
+    <string name="edit_title">တရားထိုင်ချိန် ပြင်ရန်</string>
+    <string name="add_save">သိမ်းရန်</string>
+    <string name="add_close">ပိတ်ရန်</string>
+    <string name="add_date">ရက်စွဲ</string>
+    <string name="add_start_time">စတင်ချိန်</string>
+    <string name="add_duration">ကြာချိန်</string>
+    <string name="add_done">ပြီးပြီ</string>
+    <string name="add_hours">နာရီ</string>
+    <string name="add_minutes">မိနစ်</string>
+    <string name="add_fewer_hours">နာရီ လျှော့ရန်</string>
+    <string name="add_more_hours">နာရီ တိုးရန်</string>
+    <string name="add_fewer_minutes">မိနစ် လျှော့ရန်</string>
+    <string name="add_more_minutes">မိနစ် တိုးရန်</string>
+</resources>

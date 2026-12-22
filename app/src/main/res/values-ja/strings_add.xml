@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">瞑想を追加</string>
+    <string name="edit_title">瞑想を編集</string>
+    <string name="add_save">保存</string>
+    <string name="add_close">閉じる</string>
+    <string name="add_date">日付</string>
+    <string name="add_start_time">開始時刻</string>
+    <string name="add_duration">時間</string>
+    <string name="add_done">完了</string>
+    <string name="add_hours">時間</string>
+    <string name="add_minutes">分</string>
+    <string name="add_fewer_hours">時間を減らす</string>
+    <string name="add_more_hours">時間を増やす</string>
+    <string name="add_fewer_minutes">分を減らす</string>
+    <string name="add_more_minutes">分を増やす</string>
+</resources>

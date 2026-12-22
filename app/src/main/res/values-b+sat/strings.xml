@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">ᱚᱲᱟᱜ</string>
+    <string name="tab_sit">ᱫᱩᱲᱩᱯ</string>
+    <string name="tab_progress">ᱞᱟᱦᱟᱱᱛᱤ</string>
+    <string name="duration_hours">%1$s ᱜᱷ</string>
+    <string name="duration_minutes">%1$d ᱢᱤ</string>
+    <string name="duration_seconds">%1$d ᱥᱮ</string>
+    <string name="day_today">ᱛᱮᱦᱮᱧ</string>
+    <string name="day_yesterday">ᱦᱚᱞᱟ</string>
+    <string name="day_at_time">%1$s, %2$s ᱨᱮ</string>
+</resources>

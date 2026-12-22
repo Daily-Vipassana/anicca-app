@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">ധ്യാനം സ്വയം ചേർക്കുക</string>
+    <string name="home_profile">നിങ്ങളുടെ പ്രൊഫൈൽ</string>
+    <string name="home_streak">%1$d ആഴ്ചത്തെ തുടർച്ച</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">ആഴ്ച</item>
+        <item quantity="other">ആഴ്ചകൾ</item>
+    </plurals>
+    <string name="home_open_calendar">തുടർച്ചയുടെ കലണ്ടർ തുറക്കുക</string>
+    <string name="home_paused">നിർത്തിവെച്ച ധ്യാനം</string>
+    <string name="home_paused_time">%1$s ധ്യാനം</string>
+    <string name="home_delete">ഇല്ലാതാക്കുക</string>
+    <string name="home_resume">തുടരുക</string>
+    <string name="home_empty_title">നിങ്ങളുടെ പരിശീലനം ആരംഭിക്കൂ</string>
+    <string name="home_empty_hint">നിങ്ങൾക്കായി ഒരു മണിക്കൂർ</string>
+    <string name="home_empty_start">ആദ്യ ധ്യാനം ആരംഭിക്കൂ</string>
+    <string-array name="home_day_letters">
+        <item>തി</item>
+        <item>ചൊ</item>
+        <item>ബു</item>
+        <item>വ്യാ</item>
+        <item>വെ</item>
+        <item>ശ</item>
+        <item>ഞാ</item>
+    </string-array>
+    <string name="home_more">ഈ ധ്യാനത്തിന് കൂടുതൽ</string>
+    <string name="home_edit">എഡിറ്റ് ചെയ്യുക</string>
+    <string name="home_when_tracked">%1$s · ആപ്പിൽ രേഖപ്പെടുത്തിയത്</string>
+    <string name="home_when_manual">%1$s · സ്വയം ചേർത്തത്</string>
+    <string name="home_open_sitting">ധ്യാനം തുറക്കുക</string>
+    <string name="home_duration">ദൈർഘ്യം</string>
+    <string name="home_delete_title">ഈ ധ്യാനം ഇല്ലാതാക്കണോ?</string>
+    <string name="home_delete_text">ഇത് പഴയപടിയാക്കാനാകില്ല</string>
+    <string name="home_cancel">റദ്ദാക്കുക</string>
+    <string name="home_tip_home">നിങ്ങളുടെ എല്ലാ ധ്യാനങ്ങളും</string>
+    <string name="home_tip_sit">പുതിയ ധ്യാനം ആരംഭിക്കൂ</string>
+    <string name="home_tip_progress">കാലക്രമേണയുള്ള പുരോഗതി കാണൂ</string>
+    <string name="home_tip_skip">ഒഴിവാക്കുക</string>
+    <string name="home_tip_next">അടുത്തത്</string>
+    <string name="home_tip_done">പൂർത്തിയായി</string>
+    <string name="calendar_back">തിരികെ</string>
+    <string name="calendar_streak">ആഴ്ചത്തെ തുടർച്ച</string>
+    <string name="calendar_day_morning">%1$s, രാവിലെ</string>
+    <string name="calendar_day_evening">%1$s, വൈകുന്നേരം</string>
+    <string name="calendar_day_both">%1$s, രാവിലെയും വൈകുന്നേരവും</string>
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d ആഴ്ചത്തെ തുടർച്ച</item>
+        <item quantity="other">%1$d ആഴ്ചത്തെ തുടർച്ച</item>
+    </plurals>
+</resources>

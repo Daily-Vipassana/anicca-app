@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -33,6 +34,7 @@ import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.formatSittingDuration
 import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.common.StatusBarIcons
+import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -112,7 +114,8 @@ fun SitScreen(
             )
             HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.DarkHairline)
         }
-        PlanRow(stringResource(R.string.sit_total), formatSittingDuration(plan.totalSeconds), bold = true)
+        val total = formatSittingDuration(plan.totalSeconds, durationUnits(LocalResources.current))
+        PlanRow(stringResource(R.string.sit_total), total, bold = true)
         Spacer(Modifier.weight(1f))
         Box(
             Modifier

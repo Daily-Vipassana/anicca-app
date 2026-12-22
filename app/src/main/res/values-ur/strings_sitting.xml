@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">واپس</string>
+    <string name="sitting_share">شیئر کریں</string>
+    <string name="sitting_done">ہو گیا</string>
+    <string name="sitting_time">وقت</string>
+    <string name="share_title">شیئر کریں</string>
+    <string name="share_close">بند کریں</string>
+    <string name="share_share">شیئر کریں</string>
+    <string name="share_save">تصویر محفوظ کریں</string>
+    <string name="share_saved">گیلری میں محفوظ ہو گئی</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca کے ساتھ اپنی روزانہ وپاسنا کی مشق جاری رکھے ہوئے ہوں، پرانے طلبہ کے لیے ایک مفت ایپ\n%1$s</string>
+    <string name="sitting_title_morning">صبح کا مراقبہ</string>
+    <string name="sitting_title_afternoon">دوپہر کا مراقبہ</string>
+    <string name="sitting_title_evening">شام کا مراقبہ</string>
+    <string name="sitting_title_night">رات کا مراقبہ</string>
+    <string name="share_headline_morning">صبح کی وپاسنا</string>
+    <string name="share_headline_afternoon">دوپہر کی وپاسنا</string>
+    <string name="share_headline_evening">شام کی وپاسنا</string>
+    <string name="share_headline_night">رات کی وپاسنا</string>
+</resources>

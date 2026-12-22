@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">উভতি যাওক</string>
+    <string name="profile_reminders">ৰিমাইণ্ডাৰ</string>
+    <string name="profile_theme">থীম</string>
+    <string name="profile_theme_light">পোহৰ</string>
+    <string name="profile_theme_dark">আন্ধাৰ</string>
+    <string name="profile_theme_device">ডিভাইচ</string>
+    <string name="profile_language">ভাষা</string>
+    <string name="profile_change_language">ভাষা সলনি কৰক</string>
+    <string name="profile_morning">পুৱাৰ ধ্যান</string>
+    <string name="profile_evening">সন্ধিয়াৰ ধ্যান</string>
+    <string name="profile_change_time">সময় সলনি কৰক</string>
+    <string name="profile_save">সাঁচি থওক</string>
+    <string name="profile_contribute">অৰিহণা যোগাওক</string>
+    <string name="profile_log_out">লগ আউট</string>
+    <string name="profile_am">পূৰ্বাহ্ন</string>
+    <string name="profile_pm">অপৰাহ্ন</string>
+    <string name="profile_more">আৰু বিকল্প</string>
+    <string name="profile_log_out_title">আপুনি লগ আউট কৰিব বিচাৰে নেকি?</string>
+    <string name="profile_confirm">নিশ্চিত কৰক</string>
+    <string name="profile_delete_account">একাউণ্ট মচক</string>
+    <string name="profile_delete_title">আপোনাৰ একাউণ্ট মচিব নেকি?</string>
+    <string name="profile_delete_text">আপোনাৰ একাউণ্ট আৰু সকলো তথ্য চিৰদিনৰ বাবে মচি পেলোৱা হ\'ব</string>
+    <string name="profile_cancel">বাতিল</string>
+    <string name="profile_delete">মচক</string>
+    <string name="profile_no_connection">সংযোগ নাই, পুনৰ চেষ্টা কৰক</string>
+    <string name="profile_failed">কিবা ভুল হ\'ল, পুনৰ চেষ্টা কৰক</string>
+    <string name="reminder_channel">ৰিমাইণ্ডাৰ</string>
+    <string name="reminder_morning_title">আপোনাৰ পুৱাৰ ধ্যান</string>
+    <string name="reminder_morning_body">দিনটো আৰম্ভ হোৱাৰ আগতে নিজৰ বাবে এঘণ্টা</string>
+    <string name="reminder_evening_title">আপোনাৰ সন্ধিয়াৰ ধ্যান</string>
+    <string name="reminder_evening_body">এঘণ্টা স্থিৰতাৰে দিনটো শেষ কৰক</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">আপোনাৰ %1$d সপ্তাহৰ ধাৰা বজাই ৰাখক</item>
+        <item quantity="other">আপোনাৰ %1$d সপ্তাহৰ ধাৰা বজাই ৰাখক</item>
+    </plurals>
+    <string name="reminder_streak_body">আজি এটা ধ্যানেই ধাৰা বজাই ৰাখিব</string>
+    <string name="profile_data_storage">ডেটা ষ্ট\'ৰেজ</string>
+    <string name="profile_phone_only">সকলো ধ্যান কেৱল ফোনত ৰাখক</string>
+    <string name="profile_to_phone_title">ধ্যানবোৰ এই ফোনলৈ নিব নেকি?</string>
+    <string name="profile_to_phone_text">ধ্যানবোৰৰ বেকআপ আপোনাৰ একাউণ্টত নাথাকিব, গতিকে নতুন ডিভাইচত লগ ইন কৰিলে বা এপ আনইনষ্টল কৰিলে সেইবোৰ হেৰাব</string>
+    <string name="profile_move">লৈ যাওক</string>
+    <string name="profile_to_cloud_title">ধ্যানবোৰ আপোনাৰ একাউণ্টলৈ আপল\'ড কৰিব নেকি?</string>
+    <string name="profile_to_cloud_text">ধ্যানবোৰৰ বেকআপ আপোনাৰ একাউণ্টত থাকিব, গতিকে নতুন ডিভাইচত লগ ইন কৰিলে বা এপ আনইনষ্টল কৰিলেও সেইবোৰ থাকিব</string>
+    <string name="profile_upload">আপল\'ড কৰক</string>
+</resources>

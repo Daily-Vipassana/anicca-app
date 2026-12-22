@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">주간 연속 기록과 이번 주의 요일</string>
+    <string name="widget_day_done">%1$s, 완료</string>
+    <string name="widget_day_not_done">%1$s, 미완료</string>
+</resources>

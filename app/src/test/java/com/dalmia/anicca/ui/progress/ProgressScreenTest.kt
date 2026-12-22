@@ -35,6 +35,7 @@ import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.testing.FakeSittingRepository
 import com.dalmia.anicca.ui.common.StreakCardTags
+import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.LightPalette
@@ -43,6 +44,7 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -50,6 +52,8 @@ import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
 class ProgressScreenTest {
+    private val units by lazy { durationUnits(RuntimeEnvironment.getApplication().resources) }
+
     @get:Rule
     val compose = createComposeRule()
 
@@ -597,11 +601,11 @@ class ProgressScreenTest {
     @Test
     fun `a bar under a minute gets no label, not 0m`() {
         // Also the average tag: 36 seconds a day (30m over 49 days) draws no line and no tag.
-        assertThat(barLabel(36, Locale.US)).isNull()
-        assertThat(barLabel(20, Locale.US)).isNull()
-        assertThat(barLabel(null, Locale.US)).isNull()
-        assertThat(barLabel(60, Locale.US)).isEqualTo("1m")
-        assertThat(barLabel(3 * 3_600 + 11 * 60, Locale.US)).isEqualTo("3h 11m")
+        assertThat(barLabel(36, units)).isNull()
+        assertThat(barLabel(20, units)).isNull()
+        assertThat(barLabel(null, units)).isNull()
+        assertThat(barLabel(60, units)).isEqualTo("1m")
+        assertThat(barLabel(3 * 3_600 + 11 * 60, units)).isEqualTo("3h 11m")
     }
 
     /** A label 40 wide and 15 tall at [left], [top]; one row up is 19 (15 of text and a gap of 4). */
@@ -691,12 +695,12 @@ class ProgressScreenTest {
     fun `times are written in hours and minutes, with big hours grouped`() {
         val us = Locale.US
 
-        assertThat(progressTime(0, us)).isEqualTo("0m")
-        assertThat(progressTime(59, us)).isEqualTo("0m")
-        assertThat(progressTime(37 * 60, us)).isEqualTo("37m")
-        assertThat(progressTime(2 * 3_600 + 40 * 60, us)).isEqualTo("2h 40m")
-        assertThat(progressTime(181 * 3_600, us)).isEqualTo("181h")
-        assertThat(progressTime(1_250 * 3_600 + 5 * 60, us)).isEqualTo("1,250h 5m")
+        assertThat(progressTime(0, units)).isEqualTo("0m")
+        assertThat(progressTime(59, units)).isEqualTo("0m")
+        assertThat(progressTime(37 * 60, units)).isEqualTo("37m")
+        assertThat(progressTime(2 * 3_600 + 40 * 60, units)).isEqualTo("2h 40m")
+        assertThat(progressTime(181 * 3_600, units)).isEqualTo("181h")
+        assertThat(progressTime(1_250 * 3_600 + 5 * 60, units)).isEqualTo("1,250h 5m")
         assertThat(count(2_140, us)).isEqualTo("2,140")
     }
 

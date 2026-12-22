@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ധ്യാനം ചേർക്കുക</string>
+    <string name="edit_title">ധ്യാനം എഡിറ്റ് ചെയ്യുക</string>
+    <string name="add_save">സേവ് ചെയ്യുക</string>
+    <string name="add_close">അടയ്ക്കുക</string>
+    <string name="add_date">തീയതി</string>
+    <string name="add_start_time">ആരംഭ സമയം</string>
+    <string name="add_duration">ദൈർഘ്യം</string>
+    <string name="add_done">പൂർത്തിയായി</string>
+    <string name="add_hours">മണിക്കൂർ</string>
+    <string name="add_minutes">മിനിറ്റ്</string>
+    <string name="add_fewer_hours">മണിക്കൂർ കുറയ്ക്കുക</string>
+    <string name="add_more_hours">മണിക്കൂർ കൂട്ടുക</string>
+    <string name="add_fewer_minutes">മിനിറ്റ് കുറയ്ക്കുക</string>
+    <string name="add_more_minutes">മിനിറ്റ് കൂട്ടുക</string>
+</resources>

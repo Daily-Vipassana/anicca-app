@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">तरक्की</string>
+    <string name="progress_tab_all_time">शुरू शा</string>
+    <string name="progress_tab_week">हफ्ता</string>
+    <string name="progress_tab_month">म्हीना</string>
+    <string name="progress_tab_year">साल</string>
+    <string name="progress_previous">पिछला</string>
+    <string name="progress_next">अगला</string>
+    <string name="progress_total_time">कुल समां</string>
+    <string name="progress_sessions">सत्र</string>
+    <string name="progress_days">दिन</string>
+    <string name="progress_average">औसत</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">बधेआ</string>
+    <string name="progress_down">घटेआ</string>
+    <string name="progress_hours_per_week">हर हफ्ते दे घंटे</string>
+    <string name="progress_hours_per_month">हर म्हीने दे घंटे</string>
+    <string name="progress_hours_per_year">हर साल दे घंटे</string>
+    <string name="progress_average_length">सत्र दी औसत अवधि</string>
+    <string name="progress_time_each_day">हर रोज दा समां</string>
+    <string name="progress_morning_evening">सवेर ते संञ</string>
+    <string name="progress_time_per_practice">हर अभ्यास दा समां</string>
+    <string name="progress_session_length">सत्र दी अवधि</string>
+    <string name="progress_year_total">साल भर दा कुल समां</string>
+    <string name="progress_this_year">इस साल</string>
+    <string name="progress_last_year">पिछले साल</string>
+    <string name="progress_less">घट्ट</string>
+    <string name="progress_more">मता</string>
+    <string name="progress_under_30m">30 मि शा घट्ट</string>
+    <string name="progress_30m_to_45m">30 मि शा 45 मि</string>
+    <string name="progress_45m_to_1h">45 मि शा 1 घं</string>
+    <string name="progress_1h_to_2h">1 घं शा 2 घं</string>
+    <string name="progress_2h_or_more">2 घं जां मता</string>
+</resources>

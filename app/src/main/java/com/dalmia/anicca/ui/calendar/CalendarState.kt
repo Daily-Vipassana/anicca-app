@@ -7,10 +7,11 @@ import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.calendarRows
 import com.dalmia.anicca.domain.streakCalendar
 import com.dalmia.anicca.domain.weeklyStreak
+import com.dalmia.anicca.ui.common.format
 import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** How a calendar day is drawn: a circle for when it was sat, else a small dot. */
 enum class DotStyle { MORNING, EVENING, BOTH, EMPTY, FUTURE }
@@ -37,13 +38,14 @@ fun calendarState(
     sittings: List<Sitting>,
     now: Instant,
     zone: ZoneId,
+    locale: Locale = Locale.getDefault(),
 ): CalendarState =
     CalendarState(
         streakWeeks = weeklyStreak(sittings, now, zone),
         weeks =
             calendarRows(streakCalendar(sittings, now, zone)).map { row ->
                 CalendarWeekRow(
-                    if (row.namesMonth) monthName(row.month, now.atZone(zone).year) else null,
+                    if (row.namesMonth) monthName(locale, row.month, now.atZone(zone).year) else null,
                     row.days.map { day ->
                         if (day == null) return@map null
                         val morning = TimeOfDay.MORNING in day.times
@@ -60,10 +62,9 @@ fun calendarState(
             },
     )
 
-private val ThisYear = DateTimeFormatter.ofPattern("MMM")
-private val EarlierYear = DateTimeFormatter.ofPattern("MMM yyyy")
-
 private fun monthName(
+    locale: Locale,
     month: YearMonth,
     thisYear: Int,
-): String = (if (month.year == thisYear) ThisYear else EarlierYear).format(month)
+): String =
+    if (month.year == thisYear) format(locale, month, "MMM", "MMM") else format(locale, month, "yMMM", "MMM yyyy")

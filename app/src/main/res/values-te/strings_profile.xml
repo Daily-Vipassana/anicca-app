@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">వెనుకకు</string>
+    <string name="profile_reminders">రిమైండర్‌లు</string>
+    <string name="profile_theme">థీమ్</string>
+    <string name="profile_theme_light">లైట్</string>
+    <string name="profile_theme_dark">డార్క్</string>
+    <string name="profile_theme_device">పరికరం</string>
+    <string name="profile_language">భాష</string>
+    <string name="profile_change_language">భాష మార్చండి</string>
+    <string name="profile_morning">ఉదయం ధ్యానం</string>
+    <string name="profile_evening">సాయంత్రం ధ్యానం</string>
+    <string name="profile_change_time">సమయం మార్చండి</string>
+    <string name="profile_save">సేవ్ చేయండి</string>
+    <string name="profile_contribute">సహకరించండి</string>
+    <string name="profile_log_out">లాగ్ అవుట్</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">మరిన్ని ఎంపికలు</string>
+    <string name="profile_log_out_title">లాగ్ అవుట్ చేయాలా?</string>
+    <string name="profile_confirm">నిర్ధారించండి</string>
+    <string name="profile_delete_account">ఖాతాను తొలగించండి</string>
+    <string name="profile_delete_title">మీ ఖాతాను తొలగించాలా?</string>
+    <string name="profile_delete_text">మీ ఖాతా, మీ డేటా అంతా శాశ్వతంగా తొలగించబడుతుంది</string>
+    <string name="profile_cancel">రద్దు చేయి</string>
+    <string name="profile_delete">తొలగించు</string>
+    <string name="profile_no_connection">కనెక్షన్ లేదు, మళ్ళీ ప్రయత్నించండి</string>
+    <string name="profile_failed">ఏదో తప్పు జరిగింది, మళ్ళీ ప్రయత్నించండి</string>
+    <string name="reminder_channel">రిమైండర్‌లు</string>
+    <string name="reminder_morning_title">మీ ఉదయం ధ్యానం</string>
+    <string name="reminder_morning_body">రోజు మొదలయ్యే ముందు, మీ కోసం ఒక గంట</string>
+    <string name="reminder_evening_title">మీ సాయంత్రం ధ్యానం</string>
+    <string name="reminder_evening_body">ఒక గంట నిశ్చలతతో రోజును ముగించండి</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">మీ %1$d వారం వరుసను కొనసాగించండి</item>
+        <item quantity="other">మీ %1$d వారాల వరుసను కొనసాగించండి</item>
+    </plurals>
+    <string name="reminder_streak_body">ఈరోజు ఒక ధ్యానం వరుసను కొనసాగిస్తుంది</string>
+    <string name="profile_data_storage">డేటా నిల్వ</string>
+    <string name="profile_phone_only">అన్ని ధ్యానాలను ఫోన్‌లో మాత్రమే ఉంచండి</string>
+    <string name="profile_to_phone_title">ధ్యానాలను ఈ ఫోన్‌కు తరలించాలా?</string>
+    <string name="profile_to_phone_text">ధ్యానాలు మీ ఖాతాలో బ్యాకప్ అవ్వవు, కాబట్టి కొత్త పరికరంలో లాగిన్ అయితే లేదా యాప్‌ను అన్‌ఇన్‌స్టాల్ చేస్తే అవి పోతాయి</string>
+    <string name="profile_move">తరలించు</string>
+    <string name="profile_to_cloud_title">ధ్యానాలను మీ ఖాతాకు అప్‌లోడ్ చేయాలా?</string>
+    <string name="profile_to_cloud_text">ధ్యానాలు మీ ఖాతాలో బ్యాకప్ అవుతాయి, కాబట్టి కొత్త పరికరంలో లాగిన్ అయినా లేదా యాప్‌ను అన్‌ఇన్‌స్టాల్ చేసినా అవి ఉంటాయి</string>
+    <string name="profile_upload">అప్‌లోడ్ చేయి</string>
+</resources>

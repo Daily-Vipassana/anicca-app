@@ -87,11 +87,16 @@ enum class ThemeMode {
         }
 }
 
-/** The theme picked on Profile. A new install starts on [ThemeMode.DEVICE]. */
+/** The theme and language picked on Profile. A new install starts on [ThemeMode.DEVICE] and no language. */
 interface ThemeSettingsRepository {
     fun mode(): Flow<ThemeMode>
 
     suspend fun save(mode: ThemeMode)
+
+    /** The picked language's code (see [Languages]), or null when none was picked yet. */
+    fun language(): Flow<String?>
+
+    suspend fun saveLanguage(code: String)
 }
 
 /** Settings that follow the account to every phone it signs in on. */

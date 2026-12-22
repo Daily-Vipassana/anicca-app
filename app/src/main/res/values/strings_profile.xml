@@ -6,6 +6,8 @@
     <string name="profile_theme_light">Light</string>
     <string name="profile_theme_dark">Dark</string>
     <string name="profile_theme_device">Device</string>
+    <string name="profile_language">Language</string>
+    <string name="profile_change_language">Change language</string>
     <string name="profile_morning">Morning sitting</string>
     <string name="profile_evening">Evening sitting</string>
     <string name="profile_change_time">Change time</string>

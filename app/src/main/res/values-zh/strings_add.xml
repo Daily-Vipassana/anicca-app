@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">添加静坐</string>
+    <string name="edit_title">编辑静坐</string>
+    <string name="add_save">保存</string>
+    <string name="add_close">关闭</string>
+    <string name="add_date">日期</string>
+    <string name="add_start_time">开始时间</string>
+    <string name="add_duration">时长</string>
+    <string name="add_done">完成</string>
+    <string name="add_hours">小时</string>
+    <string name="add_minutes">分钟</string>
+    <string name="add_fewer_hours">减少小时</string>
+    <string name="add_more_hours">增加小时</string>
+    <string name="add_fewer_minutes">减少分钟</string>
+    <string name="add_more_minutes">增加分钟</string>
+</resources>

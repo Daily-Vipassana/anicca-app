@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">চাউখৎপা</string>
+    <string name="progress_tab_all_time">মতম পুম্নমক</string>
+    <string name="progress_tab_week">হপ্তা</string>
+    <string name="progress_tab_month">থা</string>
+    <string name="progress_tab_year">চহী</string>
+    <string name="progress_previous">মমাংগী</string>
+    <string name="progress_next">মথংগী</string>
+    <string name="progress_total_time">পুম্নমক মতম</string>
+    <string name="progress_sessions">ধ্যান</string>
+    <string name="progress_days">নুমিৎ</string>
+    <string name="progress_average">এভারেজ</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">হেনগৎলে</string>
+    <string name="progress_down">হন্থরে</string>
+    <string name="progress_hours_per_week">হপ্তা অমদা পুং</string>
+    <string name="progress_hours_per_month">থা অমদা পুং</string>
+    <string name="progress_hours_per_year">চহী অমদা পুং</string>
+    <string name="progress_average_length">ধ্যানগী এভারেজ মতম</string>
+    <string name="progress_time_each_day">নুমিৎ খুদিংগী মতম</string>
+    <string name="progress_morning_evening">অয়ুক অমসুং নুমিদাং</string>
+    <string name="progress_time_per_practice">অভ্যাস খুদিংগী মতম</string>
+    <string name="progress_session_length">ধ্যানগী মতম কয়া</string>
+    <string name="progress_year_total">চহী অসিগী পুম্নমক মতম</string>
+    <string name="progress_this_year">চহী অসি</string>
+    <string name="progress_last_year">মমাংগী চহী</string>
+    <string name="progress_less">হন্থবা</string>
+    <string name="progress_more">হেনবা</string>
+    <string name="progress_under_30m">৩০ মি-গী মখা</string>
+    <string name="progress_30m_to_45m">৩০ মি-দগী ৪৫ মি</string>
+    <string name="progress_45m_to_1h">৪৫ মি-দগী ১ পুং</string>
+    <string name="progress_1h_to_2h">১ পুং-দগী ২ পুং</string>
+    <string name="progress_2h_or_more">২ পুং নত্ত্রগা হেনবা</string>
+</resources>

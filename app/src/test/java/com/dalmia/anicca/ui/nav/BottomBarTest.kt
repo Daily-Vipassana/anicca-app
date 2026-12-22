@@ -1,6 +1,8 @@
 package com.dalmia.anicca.ui.nav
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -65,5 +67,21 @@ class BottomBarTest {
         compose.onNodeWithText("Home").performClick()
 
         assertThat(tapped).isEqualTo("home")
+    }
+
+    @Test
+    fun `on Home, Home is marked selected`() {
+        show(Tab.HOME)
+
+        compose.onNodeWithText("Home").assertIsSelected()
+        compose.onNodeWithText("Progress").assertIsNotSelected()
+    }
+
+    @Test
+    fun `on Progress, Progress is marked selected`() {
+        show(Tab.PROGRESS)
+
+        compose.onNodeWithText("Progress").assertIsSelected()
+        compose.onNodeWithText("Home").assertIsNotSelected()
     }
 }

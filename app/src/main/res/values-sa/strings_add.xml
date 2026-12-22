@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ध्यानं योजयतु</string>
+    <string name="edit_title">ध्यानं परिवर्तयतु</string>
+    <string name="add_save">रक्षतु</string>
+    <string name="add_close">पिदधातु</string>
+    <string name="add_date">दिनाङ्कः</string>
+    <string name="add_start_time">आरम्भसमयः</string>
+    <string name="add_duration">अवधिः</string>
+    <string name="add_done">सम्पन्नम्</string>
+    <string name="add_hours">होराः</string>
+    <string name="add_minutes">निमेषाः</string>
+    <string name="add_fewer_hours">न्यूनाः होराः</string>
+    <string name="add_more_hours">अधिकाः होराः</string>
+    <string name="add_fewer_minutes">न्यूनाः निमेषाः</string>
+    <string name="add_more_minutes">अधिकाः निमेषाः</string>
+</resources>

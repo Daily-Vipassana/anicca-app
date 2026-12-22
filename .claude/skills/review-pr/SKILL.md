@@ -41,6 +41,7 @@ You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag
 - Dark theme: each new or changed screen has a dark mockup and uses only theme colours from `ui.theme`, so it works in both themes. A colour fixed for both themes needs a reason in the PR.
 - Status shown with icons, not words (green tick for a finished section).
 - Disclaimer only on the welcome screen.
+- Translations: every new or changed string is in every `values-*` language folder, no English is typed into Kotlin, and the PR description lists the string ids. Missing any of these is **blocking**.
 
 **D. Architecture**
 - `domain` has no Android imports.

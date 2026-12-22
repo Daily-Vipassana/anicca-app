@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.formatSittingDuration
@@ -46,8 +47,10 @@ fun PartSplit(
     parts: List<Pair<Section, Long>>,
     modifier: Modifier = Modifier,
     // Progress writes whole minutes only; the session screen keeps the seconds.
-    time: (Long) -> String = ::formatSittingDuration,
+    time: ((Long) -> String)? = null,
 ) {
+    val units = durationUnits(LocalResources.current)
+    val timeText = time ?: { formatSittingDuration(it, units) }
     Column(modifier) {
         Row(
             Modifier.fillMaxWidth().height(AppSpace.MD).clip(AppShape.Base),
@@ -72,7 +75,7 @@ fun PartSplit(
                     color = AppColors.Ink,
                     modifier = Modifier.weight(1f),
                 )
-                Text(time(seconds), style = PartTime, color = AppColors.Ink)
+                Text(timeText(seconds), style = PartTime, color = AppColors.Ink)
             }
         }
     }

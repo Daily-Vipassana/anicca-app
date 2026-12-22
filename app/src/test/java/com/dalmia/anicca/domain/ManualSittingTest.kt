@@ -9,6 +9,9 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 class ManualSittingTest {
+    /** English units, as in strings.xml. */
+    private val units = DurationUnits({ "${it}h" }, { "${it}m" }, { "${it}s" })
+
     private val kolkata = ZoneId.of("Asia/Kolkata")
 
     private fun at(
@@ -203,34 +206,29 @@ class ManualSittingTest {
     // What the rows show
 
     @Test
-    fun `the date row says Today, Yesterday, or the weekday and date`() {
+    fun `the date row says today, yesterday, or the date`() {
         val today = LocalDate.parse("2026-12-14")
 
-        assertThat(formatManualDate(today, today)).isEqualTo("Today")
-        assertThat(formatManualDate(LocalDate.parse("2026-12-13"), today)).isEqualTo("Yesterday")
-        assertThat(formatManualDate(LocalDate.parse("2026-12-10"), today)).isEqualTo("Thu 10 Dec")
+        assertThat(manualDay(today, today)).isEqualTo(SittingDay.Today)
+        assertThat(manualDay(LocalDate.parse("2026-12-13"), today)).isEqualTo(SittingDay.Yesterday)
+        assertThat(manualDay(LocalDate.parse("2026-12-10"), today))
+            .isEqualTo(SittingDay.Date(LocalDate.parse("2026-12-10"), withYear = false))
     }
 
     @Test
     fun `a date in an earlier year shows the year`() {
         val today = LocalDate.parse("2026-01-02")
 
-        assertThat(formatManualDate(LocalDate.parse("2025-12-31"), today)).isEqualTo("Wed 31 Dec 2025")
-    }
-
-    @Test
-    fun `the start time row uses a 12 hour clock`() {
-        assertThat(formatManualTime(LocalTime.of(19, 0))).isEqualTo("7:00 PM")
-        assertThat(formatManualTime(LocalTime.MIDNIGHT)).isEqualTo("12:00 AM")
-        assertThat(formatManualTime(LocalTime.of(6, 5))).isEqualTo("6:05 AM")
+        assertThat(manualDay(LocalDate.parse("2025-12-31"), today))
+            .isEqualTo(SittingDay.Date(LocalDate.parse("2025-12-31"), withYear = true))
     }
 
     @Test
     fun `the duration row shows hours and minutes, leaving out zero parts`() {
-        assertThat(formatManualDuration(60)).isEqualTo("1h")
-        assertThat(formatManualDuration(120)).isEqualTo("2h")
-        assertThat(formatManualDuration(95)).isEqualTo("1h 35m")
-        assertThat(formatManualDuration(30)).isEqualTo("30m")
-        assertThat(formatManualDuration(0)).isEqualTo("0m")
+        assertThat(formatManualDuration(60, units)).isEqualTo("1h")
+        assertThat(formatManualDuration(120, units)).isEqualTo("2h")
+        assertThat(formatManualDuration(95, units)).isEqualTo("1h 35m")
+        assertThat(formatManualDuration(30, units)).isEqualTo("30m")
+        assertThat(formatManualDuration(0, units)).isEqualTo("0m")
     }
 }

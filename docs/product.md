@@ -90,7 +90,6 @@ Many old students stop practising after their 10-day course. This app makes dail
 **Personal**
 - Backup and restore
 - Course and seva history (10-day, 20-day, …)
-- Hindi and other languages
 - Daily streaks
 - Yearly recap
 

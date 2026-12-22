@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">মাইপাকপশিং</string>
+    <plurals name="achievements_count">
+        <item quantity="other">মাইপাকপা %1$d</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">থা অসিদা খ্বাইদগী সাংবা ধ্যান</string>
+    <string name="achievement_longest_year">চহী অসিদা খ্বাইদগী সাংবা ধ্যান</string>
+    <string name="achievement_longest_ever">মতম পুম্নমক্তা খ্বাইদগী সাংবা ধ্যান</string>
+    <string name="achievement_longest_anapana_month">থা অসিদা খ্বাইদগী সাংবা আনাপান</string>
+    <string name="achievement_longest_anapana_year">চহী অসিদা খ্বাইদগী সাংবা আনাপান</string>
+    <string name="achievement_longest_anapana_ever">মতম পুম্নমক্তা খ্বাইদগী সাংবা আনাপান</string>
+    <string name="achievement_longest_vipassana_month">থা অসিদা খ্বাইদগী সাংবা বিপশ্যনা</string>
+    <string name="achievement_longest_vipassana_year">চহী অসিদা খ্বাইদগী সাংবা বিপশ্যনা</string>
+    <string name="achievement_longest_vipassana_ever">মতম পুম্নমক্তা খ্বাইদগী সাংবা বিপশ্যনা</string>
+    <string name="achievement_longest_metta_month">থা অসিদা খ্বাইদগী সাংবা মৈত্রী</string>
+    <string name="achievement_longest_metta_year">চহী অসিদা খ্বাইদগী সাংবা মৈত্রী</string>
+    <string name="achievement_longest_metta_ever">মতম পুম্নমক্তা খ্বাইদগী সাংবা মৈত্রী</string>
+    <string name="achievement_second_longest_month">থা অসিদা অনীশুবা সাংবা ধ্যান</string>
+    <string name="achievement_third_longest_month">থা অসিদা অহুমশুবা সাংবা ধ্যান</string>
+    <string name="achievement_first_sitting">অহানবা ধ্যান</string>
+    <string name="achievement_first_hour">অহানবা পুং অমা</string>
+    <string name="achievement_first_two_hours">অহানবা পুং ২</string>
+    <string name="achievement_first_no_skips">করিসু থাদোকদবা অহানবা ধ্যান</string>
+    <string name="achievement_morning_and_evening">অয়ুক অমসুং নুমিদাং</string>
+    <string name="achievement_twice_daily_week">হপ্তা অমা নুমিৎ খুদিংগী অনীরক</string>
+    <string name="achievement_every_day_week">হপ্তা অসিদা নুমিৎ খুদিংগী</string>
+    <string name="achievement_most_days_month">থা অমদা খ্বাইদগী য়াম্লবা নুমিৎ</string>
+    <string name="achievement_most_sittings_month">থা অমদা খ্বাইদগী য়াম্লবা ধ্যান</string>
+    <string name="achievement_hours_10">ধ্যান পুং ১০</string>
+    <string name="achievement_hours_50">ধ্যান পুং ৫০</string>
+    <string name="achievement_hours_100">ধ্যান পুং ১০০</string>
+    <string name="achievement_hours_500">ধ্যান পুং ৫০০</string>
+    <string name="achievement_hours_1000">ধ্যান পুং ১,০০০</string>
+    <string name="achievement_sittings_100">ধ্যান ১০০</string>
+    <string name="achievement_sittings_365">ধ্যান ৩৬৫</string>
+    <string name="achievement_sittings_1000">ধ্যান ১,০০০</string>
+    <string name="achievement_metta_hours_10">মৈত্রী পুং ১০</string>
+    <string name="achievement_metta_hours_100">মৈত্রী পুং ১০০</string>
+    <string name="achievement_back_after_break">লেপ্লবা মতুংদা হল্লকপা</string>
+    <string name="achievement_months_1">থা ১গী অভ্যাস</string>
+    <string name="achievement_months_3">থা ৩গী অভ্যাস</string>
+    <string name="achievement_months_6">থা ৬গী অভ্যাস</string>
+    <plurals name="achievement_years">
+        <item quantity="other">চহী %1$dগী অভ্যাস</item>
+    </plurals>
+</resources>

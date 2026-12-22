@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">پَتھ</string>
+    <string name="profile_reminders">یاد دِہانی</string>
+    <string name="profile_theme">تھیم</string>
+    <string name="profile_theme_light">روشن</string>
+    <string name="profile_theme_dark">تاریک</string>
+    <string name="profile_theme_device">ڈیوائس</string>
+    <string name="profile_language">زبان</string>
+    <string name="profile_change_language">زبان بدلٲوِو</string>
+    <string name="profile_morning">صُبحُک مراقبہٕ</string>
+    <string name="profile_evening">شامُک مراقبہٕ</string>
+    <string name="profile_change_time">وَقت بدلٲوِو</string>
+    <string name="profile_save">محفوظ کٔرِو</string>
+    <string name="profile_contribute">تعاون کٔرِو</string>
+    <string name="profile_log_out">لاگ آؤٹ</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">مزید آپشن</string>
+    <string name="profile_log_out_title">کیا توٚہۍ چھِو لاگ آؤٹ کرُن یژھان؟</string>
+    <string name="profile_confirm">تصدیق کٔرِو</string>
+    <string name="profile_delete_account">اکاؤنٹ ڈیلیٹ کٔرِو</string>
+    <string name="profile_delete_title">پنُن اکاؤنٹ ڈیلیٹ کرُن؟</string>
+    <string name="profile_delete_text">تُہُنٛد اکاؤنٹ تہٕ سورُے ڈیٹا گژھِ ہمیشہ خٲطرٕ ڈیلیٹ</string>
+    <string name="profile_cancel">منسوخ کٔرِو</string>
+    <string name="profile_delete">ڈیلیٹ کٔرِو</string>
+    <string name="profile_no_connection">کنکشن چھُنہٕ، دوبارٕ کوشش کٔرِو</string>
+    <string name="profile_failed">کینٛہہ گوٚو غلط، دوبارٕ کوشش کٔرِو</string>
+    <string name="reminder_channel">یاد دِہانی</string>
+    <string name="reminder_morning_title">تُہُنٛد صُبحُک مراقبہٕ</string>
+    <string name="reminder_morning_body">دۄہ شروع گژھنہٕ برونٛہہ اَکھ گَنٹہٕ پانس خٲطرٕ</string>
+    <string name="reminder_evening_title">تُہُنٛد شامُک مراقبہٕ</string>
+    <string name="reminder_evening_body">سکونٕکِس اَکِس گَنٹس سٟتۍ کٔرِو دۄہ ختم</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">پنُن %1$d ہفتن ہُنٛد سِلسِلہٕ تھٲوِو قٲیِم</item>
+        <item quantity="other">پنُن %1$d ہفتن ہُنٛد سِلسِلہٕ تھٲوِو قٲیِم</item>
+    </plurals>
+    <string name="reminder_streak_body">اَز اَکھ مراقبہٕ تھاوِ یہ جٲری</string>
+    <string name="profile_data_storage">ڈیٹا سٹوریج</string>
+    <string name="profile_phone_only">سٲری مراقبہٕ صرف فونس پیٹھ تھٲوِو</string>
+    <string name="profile_to_phone_title">مراقبہٕ یتھ فونس پیٹھ نِیٚو؟</string>
+    <string name="profile_to_phone_text">مراقبن ہُنٛد بیک اپ چھُ نہٕ تُہٕنٛدِس اکاؤنٹس منٛز آسان، اَمہِ موجوٗب نوِس ڈیوائسس پیٹھ لاگ اِن کرنہٕ یا ایپ اَن اِنسٹال کرنہٕ ستۍ گژھن یِم رٲوِتھ</string>
+    <string name="profile_move">نِیٚو</string>
+    <string name="profile_to_cloud_title">مراقبہٕ پنٕنِس اکاؤنٹس منٛز اپ لوڈ کرٕو؟</string>
+    <string name="profile_to_cloud_text">مراقبن ہُنٛد بیک اپ آسہِ تُہٕنٛدِس اکاؤنٹس منٛز، اَمہِ موجوٗب نوِس ڈیوائسس پیٹھ لاگ اِن کرنہٕ یا ایپ اَن اِنسٹال کرنہٕ ستۍ تہِ روزن یِم</string>
+    <string name="profile_upload">اپ لوڈ کرِو</string>
+</resources>

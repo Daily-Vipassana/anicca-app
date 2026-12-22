@@ -14,6 +14,7 @@ import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.testing.FakeSettingsSync
+import com.dalmia.anicca.testing.FakeThemeSettingsRepository
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CompletableDeferred
@@ -30,10 +31,15 @@ class WelcomeScreenTest {
         auth: FakeAuthRepository,
         navigator: FakeNavigator,
         settingsSync: FakeSettingsSync = FakeSettingsSync(),
+        themeSettings: FakeThemeSettingsRepository =
+            FakeThemeSettingsRepository().apply {
+                pickedLanguage.value = "en"
+            },
     ) {
         compose.setContent {
             CompositionLocalProvider(
-                LocalAppContainer provides FakeAppContainer(auth = auth, settingsSync = settingsSync),
+                LocalAppContainer provides
+                    FakeAppContainer(auth = auth, settingsSync = settingsSync, themeSettings = themeSettings),
             ) {
                 AniccaTheme { WelcomeRoute(navigator) }
             }
@@ -73,6 +79,21 @@ class WelcomeScreenTest {
         assertThat(auth.signInCalls).isEqualTo(1)
         assertThat(navigator.visited).containsExactly("home")
         compose.onNodeWithContentDescription("Signing in").assertIsDisplayed() // until Home replaces it
+    }
+
+    @Test
+    fun `signing in with no language saved asks for one before Home`() {
+        val navigator = FakeNavigator()
+        showRoute(FakeAuthRepository(SignInResult.SignedIn), navigator, themeSettings = FakeThemeSettingsRepository())
+
+        compose.onNodeWithText("Continue with Google").performClick()
+        compose.waitForIdle()
+
+        assertThat(navigator.visited).isEmpty()
+        compose.onNodeWithText("Choose your language").assertIsDisplayed()
+        compose.onNodeWithText("Continue").performClick()
+        compose.waitForIdle()
+        assertThat(navigator.visited).containsExactly("home")
     }
 
     @Test

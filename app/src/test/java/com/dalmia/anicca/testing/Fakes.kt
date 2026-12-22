@@ -93,6 +93,14 @@ class FakeThemeSettingsRepository : ThemeSettingsRepository {
     override suspend fun save(mode: ThemeMode) {
         current.value = mode
     }
+
+    val pickedLanguage = MutableStateFlow<String?>(null)
+
+    override fun language(): Flow<String?> = pickedLanguage
+
+    override suspend fun saveLanguage(code: String) {
+        pickedLanguage.value = code
+    }
 }
 
 /** Counts the waits. While [hold] is set, a wait lasts until it completes. */

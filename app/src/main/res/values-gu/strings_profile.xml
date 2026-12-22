@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">પાછા</string>
+    <string name="profile_reminders">રિમાઇન્ડર</string>
+    <string name="profile_theme">થીમ</string>
+    <string name="profile_theme_light">લાઇટ</string>
+    <string name="profile_theme_dark">ડાર્ક</string>
+    <string name="profile_theme_device">ડિવાઇસ</string>
+    <string name="profile_language">ભાષા</string>
+    <string name="profile_change_language">ભાષા બદલો</string>
+    <string name="profile_morning">સવારની સાધના</string>
+    <string name="profile_evening">સાંજની સાધના</string>
+    <string name="profile_change_time">સમય બદલો</string>
+    <string name="profile_save">સાચવો</string>
+    <string name="profile_contribute">યોગદાન આપો</string>
+    <string name="profile_log_out">લૉગ આઉટ</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">વધુ વિકલ્પો</string>
+    <string name="profile_log_out_title">શું તમે લૉગ આઉટ કરવા માંગો છો?</string>
+    <string name="profile_confirm">ખાતરી કરો</string>
+    <string name="profile_delete_account">એકાઉન્ટ કાઢી નાખો</string>
+    <string name="profile_delete_title">તમારું એકાઉન્ટ કાઢી નાખવું છે?</string>
+    <string name="profile_delete_text">તમારું એકાઉન્ટ અને તમારો બધો ડેટા કાયમ માટે કાઢી નાખવામાં આવશે</string>
+    <string name="profile_cancel">રદ કરો</string>
+    <string name="profile_delete">કાઢી નાખો</string>
+    <string name="profile_no_connection">કનેક્શન નથી, ફરી પ્રયાસ કરો</string>
+    <string name="profile_failed">કંઈક ખોટું થયું, ફરી પ્રયાસ કરો</string>
+    <string name="reminder_channel">રિમાઇન્ડર</string>
+    <string name="reminder_morning_title">તમારી સવારની સાધના</string>
+    <string name="reminder_morning_body">દિવસ શરૂ થાય તે પહેલાં, પોતાના માટે એક કલાક</string>
+    <string name="reminder_evening_title">તમારી સાંજની સાધના</string>
+    <string name="reminder_evening_body">એક કલાકની સ્થિરતા સાથે દિવસ પૂરો કરો</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">તમારો %1$d અઠવાડિયાનો સિલસિલો ચાલુ રાખો</item>
+        <item quantity="other">તમારો %1$d અઠવાડિયાનો સિલસિલો ચાલુ રાખો</item>
+    </plurals>
+    <string name="reminder_streak_body">આજે એક સાધના તેને ચાલુ રાખશે</string>
+    <string name="profile_data_storage">ડેટા સ્ટોરેજ</string>
+    <string name="profile_phone_only">બધી ધ્યાન સાધના ફક્ત ફોન પર રાખો</string>
+    <string name="profile_to_phone_title">ધ્યાન સાધના આ ફોન પર ખસેડવી છે?</string>
+    <string name="profile_to_phone_text">ધ્યાન સાધનાનો બેકઅપ તમારા એકાઉન્ટમાં નહીં રહે, તેથી નવા ડિવાઇસ પર લૉગ ઇન કરવાથી કે ઍપ અનઇન્સ્ટૉલ કરવાથી તે ખોવાઈ જશે</string>
+    <string name="profile_move">ખસેડો</string>
+    <string name="profile_to_cloud_title">ધ્યાન સાધના તમારા એકાઉન્ટમાં અપલોડ કરવી છે?</string>
+    <string name="profile_to_cloud_text">ધ્યાન સાધનાનો બેકઅપ તમારા એકાઉન્ટમાં રહેશે, તેથી નવા ડિવાઇસ પર લૉગ ઇન કરવાથી કે ઍપ અનઇન્સ્ટૉલ કરવાથી પણ તે સચવાઈ રહેશે</string>
+    <string name="profile_upload">અપલોડ કરો</string>
+</resources>

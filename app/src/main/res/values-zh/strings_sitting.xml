@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">返回</string>
+    <string name="sitting_share">分享</string>
+    <string name="sitting_done">完成</string>
+    <string name="sitting_time">时间</string>
+    <string name="share_title">分享</string>
+    <string name="share_close">关闭</string>
+    <string name="share_share">分享</string>
+    <string name="share_save">保存图片</string>
+    <string name="share_saved">已保存到相册</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">我在用 Anicca 坚持每天的内观练习，这是一款为旧生提供的免费应用\n%1$s</string>
+    <string name="sitting_title_morning">早上静坐</string>
+    <string name="sitting_title_afternoon">下午静坐</string>
+    <string name="sitting_title_evening">晚上静坐</string>
+    <string name="sitting_title_night">夜间静坐</string>
+    <string name="share_headline_morning">早上内观</string>
+    <string name="share_headline_afternoon">下午内观</string>
+    <string name="share_headline_evening">晚上内观</string>
+    <string name="share_headline_night">夜间内观</string>
+</resources>

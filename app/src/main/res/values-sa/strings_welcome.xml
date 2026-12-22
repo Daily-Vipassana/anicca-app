@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">स्वविपश्यना-अभ्यासं जीवन्तं रक्षतु</string>
+    <string name="welcome_continue">Google द्वारा अग्रे गच्छतु</string>
+    <string name="welcome_signing_in">प्रवेशः भवति</string>
+    <string name="welcome_failed">प्रवेशः न जातः, पुनः प्रयततु</string>
+    <string name="welcome_disclaimer">इदम् अनधिकृतम् एप् अस्ति, Dhamma.org इत्यनेन विपश्यना विशोधन विन्यासेन वा सह न सम्बद्धम्</string>
+</resources>

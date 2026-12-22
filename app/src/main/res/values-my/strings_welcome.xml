@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">သင့်ဝိပဿနာ ကျင့်စဉ်ကို ရှင်သန်နေစေပါ</string>
+    <string name="welcome_continue">Google ဖြင့် ဆက်လုပ်ရန်</string>
+    <string name="welcome_signing_in">ဝင်နေသည်</string>
+    <string name="welcome_failed">ဝင်၍ မရပါ၊ ထပ်စမ်းကြည့်ပါ</string>
+    <string name="welcome_disclaimer">ဤအက်ပ်သည် တရားဝင်အက်ပ် မဟုတ်ပါ၊ Dhamma.org သို့မဟုတ် ဝိပဿနာ သုတေသန အင်စတီကျု နှင့် မသက်ဆိုင်ပါ</string>
+</resources>

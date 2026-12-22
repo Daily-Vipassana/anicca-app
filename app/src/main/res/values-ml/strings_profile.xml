@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">തിരികെ</string>
+    <string name="profile_reminders">ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="profile_theme">തീം</string>
+    <string name="profile_theme_light">ലൈറ്റ്</string>
+    <string name="profile_theme_dark">ഡാർക്ക്</string>
+    <string name="profile_theme_device">ഉപകരണം</string>
+    <string name="profile_language">ഭാഷ</string>
+    <string name="profile_change_language">ഭാഷ മാറ്റുക</string>
+    <string name="profile_morning">രാവിലത്തെ ധ്യാനം</string>
+    <string name="profile_evening">വൈകുന്നേരത്തെ ധ്യാനം</string>
+    <string name="profile_change_time">സമയം മാറ്റുക</string>
+    <string name="profile_save">സേവ് ചെയ്യുക</string>
+    <string name="profile_contribute">സംഭാവന ചെയ്യുക</string>
+    <string name="profile_log_out">ലോഗ് ഔട്ട്</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="profile_log_out_title">ലോഗ് ഔട്ട് ചെയ്യണോ?</string>
+    <string name="profile_confirm">സ്ഥിരീകരിക്കുക</string>
+    <string name="profile_delete_account">അക്കൗണ്ട് ഇല്ലാതാക്കുക</string>
+    <string name="profile_delete_title">നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കണോ?</string>
+    <string name="profile_delete_text">നിങ്ങളുടെ അക്കൗണ്ടും എല്ലാ ഡാറ്റയും ശാശ്വതമായി ഇല്ലാതാക്കും</string>
+    <string name="profile_cancel">റദ്ദാക്കുക</string>
+    <string name="profile_delete">ഇല്ലാതാക്കുക</string>
+    <string name="profile_no_connection">കണക്ഷനില്ല, വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="profile_failed">എന്തോ കുഴപ്പം സംഭവിച്ചു, വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="reminder_channel">ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="reminder_morning_title">നിങ്ങളുടെ രാവിലത്തെ ധ്യാനം</string>
+    <string name="reminder_morning_body">ദിവസം തുടങ്ങും മുമ്പ്, നിങ്ങൾക്കായി ഒരു മണിക്കൂർ</string>
+    <string name="reminder_evening_title">നിങ്ങളുടെ വൈകുന്നേരത്തെ ധ്യാനം</string>
+    <string name="reminder_evening_body">ഒരു മണിക്കൂർ നിശ്ചലതയോടെ ദിവസം അവസാനിപ്പിക്കൂ</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">നിങ്ങളുടെ %1$d ആഴ്ചത്തെ തുടർച്ച നിലനിർത്തൂ</item>
+        <item quantity="other">നിങ്ങളുടെ %1$d ആഴ്ചത്തെ തുടർച്ച നിലനിർത്തൂ</item>
+    </plurals>
+    <string name="reminder_streak_body">ഇന്ന് ഒരു ധ്യാനം തുടർച്ച നിലനിർത്തും</string>
+    <string name="profile_data_storage">ഡാറ്റ സംഭരണം</string>
+    <string name="profile_phone_only">എല്ലാ ധ്യാനങ്ങളും ഫോണിൽ മാത്രം സൂക്ഷിക്കുക</string>
+    <string name="profile_to_phone_title">ധ്യാനങ്ങൾ ഈ ഫോണിലേക്ക് മാറ്റണോ?</string>
+    <string name="profile_to_phone_text">ധ്യാനങ്ങൾ നിങ്ങളുടെ അക്കൗണ്ടിൽ ബാക്കപ്പ് ചെയ്യില്ല, അതിനാൽ പുതിയ ഉപകരണത്തിൽ ലോഗിൻ ചെയ്താലോ ആപ്പ് അൺഇൻസ്റ്റാൾ ചെയ്താലോ അവ നഷ്ടപ്പെടും</string>
+    <string name="profile_move">മാറ്റുക</string>
+    <string name="profile_to_cloud_title">ധ്യാനങ്ങൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് അപ്‌ലോഡ് ചെയ്യണോ?</string>
+    <string name="profile_to_cloud_text">ധ്യാനങ്ങൾ നിങ്ങളുടെ അക്കൗണ്ടിൽ ബാക്കപ്പ് ചെയ്യും, അതിനാൽ പുതിയ ഉപകരണത്തിൽ ലോഗിൻ ചെയ്താലും ആപ്പ് അൺഇൻസ്റ്റാൾ ചെയ്താലും അവ നിലനിൽക്കും</string>
+    <string name="profile_upload">അപ്‌ലോഡ് ചെയ്യുക</string>
+</resources>

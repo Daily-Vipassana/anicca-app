@@ -33,6 +33,7 @@ Follow these steps in order. Don't skip any.
   - `XViewModel` that maps domain/data to the state
 - Use only `ui.theme` tokens. No hex values, no hard-coded dp outside the tokens.
 - Copy must match the mockups exactly. Very few words, no full stops on one-liners.
+- Every new or changed string goes in `res/values/strings_*.xml` and every `values-*` language folder. List the ids in the PR description (see AGENTS.md, Translations).
 - Tests for each screen:
   - a Compose UI test for its main action
   - a Compose UI test for each state in the mockups, checking the copy and elements shown

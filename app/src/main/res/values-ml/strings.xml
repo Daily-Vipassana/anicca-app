@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">ഹോം</string>
+    <string name="tab_sit">ധ്യാനം</string>
+    <string name="tab_progress">പുരോഗതി</string>
+    <string name="duration_hours">%1$s മ</string>
+    <string name="duration_minutes">%1$d മി</string>
+    <string name="duration_seconds">%1$d സെ</string>
+    <string name="day_today">ഇന്ന്</string>
+    <string name="day_yesterday">ഇന്നലെ</string>
+    <string name="day_at_time">%1$s, %2$s</string>
+</resources>

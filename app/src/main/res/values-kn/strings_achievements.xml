@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">ಸಾಧನೆಗಳು</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d ಸಾಧನೆ</item>
+        <item quantity="other">%1$d ಸಾಧನೆಗಳು</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">ಈ ತಿಂಗಳ ಅತಿ ದೀರ್ಘ ಧ್ಯಾನ</string>
+    <string name="achievement_longest_year">ಈ ವರ್ಷದ ಅತಿ ದೀರ್ಘ ಧ್ಯಾನ</string>
+    <string name="achievement_longest_ever">ಇದುವರೆಗಿನ ಅತಿ ದೀರ್ಘ ಧ್ಯಾನ</string>
+    <string name="achievement_longest_anapana_month">ಈ ತಿಂಗಳ ಅತಿ ದೀರ್ಘ ಆನಾಪಾನ</string>
+    <string name="achievement_longest_anapana_year">ಈ ವರ್ಷದ ಅತಿ ದೀರ್ಘ ಆನಾಪಾನ</string>
+    <string name="achievement_longest_anapana_ever">ಇದುವರೆಗಿನ ಅತಿ ದೀರ್ಘ ಆನಾಪಾನ</string>
+    <string name="achievement_longest_vipassana_month">ಈ ತಿಂಗಳ ಅತಿ ದೀರ್ಘ ವಿಪಶ್ಯನಾ</string>
+    <string name="achievement_longest_vipassana_year">ಈ ವರ್ಷದ ಅತಿ ದೀರ್ಘ ವಿಪಶ್ಯನಾ</string>
+    <string name="achievement_longest_vipassana_ever">ಇದುವರೆಗಿನ ಅತಿ ದೀರ್ಘ ವಿಪಶ್ಯನಾ</string>
+    <string name="achievement_longest_metta_month">ಈ ತಿಂಗಳ ಅತಿ ದೀರ್ಘ ಮೆತ್ತಾ</string>
+    <string name="achievement_longest_metta_year">ಈ ವರ್ಷದ ಅತಿ ದೀರ್ಘ ಮೆತ್ತಾ</string>
+    <string name="achievement_longest_metta_ever">ಇದುವರೆಗಿನ ಅತಿ ದೀರ್ಘ ಮೆತ್ತಾ</string>
+    <string name="achievement_second_longest_month">ಈ ತಿಂಗಳ 2ನೇ ಅತಿ ದೀರ್ಘ ಧ್ಯಾನ</string>
+    <string name="achievement_third_longest_month">ಈ ತಿಂಗಳ 3ನೇ ಅತಿ ದೀರ್ಘ ಧ್ಯಾನ</string>
+    <string name="achievement_first_sitting">ಮೊದಲ ಧ್ಯಾನ</string>
+    <string name="achievement_first_hour">ಮೊದಲ ಒಂದು ಗಂಟೆ</string>
+    <string name="achievement_first_two_hours">ಮೊದಲ 2 ಗಂಟೆಗಳು</string>
+    <string name="achievement_first_no_skips">ಏನನ್ನೂ ಬಿಡದ ಮೊದಲ ಧ್ಯಾನ</string>
+    <string name="achievement_morning_and_evening">ಬೆಳಿಗ್ಗೆ ಮತ್ತು ಸಂಜೆ</string>
+    <string name="achievement_twice_daily_week">ಒಂದು ವಾರ ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ</string>
+    <string name="achievement_every_day_week">ಈ ವಾರ ಪ್ರತಿದಿನ</string>
+    <string name="achievement_most_days_month">ಒಂದು ತಿಂಗಳಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ದಿನಗಳು</string>
+    <string name="achievement_most_sittings_month">ಒಂದು ತಿಂಗಳಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಧ್ಯಾನಗಳು</string>
+    <string name="achievement_hours_10">10 ಗಂಟೆಗಳ ಧ್ಯಾನ</string>
+    <string name="achievement_hours_50">50 ಗಂಟೆಗಳ ಧ್ಯಾನ</string>
+    <string name="achievement_hours_100">100 ಗಂಟೆಗಳ ಧ್ಯಾನ</string>
+    <string name="achievement_hours_500">500 ಗಂಟೆಗಳ ಧ್ಯಾನ</string>
+    <string name="achievement_hours_1000">1,000 ಗಂಟೆಗಳ ಧ್ಯಾನ</string>
+    <string name="achievement_sittings_100">100 ಧ್ಯಾನಗಳು</string>
+    <string name="achievement_sittings_365">365 ಧ್ಯಾನಗಳು</string>
+    <string name="achievement_sittings_1000">1,000 ಧ್ಯಾನಗಳು</string>
+    <string name="achievement_metta_hours_10">10 ಗಂಟೆಗಳ ಮೆತ್ತಾ</string>
+    <string name="achievement_metta_hours_100">100 ಗಂಟೆಗಳ ಮೆತ್ತಾ</string>
+    <string name="achievement_back_after_break">ವಿರಾಮದ ನಂತರ ಮರಳಿ</string>
+    <string name="achievement_months_1">1 ತಿಂಗಳ ಅಭ್ಯಾಸ</string>
+    <string name="achievement_months_3">3 ತಿಂಗಳ ಅಭ್ಯಾಸ</string>
+    <string name="achievement_months_6">6 ತಿಂಗಳ ಅಭ್ಯಾಸ</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d ವರ್ಷದ ಅಭ್ಯಾಸ</item>
+        <item quantity="other">%1$d ವರ್ಷಗಳ ಅಭ್ಯಾಸ</item>
+    </plurals>
+</resources>

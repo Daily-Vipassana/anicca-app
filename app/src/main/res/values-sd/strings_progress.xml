@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">ترقي</string>
+    <string name="progress_tab_all_time">هيستائين</string>
+    <string name="progress_tab_week">هفتو</string>
+    <string name="progress_tab_month">مهينو</string>
+    <string name="progress_tab_year">سال</string>
+    <string name="progress_previous">پويون</string>
+    <string name="progress_next">اڳيون</string>
+    <string name="progress_total_time">ڪل وقت</string>
+    <string name="progress_sessions">مراقبا</string>
+    <string name="progress_days">ڏينهن</string>
+    <string name="progress_average">اوسط</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">واڌ</string>
+    <string name="progress_down">گهٽتائي</string>
+    <string name="progress_hours_per_week">في هفتو ڪلاڪ</string>
+    <string name="progress_hours_per_month">في مهينو ڪلاڪ</string>
+    <string name="progress_hours_per_year">في سال ڪلاڪ</string>
+    <string name="progress_average_length">مراقبي جو اوسط مدو</string>
+    <string name="progress_time_each_day">هر ڏينهن جو وقت</string>
+    <string name="progress_morning_evening">صبح ۽ شام</string>
+    <string name="progress_time_per_practice">هر مشق جو وقت</string>
+    <string name="progress_session_length">مراقبي جو مدو</string>
+    <string name="progress_year_total">سڄي سال جو ڪل وقت</string>
+    <string name="progress_this_year">هن سال</string>
+    <string name="progress_last_year">گذريل سال</string>
+    <string name="progress_less">گهٽ</string>
+    <string name="progress_more">وڌيڪ</string>
+    <string name="progress_under_30m">30 منٽن کان گهٽ</string>
+    <string name="progress_30m_to_45m">30 کان 45 منٽ</string>
+    <string name="progress_45m_to_1h">45 منٽ کان 1 ڪلاڪ</string>
+    <string name="progress_1h_to_2h">1 کان 2 ڪلاڪ</string>
+    <string name="progress_2h_or_more">2 ڪلاڪ يا وڌيڪ</string>
+</resources>

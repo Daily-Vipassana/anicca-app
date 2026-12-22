@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ಧ್ಯಾನವನ್ನು ಸೇರಿಸಿ</string>
+    <string name="edit_title">ಧ್ಯಾನವನ್ನು ಸಂಪಾದಿಸಿ</string>
+    <string name="add_save">ಉಳಿಸಿ</string>
+    <string name="add_close">ಮುಚ್ಚಿ</string>
+    <string name="add_date">ದಿನಾಂಕ</string>
+    <string name="add_start_time">ಆರಂಭದ ಸಮಯ</string>
+    <string name="add_duration">ಅವಧಿ</string>
+    <string name="add_done">ಮುಗಿದಿದೆ</string>
+    <string name="add_hours">ಗಂಟೆಗಳು</string>
+    <string name="add_minutes">ನಿಮಿಷಗಳು</string>
+    <string name="add_fewer_hours">ಗಂಟೆ ಕಡಿಮೆ ಮಾಡಿ</string>
+    <string name="add_more_hours">ಗಂಟೆ ಹೆಚ್ಚಿಸಿ</string>
+    <string name="add_fewer_minutes">ನಿಮಿಷ ಕಡಿಮೆ ಮಾಡಿ</string>
+    <string name="add_more_minutes">ನಿಮಿಷ ಹೆಚ್ಚಿಸಿ</string>
+</resources>

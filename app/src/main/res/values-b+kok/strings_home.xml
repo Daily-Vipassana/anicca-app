@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">हातान ध्यान जोडात</string>
+    <string name="home_profile">तुमचें प्रोफायल</string>
+    <string name="home_streak">सलग %1$d सप्तक</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">सप्तक</item>
+        <item quantity="other">सप्तक</item>
+    </plurals>
+    <string name="home_open_calendar">कॅलेंडर उगडात</string>
+    <string name="home_paused">थांबयल्लें ध्यान</string>
+    <string name="home_paused_time">%1$s ध्यान</string>
+    <string name="home_delete">काडून उडयात</string>
+    <string name="home_resume">परत सुरू करात</string>
+    <string name="home_empty_title">तुमचो अभ्यास सुरू करात</string>
+    <string name="home_empty_hint">एक वर तुमच्याखातीर</string>
+    <string name="home_empty_start">तुमचें पयलें ध्यान सुरू करात</string>
+    <string-array name="home_day_letters">
+        <item>सो</item>
+        <item>मं</item>
+        <item>बु</item>
+        <item>बि</item>
+        <item>शु</item>
+        <item>शे</item>
+        <item>आ</item>
+    </string-array>
+    <string name="home_more">ह्या ध्यानाखातीर आनीक पर्याय</string>
+    <string name="home_edit">बदलात</string>
+    <string name="home_when_tracked">%1$s · ॲपांत नोंद</string>
+    <string name="home_when_manual">%1$s · हातान जोडलें</string>
+    <string name="home_open_sitting">ध्यान उगडात</string>
+    <string name="home_duration">आवधी</string>
+    <string name="home_delete_title">हें ध्यान काडून उडोवचें?</string>
+    <string name="home_delete_text">हें परत हाडूंक जायना</string>
+    <string name="home_cancel">रद्द करात</string>
+    <string name="home_tip_home">तुमचीं सगळीं ध्यानां</string>
+    <string name="home_tip_sit">नवें ध्यान सुरू करात</string>
+    <string name="home_tip_progress">काळा प्रमाण तुमची प्रगती पळयात</string>
+    <string name="home_tip_skip">सोडात</string>
+    <string name="home_tip_next">फुडें</string>
+    <string name="home_tip_done">जालें</string>
+    <string name="calendar_back">फाटीं</string>
+    <string name="calendar_streak">सलग सप्तक</string>
+    <string name="calendar_day_morning">%1$s, सकाळ</string>
+    <string name="calendar_day_evening">%1$s, सांज</string>
+    <string name="calendar_day_both">%1$s, सकाळ आनी सांज</string>
+    <plurals name="streak_banner">
+        <item quantity="one">सलग %1$d सप्तक</item>
+        <item quantity="other">सलग %1$d सप्तक</item>
+    </plurals>
+</resources>

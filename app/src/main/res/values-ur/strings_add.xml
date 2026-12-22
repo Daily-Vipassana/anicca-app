@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">مراقبہ شامل کریں</string>
+    <string name="edit_title">مراقبے میں ترمیم</string>
+    <string name="add_save">محفوظ کریں</string>
+    <string name="add_close">بند کریں</string>
+    <string name="add_date">تاریخ</string>
+    <string name="add_start_time">شروع ہونے کا وقت</string>
+    <string name="add_duration">دورانیہ</string>
+    <string name="add_done">ہو گیا</string>
+    <string name="add_hours">گھنٹے</string>
+    <string name="add_minutes">منٹ</string>
+    <string name="add_fewer_hours">کم گھنٹے</string>
+    <string name="add_more_hours">زیادہ گھنٹے</string>
+    <string name="add_fewer_minutes">کم منٹ</string>
+    <string name="add_more_minutes">زیادہ منٹ</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">ဘာသာစကား ရွေးပါ</string>
+    <string name="language_continue">ဆက်လုပ်ရန်</string>
+    <string name="language_search">ရှာရန်</string>
+    <string name="language_none">ဘာသာစကား မတွေ့ပါ</string>
+    <string name="language_clear_search">ရှာဖွေမှု ရှင်းရန်</string>
+</resources>

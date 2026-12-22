@@ -87,6 +87,7 @@ class CloudSettingsSyncTest {
             reminders.save(ReminderSettings(morning = Reminder(enabled = true, time = LocalTime.of(5, 45))))
             DataStoreThemeSettingsRepository(store).save(ThemeMode.DARK)
             store.edit { it[CloudOrPhoneSittingRepository.PHONE_ONLY] = true }
+            DataStoreThemeSettingsRepository(store).saveLanguage("hi")
 
             assertThat(docs.puts.reduce { all, next -> all + next })
                 .containsAtLeast(
@@ -102,6 +103,8 @@ class CloudSettingsSyncTest {
                     "dark",
                     "sittings_phone_only",
                     true,
+                    "language",
+                    "hi",
                 )
         }
 

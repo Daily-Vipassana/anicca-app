@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">वापस</string>
+    <string name="profile_reminders">रिमाइंडर</string>
+    <string name="profile_theme">थीम</string>
+    <string name="profile_theme_light">लाइट</string>
+    <string name="profile_theme_dark">डार्क</string>
+    <string name="profile_theme_device">डिवाइस</string>
+    <string name="profile_language">भाषा</string>
+    <string name="profile_change_language">भाषा बदलें</string>
+    <string name="profile_morning">सुबह का ध्यान</string>
+    <string name="profile_evening">शाम का ध्यान</string>
+    <string name="profile_change_time">समय बदलें</string>
+    <string name="profile_save">सेव करें</string>
+    <string name="profile_contribute">योगदान दें</string>
+    <string name="profile_log_out">लॉग आउट</string>
+    <string name="profile_am">am</string>
+    <string name="profile_pm">pm</string>
+    <string name="profile_more">और विकल्प</string>
+    <string name="profile_log_out_title">क्या आप लॉग आउट करना चाहते हैं?</string>
+    <string name="profile_confirm">पक्का करें</string>
+    <string name="profile_delete_account">खाता हटाएँ</string>
+    <string name="profile_delete_title">अपना खाता हटाएँ?</string>
+    <string name="profile_delete_text">आपका खाता और सारा डेटा हमेशा के लिए हट जाएगा</string>
+    <string name="profile_cancel">रद्द करें</string>
+    <string name="profile_delete">हटाएँ</string>
+    <string name="profile_no_connection">इंटरनेट नहीं है, फिर कोशिश करें</string>
+    <string name="profile_failed">कुछ गड़बड़ हुई, फिर कोशिश करें</string>
+    <string name="reminder_channel">रिमाइंडर</string>
+    <string name="reminder_morning_title">आपका सुबह का ध्यान</string>
+    <string name="reminder_morning_body">दिन शुरू होने से पहले एक घंटा अपने लिए</string>
+    <string name="reminder_evening_title">आपका शाम का ध्यान</string>
+    <string name="reminder_evening_body">एक घंटे की शांति के साथ दिन पूरा करें</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">लगातार %1$d हफ़्ता, इसे बनाए रखें</item>
+        <item quantity="other">लगातार %1$d हफ़्ते, इसे बनाए रखें</item>
+    </plurals>
+    <string name="reminder_streak_body">आज एक बार ध्यान करें, यह जारी रहेगा</string>
+    <string name="profile_data_storage">डेटा स्टोरेज</string>
+    <string name="profile_phone_only">सभी ध्यान सत्र सिर्फ़ फ़ोन पर रखें</string>
+    <string name="profile_to_phone_title">सत्र इस फ़ोन पर ले जाएँ?</string>
+    <string name="profile_to_phone_text">सत्रों का बैकअप आपके खाते में नहीं होगा, इसलिए नए डिवाइस पर लॉग इन करने या ऐप अनइंस्टॉल करने पर वे खो जाएँगे</string>
+    <string name="profile_move">ले जाएँ</string>
+    <string name="profile_to_cloud_title">सत्र अपने खाते में अपलोड करें?</string>
+    <string name="profile_to_cloud_text">सत्रों का बैकअप आपके खाते में होगा, इसलिए नए डिवाइस पर लॉग इन करने या ऐप अनइंस्टॉल करने पर भी वे बने रहेंगे</string>
+    <string name="profile_upload">अपलोड करें</string>
+</resources>

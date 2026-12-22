@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">مراقبو شامل ڪريو</string>
+    <string name="edit_title">مراقبي ۾ ترميم</string>
+    <string name="add_save">محفوظ ڪريو</string>
+    <string name="add_close">بند ڪريو</string>
+    <string name="add_date">تاريخ</string>
+    <string name="add_start_time">شروع ٿيڻ جو وقت</string>
+    <string name="add_duration">مدو</string>
+    <string name="add_done">ٿي ويو</string>
+    <string name="add_hours">ڪلاڪ</string>
+    <string name="add_minutes">منٽ</string>
+    <string name="add_fewer_hours">گهٽ ڪلاڪ</string>
+    <string name="add_more_hours">وڌيڪ ڪلاڪ</string>
+    <string name="add_fewer_minutes">گهٽ منٽ</string>
+    <string name="add_more_minutes">وڌيڪ منٽ</string>
+</resources>

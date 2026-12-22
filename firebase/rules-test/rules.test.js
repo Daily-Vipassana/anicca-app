@@ -106,6 +106,7 @@ describe('your own settings', () => {
     sit_start_with_anapana: true,
     theme_mode: 'dark',
     sittings_phone_only: true,
+    language: 'hi',
     ...overrides,
   });
 
@@ -142,6 +143,7 @@ describe('your own settings', () => {
     ['a negative time', { morning_minute_of_day: -1 }],
     ['an unknown theme', { theme_mode: 'blue' }],
     ['a phone only choice that is not true or false', { sittings_phone_only: 'yes' }],
+    ['an unknown language', { language: 'klingon' }],
   ];
   for (const [what, fields] of bad) {
     it(`refuses ${what}`, async () => {

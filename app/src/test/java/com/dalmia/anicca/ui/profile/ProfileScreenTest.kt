@@ -16,11 +16,16 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.core.app.ActivityOptionsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -156,6 +161,55 @@ class ProfileScreenTest {
         assertThat(container.themeSettings.current.value).isEqualTo(ThemeMode.DARK)
         compose.onNodeWithText("Dark").assertIsSelected()
         compose.onNodeWithText("Device").assertIsNotSelected()
+    }
+
+    @Test
+    fun `theme and language come before the reminders`() {
+        showRoute()
+
+        val theme = compose.onNodeWithText("Theme").getUnclippedBoundsInRoot().top
+        val language = compose.onNodeWithText("Language").getUnclippedBoundsInRoot().top
+        val reminders = compose.onNodeWithText("Reminders").getUnclippedBoundsInRoot().top
+        assertThat(theme).isLessThan(language)
+        assertThat(language).isLessThan(reminders)
+    }
+
+    @Test
+    fun `the language box shows the saved language in its own name`() {
+        container.themeSettings.pickedLanguage.value = "hi"
+        showRoute()
+
+        compose.onNodeWithContentDescription("Change language").assertTextEquals("हिन्दी")
+    }
+
+    @Test
+    fun `with no language saved, the language box shows the one the app is in`() {
+        showRoute()
+
+        compose.onNodeWithContentDescription("Change language").assertTextEquals("English")
+    }
+
+    @Test
+    fun `tapping the language box opens the language sheet`() {
+        showRoute()
+
+        compose.onNodeWithContentDescription("Change language").performClick()
+
+        compose.onNodeWithText("Search").assertIsDisplayed()
+        compose.onNodeWithText("Assamese", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `picking a language saves it and closes the sheet`() {
+        showRoute()
+        compose.onNodeWithContentDescription("Change language").performClick()
+
+        compose.onNode(hasSetTextAction()).performTextInput("hin")
+        compose.onNodeWithText("हिन्दी").performClick()
+        compose.waitForIdle()
+
+        assertThat(container.themeSettings.pickedLanguage.value).isEqualTo("hi")
+        compose.onNodeWithText("Search").assertDoesNotExist()
     }
 
     @Test
@@ -655,12 +709,22 @@ class ProfileScreenTest {
         compose.waitForIdle()
     }
 
+    /** The switch sits at the bottom of Profile, below the fold. */
+    private fun tapPhoneOnly() {
+        compose.onNodeWithText(PHONE_ONLY).performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
     @Test
     fun `data storage shows its switch, off on a new install`() {
         showRoute()
 
+        compose
+            .onNodeWithText(PHONE_ONLY)
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsOff()
         compose.onNodeWithText("Data storage").assertIsDisplayed()
-        compose.onNodeWithText(PHONE_ONLY).assertIsDisplayed().assertIsOff()
     }
 
     @Test
@@ -676,7 +740,7 @@ class ProfileScreenTest {
     fun `turning the switch on asks to move the sessions and moves nothing yet`() {
         showRoute()
 
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
 
         compose.onNodeWithText("Move sessions to this phone?").assertIsDisplayed()
         compose
@@ -690,7 +754,7 @@ class ProfileScreenTest {
     @Test
     fun `cancel on the move dialog closes it and leaves the switch off`() {
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
 
         tap("Cancel")
 
@@ -702,7 +766,7 @@ class ProfileScreenTest {
     @Test
     fun `move sends the sessions to the phone, closes the dialog and turns the switch on`() {
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
 
         tap("Move")
 
@@ -716,7 +780,7 @@ class ProfileScreenTest {
         container.sittingStorage.phoneOnly.value = true
         showRoute()
 
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
 
         compose.onNodeWithText("Upload sessions to your account?").assertIsDisplayed()
         compose
@@ -731,7 +795,7 @@ class ProfileScreenTest {
     fun `upload sends the sessions to the account, closes the dialog and turns the switch off`() {
         container.sittingStorage.phoneOnly.value = true
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
 
         tap("Upload")
 
@@ -744,7 +808,7 @@ class ProfileScreenTest {
     fun `moving with no connection says so and leaves the switch as it was`() {
         container.sittingStorage.result = MoveResult.NoConnection
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
 
         tap("Move")
 
@@ -758,7 +822,7 @@ class ProfileScreenTest {
         container.sittingStorage.result = MoveResult.Failed
         container.sittingStorage.phoneOnly.value = true
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
 
         tap("Upload")
 
@@ -771,7 +835,7 @@ class ProfileScreenTest {
     fun `tapping move again clears the message and tries again`() {
         container.sittingStorage.result = MoveResult.NoConnection
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
         tap("Move")
         container.sittingStorage.result = MoveResult.Moved
         val again = CompletableDeferred<Unit>()
@@ -792,7 +856,7 @@ class ProfileScreenTest {
         val moving = CompletableDeferred<Unit>()
         container.sittingStorage.hold = moving
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
         tap("Move")
 
         tap("Cancel")
@@ -813,7 +877,7 @@ class ProfileScreenTest {
         val moving = CompletableDeferred<Unit>()
         container.sittingStorage.hold = moving
         showRoute()
-        tap(PHONE_ONLY)
+        tapPhoneOnly()
         tap("Move")
 
         compose.onNodeWithText(PHONE_ONLY).assertIsOff()

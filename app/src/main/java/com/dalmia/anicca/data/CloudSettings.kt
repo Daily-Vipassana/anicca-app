@@ -62,7 +62,7 @@ private val BOOLEANS =
         "sittings_phone_only",
     ).map(::booleanPreferencesKey)
 private val INTS = listOf("morning_minute_of_day", "evening_minute_of_day").map(::intPreferencesKey)
-private val STRINGS = listOf("theme_mode").map(::stringPreferencesKey)
+private val STRINGS = listOf("theme_mode", "language").map(::stringPreferencesKey)
 
 /** The synced settings saved on the phone. A setting never changed is left out. */
 internal fun Preferences.syncedFields(): Map<String, Any> =

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">Retour</string>
+    <string name="profile_reminders">Rappels</string>
+    <string name="profile_theme">Thème</string>
+    <string name="profile_theme_light">Clair</string>
+    <string name="profile_theme_dark">Sombre</string>
+    <string name="profile_theme_device">Appareil</string>
+    <string name="profile_language">Langue</string>
+    <string name="profile_change_language">Changer de langue</string>
+    <string name="profile_morning">Méditation du matin</string>
+    <string name="profile_evening">Méditation du soir</string>
+    <string name="profile_change_time">Changer l\'heure</string>
+    <string name="profile_save">Enregistrer</string>
+    <string name="profile_contribute">Contribuer</string>
+    <string name="profile_log_out">Se déconnecter</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">Plus d\'options</string>
+    <string name="profile_log_out_title">Voulez-vous vous déconnecter ?</string>
+    <string name="profile_confirm">Confirmer</string>
+    <string name="profile_delete_account">Supprimer le compte</string>
+    <string name="profile_delete_title">Supprimer votre compte ?</string>
+    <string name="profile_delete_text">Votre compte et toutes vos données seront définitivement supprimés</string>
+    <string name="profile_cancel">Annuler</string>
+    <string name="profile_delete">Supprimer</string>
+    <string name="profile_no_connection">Pas de connexion, réessayez</string>
+    <string name="profile_failed">Un problème est survenu, réessayez</string>
+    <string name="reminder_channel">Rappels</string>
+    <string name="reminder_morning_title">Votre méditation du matin</string>
+    <string name="reminder_morning_body">Une heure pour vous, avant que la journée commence</string>
+    <string name="reminder_evening_title">Votre méditation du soir</string>
+    <string name="reminder_evening_body">Terminez la journée par une heure de calme</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">Gardez votre série de %1$d semaine</item>
+        <item quantity="many">Gardez votre série de %1$d de semaines</item>
+        <item quantity="other">Gardez votre série de %1$d semaines</item>
+    </plurals>
+    <string name="reminder_streak_body">Une méditation aujourd\'hui la prolonge</string>
+    <string name="profile_data_storage">Stockage des données</string>
+    <string name="profile_phone_only">Garder toutes les séances de méditation uniquement sur le téléphone</string>
+    <string name="profile_to_phone_title">Déplacer les séances sur ce téléphone ?</string>
+    <string name="profile_to_phone_text">Les séances ne sont pas sauvegardées dans votre compte : elles sont perdues si vous vous connectez sur un nouvel appareil ou désinstallez l\'application</string>
+    <string name="profile_move">Déplacer</string>
+    <string name="profile_to_cloud_title">Envoyer les séances dans votre compte ?</string>
+    <string name="profile_to_cloud_text">Les séances sont sauvegardées dans votre compte : elles sont conservées même si vous vous connectez sur un nouvel appareil ou désinstallez l\'application</string>
+    <string name="profile_upload">Envoyer</string>
+</resources>

@@ -5,8 +5,6 @@ import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /** Morning = before 12:00 local time, evening = from 12:00. */
 enum class ReminderSlot { MORNING, EVENING }
@@ -99,11 +97,6 @@ object Reminders {
         }
         return ReminderMessage.Sit(slot)
     }
-
-    /** "6:00 AM". */
-    fun formatTime(time: LocalTime): String = TIME_FORMAT.format(time)
-
-    private val TIME_FORMAT = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
 }
 
 /** A time as the picker shows it: hour 1–12, minute in quarter hours, AM or PM. */

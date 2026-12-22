@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ध्यान दाजाब</string>
+    <string name="edit_title">ध्यान सुजु</string>
+    <string name="add_save">थिना दोन</string>
+    <string name="add_close">बन्द खालाम</string>
+    <string name="add_date">तारिख</string>
+    <string name="add_start_time">जागायनाय समाव</string>
+    <string name="add_duration">समाव</string>
+    <string name="add_done">जाबाय</string>
+    <string name="add_hours">घन्टा</string>
+    <string name="add_minutes">मिनिट</string>
+    <string name="add_fewer_hours">घन्टा खमायहो</string>
+    <string name="add_more_hours">घन्टा बांहो</string>
+    <string name="add_fewer_minutes">मिनिट खमायहो</string>
+    <string name="add_more_minutes">मिनिट बांहो</string>
+</resources>

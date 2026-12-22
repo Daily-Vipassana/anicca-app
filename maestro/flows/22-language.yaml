@@ -1,0 +1,67 @@
+# Mockup rows 1 and 2 · Pick a language at sign-in, change it on Profile (design/mockups/language/)
+# Signs in first: the emulator needs a Google account added in Settings (see 01-sign-in.yaml).
+# The account keeps its language, so the sign-in language screen shows only the first time:
+# when it does not show, Hindi is picked on Profile instead.
+appId: com.dalmia.anicca.debug
+name: 22 - Pick a language
+---
+- launchApp:
+    clearState: true
+- startRecording: 22-language
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Choose your language|Progress|प्रगति"
+    timeout: 20000
+
+# Sign-in language screen: search, pick Hindi, Continue
+- runFlow:
+    when:
+      visible: "Choose your language"
+    commands:
+      - takeScreenshot: 22-choose-language
+      - tapOn: "Search"
+      - inputText: "hin"
+      - tapOn: "हिन्दी"
+      - tapOn: "Continue"
+      - extendedWaitUntil:
+          visible: "प्रगति"
+          timeout: 15000
+      - assertNotVisible: "Choose your language"
+- tapOn:
+    text: "Skip|छोड़ें"
+    optional: true
+
+# Profile: the language box
+# The app may now be in Hindi, so each label also matches its Hindi text
+- tapOn: "Your profile|आपकी प्रोफ़ाइल"
+- extendedWaitUntil:
+    visible: "Theme|थीम"
+    timeout: 5000
+- runFlow:
+    when:
+      notVisible: "हिन्दी"
+    commands:
+      - tapOn: "Change language|भाषा बदलें"
+      - tapOn: "Search|खोजें"
+      - inputText: "hin"
+      - tapOn: "हिन्दी"
+- extendedWaitUntil:
+    visible: "हिन्दी"
+    timeout: 5000
+- takeScreenshot: 22-profile-hindi
+
+# Back to English from the Language sheet, so other flows start as before
+- tapOn: "Change language|भाषा बदलें"
+- extendedWaitUntil:
+    visible: "Search|खोजें"
+    timeout: 5000
+- takeScreenshot: 22-language-sheet
+- tapOn: "Search|खोजें"
+- inputText: "Eng"
+- tapOn: "English"
+- extendedWaitUntil:
+    visible: "Theme"
+    timeout: 5000
+- assertNotVisible: "Search"
+- assertVisible: "English"
+- stopRecording
