@@ -99,4 +99,4 @@ Many old students stop practising after their 10-day course. This app makes dail
 ## Constraints
 
 - Goenka-ji's recordings are VRI copyright, and the old-student terms forbid copying or sharing them. The app has none. Guided recordings come back only with VRI's written permission.
-- The code is planned to be open source, with a public roadmap on GitHub Projects.
+- The code is source available under the MIT Non-AI licence, with a public roadmap on GitHub Projects.
