@@ -78,6 +78,23 @@ class StreakWidgetTest {
     }
 
     @Test
+    fun `each day circle fits inside its column on a narrow widget`() {
+        val root = drawn(state)
+        val dp = app.resources.displayMetrics.density
+        // ponytail: 320dp is about the narrowest a 4-wide widget gets.
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec((320 * dp).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((72 * dp).toInt(), View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, root.measuredWidth, root.measuredHeight)
+
+        val today = root.findViewById<View>(R.id.widget_day_1)
+        val picture = today.parent as View
+        val column = picture.parent as View
+        assertThat(picture.width).isAtMost(column.width)
+    }
+
+    @Test
     fun `a one week streak says Week`() {
         val view = drawn(state.copy(weeks = 1))
 
