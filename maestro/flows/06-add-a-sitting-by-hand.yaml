@@ -11,8 +11,11 @@ name: 06 - Add a sitting by hand
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 15000
-# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
-- tapOn: "Skip"
+# The three tips show only for an account that has not seen them yet: skip them if they show
+# (15-nav-tips.yaml walks through them)
+- tapOn:
+    text: "Skip"
+    optional: true
 # Home → +
 - tapOn: "Add a sitting by hand"
 - extendedWaitUntil:

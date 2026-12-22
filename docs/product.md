@@ -70,7 +70,7 @@ Many old students stop practising after their 10-day course. This app makes dail
   - "Your evening sitting": "Close the day with an hour of stillness"
   - Sunday, if no sitting yet this week: "Keep your N week streak": "One sitting today keeps it going"
 - Reminders don't fire if you have already sat in that slot.
-- Logout and Delete account sit in the three-dots menu at the top right of Profile. Each asks to confirm first. Delete account deletes every sitting in the cloud, the account, and everything the app keeps on the phone, then shows the welcome screen. It needs a connection. Google confirms the account first.
+- Logout and Delete account sit in the three-dots menu at the top right of Profile. Each asks to confirm first. Delete account deletes every sitting and the settings in the cloud, the account, and everything the app keeps on the phone, then shows the welcome screen. It needs a connection. Google confirms the account first.
 
 ### Share
 - One share image (4:5) via the Android Sharesheet (`ACTION_SEND`), with a Save image option. Rules in `design/mockups/share-image/index.md`.

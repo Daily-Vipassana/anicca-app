@@ -26,7 +26,8 @@ fun WelcomeRoute(
     navigator: AppNavigator,
     modifier: Modifier = Modifier,
 ) {
-    val auth = LocalAppContainer.current.auth
+    val container = LocalAppContainer.current
+    val auth = container.auth
     val scope = rememberCoroutineScope()
     var signingIn by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
@@ -46,8 +47,10 @@ fun WelcomeRoute(
             failed = false
             scope.launch {
                 when (auth.signIn()) {
-                    // The spinner stays until Home replaces this screen.
+                    // The spinner stays until Home replaces this screen. On a new phone, the
+                    // account's settings arrive first, so Home opens with the right tips and theme.
                     SignInResult.SignedIn -> {
+                        container.settingsSync.awaitLoaded()
                         navigator.home()
                     }
 

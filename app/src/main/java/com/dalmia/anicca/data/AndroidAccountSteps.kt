@@ -21,6 +21,7 @@ class AndroidAccountSteps(
     private val context: Context,
     private val auth: GoogleAuthRepository,
     private val sittings: SittingRepository,
+    private val cloudSettings: CloudSettingsSync,
     private val database: AppDatabase,
     private val settings: DataStore<Preferences>,
     private val player: SittingPlayer,
@@ -32,6 +33,8 @@ class AndroidAccountSteps(
     override fun stopSitting() = player.discard()
 
     override suspend fun deleteSittings() = sittings.deleteAll()
+
+    override suspend fun deleteSettings() = cloudSettings.deleteCloud()
 
     override suspend fun deleteUser() = auth.deleteUser()
 

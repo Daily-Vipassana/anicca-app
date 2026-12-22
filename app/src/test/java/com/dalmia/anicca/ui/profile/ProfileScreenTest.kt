@@ -533,8 +533,15 @@ class ProfileScreenTest {
         tapDelete()
 
         assertThat(container.account.ran)
-            .containsExactly("isOnline", "confirmAccount", "stopSitting", "deleteSittings", "deleteUser", "wipePhone")
-            .inOrder()
+            .containsExactly(
+                "isOnline",
+                "confirmAccount",
+                "stopSitting",
+                "deleteSittings",
+                "deleteSettings",
+                "deleteUser",
+                "wipePhone",
+            ).inOrder()
         assertThat(navigator.visited).containsExactly("welcome")
     }
 

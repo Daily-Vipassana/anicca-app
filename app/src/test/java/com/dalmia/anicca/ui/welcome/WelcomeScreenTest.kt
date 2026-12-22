@@ -13,8 +13,10 @@ import com.dalmia.anicca.domain.SignInResult
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.testing.FakeSettingsSync
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,9 +29,12 @@ class WelcomeScreenTest {
     private fun showRoute(
         auth: FakeAuthRepository,
         navigator: FakeNavigator,
+        settingsSync: FakeSettingsSync = FakeSettingsSync(),
     ) {
         compose.setContent {
-            CompositionLocalProvider(LocalAppContainer provides FakeAppContainer(auth = auth)) {
+            CompositionLocalProvider(
+                LocalAppContainer provides FakeAppContainer(auth = auth, settingsSync = settingsSync),
+            ) {
                 AniccaTheme { WelcomeRoute(navigator) }
             }
         }
@@ -68,6 +73,23 @@ class WelcomeScreenTest {
         assertThat(auth.signInCalls).isEqualTo(1)
         assertThat(navigator.visited).containsExactly("home")
         compose.onNodeWithContentDescription("Signing in").assertIsDisplayed() // until Home replaces it
+    }
+
+    @Test
+    fun `after signing in, Home waits for the account's settings`() {
+        val sync = FakeSettingsSync().apply { hold = CompletableDeferred() }
+        val navigator = FakeNavigator()
+        showRoute(FakeAuthRepository(SignInResult.SignedIn), navigator, sync)
+
+        compose.onNodeWithText("Continue with Google").performClick()
+        compose.waitForIdle()
+        assertThat(sync.waits).isEqualTo(1)
+        assertThat(navigator.visited).isEmpty()
+        compose.onNodeWithContentDescription("Signing in").assertIsDisplayed()
+
+        sync.hold?.complete(Unit)
+        compose.waitForIdle()
+        assertThat(navigator.visited).containsExactly("home")
     }
 
     @Test

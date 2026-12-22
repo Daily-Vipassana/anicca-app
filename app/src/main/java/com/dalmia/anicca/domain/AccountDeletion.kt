@@ -15,6 +15,9 @@ interface AccountSteps {
     /** Deletes every sitting in the cloud, and waits for the server to confirm. */
     suspend fun deleteSittings()
 
+    /** Deletes the settings in the cloud, and waits for the server to confirm. */
+    suspend fun deleteSettings()
+
     /** Deletes the account itself. */
     suspend fun deleteUser()
 
@@ -25,8 +28,8 @@ interface AccountSteps {
 enum class DeleteAccountResult { Deleted, Cancelled, NoConnection, Failed }
 
 /**
- * Deletes the account in an order that never leaves sittings behind with no account to delete them:
- * the sittings go first, while the account can still delete them, and only then the account.
+ * Deletes the account in an order that never leaves sittings or settings behind with no account to delete them:
+ * the sittings and settings go first, while the account can still delete them, and only then the account.
  * Google confirms the account before anything is deleted, so the last step is never refused.
  */
 suspend fun deleteAccount(steps: AccountSteps): DeleteAccountResult {
@@ -35,6 +38,7 @@ suspend fun deleteAccount(steps: AccountSteps): DeleteAccountResult {
         if (!steps.confirmAccount()) return DeleteAccountResult.Cancelled
         steps.stopSitting()
         steps.deleteSittings()
+        steps.deleteSettings()
         steps.deleteUser()
     } catch (e: CancellationException) {
         throw e

@@ -12,8 +12,11 @@ name: 08 - Profile, reminders and logout
 - extendedWaitUntil:
     visible: "Home"
     timeout: 20000
-# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
-- tapOn: "Skip"
+# The three tips show only for an account that has not seen them yet: skip them if they show
+# (15-nav-tips.yaml walks through them)
+- tapOn:
+    text: "Skip"
+    optional: true
 
 # Home → profile
 # The avatar's content description, from the Home slice
@@ -41,6 +44,13 @@ name: 08 - Profile, reminders and logout
 - assertNotVisible: "7:00 AM"
 - assertVisible: "7:00 PM"
 - takeScreenshot: 08-profile-morning-off
+
+# Put the morning reminder back as it was: the account keeps reminders for the next run
+- tapOn: "Morning sitting"
+- tapOn: "7:00 AM"
+- tapOn: "6"
+- tapOn: "Save"
+- assertVisible: "6:00 AM"
 
 # Three dots → Logout asks first; Cancel keeps you signed in
 - tapOn: "More options"

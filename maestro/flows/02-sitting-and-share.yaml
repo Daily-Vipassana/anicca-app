@@ -13,9 +13,18 @@ name: 02 - Sitting screen and share
 - extendedWaitUntil:
     visible: "0 week streak"
     timeout: 15000
-# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
-- tapOn: "Skip"
+# The three tips show only for an account that has not seen them yet: skip them if they show
+# (15-nav-tips.yaml walks through them)
+- tapOn:
+    text: "Skip"
+    optional: true
 - tapOn: "Sit"
+# The account remembers the switch: turn it back on if an earlier flow left it off.
+- runFlow:
+    when:
+      visible: "55 min"
+    commands:
+      - tapOn: "Start with Anapana"
 - assertVisible: "Start with Anapana"
 - tapOn: "START"
 # Android 13+ asks once for notifications when the first sitting starts.

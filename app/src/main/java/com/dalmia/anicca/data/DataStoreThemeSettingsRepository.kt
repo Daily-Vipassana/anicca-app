@@ -9,7 +9,7 @@ import com.dalmia.anicca.domain.ThemeSettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/** Kept on the phone, as "light", "dark" or "device". */
+/** Kept on the phone and copied to the cloud by [CloudSettingsSync], as "light", "dark" or "device". */
 class DataStoreThemeSettingsRepository(
     private val store: DataStore<Preferences>,
 ) : ThemeSettingsRepository {

@@ -43,14 +43,14 @@ interface AuthRepository {
     suspend fun signOut()
 }
 
-/** Whether the three tips on the bottom bar were already shown on this phone. */
+/** Whether the three tips on the bottom bar were already shown to this account. */
 interface TipsRepository {
     fun seen(): Flow<Boolean>
 
     suspend fun markSeen()
 }
 
-/** The Sit screen's "Start with Anapana" switch, as last left on this phone. */
+/** The Sit screen's "Start with Anapana" switch, as last left. */
 interface SitSettingsRepository {
     fun startWithAnapana(): Flow<Boolean>
 
@@ -77,6 +77,12 @@ interface ThemeSettingsRepository {
     fun mode(): Flow<ThemeMode>
 
     suspend fun save(mode: ThemeMode)
+}
+
+/** Settings that follow the account to every phone it signs in on. */
+interface SettingsSync {
+    /** Waits a few seconds at most for the signed-in account's settings to reach this phone. */
+    suspend fun awaitLoaded()
 }
 
 interface ReminderSettingsRepository {
