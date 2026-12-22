@@ -1,0 +1,90 @@
+# Mockup row 5 · New person (design/mockups/progress/05-new-person.html), second screen: after the first session, on Week
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# The account's own sessions decide what Week shows, so the flow reads the Sessions number on Week,
+# adds a session by hand, checks the number went up by one, then deletes the session.
+# The first screen (no sessions yet) needs an empty account: it shows only right after 14-delete-your-account.yaml.
+appId: com.dalmia.anicca.debug
+name: 21 - Progress - New person
+---
+- launchApp:
+    clearState: true
+- startRecording: 21-progress-new-person
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips on the bottom bar show the first time on an account: skip them if they show
+# (15-nav-tips.yaml walks through them). The account remembers them, so they may not show.
+- tapOn:
+    text: "Skip"
+    optional: true
+
+# Week before: remember the number under Sessions
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible:
+      selected: true
+      containsChild: "Week"
+    timeout: 5000
+- copyTextFrom:
+    text: "[0-9,]+"
+    below: "Sessions"
+- evalScript: ${output.before = parseInt(maestro.copiedText.replace(/,/g, ''))}
+- takeScreenshot: 21-week-before
+
+# A session today, added by hand with the form's defaults
+- tapOn: "Home"
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+# Remember when it started, to find its card and delete it at the end
+- copyTextFrom: "Today at [0-9:]+ [AP]M"
+- evalScript: ${output.today = maestro.copiedText}
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+
+# Week after: one more session, and the week's cards show
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible: "Time each day"
+    timeout: 5000
+- copyTextFrom:
+    text: "[0-9,]+"
+    below: "Sessions"
+- assertTrue: ${parseInt(maestro.copiedText.replace(/,/g, '')) == output.before + 1}
+- takeScreenshot: 21-week-after
+- scrollUntilVisible:
+    element: "Morning and evening"
+    direction: DOWN
+
+# Delete the sessions this flow added, so the account is left as it was
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Add a sitting by hand"
+    timeout: 5000
+- scrollUntilVisible:
+    element: "${output.today} · Added manually"
+    direction: DOWN
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.today} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.today} · Added manually"
+- stopRecording

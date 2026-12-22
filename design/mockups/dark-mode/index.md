@@ -18,4 +18,5 @@ The Sit and player screens stay black in every theme, so they are not shown.
 
 - [Home](png/02-DHome.png)
 - [Progress](png/02-DProgress.png)
+  - Replaced by `design/mockups/progress/`
 - [Profile: after tapping the morning time](png/02-DTime.png)

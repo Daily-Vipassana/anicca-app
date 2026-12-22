@@ -68,7 +68,7 @@ data (Firestore sittings, Room paused sitting, repositories)
 - **`PausedSitting`**: at most one; holds the plan, where in it you are and time sat so far.
 - **`ReminderSettings`**: morning/evening on/off + time.
 
-Raw events are stored so that future analytics (daily streaks, heatmap, yearly recap) can be computed later without a migration.
+Raw events are stored so that future analytics (daily streaks, yearly recap) can be computed later without a migration.
 
 ## Build variants
 

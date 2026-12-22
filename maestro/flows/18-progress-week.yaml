@@ -1,0 +1,130 @@
+# Mockup row 2 · Week (design/mockups/progress/02-week.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds two sessions by hand first, today and on the 1st of last month, so there is a week before this one
+# to go back to and two weeks for Hours per week, even on a new account.
+# Deletes both at the end.
+# Time per practice is not checked: it shows only for sessions timed in the app.
+appId: com.dalmia.anicca.debug
+name: 18 - Progress - Week
+---
+- launchApp:
+    clearState: true
+- startRecording: 18-progress-week
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips on the bottom bar show the first time on an account: skip them if they show
+# (15-nav-tips.yaml walks through them). The account remembers them, so they may not show.
+- tapOn:
+    text: "Skip"
+    optional: true
+
+# A session today, added by hand with the form's defaults
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+# Remember when it started, to find its card and delete it at the end
+- copyTextFrom: "Today at [0-9:]+ [AP]M"
+- evalScript: ${output.today = maestro.copiedText}
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# A session on the 1st of last month
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Date"
+- tapOn: "Change to previous month"
+- tapOn: "[A-Za-z]+, [A-Za-z]+ 1, [0-9]+"
+- tapOn: "Done"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- copyTextFrom: "[A-Za-z]+ 1(, [0-9]+)? at [0-9:]+ [AP]M"
+- evalScript: ${output.past = maestro.copiedText}
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+
+# Progress opens on All time
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- assertVisible:
+    selected: true
+    containsChild: "All time"
+
+# Week: this week's name between the arrows, only the back arrow, then the totals
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible: "Time each day"
+    timeout: 5000
+- assertVisible:
+    selected: true
+    containsChild: "Week"
+- assertVisible: "[A-Za-z]+ [0-9]+ - ([A-Za-z]+ )?[0-9]+"
+- assertVisible: "Previous"
+- assertNotVisible: "Next"
+- assertVisible: "Total time"
+- assertVisible: "Sessions"
+- assertVisible: "Days"
+- assertVisible: "Average"
+- takeScreenshot: 18-week-top
+- scrollUntilVisible:
+    element: "Hours per week"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Morning and evening"
+    direction: DOWN
+- takeScreenshot: 18-week-end
+
+# Back one week: the forward arrow appears
+- scrollUntilVisible:
+    element: "Previous"
+    direction: UP
+- tapOn: "Previous"
+- extendedWaitUntil:
+    visible: "Next"
+    timeout: 5000
+- assertVisible: "Total time"
+- assertVisible: "Time each day"
+- takeScreenshot: 18-week-past
+
+# Delete the sessions this flow added, so the account is left as it was
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Add a sitting by hand"
+    timeout: 5000
+- scrollUntilVisible:
+    element: "${output.today} · Added manually"
+    direction: DOWN
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.today} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.today} · Added manually"
+- scrollUntilVisible:
+    element: "${output.past} · Added manually"
+    direction: DOWN
+    timeout: 120000
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.past} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.past} · Added manually"
+- stopRecording

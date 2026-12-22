@@ -1,0 +1,124 @@
+# Mockup row 1 · All time (design/mockups/progress/01-all-time.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds two sessions by hand first, today and on the 1st of last month, so the two monthly charts
+# always have two months to draw, even on a new account.
+# Deletes both at the end.
+appId: com.dalmia.anicca.debug
+name: 17 - Progress - All time
+---
+- launchApp:
+    clearState: true
+- startRecording: 17-progress-all-time
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips on the bottom bar show the first time on an account: skip them if they show
+# (15-nav-tips.yaml walks through them). The account remembers them, so they may not show.
+- tapOn:
+    text: "Skip"
+    optional: true
+
+# A session today, added by hand with the form's defaults
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+# Remember when it started, to find its card and delete it at the end
+- copyTextFrom: "Today at [0-9:]+ [AP]M"
+- evalScript: ${output.today = maestro.copiedText}
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# A session on the 1st of last month
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Date"
+- tapOn: "Change to previous month"
+- tapOn: "[A-Za-z]+, [A-Za-z]+ 1, [0-9]+"
+- tapOn: "Done"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- copyTextFrom: "[A-Za-z]+ 1(, [0-9]+)? at [0-9:]+ [AP]M"
+- evalScript: ${output.past = maestro.copiedText}
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+
+# Progress opens on All time: the totals, with no period row and no arrows
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- assertVisible:
+    selected: true
+    containsChild: "All time"
+- assertVisible: "Sessions"
+- assertVisible: "Days"
+- assertVisible: "Average"
+- assertNotVisible: "Previous"
+- assertNotVisible: "Next"
+# The totals card has no arrows on All time, but the Hours per month chart below it does once there are
+# two months of sessions, so arrows are not checked here (ProgressScreenTest covers the totals card).
+- assertVisible: "[0-9]+ week streak"
+- takeScreenshot: 17-all-time-top
+
+# The streak card opens the streak calendar, and Back returns to All time
+- tapOn: "[0-9]+ week streak"
+- extendedWaitUntil:
+    visible: "Back"
+    timeout: 5000
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 5000
+- assertVisible:
+    selected: true
+    containsChild: "All time"
+
+# The two monthly charts further down
+- scrollUntilVisible:
+    element: "Hours per month"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Average session length"
+    direction: DOWN
+- takeScreenshot: 17-all-time-end
+
+# Delete the sessions this flow added, so the account is left as it was
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Add a sitting by hand"
+    timeout: 5000
+- scrollUntilVisible:
+    element: "${output.today} · Added manually"
+    direction: DOWN
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.today} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.today} · Added manually"
+- scrollUntilVisible:
+    element: "${output.past} · Added manually"
+    direction: DOWN
+    timeout: 120000
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${output.past} · Added manually"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${output.past} · Added manually"
+- stopRecording

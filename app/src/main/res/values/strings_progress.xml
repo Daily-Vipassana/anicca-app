@@ -1,12 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="progress_title">Progress</string>
-    <string name="progress_this_week">This week</string>
-    <string name="progress_last_12_weeks">Last 12 weeks</string>
-    <string name="progress_hours_a_week">Hours a week</string>
-    <string name="progress_all_time">All time</string>
-    <string name="progress_time">Time</string>
-    <string name="progress_sittings">Sittings</string>
+
+    <string name="progress_tab_all_time">All time</string>
+    <string name="progress_tab_week">Week</string>
+    <string name="progress_tab_month">Month</string>
+    <string name="progress_tab_year">Year</string>
+
+    <string name="progress_previous">Previous</string>
+    <string name="progress_next">Next</string>
+
+    <string name="progress_total_time">Total time</string>
+    <string name="progress_sessions">Sessions</string>
     <string name="progress_days">Days</string>
     <string name="progress_average">Average</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">Up</string>
+    <string name="progress_down">Down</string>
+
+    <string name="progress_hours_per_week">Hours per week</string>
+    <string name="progress_hours_per_month">Hours per month</string>
+    <string name="progress_hours_per_year">Hours per year</string>
+    <string name="progress_average_length">Average session length</string>
+    <string name="progress_time_each_day">Time each day</string>
+    <string name="progress_morning_evening">Morning and evening</string>
+    <string name="progress_time_per_practice">Time per practice</string>
+    <string name="progress_session_length">Session length</string>
+    <string name="progress_year_total">Total time over the year</string>
+    <string name="progress_this_year">This year</string>
+    <string name="progress_last_year">Last year</string>
+    <string name="progress_less">Less</string>
+    <string name="progress_more">More</string>
+
+    <string name="progress_under_30m">Under 30m</string>
+    <string name="progress_30m_to_45m">30m to 45m</string>
+    <string name="progress_45m_to_1h">45m to 1h</string>
+    <string name="progress_1h_to_2h">1h to 2h</string>
+    <string name="progress_2h_or_more">2h or more</string>
 </resources>
