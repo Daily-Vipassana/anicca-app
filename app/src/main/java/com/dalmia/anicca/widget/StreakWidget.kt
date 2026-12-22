@@ -31,6 +31,8 @@ import com.dalmia.anicca.domain.nextMidnight
 import com.dalmia.anicca.domain.showsDate
 import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.localized
+import com.dalmia.anicca.ui.common.dayName
+import com.dalmia.anicca.ui.common.locale
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.NightPalette
@@ -42,11 +44,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.DayOfWeek
-import java.time.Duration
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.TextStyle
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlin.time.Clock
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Instant
 
 /**
  * The home screen widget: the weekly streak and this week's days.
@@ -73,7 +77,7 @@ class StreakWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_REFRESH = "com.dalmia.anicca.widget.REFRESH"
         private const val READ_TIMEOUT_MS = 8_000L
-        internal val RETRY_AFTER: Duration = Duration.ofMinutes(15)
+        internal val RETRY_AFTER: Duration = 15.minutes
         private const val BIG_NUMBER = 100
         private const val FIRE_NUMBER_SP = 16f
         private const val FIRE_NUMBER_SMALL_SP = 12f
@@ -124,7 +128,7 @@ class StreakWidget : AppWidgetProvider() {
             sittings: Flow<List<Sitting>>,
             mode: Flow<ThemeMode>,
             timeoutMs: Long = READ_TIMEOUT_MS,
-            now: Instant = Instant.now(),
+            now: Instant = Clock.System.now(),
         ) {
             // Firestore answers from the phone's copy, but a cold start can still hang.
             val list = withTimeoutOrNull(timeoutMs) { sittings.first() }
@@ -141,13 +145,13 @@ class StreakWidget : AppWidgetProvider() {
             context: Context,
             sittings: List<Sitting>,
             mode: ThemeMode,
-            now: Instant = Instant.now(),
+            now: Instant = Clock.System.now(),
         ) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, StreakWidget::class.java))
             if (ids.isEmpty()) return
             // Read fresh, so a new time zone is picked up.
-            val zone = ZoneId.systemDefault()
+            val zone = TimeZoneContext.System.currentTimeZone()
             manager.updateAppWidget(ids, views(context.localized(), streakWeek(sittings, now, zone), mode))
             scheduleRefresh(context, nextMidnight(now, zone))
         }
@@ -189,8 +193,7 @@ class StreakWidget : AppWidgetProvider() {
                 views.setTextViewText(DATE_IDS[index], if (day.showsDate) state.dates[index].toString() else "")
                 views.color(themes, DATE_IDS[index], "setTextColor") { it.ink }
 
-                val dayName =
-                    DayOfWeek.of(index + 1).getDisplayName(TextStyle.FULL, context.resources.configuration.locales[0])
+                val dayName = dayName(DayOfWeek(index + 1), context.resources.locale())
                 views.setContentDescription(
                     dayId,
                     context.getString(
@@ -231,7 +234,7 @@ class StreakWidget : AppWidgetProvider() {
                     refreshIntent(context),
                     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
                 )
-            alarms.set(AlarmManager.RTC, at.toEpochMilli(), pending)
+            alarms.set(AlarmManager.RTC, at.toEpochMilliseconds(), pending)
         }
 
         private fun DayMark.icon(): Int =

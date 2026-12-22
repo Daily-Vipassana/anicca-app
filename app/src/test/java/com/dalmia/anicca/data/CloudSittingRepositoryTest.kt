@@ -13,19 +13,15 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneOffset
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 
 class CloudSittingRepositoryTest {
     private var now = Instant.parse("2026-12-14T06:00:00Z")
     private val clock =
-        object : Clock() {
-            override fun getZone() = ZoneOffset.UTC
-
-            override fun withZone(zone: java.time.ZoneId?) = this
-
-            override fun instant() = now
+        object : Clock {
+            override fun now(): Instant = now
         }
     private val auth = FakeAuthRepository().apply { current.value = FakeAuthRepository.USER }
     private val docs = FakeSittingDocs()
@@ -112,9 +108,9 @@ class CloudSittingRepositoryTest {
     @Test
     fun `editing a sitting keeps when it was first created`() =
         runTest {
-            val created = now.toEpochMilli()
+            val created = now.toEpochMilliseconds()
             sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
-            now = now.plusSeconds(600)
+            now += 600.seconds
 
             sittings.save(sitting("a", "2026-12-13T07:00:00Z"))
 
@@ -123,8 +119,8 @@ class CloudSittingRepositoryTest {
                     .getValue(uid)
                     .getValue("a")
             assertThat(doc.createdAtMs).isEqualTo(created)
-            assertThat(doc.updatedAtMs).isEqualTo(now.toEpochMilli())
-            assertThat(doc.startedAtMs).isEqualTo(Instant.parse("2026-12-13T07:00:00Z").toEpochMilli())
+            assertThat(doc.updatedAtMs).isEqualTo(now.toEpochMilliseconds())
+            assertThat(doc.startedAtMs).isEqualTo(Instant.parse("2026-12-13T07:00:00Z").toEpochMilliseconds())
         }
 
     @Test
@@ -147,8 +143,8 @@ class CloudSittingRepositoryTest {
                 docs.byUser.value
                     .getValue(uid)
                     .getValue("a")
-            assertThat(doc.createdAtMs).isEqualTo(now.toEpochMilli())
-            assertThat(doc.updatedAtMs).isEqualTo(now.toEpochMilli())
+            assertThat(doc.createdAtMs).isEqualTo(now.toEpochMilliseconds())
+            assertThat(doc.updatedAtMs).isEqualTo(now.toEpochMilliseconds())
         }
 
     @Test

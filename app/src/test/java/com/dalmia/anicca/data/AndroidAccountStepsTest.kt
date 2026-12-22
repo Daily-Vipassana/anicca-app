@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
-import java.time.Instant
+import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class AndroidAccountStepsTest {

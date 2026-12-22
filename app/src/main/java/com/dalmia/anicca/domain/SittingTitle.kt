@@ -1,19 +1,20 @@
 package com.dalmia.anicca.domain
 
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 /** Morning before noon local time, evening from noon. Decides the sky (dawn or dusk). */
 enum class TimeOfDay { MORNING, EVENING }
 
 fun timeOfDay(
     startedAt: Instant,
-    zone: ZoneId,
-): TimeOfDay = if (startedAt.atZone(zone).toLocalTime() < NOON) TimeOfDay.MORNING else TimeOfDay.EVENING
+    zone: TimeZone,
+): TimeOfDay = if (startedAt.toLocalDateTime(zone).time < NOON) TimeOfDay.MORNING else TimeOfDay.EVENING
 
 /** The day a sitting started, as its card names it. The words live in strings.xml. */
 sealed interface SittingDay {
@@ -37,18 +38,18 @@ sealed interface SittingDay {
 fun sittingDay(
     startedAt: Instant,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
 ): SittingDay {
-    val today = now.atZone(zone).toLocalDate()
-    val day = startedAt.atZone(zone).toLocalDate()
-    val daysAgo = ChronoUnit.DAYS.between(day, today)
+    val today = now.toLocalDateTime(zone).date
+    val day = startedAt.toLocalDateTime(zone).date
+    val daysAgo = day.daysUntil(today)
     return when {
-        daysAgo == 0L -> SittingDay.Today
-        daysAgo == 1L -> SittingDay.Yesterday
-        daysAgo in 2L until DAYS_IN_A_WEEK -> SittingDay.Weekday(day.dayOfWeek)
+        daysAgo == 0 -> SittingDay.Today
+        daysAgo == 1 -> SittingDay.Yesterday
+        daysAgo in 2 until DAYS_IN_A_WEEK -> SittingDay.Weekday(day.dayOfWeek)
         else -> SittingDay.Date(day, withYear = day.year != today.year)
     }
 }
 
-private val NOON: LocalTime = LocalTime.NOON
-private const val DAYS_IN_A_WEEK = 7L
+private val NOON = LocalTime(12, 0)
+private const val DAYS_IN_A_WEEK = 7

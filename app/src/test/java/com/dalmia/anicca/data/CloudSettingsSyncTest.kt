@@ -15,11 +15,11 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalTime
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.time.LocalTime
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CloudSettingsSyncTest {
@@ -60,7 +60,7 @@ class CloudSettingsSyncTest {
                     .settings()
                     .first()
                     .morning.time,
-            ).isEqualTo(LocalTime.of(6, 30))
+            ).isEqualTo(LocalTime(6, 30))
         }
 
     @Test
@@ -83,7 +83,7 @@ class CloudSettingsSyncTest {
 
             tips.markSeen()
             sit.saveStartWithAnapana(false)
-            reminders.save(ReminderSettings(morning = Reminder(enabled = true, time = LocalTime.of(5, 45))))
+            reminders.save(ReminderSettings(morning = Reminder(enabled = true, time = LocalTime(5, 45))))
             DataStoreThemeSettingsRepository(store).save(ThemeMode.DARK)
             DataStoreThemeSettingsRepository(store).saveLanguage("hi")
 

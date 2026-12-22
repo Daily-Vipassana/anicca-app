@@ -4,12 +4,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.dalmia.anicca.AniccaApp
+import com.dalmia.anicca.PhoneClock
 import com.dalmia.anicca.domain.ReminderSlot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import java.time.Clock
 
 /** Reminder alarms, plus re-setting them after a reboot, an app update or a clock change. */
 class ReminderReceiver : BroadcastReceiver() {
@@ -19,8 +19,8 @@ class ReminderReceiver : BroadcastReceiver() {
     ) {
         val app = context.applicationContext as AniccaApp
         val container = app.container
-        // A fresh clock, so a new time zone is picked up.
-        val clock = Clock.systemDefaultZone()
+        // Reads the time zone at each call, so a new time zone is picked up.
+        val clock = PhoneClock
         val alarm =
             ReminderAlarm(
                 settings = container.reminderSettings,

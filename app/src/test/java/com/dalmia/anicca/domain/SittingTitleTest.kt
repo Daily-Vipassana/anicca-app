@@ -1,20 +1,24 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.ZoneId
+import kotlin.time.Instant
 
 class SittingTitleTest {
-    private val zone: ZoneId = ZoneId.of("Asia/Kolkata")
+    private val zone: TimeZone = TimeZoneContext.System.get("Asia/Kolkata")
 
     /** Friday 18 December 2026, 9:00 PM in Kolkata. */
     private val now: Instant = at("2026-12-18T21:00")
 
-    private fun at(local: String): Instant = LocalDateTime.parse(local).atZone(zone).toInstant()
+    private fun at(local: String): Instant =
+        LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     // --- Morning, afternoon, evening or night ---
 
@@ -63,7 +67,7 @@ class SittingTitleTest {
         val instant = Instant.parse("2026-12-18T07:00:00Z")
 
         assertThat(timeOfDay(instant, zone)).isEqualTo(TimeOfDay.EVENING)
-        assertThat(timeOfDay(instant, ZoneId.of("UTC"))).isEqualTo(TimeOfDay.MORNING)
+        assertThat(timeOfDay(instant, TimeZone.UTC)).isEqualTo(TimeOfDay.MORNING)
     }
 
     // --- When-line ---

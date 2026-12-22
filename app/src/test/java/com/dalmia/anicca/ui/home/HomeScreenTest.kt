@@ -36,20 +36,26 @@ import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.testing.TestClock
 import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.common.StreakCardTags
 import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.minus
+import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.time.Clock
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w390dp-h1400dp")
@@ -57,10 +63,11 @@ class HomeScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val zone = ZoneId.of("Asia/Kolkata")
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
 
     /** Friday 18 December 2026, 9:00 AM, as in the mockups. */
-    private val clock = Clock.fixed(LocalDateTime.parse("2026-12-18T09:00").atZone(zone).toInstant(), zone)
+    private val clock =
+        TestClock(LocalDateTime.parse("2026-12-18T09:00").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE), zone)
 
     private val container = FakeAppContainer(clock = clock)
     private val navigator = FakeNavigator()
@@ -73,7 +80,7 @@ class HomeScreenTest {
         partSeconds: Map<Section, Long>? = null,
     ) = Sitting(
         id = id,
-        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        startedAt = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
         timeSatSeconds = minutes * 60,
         source = source,
         partSeconds = partSeconds,
@@ -87,7 +94,7 @@ class HomeScreenTest {
             sitting("2026-12-16T06:00", 45),
             sitting("2026-12-17T06:05", 61, id = "thu-morning"),
             sitting("2026-12-17T19:30", 60, id = "thu-evening"),
-        ) + (1L..5L).map { sitting(LocalDateTime.parse("2026-12-09T06:00").minusWeeks(it - 1).toString(), 60) }
+        ) + (1L..5L).map { sitting("${LocalDate.parse("2026-12-09").minus(it - 1, DateTimeUnit.WEEK)}T06:00", 60) }
 
     private fun show(
         sittings: List<Sitting> = emptyList(),
@@ -721,7 +728,7 @@ class HomeScreenTest {
         val earlier =
             (1L..9L).map {
                 sitting(
-                    LocalDateTime.parse("2026-12-07T06:00").minusWeeks(it - 1).toString(),
+                    "${LocalDate.parse("2026-12-07").minus(it - 1, DateTimeUnit.WEEK)}T06:00",
                     60,
                 )
             }
@@ -740,7 +747,7 @@ class HomeScreenTest {
         val earlier =
             (1L..9L).map {
                 sitting(
-                    LocalDateTime.parse("2026-12-07T06:00").minusWeeks(it - 1).toString(),
+                    "${LocalDate.parse("2026-12-07").minus(it - 1, DateTimeUnit.WEEK)}T06:00",
                     60,
                 )
             }
@@ -749,7 +756,7 @@ class HomeScreenTest {
 
         val res = RuntimeEnvironment.getApplication().resources
         val cards =
-            homeState(sittings, null, null, clock.instant(), zone, res).cards.associate {
+            homeState(sittings, null, null, clock.now(), zone, res).cards.associate {
                 it.id to
                     it.streakBanner
             }
@@ -783,7 +790,7 @@ class HomeScreenTest {
 
     private fun paused() =
         PausedSitting(
-            startedAt = LocalDateTime.parse("2026-12-18T06:00").atZone(zone).toInstant(),
+            startedAt = LocalDateTime.parse("2026-12-18T06:00").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
             startWithAnapana = true,
             timeSatSeconds = 400,
             sectionIndex = 0,

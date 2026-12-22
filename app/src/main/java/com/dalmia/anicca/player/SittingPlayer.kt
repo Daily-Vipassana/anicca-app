@@ -4,7 +4,7 @@ import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.TimedSession
 import kotlinx.coroutines.flow.StateFlow
-import java.time.Instant
+import kotlin.time.Instant
 
 /** Where the one timed sitting is. */
 sealed interface PlayerStatus {

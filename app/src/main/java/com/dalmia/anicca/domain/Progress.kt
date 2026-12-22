@@ -1,9 +1,14 @@
 package com.dalmia.anicca.domain
 
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.minus
+import kotlinx.datetime.monthsUntil
+import kotlinx.datetime.plus
+import kotlinx.datetime.yearMonth
 import kotlin.math.roundToInt
 
 /*
@@ -13,29 +18,29 @@ import kotlin.math.roundToInt
 
 /** The Week, Month and Year tabs. Weeks run Monday to Sunday. */
 enum class Period(
-    private val unit: ChronoUnit,
+    private val unit: DateTimeUnit.DateBased,
 ) {
-    WEEK(ChronoUnit.WEEKS),
-    MONTH(ChronoUnit.MONTHS),
-    YEAR(ChronoUnit.YEARS),
+    WEEK(DateTimeUnit.WEEK),
+    MONTH(DateTimeUnit.MONTH),
+    YEAR(DateTimeUnit.YEAR),
     ;
 
     /** The first day of the week, month or year holding [date]. */
     fun startOf(date: LocalDate): LocalDate =
         when (this) {
             WEEK -> weekStartOf(date)
-            MONTH -> date.withDayOfMonth(1)
-            YEAR -> date.withDayOfYear(1)
+            MONTH -> LocalDate(date.year, date.month, 1)
+            YEAR -> LocalDate(date.year, 1, 1)
         }
 
     /** The first day of the period [n] periods after the one starting on [start]; earlier when [n] is negative. */
     fun shift(
         start: LocalDate,
         n: Int,
-    ): LocalDate = start.plus(n.toLong(), unit)
+    ): LocalDate = start.plus(n, unit)
 
     /** The last day of the period starting on [start]. */
-    fun endOf(start: LocalDate): LocalDate = shift(start, 1).minusDays(1)
+    fun endOf(start: LocalDate): LocalDate = shift(start, 1).minus(1, DateTimeUnit.DAY)
 }
 
 /** Total time, number of sessions and number of different days with a session. */
@@ -50,7 +55,7 @@ data class Totals(
 
 fun totals(
     sittings: List<Sitting>,
-    zone: ZoneId,
+    zone: TimeZone,
 ): Totals =
     Totals(
         seconds = sittings.sumOf { it.timeSatSeconds },
@@ -62,7 +67,7 @@ fun totals(
 fun List<Sitting>.between(
     from: LocalDate,
     to: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<Sitting> = filter { it.localDate(zone) in from..to }
 
 /**
@@ -83,7 +88,7 @@ fun secondsPerDay(
     from: LocalDate,
     to: LocalDate,
     today: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<Long?> {
     val byDay = sittings.byDay(zone)
     return days(from, to).map { date ->
@@ -100,7 +105,7 @@ fun morningEvening(
     from: LocalDate,
     to: LocalDate,
     today: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<Set<TimeOfDay>> {
     val byDay = sittings.byDay(zone)
     return days(from, minOf(to, today)).map { date ->
@@ -114,7 +119,7 @@ fun secondsPerPeriod(
     period: Period,
     lastStart: LocalDate,
     count: Int,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<Long> {
     val byStart = sittings.groupBy { period.startOf(it.localDate(zone)) }
     return (count - 1 downTo 0).map { back ->
@@ -135,13 +140,14 @@ fun averageBeforeLast(
     period: Period,
     lastStart: LocalDate,
     count: Int,
-    zone: ZoneId,
+    zone: TimeZone,
 ): Long {
     val firstStart = period.startOf(firstSessionDate(sittings, zone) ?: return 0)
     // Newest first, so the last one is the oldest period kept.
     val finished = (1 until count).map { period.shift(lastStart, -it) }.filter { it >= firstStart }
     if (finished.isEmpty()) return 0
-    return sittings.between(finished.last(), lastStart.minusDays(1), zone).sumOf { it.timeSatSeconds } / finished.size
+    return sittings.between(finished.last(), lastStart.minus(1, DateTimeUnit.DAY), zone).sumOf { it.timeSatSeconds } /
+        finished.size
 }
 
 /**
@@ -151,9 +157,17 @@ fun averageBeforeLast(
 fun dailyAverageSeconds(
     sittings: List<Sitting>,
     weekStart: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ): Long? {
-    val before = totals(sittings.between(weekStart.minusWeeks(AVERAGE_WEEKS), weekStart.minusDays(1), zone), zone)
+    val before =
+        totals(
+            sittings.between(
+                weekStart.minus(AVERAGE_WEEKS, DateTimeUnit.WEEK),
+                weekStart.minus(1, DateTimeUnit.DAY),
+                zone,
+            ),
+            zone,
+        )
     return if (before.days == 0) null else before.seconds / before.days
 }
 
@@ -161,19 +175,19 @@ fun dailyAverageSeconds(
 fun monthsSinceFirst(
     sittings: List<Sitting>,
     today: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<YearMonth> {
-    val first = YearMonth.from(firstSessionDate(sittings, zone) ?: return emptyList())
-    return (0..ChronoUnit.MONTHS.between(first, YearMonth.from(today))).map { first.plusMonths(it) }
+    val first = (firstSessionDate(sittings, zone) ?: return emptyList()).yearMonth
+    return (0..first.monthsUntil(today.yearMonth)).map { first.plus(it, DateTimeUnit.MONTH) }
 }
 
 /** Average session length in each of [months]; null for a month with no sessions, which has no average. */
 fun averageLengthPerMonth(
     sittings: List<Sitting>,
     months: List<YearMonth>,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<Long?> {
-    val byMonth = sittings.groupBy { YearMonth.from(it.localDate(zone)) }
+    val byMonth = sittings.groupBy { it.localDate(zone).yearMonth }
     return months.map { month -> byMonth[month]?.let { totals(it, zone).averageSeconds } }
 }
 
@@ -203,8 +217,8 @@ fun lengthBuckets(sittings: List<Sitting>): List<Pair<LengthBucket, Int>> =
     sittings
         .groupingBy { sitting -> LengthBucket.entries.last { sitting.timeSatSeconds >= it.fromSeconds } }
         .eachCount()
-        .toSortedMap()
         .toList()
+        .sortedBy { it.first }
 
 /**
  * Total seconds so far at the end of each month of [year], January to [lastMonth] (1 to 12).
@@ -214,19 +228,19 @@ fun runningTotalByMonth(
     sittings: List<Sitting>,
     year: Int,
     lastMonth: Int,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<Long> =
-    secondsPerPeriod(sittings, Period.MONTH, LocalDate.of(year, lastMonth, 1), lastMonth, zone)
+    secondsPerPeriod(sittings, Period.MONTH, LocalDate(year, lastMonth, 1), lastMonth, zone)
         .runningReduce(Long::plus)
 
 /** The day of the earliest session, or null when there are none. */
 fun firstSessionDate(
     sittings: List<Sitting>,
-    zone: ZoneId,
+    zone: TimeZone,
 ): LocalDate? = sittings.minOfOrNull { it.localDate(zone) }
 
 /** Weeks the average line on Time each day looks back over. */
-private const val AVERAGE_WEEKS = 12L
+private const val AVERAGE_WEEKS = 12
 
 private const val PERCENT = 100.0
 private const val SECONDS_PER_MINUTE = 60L
@@ -235,4 +249,4 @@ private const val SECONDS_PER_HOUR = 3_600L
 private fun days(
     from: LocalDate,
     to: LocalDate,
-): List<LocalDate> = (0..ChronoUnit.DAYS.between(from, to)).map { from.plusDays(it) }
+): List<LocalDate> = (0..from.daysUntil(to)).map { from.plus(it, DateTimeUnit.DAY) }

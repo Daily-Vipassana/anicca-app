@@ -1,16 +1,22 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 class ShareImageTest {
     /** English units, as in strings.xml. */
     private val units = DurationUnits({ "${it}h" }, { "${it}m" }, { "${it}s" })
 
-    private val zone = ZoneId.of("Asia/Kolkata")
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
 
     private fun sitting(
         id: String,
@@ -18,17 +24,18 @@ class ShareImageTest {
         minutes: Long = 60,
     ) = Sitting(
         id = id,
-        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        startedAt = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
         timeSatSeconds = minutes * 60,
         source = SittingSource.PLAYER,
     )
 
-    private fun partAt(time: String) = partOfDay(LocalDateTime.parse("2026-12-15T$time").atZone(zone).toInstant(), zone)
+    private fun partAt(time: String) =
+        partOfDay(LocalDateTime.parse("2026-12-15T$time").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE), zone)
 
     /** One 60-minute sitting at 06:00 on the Monday of each of the [weeks] weeks before the week of 2026-12-14. */
     private fun earlierWeeks(weeks: Int): List<Sitting> =
         (1..weeks).map { back ->
-            val monday = LocalDate.parse("2026-12-14").minusWeeks(back.toLong())
+            val monday = LocalDate.parse("2026-12-14").minus(back, DateTimeUnit.WEEK)
             sitting("w$back", "${monday}T06:00")
         }
 
@@ -81,9 +88,9 @@ class ShareImageTest {
 
     @Test
     fun `part of day uses the local time of the session`() {
-        val instant = LocalDateTime.parse("2026-12-15T06:00").atZone(zone).toInstant()
+        val instant = LocalDateTime.parse("2026-12-15T06:00").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
-        val utcPart = partOfDay(instant, ZoneId.of("UTC"))
+        val utcPart = partOfDay(instant, TimeZone.UTC)
 
         assertThat(utcPart).isEqualTo(PartOfDay.NIGHT)
     }
@@ -226,7 +233,13 @@ class ShareImageTest {
     @Test
     fun `the streak is counted at the time of the session, not from later sessions`() {
         val old = sitting("old", "2026-12-15T06:00")
-        val later = (1..5).map { sitting("later$it", "${LocalDate.parse("2026-12-15").plusWeeks(it.toLong())}T06:00") }
+        val later =
+            (1..5).map {
+                sitting(
+                    "later$it",
+                    "${LocalDate.parse("2026-12-15").plus(it, DateTimeUnit.WEEK)}T06:00",
+                )
+            }
         val all = earlierWeeks(9) + old + later
 
         val image = shareImage(old, all, zone)

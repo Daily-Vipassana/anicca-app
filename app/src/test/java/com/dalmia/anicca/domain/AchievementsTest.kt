@@ -1,13 +1,18 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 class AchievementsTest {
-    private val zone: ZoneId = ZoneId.of("Asia/Kolkata")
+    private val zone: TimeZone = TimeZoneContext.System.get("Asia/Kolkata")
 
     private fun sat(
         local: String,
@@ -18,7 +23,7 @@ class AchievementsTest {
         parts: Map<Section, Long>? = null,
     ) = Sitting(
         id = id,
-        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        startedAt = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
         timeSatSeconds = minutes * 60,
         source = source,
         startWithAnapana = startWithAnapana,
@@ -282,8 +287,8 @@ class AchievementsTest {
         val all =
             (0L..6L).flatMap {
                 listOf(
-                    sat("${monday.plusDays(it)}T06:00", 30),
-                    sat("${monday.plusDays(it)}T18:00", 20),
+                    sat("${monday.plus(it, DateTimeUnit.DAY)}T06:00", 30),
+                    sat("${monday.plus(it, DateTimeUnit.DAY)}T18:00", 20),
                 )
             }
 
@@ -294,7 +299,7 @@ class AchievementsTest {
     @Test
     fun `a sitting on all seven days of a week earns every day this week once`() {
         val monday = LocalDate.parse("2026-12-14")
-        val all = (0L..6L).map { sat("${monday.plusDays(it)}T06:00", 30) } + sat("2026-12-20T07:00", 20)
+        val all = (0L..6L).map { sat("${monday.plus(it, DateTimeUnit.DAY)}T06:00", 30) } + sat("2026-12-20T07:00", 20)
 
         assertThat(kinds(all, "2026-12-20T06:00")).contains(AchievementKind.EVERY_DAY_WEEK)
         assertThat(kinds(all, "2026-12-20T07:00")).doesNotContain(AchievementKind.EVERY_DAY_WEEK)
@@ -374,7 +379,7 @@ class AchievementsTest {
     @Test
     fun `the 100th, 365th and 1000th sittings earn their counts`() {
         val first = LocalDate.parse("2024-01-01")
-        val all = (0L until 1001L).map { sat("${first.plusDays(it)}T06:00", 20, id = "s${it + 1}") }
+        val all = (0L until 1001L).map { sat("${first.plus(it, DateTimeUnit.DAY)}T06:00", 20, id = "s${it + 1}") }
         val badges = achievementsBySitting(all, zone)
 
         val counted =

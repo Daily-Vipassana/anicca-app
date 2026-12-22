@@ -53,7 +53,7 @@ fun SittingRoute(
                     sitting,
                     loaded,
                     res,
-                ) { sittingState(sitting, loaded, container.clock.instant(), container.clock.zone, res) },
+                ) { sittingState(sitting, loaded, container.clock.now(), container.clock.zone, res) },
             // The back arrow leaves the sitting the same way Done does, as in the mockups.
             onBack = navigator::home,
             onShare = { navigator.share(id) },

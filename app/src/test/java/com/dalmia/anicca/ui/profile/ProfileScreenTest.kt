@@ -44,12 +44,12 @@ import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.datetime.LocalTime
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.time.LocalTime
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w411dp-h891dp")
@@ -259,7 +259,7 @@ class ProfileScreenTest {
         shadowOf(ApplicationProvider.getApplicationContext<Application>())
             .grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(5, 30)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(5, 30)))
         showRoute()
         compose.onNodeWithText("5:30 AM").assertDoesNotExist()
 
@@ -268,7 +268,7 @@ class ProfileScreenTest {
 
         compose.onNodeWithText("Morning sitting").assertIsOn()
         compose.onNodeWithText("5:30 AM").assertIsDisplayed()
-        assertThat(container.reminderSettings.current.value.morning).isEqualTo(Reminder(true, LocalTime.of(5, 30)))
+        assertThat(container.reminderSettings.current.value.morning).isEqualTo(Reminder(true, LocalTime(5, 30)))
         assertThat(asks).isEqualTo(0)
     }
 
@@ -276,7 +276,7 @@ class ProfileScreenTest {
     fun `switching a reminder on asks for notifications and stays on when allowed`() {
         container.notifications.current = NotificationState.ASK
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         answer = true
         showRoute()
 
@@ -292,7 +292,7 @@ class ProfileScreenTest {
     fun `refusing notifications switches the reminder back off`() {
         container.notifications.current = NotificationState.ASK
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         answer = false
         showRoute()
 
@@ -311,7 +311,7 @@ class ProfileScreenTest {
     fun `switching a reminder on when notifications are off for the app opens settings instead of asking`() {
         container.notifications.current = NotificationState.BLOCKED
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         showRoute()
 
         compose.onNodeWithText("Morning sitting").performClick()
@@ -330,7 +330,7 @@ class ProfileScreenTest {
         explainAfterNo = false
         answer = false
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         showRoute()
 
         compose.onNodeWithText("Morning sitting").performClick()
@@ -349,7 +349,7 @@ class ProfileScreenTest {
         explainAfterNo = false
         answer = false
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         showRoute()
 
         // Android's question is a screen of its own: Profile pauses while it is up...
@@ -374,7 +374,7 @@ class ProfileScreenTest {
         explainAfterNo = false
         answer = false
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         showRoute()
 
         compose.onNodeWithText("Morning sitting").performClick()
@@ -389,8 +389,8 @@ class ProfileScreenTest {
         container.notifications.current = NotificationState.BLOCKED
         container.reminderSettings.current.value =
             ReminderSettings(
-                morning = Reminder(enabled = false, time = LocalTime.of(6, 0)),
-                evening = Reminder(enabled = false, time = LocalTime.of(19, 0)),
+                morning = Reminder(enabled = false, time = LocalTime(6, 0)),
+                evening = Reminder(enabled = false, time = LocalTime(19, 0)),
             )
         showRoute()
         compose.onNodeWithText("Morning sitting").performClick()
@@ -408,7 +408,7 @@ class ProfileScreenTest {
     fun `coming back from settings still blocked leaves the reminder off`() {
         container.notifications.current = NotificationState.BLOCKED
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         showRoute()
         compose.onNodeWithText("Morning sitting").performClick()
         compose.waitForIdle()
@@ -423,7 +423,7 @@ class ProfileScreenTest {
     fun `coming back to profile later does not turn a reminder on by itself`() {
         container.notifications.current = NotificationState.BLOCKED
         container.reminderSettings.current.value =
-            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime.of(6, 0)))
+            ReminderSettings(morning = Reminder(enabled = false, time = LocalTime(6, 0)))
         showRoute()
         compose.onNodeWithText("Morning sitting").performClick()
         compose.waitForIdle()
@@ -471,7 +471,7 @@ class ProfileScreenTest {
         compose.onNodeWithText("Save").performClick()
         compose.waitForIdle()
 
-        assertThat(container.reminderSettings.current.value.morning.time).isEqualTo(LocalTime.of(7, 15))
+        assertThat(container.reminderSettings.current.value.morning.time).isEqualTo(LocalTime(7, 15))
         compose.onNodeWithText("7:15 AM").assertIsDisplayed()
         compose.onNodeWithText("Save").assertDoesNotExist()
     }
@@ -479,7 +479,7 @@ class ProfileScreenTest {
     @Test
     fun `picking PM moves the evening reminder past noon`() {
         container.reminderSettings.current.value =
-            ReminderSettings(evening = Reminder(enabled = true, time = LocalTime.of(7, 0)))
+            ReminderSettings(evening = Reminder(enabled = true, time = LocalTime(7, 0)))
         showRoute()
 
         compose.onNodeWithText("7:00 AM").performClick()
@@ -487,7 +487,7 @@ class ProfileScreenTest {
         compose.onNodeWithText("Save").performClick()
         compose.waitForIdle()
 
-        assertThat(container.reminderSettings.current.value.evening.time).isEqualTo(LocalTime.of(19, 0))
+        assertThat(container.reminderSettings.current.value.evening.time).isEqualTo(LocalTime(19, 0))
     }
 
     @Test
@@ -500,7 +500,7 @@ class ProfileScreenTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Save").assertDoesNotExist()
-        assertThat(container.reminderSettings.current.value.morning.time).isEqualTo(LocalTime.of(6, 0))
+        assertThat(container.reminderSettings.current.value.morning.time).isEqualTo(LocalTime(6, 0))
     }
 
     @Test

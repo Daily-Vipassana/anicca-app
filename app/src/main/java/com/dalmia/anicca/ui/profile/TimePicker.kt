@@ -37,7 +37,7 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
-import java.time.LocalTime
+import kotlinx.datetime.LocalTime
 
 /**
  * Hour : minute and AM/PM wheels, then Save. Each wheel shows the value above, the chosen one

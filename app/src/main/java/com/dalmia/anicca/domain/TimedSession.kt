@@ -1,6 +1,6 @@
 package com.dalmia.anicca.domain
 
-import java.time.Instant
+import kotlin.time.Instant
 
 /**
  * A silent timed sitting, as a pure state machine.

@@ -24,6 +24,7 @@ import com.dalmia.anicca.domain.ThemeSettingsRepository
 import com.dalmia.anicca.domain.TimedSession
 import com.dalmia.anicca.domain.TipsRepository
 import com.dalmia.anicca.domain.User
+import com.dalmia.anicca.domain.ZonedClock
 import com.dalmia.anicca.player.PlayerStatus
 import com.dalmia.anicca.player.SittingPlayer
 import com.dalmia.anicca.ui.nav.AppNavigator
@@ -32,13 +33,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneId
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlin.time.Instant
 
 /** In-memory stand-ins for screen tests. */
 class FakeAppContainer(
-    override val clock: Clock = Clock.fixed(Instant.parse("2026-12-14T06:00:00Z"), ZoneId.of("Asia/Kolkata")),
+    override val clock: ZonedClock =
+        TestClock(Instant.parse("2026-12-14T06:00:00Z"), TimeZoneContext.System.get("Asia/Kolkata")),
     override val sittings: FakeSittingRepository = FakeSittingRepository(),
     override val pausedSitting: FakePausedSittingRepository = FakePausedSittingRepository(),
     override val auth: FakeAuthRepository = FakeAuthRepository(),
@@ -305,7 +307,7 @@ class FakeSittingPlayer : SittingPlayer {
 
     override fun start(plan: SittingPlan) {
         calls += "start:${plan.startWithAnapana}"
-        current.value = PlayerStatus.Active(Instant.EPOCH, TimedSession.start(plan, 0))
+        current.value = PlayerStatus.Active(Instant.fromEpochMilliseconds(0), TimedSession.start(plan, 0))
     }
 
     override fun pause() {

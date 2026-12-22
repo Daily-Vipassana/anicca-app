@@ -1,23 +1,28 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import kotlin.time.Instant
 
 class ManualSittingTest {
     /** English units, as in strings.xml. */
     private val units = DurationUnits({ "${it}h" }, { "${it}m" }, { "${it}s" })
 
-    private val kolkata = ZoneId.of("Asia/Kolkata")
+    private val kolkata = TimeZoneContext.System.get("Asia/Kolkata")
 
     private fun at(
         date: String,
         time: String,
-    ): ZonedDateTime = ZonedDateTime.of(LocalDate.parse(date), LocalTime.parse(time), kolkata)
+    ): Instant =
+        LocalDateTime(LocalDate.parse(date), LocalTime.parse(time))
+            .toInstant(kolkata, TransitionHandler.USE_OFFSET_BEFORE)
 
     // Defaults
 
@@ -25,10 +30,10 @@ class ManualSittingTest {
     fun `a new form starts today, now rounded down to 5 minutes, for 1 hour`() {
         val now = at("2026-12-14", "19:07:42")
 
-        val draft = ManualSittingDraft.startingAt(now)
+        val draft = ManualSittingDraft.startingAt(now, kolkata)
 
         assertThat(draft.date).isEqualTo(LocalDate.parse("2026-12-14"))
-        assertThat(draft.startTime).isEqualTo(LocalTime.of(19, 5))
+        assertThat(draft.startTime).isEqualTo(LocalTime(19, 5))
         assertThat(draft.durationMinutes).isEqualTo(60)
     }
 
@@ -36,26 +41,26 @@ class ManualSittingTest {
     fun `a time already on a 5 minute mark is kept`() {
         val now = at("2026-12-14", "19:00")
 
-        val draft = ManualSittingDraft.startingAt(now)
+        val draft = ManualSittingDraft.startingAt(now, kolkata)
 
-        assertThat(draft.startTime).isEqualTo(LocalTime.of(19, 0))
+        assertThat(draft.startTime).isEqualTo(LocalTime(19, 0))
     }
 
     @Test
     fun `just after midnight the default is today at midnight`() {
         val now = at("2026-12-15", "00:03:59")
 
-        val draft = ManualSittingDraft.startingAt(now)
+        val draft = ManualSittingDraft.startingAt(now, kolkata)
 
         assertThat(draft.date).isEqualTo(LocalDate.parse("2026-12-15"))
-        assertThat(draft.startTime).isEqualTo(LocalTime.MIDNIGHT)
+        assertThat(draft.startTime).isEqualTo(LocalTime(0, 0))
     }
 
     @Test
     fun `the default form can be saved`() {
         val now = at("2026-12-14", "19:07")
 
-        val problem = ManualSittingDraft.startingAt(now).problem(now)
+        val problem = ManualSittingDraft.startingAt(now, kolkata).problem(now, kolkata)
 
         assertThat(problem).isNull()
     }
@@ -65,41 +70,41 @@ class ManualSittingTest {
     @Test
     fun `zero duration is refused`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft.startingAt(now).copy(durationMinutes = 0)
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(durationMinutes = 0)
 
-        assertThat(draft.problem(now)).isEqualTo(ManualSittingProblem.NO_DURATION)
+        assertThat(draft.problem(now, kolkata)).isEqualTo(ManualSittingProblem.NO_DURATION)
     }
 
     @Test
     fun `negative duration is refused`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft.startingAt(now).copy(durationMinutes = -5)
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(durationMinutes = -5)
 
-        assertThat(draft.problem(now)).isEqualTo(ManualSittingProblem.NO_DURATION)
+        assertThat(draft.problem(now, kolkata)).isEqualTo(ManualSittingProblem.NO_DURATION)
     }
 
     @Test
     fun `one minute is enough`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft.startingAt(now).copy(durationMinutes = 1)
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(durationMinutes = 1)
 
-        assertThat(draft.problem(now)).isNull()
+        assertThat(draft.problem(now, kolkata)).isNull()
     }
 
     @Test
     fun `exactly 24 hours is allowed`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft.startingAt(now).copy(durationMinutes = 24 * 60)
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(durationMinutes = 24 * 60)
 
-        assertThat(draft.problem(now)).isNull()
+        assertThat(draft.problem(now, kolkata)).isNull()
     }
 
     @Test
     fun `more than 24 hours is refused`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft.startingAt(now).copy(durationMinutes = 24 * 60 + 1)
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(durationMinutes = 24 * 60 + 1)
 
-        assertThat(draft.problem(now)).isEqualTo(ManualSittingProblem.TOO_LONG)
+        assertThat(draft.problem(now, kolkata)).isEqualTo(ManualSittingProblem.TOO_LONG)
     }
 
     // Start time
@@ -107,49 +112,49 @@ class ManualSittingTest {
     @Test
     fun `a start time later today is refused`() {
         val now = at("2026-12-14", "19:07")
-        val draft = ManualSittingDraft.startingAt(now).copy(startTime = LocalTime.of(19, 10))
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(startTime = LocalTime(19, 10))
 
-        assertThat(draft.problem(now)).isEqualTo(ManualSittingProblem.IN_THE_FUTURE)
+        assertThat(draft.problem(now, kolkata)).isEqualTo(ManualSittingProblem.IN_THE_FUTURE)
     }
 
     @Test
     fun `a start time exactly now is allowed`() {
         val now = at("2026-12-14", "19:10")
-        val draft = ManualSittingDraft.startingAt(now).copy(startTime = LocalTime.of(19, 10))
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(startTime = LocalTime(19, 10))
 
-        assertThat(draft.problem(now)).isNull()
+        assertThat(draft.problem(now, kolkata)).isNull()
     }
 
     @Test
     fun `tomorrow is refused even at an earlier time of day`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft(LocalDate.parse("2026-12-15"), LocalTime.of(6, 0), 60)
+        val draft = ManualSittingDraft(LocalDate.parse("2026-12-15"), LocalTime(6, 0), 60)
 
-        assertThat(draft.problem(now)).isEqualTo(ManualSittingProblem.IN_THE_FUTURE)
+        assertThat(draft.problem(now, kolkata)).isEqualTo(ManualSittingProblem.IN_THE_FUTURE)
     }
 
     @Test
     fun `yesterday late evening is allowed just after midnight`() {
         val now = at("2026-12-15", "00:05")
-        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime.of(23, 30), 60)
+        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime(23, 30), 60)
 
-        assertThat(draft.problem(now)).isNull()
+        assertThat(draft.problem(now, kolkata)).isNull()
     }
 
     @Test
     fun `a sitting that started in the past may end after now`() {
         val now = at("2026-12-14", "19:05")
-        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime.of(19, 0), 60)
+        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime(19, 0), 60)
 
-        assertThat(draft.problem(now)).isNull()
+        assertThat(draft.problem(now, kolkata)).isNull()
     }
 
     @Test
     fun `no duration is reported before a future start`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft(LocalDate.parse("2026-12-15"), LocalTime.of(6, 0), 0)
+        val draft = ManualSittingDraft(LocalDate.parse("2026-12-15"), LocalTime(6, 0), 0)
 
-        assertThat(draft.problem(now)).isEqualTo(ManualSittingProblem.NO_DURATION)
+        assertThat(draft.problem(now, kolkata)).isEqualTo(ManualSittingProblem.NO_DURATION)
     }
 
     // Building the sitting
@@ -157,9 +162,9 @@ class ManualSittingTest {
     @Test
     fun `saving builds a hand-added sitting with the chosen start and length`() {
         val now = at("2026-12-14", "21:00")
-        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime.of(19, 0), 75)
+        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime(19, 0), 75)
 
-        val sitting = draft.toSitting(now, newId = { "id-1" })
+        val sitting = draft.toSitting(now, kolkata, newId = { "id-1" })
 
         assertThat(sitting)
             .isEqualTo(
@@ -176,10 +181,10 @@ class ManualSittingTest {
     @Test
     fun `each saved sitting gets a new id by default`() {
         val now = at("2026-12-14", "21:00")
-        val draft = ManualSittingDraft.startingAt(now)
+        val draft = ManualSittingDraft.startingAt(now, kolkata)
 
-        val first = draft.toSitting(now)
-        val second = draft.toSitting(now)
+        val first = draft.toSitting(now, kolkata)
+        val second = draft.toSitting(now, kolkata)
 
         assertThat(first.id).isNotEmpty()
         assertThat(first.id).isNotEqualTo(second.id)
@@ -187,10 +192,13 @@ class ManualSittingTest {
 
     @Test
     fun `the start is read in the phone's time zone`() {
-        val now = ZonedDateTime.of(LocalDate.parse("2026-12-14"), LocalTime.of(12, 0), ZoneId.of("Europe/London"))
-        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime.of(6, 0), 60)
+        val london = TimeZoneContext.System.get("Europe/London")
+        val now =
+            LocalDateTime(LocalDate.parse("2026-12-14"), LocalTime(12, 0))
+                .toInstant(london, TransitionHandler.USE_OFFSET_BEFORE)
+        val draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime(6, 0), 60)
 
-        val sitting = draft.toSitting(now, newId = { "x" })
+        val sitting = draft.toSitting(now, london, newId = { "x" })
 
         assertThat(sitting.startedAt).isEqualTo(Instant.parse("2026-12-14T06:00:00Z"))
     }
@@ -198,9 +206,9 @@ class ManualSittingTest {
     @Test(expected = IllegalArgumentException::class)
     fun `a form with a problem can't be turned into a sitting`() {
         val now = at("2026-12-14", "19:00")
-        val draft = ManualSittingDraft.startingAt(now).copy(durationMinutes = 0)
+        val draft = ManualSittingDraft.startingAt(now, kolkata).copy(durationMinutes = 0)
 
-        draft.toSitting(now)
+        draft.toSitting(now, kolkata)
     }
 
     // What the rows show

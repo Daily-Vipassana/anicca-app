@@ -10,7 +10,7 @@ import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.time.LocalTime
+import kotlinx.datetime.LocalTime
 
 /** Morning and evening reminder switches and times. Kept on the phone and copied to the cloud by [CloudSettingsSync]. */
 class DataStoreReminderSettingsRepository(
@@ -52,7 +52,7 @@ class DataStoreReminderSettingsRepository(
                 ) {
                     default.time
                 } else {
-                    LocalTime.of(minute / MINUTES_PER_HOUR, minute % MINUTES_PER_HOUR)
+                    LocalTime(minute / MINUTES_PER_HOUR, minute % MINUTES_PER_HOUR)
                 },
         )
     }

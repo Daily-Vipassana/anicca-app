@@ -20,21 +20,15 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SittingControllerTest {
-    private var nowMs = Instant.parse("2026-12-15T00:30:00Z").toEpochMilli()
+    private var nowMs = Instant.parse("2026-12-15T00:30:00Z").toEpochMilliseconds()
     private val clock =
-        object : Clock() {
-            override fun getZone(): ZoneId = ZoneOffset.UTC
-
-            override fun withZone(zone: ZoneId?) = this
-
-            override fun instant(): Instant = Instant.ofEpochMilli(nowMs)
+        object : Clock {
+            override fun now(): Instant = Instant.fromEpochMilliseconds(nowMs)
         }
     private val bowls = RecordingBowls()
     private val host = RecordingHost()
@@ -84,7 +78,7 @@ class SittingControllerTest {
     @Test
     fun `when the time runs out the full bowl rings and the sitting is saved`() =
         scope.runTest {
-            val startedAt = clock.instant()
+            val startedAt = clock.now()
             controller.start(SittingPlan(startWithAnapana = false))
             minutes(66)
 

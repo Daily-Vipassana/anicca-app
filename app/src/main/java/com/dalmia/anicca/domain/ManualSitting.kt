@@ -1,11 +1,16 @@
 package com.dalmia.anicca.domain
 
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
-import java.time.temporal.ChronoUnit
-import java.util.UUID
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.minus
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
+import kotlin.uuid.Uuid
 
 /** Why a hand-added sitting can't be saved yet. The form shows it with colour, never words. */
 enum class ManualSittingProblem { NO_DURATION, TOO_LONG, IN_THE_FUTURE }
@@ -17,24 +22,28 @@ data class ManualSittingDraft(
     val durationMinutes: Int,
 ) {
     /** The first thing stopping a save, or null when it can be saved. */
-    fun problem(now: ZonedDateTime): ManualSittingProblem? =
+    fun problem(
+        now: Instant,
+        zone: TimeZone,
+    ): ManualSittingProblem? =
         when {
             durationMinutes <= 0 -> ManualSittingProblem.NO_DURATION
             durationMinutes > MAX_DURATION_MINUTES -> ManualSittingProblem.TOO_LONG
-            startAt(now).isAfter(now) -> ManualSittingProblem.IN_THE_FUTURE
+            startAt(zone) > now -> ManualSittingProblem.IN_THE_FUTURE
             else -> null
         }
 
     /** The sitting to save. Only call when [problem] is null. */
     fun toSitting(
-        now: ZonedDateTime,
-        newId: () -> String = { UUID.randomUUID().toString() },
+        now: Instant,
+        zone: TimeZone,
+        newId: () -> String = { Uuid.random().toString() },
     ): Sitting {
-        val problem = problem(now)
+        val problem = problem(now, zone)
         require(problem == null) { "Can't save a hand-added sitting: $problem" }
         return Sitting(
             id = newId(),
-            startedAt = startAt(now).toInstant(),
+            startedAt = startAt(zone),
             timeSatSeconds = durationMinutes * SECONDS_PER_MINUTE,
             source = SittingSource.MANUAL,
             startWithAnapana = null,
@@ -47,22 +56,24 @@ data class ManualSittingDraft(
      */
     fun applyTo(
         original: Sitting,
-        now: ZonedDateTime,
+        now: Instant,
+        zone: TimeZone,
     ): Sitting {
-        val problem = problem(now)
+        val problem = problem(now, zone)
         require(problem == null) { "Can't save an edited sitting: $problem" }
-        val before = editing(original, now.zone)
+        val before = editing(original, zone)
         val sameStart = date == before.date && startTime == before.startTime
         val sameDuration = durationMinutes == before.durationMinutes
         return original.copy(
-            startedAt = if (sameStart) original.startedAt else startAt(now).toInstant(),
+            startedAt = if (sameStart) original.startedAt else startAt(zone),
             timeSatSeconds = if (sameDuration) original.timeSatSeconds else durationMinutes * SECONDS_PER_MINUTE,
             // The parts no longer add up to a new time sat, so they are dropped.
             partSeconds = if (sameDuration) original.partSeconds else null,
         )
     }
 
-    private fun startAt(now: ZonedDateTime): ZonedDateTime = ZonedDateTime.of(date, startTime, now.zone)
+    private fun startAt(zone: TimeZone): Instant =
+        LocalDateTime(date, startTime).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     companion object {
         const val DEFAULT_DURATION_MINUTES = 60
@@ -70,11 +81,15 @@ data class ManualSittingDraft(
         const val ROUND_TO_MINUTES = 5
 
         /** Today, now rounded down to 5 minutes, 1 hour. */
-        fun startingAt(now: ZonedDateTime): ManualSittingDraft {
-            val minute = now.minute - now.minute % ROUND_TO_MINUTES
+        fun startingAt(
+            now: Instant,
+            zone: TimeZone,
+        ): ManualSittingDraft {
+            val local = now.toLocalDateTime(zone)
+            val minute = local.minute - local.minute % ROUND_TO_MINUTES
             return ManualSittingDraft(
-                date = now.toLocalDate(),
-                startTime = LocalTime.of(now.hour, minute),
+                date = local.date,
+                startTime = LocalTime(local.hour, minute),
                 durationMinutes = DEFAULT_DURATION_MINUTES,
             )
         }
@@ -82,13 +97,13 @@ data class ManualSittingDraft(
         /** The form for editing [sitting]: its local date, start time to the minute, and time sat to the nearest minute (at least 1). */
         fun editing(
             sitting: Sitting,
-            zone: ZoneId,
+            zone: TimeZone,
         ): ManualSittingDraft {
-            val start = sitting.startedAt.atZone(zone)
+            val start = sitting.startedAt.toLocalDateTime(zone)
             val minutes = (sitting.timeSatSeconds + SECONDS_PER_MINUTE / 2) / SECONDS_PER_MINUTE
             return ManualSittingDraft(
-                date = start.toLocalDate(),
-                startTime = start.toLocalTime().truncatedTo(ChronoUnit.MINUTES),
+                date = start.date,
+                startTime = LocalTime(start.hour, start.minute),
                 durationMinutes = minutes.toInt().coerceAtLeast(1),
             )
         }
@@ -105,7 +120,7 @@ fun manualDay(
 ): SittingDay =
     when (date) {
         today -> SittingDay.Today
-        today.minusDays(1) -> SittingDay.Yesterday
+        today.minus(1, DateTimeUnit.DAY) -> SittingDay.Yesterday
         else -> SittingDay.Date(date, withYear = date.year != today.year)
     }
 

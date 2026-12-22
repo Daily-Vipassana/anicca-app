@@ -1,7 +1,7 @@
 package com.dalmia.anicca.domain
 
-import java.time.Instant
-import java.time.LocalTime
+import kotlinx.datetime.LocalTime
+import kotlin.time.Instant
 
 /** The parts of a sitting, in order. */
 enum class Section { ANAPANA, VIPASSANA, METTA }
@@ -49,6 +49,6 @@ data class Reminder(
 )
 
 data class ReminderSettings(
-    val morning: Reminder = Reminder(enabled = true, time = LocalTime.of(6, 0)),
-    val evening: Reminder = Reminder(enabled = true, time = LocalTime.of(19, 0)),
+    val morning: Reminder = Reminder(enabled = true, time = LocalTime(6, 0)),
+    val evening: Reminder = Reminder(enabled = true, time = LocalTime(19, 0)),
 )

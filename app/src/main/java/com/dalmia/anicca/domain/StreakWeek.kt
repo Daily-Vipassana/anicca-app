@@ -1,7 +1,7 @@
 package com.dalmia.anicca.domain
 
-import java.time.Instant
-import java.time.ZoneId
+import kotlinx.datetime.TimeZone
+import kotlin.time.Instant
 
 /** How one day of this week is marked in the streak card and the home screen widget. */
 enum class DayMark { DONE, DONE_TODAY, TODAY, MISSED, FUTURE }
@@ -16,13 +16,13 @@ data class StreakWeek(
 fun streakWeek(
     sittings: List<Sitting>,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
 ): StreakWeek =
     daysThisWeek(sittings, now, zone).let { week ->
         StreakWeek(
             weeks = weeklyStreak(sittings, now, zone),
             days = week.map(::dayMark),
-            dates = week.map { it.date.dayOfMonth },
+            dates = week.map { it.date.day },
         )
     }
 

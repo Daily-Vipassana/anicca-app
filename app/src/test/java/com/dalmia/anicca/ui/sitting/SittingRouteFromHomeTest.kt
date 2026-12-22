@@ -25,7 +25,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.time.Instant
+import kotlin.time.Instant
 
 /** The sitting screen opened through the real navigation: from a card on Home, or right after saving. */
 @RunWith(AndroidJUnit4::class)

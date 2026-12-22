@@ -40,13 +40,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.dalmia.anicca.R
 import com.dalmia.anicca.ui.common.WeekFire
+import com.dalmia.anicca.ui.common.dayName
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
-import java.time.DayOfWeek
-import java.time.format.TextStyle
+import kotlinx.datetime.DayOfWeek
 
 /** Test tags. */
 object CalendarTags {
@@ -154,7 +154,7 @@ private fun WeekRow(
             modifier = Modifier.width(AppSize.CalendarMonthColumn),
         )
         week.days.forEachIndexed { dayIndex, style ->
-            val day = DayOfWeek.of(dayIndex + 1).getDisplayName(TextStyle.FULL, locale)
+            val day = dayName(DayOfWeek(dayIndex + 1), locale)
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                 // Blank: a day of the other month, where a week splits at the 1st.
                 if (style != null) Day(style, day, Modifier.testTag(CalendarTags.day(weekIndex, dayIndex)))

@@ -1,8 +1,9 @@
 package com.dalmia.anicca.domain
 
-import java.time.Instant
-import java.time.LocalTime
-import java.time.ZoneId
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 /** Part of the day a session started in, local time. Sets a sitting's title, and the share image's headline and colours. */
 enum class PartOfDay { MORNING, AFTERNOON, EVENING, NIGHT }
@@ -23,9 +24,9 @@ data class ShareImage(
 /** Morning 04:00–11:59, Afternoon 12:00–15:59, Evening 16:00–19:59, Night 20:00–03:59. */
 fun partOfDay(
     startedAt: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
 ): PartOfDay {
-    val time = startedAt.atZone(zone).toLocalTime()
+    val time = startedAt.toLocalDateTime(zone).time
     return when {
         time < MORNING_STARTS -> PartOfDay.NIGHT
         time < AFTERNOON_STARTS -> PartOfDay.MORNING
@@ -56,7 +57,7 @@ fun formatShareTime(
 fun shareImage(
     sitting: Sitting,
     all: List<Sitting>,
-    zone: ZoneId,
+    zone: TimeZone,
 ): ShareImage {
     val withThis = all.filterNot { it.id == sitting.id } + sitting
     val upToThis = withThis.filter { it.startedAt <= sitting.startedAt }
@@ -82,10 +83,10 @@ private fun PartOfDay.theme(): ShareTheme =
         PartOfDay.NIGHT -> ShareTheme.NIGHT
     }
 
-private val MORNING_STARTS = LocalTime.of(4, 0)
-private val AFTERNOON_STARTS = LocalTime.of(12, 0)
-private val EVENING_STARTS = LocalTime.of(16, 0)
-private val NIGHT_STARTS = LocalTime.of(20, 0)
+private val MORNING_STARTS = LocalTime(4, 0)
+private val AFTERNOON_STARTS = LocalTime(12, 0)
+private val EVENING_STARTS = LocalTime(16, 0)
+private val NIGHT_STARTS = LocalTime(20, 0)
 
 private const val SECONDS_PER_MINUTE = 60L
 private const val MINUTES_PER_HOUR = 60L

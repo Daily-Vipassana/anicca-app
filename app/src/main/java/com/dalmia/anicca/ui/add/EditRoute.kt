@@ -20,7 +20,7 @@ import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.time.ZonedDateTime
+import kotlinx.datetime.toLocalDateTime
 
 /** The sitting being loaded, or gone (deleted elsewhere). */
 private sealed interface Loaded {
@@ -67,23 +67,25 @@ private fun EditForm(
         mutableStateOf(ManualSittingDraft.editing(original, clock.zone))
     }
     var saving by remember { mutableStateOf(false) }
-    val now = ZonedDateTime.now(clock)
+    val now = clock.now()
+    val zone = clock.zone
 
     AddSittingScreen(
         state =
             AddSittingState(
                 draft = draft,
-                today = now.toLocalDate(),
-                problem = draft.problem(now),
+                today = now.toLocalDateTime(zone).date,
+                problem = draft.problem(now, zone),
                 saving = saving,
                 editing = true,
             ),
         onClose = navigator::back,
         onSave = {
-            val at = ZonedDateTime.now(clock)
-            if (!saving && draft.problem(at) == null) {
+            val at = clock.now()
+            val atZone = clock.zone
+            if (!saving && draft.problem(at, atZone) == null) {
                 saving = true
-                val edited = draft.applyTo(original, at)
+                val edited = draft.applyTo(original, at, atZone)
                 scope.launch {
                     container.sittings.save(edited)
                     navigator.back()

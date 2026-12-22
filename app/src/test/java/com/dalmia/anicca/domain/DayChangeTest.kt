@@ -1,12 +1,16 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.toLocalDateTime
 import org.junit.Test
-import java.time.Instant
-import java.time.ZoneId
+import kotlin.time.Instant
 
 class DayChangeTest {
-    private val kolkata = ZoneId.of("Asia/Kolkata")
+    private val kolkata = TimeZoneContext.System.get("Asia/Kolkata")
 
     @Test
     fun `just before midnight the next midnight is a minute away`() {
@@ -32,18 +36,18 @@ class DayChangeTest {
 
         val next = nextMidnight(sundayEvening, kolkata)
 
-        assertThat(next.atZone(kolkata).dayOfWeek).isEqualTo(java.time.DayOfWeek.MONDAY)
-        assertThat(next.atZone(kolkata).toLocalTime()).isEqualTo(java.time.LocalTime.MIDNIGHT)
+        assertThat(next.toLocalDateTime(kolkata).dayOfWeek).isEqualTo(DayOfWeek.MONDAY)
+        assertThat(next.toLocalDateTime(kolkata).time).isEqualTo(LocalTime(0, 0))
     }
 
     @Test
     fun `a clock change day still lands on local midnight`() {
-        val newYork = ZoneId.of("America/New_York")
+        val newYork = TimeZoneContext.System.get("America/New_York")
         val beforeChange = Instant.parse("2026-03-08T04:00:00Z") // 23:00 on 7 March, clocks spring forward on the 8th
 
         val next = nextMidnight(beforeChange, newYork)
 
-        assertThat(next.atZone(newYork).toLocalTime()).isEqualTo(java.time.LocalTime.MIDNIGHT)
-        assertThat(next.atZone(newYork).dayOfMonth).isEqualTo(8)
+        assertThat(next.toLocalDateTime(newYork).time).isEqualTo(LocalTime(0, 0))
+        assertThat(next.toLocalDateTime(newYork).day).isEqualTo(8)
     }
 }

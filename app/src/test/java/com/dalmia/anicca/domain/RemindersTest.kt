@@ -1,24 +1,31 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.minus
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
 import org.junit.Test
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.ZoneId
+import kotlin.time.Instant
 
 class RemindersTest {
-    private val india = ZoneId.of("Asia/Kolkata")
-    private val london = ZoneId.of("Europe/London")
+    private val india = TimeZoneContext.System.get("Asia/Kolkata")
+    private val london = TimeZoneContext.System.get("Europe/London")
 
     private fun at(
         text: String,
-        zone: ZoneId = india,
-    ): Instant = LocalDateTime.parse(text).atZone(zone).toInstant()
+        zone: TimeZone = india,
+    ): Instant = LocalDateTime.parse(text).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     private fun sitting(
         startedAt: String,
-        zone: ZoneId = india,
+        zone: TimeZone = india,
     ) = Sitting(
         id = startedAt,
         startedAt = at(startedAt, zone),
@@ -26,7 +33,7 @@ class RemindersTest {
         source = SittingSource.PLAYER,
     )
 
-    private val morningAt6 = Reminder(enabled = true, time = LocalTime.of(6, 0))
+    private val morningAt6 = Reminder(enabled = true, time = LocalTime(6, 0))
     private val settings = ReminderSettings()
 
     // When the next reminder fires
@@ -61,7 +68,7 @@ class RemindersTest {
 
     @Test
     fun `just before midnight, an evening reminder fires tomorrow evening`() {
-        val evening = Reminder(enabled = true, time = LocalTime.of(19, 0))
+        val evening = Reminder(enabled = true, time = LocalTime(19, 0))
 
         val next = Reminders.nextFireTime(evening, at("2026-12-31T23:59"), india)
 
@@ -81,34 +88,34 @@ class RemindersTest {
         val next = Reminders.nextFireTime(morningAt6, at("2026-10-24T07:00", london), london)
 
         assertThat(next).isEqualTo(at("2026-10-25T06:00", london))
-        assertThat(next!!.atZone(london).toLocalTime()).isEqualTo(LocalTime.of(6, 0))
+        assertThat(next!!.toLocalDateTime(london).time).isEqualTo(LocalTime(6, 0))
     }
 
     @Test
     fun `a reminder set inside the skipped hour fires just after the clocks go forward`() {
         // UK clocks go forward on 28 March 2027 at 01:00, so 01:30 does not exist that night.
-        val late = Reminder(enabled = true, time = LocalTime.of(1, 30))
+        val late = Reminder(enabled = true, time = LocalTime(1, 30))
 
         val next = Reminders.nextFireTime(late, at("2027-03-27T23:00", london), london)
 
-        assertThat(next!!.atZone(london).toLocalDateTime()).isEqualTo(LocalDateTime.parse("2027-03-28T02:30"))
+        assertThat(next!!.toLocalDateTime(london)).isEqualTo(LocalDateTime.parse("2027-03-28T02:30"))
     }
 
     // Slots
 
     @Test
     fun `before noon is the morning slot`() {
-        assertThat(Reminders.slotOf(LocalTime.of(11, 59))).isEqualTo(ReminderSlot.MORNING)
+        assertThat(Reminders.slotOf(LocalTime(11, 59))).isEqualTo(ReminderSlot.MORNING)
     }
 
     @Test
     fun `noon itself is the evening slot`() {
-        assertThat(Reminders.slotOf(LocalTime.NOON)).isEqualTo(ReminderSlot.EVENING)
+        assertThat(Reminders.slotOf(LocalTime(12, 0))).isEqualTo(ReminderSlot.EVENING)
     }
 
     @Test
     fun `midnight is the morning slot`() {
-        assertThat(Reminders.slotOf(LocalTime.MIDNIGHT)).isEqualTo(ReminderSlot.MORNING)
+        assertThat(Reminders.slotOf(LocalTime(0, 0))).isEqualTo(ReminderSlot.MORNING)
     }
 
     // What to say when a reminder fires
@@ -189,7 +196,10 @@ class RemindersTest {
         val sittings =
             (1..6).map {
                 sitting(
-                    LocalDateTime.parse("2026-12-16T06:00").minusWeeks(it.toLong()).toString(),
+                    LocalDateTime(
+                        LocalDate.parse("2026-12-16").minus(it, DateTimeUnit.WEEK),
+                        LocalTime(6, 0),
+                    ).toString(),
                 )
             }
 
@@ -264,41 +274,41 @@ class RemindersTest {
 
     @Test
     fun `changing the evening reminder leaves the morning one alone`() {
-        val changed = Reminders.withReminder(settings, ReminderSlot.EVENING, Reminder(false, LocalTime.of(20, 0)))
+        val changed = Reminders.withReminder(settings, ReminderSlot.EVENING, Reminder(false, LocalTime(20, 0)))
 
         assertThat(changed.morning).isEqualTo(settings.morning)
-        assertThat(Reminders.reminderFor(changed, ReminderSlot.EVENING)).isEqualTo(Reminder(false, LocalTime.of(20, 0)))
+        assertThat(Reminders.reminderFor(changed, ReminderSlot.EVENING)).isEqualTo(Reminder(false, LocalTime(20, 0)))
     }
 
     @Test
     fun `changing the morning reminder leaves the evening one alone`() {
-        val changed = Reminders.withReminder(settings, ReminderSlot.MORNING, Reminder(true, LocalTime.of(5, 0)))
+        val changed = Reminders.withReminder(settings, ReminderSlot.MORNING, Reminder(true, LocalTime(5, 0)))
 
         assertThat(changed.evening).isEqualTo(settings.evening)
-        assertThat(Reminders.reminderFor(changed, ReminderSlot.MORNING)).isEqualTo(Reminder(true, LocalTime.of(5, 0)))
+        assertThat(Reminders.reminderFor(changed, ReminderSlot.MORNING)).isEqualTo(Reminder(true, LocalTime(5, 0)))
     }
 
     @Test
     fun `the picker shows a morning time as hour, minute and AM`() {
-        assertThat(PickerTime.from(LocalTime.of(6, 0))).isEqualTo(PickerTime(hour = 6, minute = 0, pm = false))
+        assertThat(PickerTime.from(LocalTime(6, 0))).isEqualTo(PickerTime(hour = 6, minute = 0, pm = false))
     }
 
     @Test
     fun `the picker shows noon as 12 PM and midnight as 12 AM`() {
-        assertThat(PickerTime.from(LocalTime.NOON)).isEqualTo(PickerTime(hour = 12, minute = 0, pm = true))
-        assertThat(PickerTime.from(LocalTime.MIDNIGHT)).isEqualTo(PickerTime(hour = 12, minute = 0, pm = false))
+        assertThat(PickerTime.from(LocalTime(12, 0))).isEqualTo(PickerTime(hour = 12, minute = 0, pm = true))
+        assertThat(PickerTime.from(LocalTime(0, 0))).isEqualTo(PickerTime(hour = 12, minute = 0, pm = false))
     }
 
     @Test
     fun `the picker rounds an odd minute down to its quarter hour`() {
-        assertThat(PickerTime.from(LocalTime.of(19, 40))).isEqualTo(PickerTime(hour = 7, minute = 30, pm = true))
+        assertThat(PickerTime.from(LocalTime(19, 40))).isEqualTo(PickerTime(hour = 7, minute = 30, pm = true))
     }
 
     @Test
     fun `picker times turn back into clock times`() {
-        assertThat(PickerTime(hour = 7, minute = 15, pm = true).toLocalTime()).isEqualTo(LocalTime.of(19, 15))
-        assertThat(PickerTime(hour = 12, minute = 0, pm = false).toLocalTime()).isEqualTo(LocalTime.MIDNIGHT)
-        assertThat(PickerTime(hour = 12, minute = 45, pm = true).toLocalTime()).isEqualTo(LocalTime.of(12, 45))
+        assertThat(PickerTime(hour = 7, minute = 15, pm = true).toLocalTime()).isEqualTo(LocalTime(19, 15))
+        assertThat(PickerTime(hour = 12, minute = 0, pm = false).toLocalTime()).isEqualTo(LocalTime(0, 0))
+        assertThat(PickerTime(hour = 12, minute = 45, pm = true).toLocalTime()).isEqualTo(LocalTime(12, 45))
     }
 
     @Test

@@ -40,8 +40,7 @@ import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
 import com.dalmia.anicca.ui.theme.LocalPalette
-import java.time.DayOfWeek
-import java.time.format.TextStyle
+import kotlinx.datetime.DayOfWeek
 
 /** Test tags, also handy for Maestro. */
 object StreakCardTags {
@@ -102,7 +101,7 @@ private fun DayCircle(
     index: Int,
 ) {
     val palette = LocalPalette.current
-    val day = DayOfWeek.of(index + 1).getDisplayName(TextStyle.FULL, LocalLocale.current.platformLocale)
+    val day = dayName(DayOfWeek(index + 1), LocalLocale.current.platformLocale)
     val spoken = stringResource(if (mark.isDone) R.string.widget_day_done else R.string.widget_day_not_done, day)
     val (drawable, tint) =
         when (mark) {

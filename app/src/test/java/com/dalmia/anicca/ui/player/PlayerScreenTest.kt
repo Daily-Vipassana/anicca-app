@@ -37,10 +37,9 @@ import kotlinx.coroutines.test.TestScope
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class PlayerScreenTest {
@@ -174,7 +173,10 @@ class PlayerScreenTest {
     fun `finishing a short sitting asks first, and delete goes home`() {
         val player = FakeSittingPlayer()
         player.current.value =
-            PlayerStatus.Active(Instant.EPOCH, session(anapana = true, atMs = minutes(6), paused = true))
+            PlayerStatus.Active(
+                Instant.fromEpochMilliseconds(0),
+                session(anapana = true, atMs = minutes(6), paused = true),
+            )
         val navigator = FakeNavigator()
         showRoute(player, navigator)
 
@@ -190,7 +192,10 @@ class PlayerScreenTest {
     fun `finishing a long sitting saves it and opens it`() {
         val player = FakeSittingPlayer()
         player.current.value =
-            PlayerStatus.Active(Instant.EPOCH, session(anapana = true, atMs = minutes(25), paused = true))
+            PlayerStatus.Active(
+                Instant.fromEpochMilliseconds(0),
+                session(anapana = true, atMs = minutes(25), paused = true),
+            )
         val navigator = FakeNavigator()
         showRoute(player, navigator)
 
@@ -214,12 +219,8 @@ class PlayerScreenTest {
             }
         var now = Instant.parse("2026-12-14T06:00:00Z")
         val clock =
-            object : Clock() {
-                override fun getZone() = ZoneOffset.UTC
-
-                override fun withZone(zone: ZoneId?) = this
-
-                override fun instant() = now
+            object : Clock {
+                override fun now(): Instant = now
             }
         val player =
             SittingController(
@@ -232,7 +233,7 @@ class PlayerScreenTest {
                 FakeAnalytics(),
             )
         player.start(SittingPlan(startWithAnapana = true))
-        now = now.plusSeconds(25 * 60)
+        now += (25 * 60).seconds
         player.pause()
         val navigator = FakeNavigator()
         showRoute(player, navigator)

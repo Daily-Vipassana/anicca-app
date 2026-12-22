@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import java.time.Clock
-import java.time.Instant
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /**
  * One person's sittings in the cloud, at `users/{uid}/sittings/{sittingId}`.
@@ -89,13 +89,13 @@ class CloudSittingRepository(
 
     /** Never looks the sitting up first: for one the phone does not have, that waits for the server. */
     override suspend fun add(sitting: Sitting) {
-        val now = clock.millis()
+        val now = clock.now().toEpochMilliseconds()
         docs.put(signedInUid(), sitting.toDoc(createdAtMs = now, updatedAtMs = now))
     }
 
     override suspend fun save(sitting: Sitting) {
         val uid = signedInUid()
-        val now = clock.millis()
+        val now = clock.now().toEpochMilliseconds()
         val createdAt = docs.one(uid, sitting.id).first()?.createdAtMs ?: now
         docs.put(uid, sitting.toDoc(createdAtMs = createdAt, updatedAtMs = now))
     }
@@ -115,7 +115,7 @@ class CloudSittingRepository(
 internal fun SittingDoc.toDomain() =
     Sitting(
         id = id,
-        startedAt = Instant.ofEpochMilli(startedAtMs),
+        startedAt = Instant.fromEpochMilliseconds(startedAtMs),
         timeSatSeconds = timeSatSeconds,
         source = if (source == SOURCE_MANUAL) SittingSource.MANUAL else SittingSource.PLAYER,
         startWithAnapana = startWithAnapana,
@@ -132,7 +132,7 @@ internal fun Sitting.toDoc(
     updatedAtMs: Long,
 ) = SittingDoc(
     id = id,
-    startedAtMs = startedAt.toEpochMilli(),
+    startedAtMs = startedAt.toEpochMilliseconds(),
     timeSatSeconds = timeSatSeconds,
     source = if (source == SittingSource.MANUAL) SOURCE_MANUAL else SOURCE_PLAYER,
     startWithAnapana = startWithAnapana,

@@ -1,19 +1,22 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.YearMonth
-import java.time.ZoneId
+import kotlin.time.Instant
 
 class ProgressTest {
-    private val zone = ZoneId.of("Asia/Kolkata")
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
 
     /** Tuesday 22 Dec 2026. Its week runs Monday 21 to Sunday 27 Dec. */
-    private val today = LocalDate.of(2026, 12, 22)
-    private val thisWeek = LocalDate.of(2026, 12, 21)
+    private val today = LocalDate(2026, 12, 22)
+    private val thisWeek = LocalDate(2026, 12, 21)
 
     private fun at(
         year: Int,
@@ -22,7 +25,8 @@ class ProgressTest {
         hour: Int = 6,
         minute: Int = 0,
         second: Int = 0,
-    ): Instant = LocalDateTime.of(year, month, day, hour, minute, second).atZone(zone).toInstant()
+    ): Instant =
+        LocalDateTime(year, month, day, hour, minute, second).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     private var nextId = 0
 
@@ -45,7 +49,7 @@ class ProgressTest {
         year: Int,
         month: Int,
         day: Int,
-    ) = LocalDate.of(year, month, day)
+    ) = LocalDate(year, month, day)
 
     // Periods
 
@@ -401,10 +405,10 @@ class ProgressTest {
 
         assertThat(months)
             .containsExactly(
-                YearMonth.of(2025, 11),
-                YearMonth.of(2025, 12),
-                YearMonth.of(2026, 1),
-                YearMonth.of(2026, 2),
+                YearMonth(2025, 11),
+                YearMonth(2025, 12),
+                YearMonth(2026, 1),
+                YearMonth(2026, 2),
             ).inOrder()
     }
 
@@ -412,7 +416,7 @@ class ProgressTest {
     fun `no sessions means no months and one session this month means one`() {
         assertThat(monthsSinceFirst(emptyList(), today, zone)).isEmpty()
         assertThat(monthsSinceFirst(listOf(session(at(2026, 12, 22), 60)), today, zone))
-            .containsExactly(YearMonth.of(2026, 12))
+            .containsExactly(YearMonth(2026, 12))
     }
 
     @Test
@@ -432,7 +436,7 @@ class ProgressTest {
                 session(at(2026, 10, 6), minutes(60)),
                 session(at(2026, 12, 1), minutes(20)),
             )
-        val months = listOf(YearMonth.of(2026, 10), YearMonth.of(2026, 11), YearMonth.of(2026, 12))
+        val months = listOf(YearMonth(2026, 10), YearMonth(2026, 11), YearMonth(2026, 12))
 
         val lengths = averageLengthPerMonth(sessions, months, zone)
 

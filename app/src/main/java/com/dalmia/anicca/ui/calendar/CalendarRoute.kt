@@ -31,7 +31,7 @@ fun CalendarRoute(
         state =
             calendarState(
                 loaded,
-                container.clock.instant(),
+                container.clock.now(),
                 container.clock.zone,
                 LocalLocale.current.platformLocale,
             ),

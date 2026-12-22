@@ -145,6 +145,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    // Dates and times that also build for iPhone, so the rules in domain can move to a shared module.
+    implementation(libs.kotlinx.datetime)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 

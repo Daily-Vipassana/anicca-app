@@ -1,10 +1,15 @@
 package com.dalmia.anicca.domain
 
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 /** Morning = before 12:00 local time, evening = from 12:00. */
 enum class ReminderSlot { MORNING, EVENING }
@@ -43,8 +48,7 @@ object Reminders {
             ReminderSlot.EVENING -> settings.copy(evening = reminder)
         }
 
-    fun slotOf(time: LocalTime): ReminderSlot =
-        if (time.isBefore(LocalTime.NOON)) ReminderSlot.MORNING else ReminderSlot.EVENING
+    fun slotOf(time: LocalTime): ReminderSlot = if (time < NOON) ReminderSlot.MORNING else ReminderSlot.EVENING
 
     /**
      * The next moment strictly after [now] when [reminder] fires, or null when it is off.
@@ -53,18 +57,18 @@ object Reminders {
     fun nextFireTime(
         reminder: Reminder,
         now: Instant,
-        zone: ZoneId,
+        zone: TimeZone,
     ): Instant? {
         if (!reminder.enabled) return null
-        val today = now.atZone(zone).toLocalDate()
-        val todayAt = ZonedDateTime.of(today, reminder.time, zone).toInstant()
-        return if (todayAt.isAfter(
-                now,
-            )
-        ) {
+        val today = now.toLocalDateTime(zone).date
+        val todayAt = LocalDateTime(today, reminder.time).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
+        return if (todayAt > now) {
             todayAt
         } else {
-            ZonedDateTime.of(today.plusDays(1), reminder.time, zone).toInstant()
+            LocalDateTime(
+                today.plus(1, DateTimeUnit.DAY),
+                reminder.time,
+            ).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
         }
     }
 
@@ -78,15 +82,15 @@ object Reminders {
         settings: ReminderSettings,
         slot: ReminderSlot,
         now: Instant,
-        zone: ZoneId,
+        zone: TimeZone,
         sittings: List<Sitting>,
     ): ReminderMessage? {
         if (!reminderFor(settings, slot).enabled) return null
-        val today = now.atZone(zone).toLocalDate()
+        val today = now.toLocalDateTime(zone).date
         val satInSlot =
             sittings.any {
-                val local = it.startedAt.atZone(zone)
-                local.toLocalDate() == today && slotOf(local.toLocalTime()) == slot
+                val local = it.startedAt.toLocalDateTime(zone)
+                local.date == today && slotOf(local.time) == slot
             }
         if (satInSlot) return null
         if (slot == ReminderSlot.EVENING && today.dayOfWeek == DayOfWeek.SUNDAY) {
@@ -105,11 +109,11 @@ data class PickerTime(
     val minute: Int,
     val pm: Boolean,
 ) {
-    fun toLocalTime(): LocalTime = LocalTime.of(hour % HOURS + if (pm) HOURS else 0, minute)
+    fun toLocalTime(): LocalTime = LocalTime(hour % HOURS + if (pm) HOURS else 0, minute)
 
-    fun stepHour(by: Int): PickerTime = copy(hour = Math.floorMod(hour - 1 + by, HOURS) + 1)
+    fun stepHour(by: Int): PickerTime = copy(hour = (hour - 1 + by).mod(HOURS) + 1)
 
-    fun stepMinute(by: Int): PickerTime = copy(minute = Math.floorMod(minute + by * MINUTE_STEP, MINUTES))
+    fun stepMinute(by: Int): PickerTime = copy(minute = (minute + by * MINUTE_STEP).mod(MINUTES))
 
     companion object {
         const val MINUTE_STEP = 15
@@ -124,3 +128,5 @@ data class PickerTime(
             )
     }
 }
+
+private val NOON = LocalTime(12, 0)

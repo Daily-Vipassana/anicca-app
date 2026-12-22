@@ -9,15 +9,24 @@ import com.dalmia.anicca.domain.PartOfDay
 import com.dalmia.anicca.domain.Period
 import com.dalmia.anicca.domain.SittingDay
 import com.dalmia.anicca.domain.sittingDay
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.Month
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.toJavaDayOfWeek
+import kotlinx.datetime.toJavaLocalDate
+import kotlinx.datetime.toJavaLocalTime
+import kotlinx.datetime.toJavaMonth
+import kotlinx.datetime.toJavaYearMonth
+import kotlinx.datetime.toLocalDateTime
 import java.text.NumberFormat
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.time.temporal.TemporalAccessor
 import java.util.Locale
+import kotlin.time.Instant
 
 /** The language the app shows, from [res]. */
 fun Resources.locale(): Locale = configuration.locales[0]
@@ -43,7 +52,7 @@ fun clockTime(
     BidiFormatter
         .getInstance(
             res.locale(),
-        ).unicodeWrap(format(res.locale(), time, skeleton = "jmm", english = "h:mm a"))
+        ).unicodeWrap(format(res.locale(), time.toJavaLocalTime(), skeleton = "jmm", english = "h:mm a"))
 
 /** "Today", "Yesterday", "Thursday", "December 3", "December 3, 2025": a sitting card's day. */
 fun cardDay(
@@ -52,9 +61,9 @@ fun cardDay(
 ): String =
     dayText(res, day) { date, withYear ->
         if (withYear) {
-            format(res.locale(), date, "yMMMMd", "MMMM d, yyyy")
+            format(res.locale(), date.toJavaLocalDate(), "yMMMMd", "MMMM d, yyyy")
         } else {
-            format(res.locale(), date, "MMMMd", "MMMM d")
+            format(res.locale(), date.toJavaLocalDate(), "MMMMd", "MMMM d")
         }
     }
 
@@ -65,9 +74,9 @@ fun manualDay(
 ): String =
     dayText(res, day) { date, withYear ->
         if (withYear) {
-            format(res.locale(), date, "yEEEdMMM", "EEE d MMM yyyy")
+            format(res.locale(), date.toJavaLocalDate(), "yEEEdMMM", "EEE d MMM yyyy")
         } else {
-            format(res.locale(), date, "EEEdMMM", "EEE d MMM")
+            format(res.locale(), date.toJavaLocalDate(), "EEEdMMM", "EEE d MMM")
         }
     }
 
@@ -76,12 +85,12 @@ fun sittingWhen(
     res: Resources,
     startedAt: Instant,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
 ): String =
     res.getString(
         R.string.day_at_time,
         cardDay(res, sittingDay(startedAt, now, zone)),
-        clockTime(res, startedAt.atZone(zone).toLocalTime()),
+        clockTime(res, startedAt.toLocalDateTime(zone).time),
     )
 
 /** "Morning Sitting" and the like. */
@@ -127,14 +136,19 @@ fun periodLabel(
         Period.WEEK -> {
             val end = period.endOf(start)
             val endEnglish = if (end.month == start.month) "d" else "MMM d"
-            "${format(locale, start, "MMMd", "MMM d")} - ${format(locale, end, "MMMd", endEnglish)}"
+            "${format(
+                locale,
+                start.toJavaLocalDate(),
+                "MMMd",
+                "MMM d",
+            )} - ${format(locale, end.toJavaLocalDate(), "MMMd", endEnglish)}"
         }
 
         Period.MONTH -> {
             if (start.year == today.year) {
-                format(locale, start, "LLLL", "LLLL")
+                format(locale, start.toJavaLocalDate(), "LLLL", "LLLL")
             } else {
-                format(locale, start, "yMMMM", "LLLL yyyy")
+                format(locale, start.toJavaLocalDate(), "yMMMM", "LLLL yyyy")
             }
         }
 
@@ -151,8 +165,38 @@ private fun dayText(
     when (day) {
         SittingDay.Today -> res.getString(R.string.day_today)
         SittingDay.Yesterday -> res.getString(R.string.day_yesterday)
-        is SittingDay.Weekday -> day.day.getDisplayName(TextStyle.FULL, res.locale())
+        is SittingDay.Weekday -> dayName(day.day, res.locale())
         is SittingDay.Date -> date(day.date, day.withYear)
+    }
+
+/** "Thursday" in [locale]. */
+fun dayName(
+    day: DayOfWeek,
+    locale: Locale,
+): String = day.toJavaDayOfWeek().getDisplayName(TextStyle.FULL, locale)
+
+/** "Dec" in [locale]. */
+fun shortMonthName(
+    month: Month,
+    locale: Locale,
+): String = month.toJavaMonth().getDisplayName(TextStyle.SHORT, locale)
+
+/** "D" for December, in [locale]. */
+fun monthLetter(
+    month: Month,
+    locale: Locale,
+): String = month.toJavaMonth().getDisplayName(TextStyle.NARROW, locale)
+
+/** "Dec", or "Dec 2025" when not in [thisYear]: a month on the streak calendar. */
+fun calendarMonth(
+    locale: Locale,
+    month: YearMonth,
+    thisYear: Int,
+): String =
+    if (month.year == thisYear) {
+        format(locale, month.toJavaYearMonth(), "MMM", "MMM")
+    } else {
+        format(locale, month.toJavaYearMonth(), "yMMM", "MMM yyyy")
     }
 
 /**

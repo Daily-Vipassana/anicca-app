@@ -1,12 +1,17 @@
 package com.dalmia.anicca.domain
 
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
-import java.time.temporal.TemporalAdjusters
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import kotlinx.datetime.previousOrSame
+import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.until
+import kotlinx.datetime.yearMonth
+import kotlin.time.Instant
 
 /*
  * The weekly streak (Strava rule): a calendar week, Monday 00:00 local time to Sunday 23:59,
@@ -15,7 +20,7 @@ import java.time.temporal.TemporalAdjusters
  */
 
 /** The Monday of the week holding [date]. */
-fun weekStartOf(date: LocalDate): LocalDate = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+fun weekStartOf(date: LocalDate): LocalDate = date.previousOrSame(DayOfWeek.MONDAY)
 
 /** Where a day sits relative to today. */
 enum class DayKind { PAST, TODAY, FUTURE }
@@ -50,11 +55,11 @@ data class CalendarRow(
 fun calendarRows(weeks: List<CalendarWeek>): List<CalendarRow> {
     val rows =
         weeks.flatMap { week ->
-            week.days.map { YearMonth.from(it.date) }.distinct().reversed().map { month ->
+            week.days.map { it.date.yearMonth }.distinct().reversed().map { month ->
                 CalendarRow(
                     month = month,
-                    days = week.days.map { day -> day.takeIf { YearMonth.from(it.date) == month } },
-                    namesMonth = week.days.any { it.date == month.atDay(1) },
+                    days = week.days.map { day -> day.takeIf { it.date.yearMonth == month } },
+                    namesMonth = week.days.any { it.date == month.firstDay },
                 )
             }
         }
@@ -65,15 +70,15 @@ fun calendarRows(weeks: List<CalendarWeek>): List<CalendarRow> {
 fun weeklyStreak(
     sittings: List<Sitting>,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
 ): Int {
     val weeksSat = sittings.map { weekStartOf(it.localDate(zone)) }.toSet()
-    val thisWeek = weekStartOf(now.atZone(zone).toLocalDate())
-    var week = if (thisWeek in weeksSat) thisWeek else thisWeek.minusWeeks(1)
+    val thisWeek = weekStartOf(now.toLocalDateTime(zone).date)
+    var week = if (thisWeek in weeksSat) thisWeek else thisWeek.minus(1, DateTimeUnit.WEEK)
     var streak = 0
     while (week in weeksSat) {
         streak++
-        week = week.minusWeeks(1)
+        week = week.minus(1, DateTimeUnit.WEEK)
     }
     return streak
 }
@@ -85,7 +90,7 @@ fun weeklyStreak(
  */
 fun streakBannersBySitting(
     sittings: List<Sitting>,
-    zone: ZoneId,
+    zone: TimeZone,
 ): Map<String, Int> {
     val banners = mutableMapOf<String, Int>()
     var lastWeek: LocalDate? = null
@@ -93,7 +98,7 @@ fun streakBannersBySitting(
     sittings.sortedWith(compareBy({ it.startedAt }, { it.id })).forEach { sitting ->
         val week = weekStartOf(sitting.localDate(zone))
         if (week == lastWeek) return@forEach
-        streak = if (lastWeek == week.minusWeeks(1)) streak + 1 else 1
+        streak = if (lastWeek == week.minus(1, DateTimeUnit.WEEK)) streak + 1 else 1
         lastWeek = week
         banners[sitting.id] = streak
     }
@@ -104,9 +109,9 @@ fun streakBannersBySitting(
 fun daysThisWeek(
     sittings: List<Sitting>,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<DaySat> {
-    val today = now.atZone(zone).toLocalDate()
+    val today = now.toLocalDateTime(zone).date
     return weekDays(weekStartOf(today), today, sittings.byDay(zone), zone)
 }
 
@@ -117,14 +122,14 @@ fun daysThisWeek(
 fun streakCalendar(
     sittings: List<Sitting>,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
     weeks: Int = calendarWeeks(sittings, now, zone),
 ): List<CalendarWeek> {
-    val today = now.atZone(zone).toLocalDate()
+    val today = now.toLocalDateTime(zone).date
     val thisWeek = weekStartOf(today)
     val byDay = sittings.byDay(zone)
     return (0 until weeks).map { back ->
-        val start = thisWeek.minusWeeks(back.toLong())
+        val start = thisWeek.minus(back, DateTimeUnit.WEEK)
         CalendarWeek(start, weekDays(start, today, byDay, zone))
     }
 }
@@ -134,28 +139,28 @@ const val CALENDAR_WEEKS = 12
 private fun calendarWeeks(
     sittings: List<Sitting>,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
 ): Int {
     val first = sittings.minOfOrNull { it.localDate(zone) } ?: return CALENDAR_WEEKS
-    val back = ChronoUnit.WEEKS.between(weekStartOf(first), weekStartOf(now.atZone(zone).toLocalDate()))
+    val back = weekStartOf(first).until(weekStartOf(now.toLocalDateTime(zone).date), DateTimeUnit.WEEK)
     return maxOf(CALENDAR_WEEKS, back.toInt() + 1)
 }
 
 private const val DAYS_IN_WEEK = 7L
 
 /** The local day [this] sitting started on. */
-fun Sitting.localDate(zone: ZoneId): LocalDate = startedAt.atZone(zone).toLocalDate()
+fun Sitting.localDate(zone: TimeZone): LocalDate = startedAt.toLocalDateTime(zone).date
 
-internal fun List<Sitting>.byDay(zone: ZoneId): Map<LocalDate, List<Sitting>> = groupBy { it.localDate(zone) }
+internal fun List<Sitting>.byDay(zone: TimeZone): Map<LocalDate, List<Sitting>> = groupBy { it.localDate(zone) }
 
 private fun weekDays(
     start: LocalDate,
     today: LocalDate,
     byDay: Map<LocalDate, List<Sitting>>,
-    zone: ZoneId,
+    zone: TimeZone,
 ): List<DaySat> =
     (0 until DAYS_IN_WEEK).map { offset ->
-        val date = start.plusDays(offset)
+        val date = start.plus(offset, DateTimeUnit.DAY)
         val onDay = byDay[date].orEmpty()
         DaySat(
             date = date,

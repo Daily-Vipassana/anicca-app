@@ -41,13 +41,15 @@ import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.NightPalette
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.ZoneId
 import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
@@ -82,7 +84,11 @@ class ProgressScreenTest {
         timed: Boolean = false,
     ) = Sitting(
         id = id,
-        startedAt = LocalDateTime.parse(localStart).atZone(ZoneId.of("Asia/Kolkata")).toInstant(),
+        startedAt =
+            LocalDateTime
+                .parse(
+                    localStart,
+                ).toInstant(TimeZoneContext.System.get("Asia/Kolkata"), TransitionHandler.USE_OFFSET_BEFORE),
         timeSatSeconds = minutes * 60,
         source = if (timed) SittingSource.PLAYER else SittingSource.MANUAL,
         partSeconds =

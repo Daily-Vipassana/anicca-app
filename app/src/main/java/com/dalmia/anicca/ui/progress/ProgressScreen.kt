@@ -62,19 +62,22 @@ import com.dalmia.anicca.domain.totals
 import com.dalmia.anicca.ui.common.PartSplit
 import com.dalmia.anicca.ui.common.StreakCard
 import com.dalmia.anicca.ui.common.durationUnits
+import com.dalmia.anicca.ui.common.monthLetter
 import com.dalmia.anicca.ui.common.periodLabel
+import com.dalmia.anicca.ui.common.shortMonthName
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
-import java.time.Instant
-import java.time.LocalDate
-import java.time.Month
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.Month
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.number
+import kotlinx.datetime.toLocalDateTime
 import kotlin.math.abs
-import java.time.format.TextStyle as DateStyle
+import kotlin.time.Instant
 
 /** Test tags on Progress: the arrow and percentage next to each number on the totals card, and the pages. */
 internal object ProgressTags {
@@ -92,19 +95,19 @@ internal object ProgressTags {
 internal fun AllTimeCards(
     sittings: List<Sitting>,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
     onStreak: () -> Unit,
 ) {
-    val today = now.atZone(zone).toLocalDate()
+    val today = now.toLocalDateTime(zone).date
     val all = remember(sittings) { totals(sittings, zone) }
     val streak = remember(sittings, now) { streakWeek(sittings, now, zone) }
     val months = remember(sittings, today) { monthsSinceFirst(sittings, today, zone) }
     val hours =
         remember(sittings, months) {
-            secondsPerPeriod(sittings, Period.MONTH, today.withDayOfMonth(1), months.size, zone)
+            secondsPerPeriod(sittings, Period.MONTH, LocalDate(today.year, today.month, 1), months.size, zone)
         }
     val lengths = remember(sittings, months) { averageLengthPerMonth(sittings, months, zone) }
-    val years = months.mapIndexed { i, month -> "${month.year}".takeIf { i == 0 || month.monthValue == 1 } }
+    val years = months.mapIndexed { i, month -> "${month.year}".takeIf { i == 0 || month.month == Month.JANUARY } }
     Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
         TotalsCard(all, before = null)
         if (sittings.isNotEmpty()) StreakCard(streak, onClick = onStreak)
@@ -122,7 +125,7 @@ internal fun PeriodCards(
     period: Period,
     sittings: List<Sitting>,
     today: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
     back: Int,
     onBack: () -> Unit,
     onNext: () -> Unit,
@@ -157,14 +160,14 @@ private fun WeekCards(
     sittings: List<Sitting>,
     start: LocalDate,
     today: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ) {
     val end = Period.WEEK.endOf(start)
     val days = remember(sittings, start, today) { secondsPerDay(sittings, start, end, today, zone) }
     val dayAverage = remember(sittings, start) { dailyAverageSeconds(sittings, start, zone) }
     val halves = remember(sittings, start, today) { morningEvening(sittings, start, end, today, zone) }
     val parts = remember(sittings, start) { partTotals(sittings.between(start, end, zone)) }
-    val todayIndex = start.until(today, ChronoUnit.DAYS).toInt().takeIf { it < DAYS_PER_WEEK }
+    val todayIndex = start.daysUntil(today).takeIf { it < DAYS_PER_WEEK }
     val letters = stringArrayResource(R.array.home_day_letters).toList()
     Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
         ChartCard(R.string.progress_time_each_day) {
@@ -188,7 +191,7 @@ private fun MonthCards(
     sittings: List<Sitting>,
     start: LocalDate,
     today: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ) {
     val end = Period.MONTH.endOf(start)
     val days = remember(sittings, start, today) { secondsPerDay(sittings, start, end, today, zone) }
@@ -212,12 +215,12 @@ private fun YearCards(
     sittings: List<Sitting>,
     start: LocalDate,
     today: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
     firstYear: Int,
 ) {
     val year = start.year
     val years = remember(sittings, start) { secondsPerPeriod(sittings, Period.YEAR, start, year - firstYear + 1, zone) }
-    val lastMonth = if (year == today.year) today.monthValue else MONTHS
+    val lastMonth = if (year == today.year) today.month.number else MONTHS
     val thisYear = remember(sittings, year, lastMonth) { runningTotalByMonth(sittings, year, lastMonth, zone) }
     // Left out in the first year of practice: there is nothing to compare with.
     val lastYear =
@@ -225,7 +228,7 @@ private fun YearCards(
     val days =
         remember(sittings, start, today) { secondsPerDay(sittings, start, Period.YEAR.endOf(start), today, zone) }
     val locale = LocalLocale.current.platformLocale
-    val letters = Month.entries.map { it.getDisplayName(DateStyle.NARROW, locale) }
+    val letters = Month.entries.map { monthLetter(it, locale) }
     Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
         if (showsChart(years)) {
             ChartCard(R.string.progress_hours_per_year) {
@@ -258,7 +261,7 @@ private fun RecentCard(
     @StringRes title: Int,
     sittings: List<Sitting>,
     start: LocalDate,
-    zone: ZoneId,
+    zone: TimeZone,
 ) {
     val values = remember(sittings, period, start) { secondsPerPeriod(sittings, period, start, RECENT, zone) }
     if (!showsChart(values)) return
@@ -268,7 +271,7 @@ private fun RecentCard(
     val labels =
         starts.mapIndexed { i, date ->
             val show = if (period == Period.WEEK) i == 0 || date.month != starts[i - 1].month else i in MONTH_LABELS
-            date.month.getDisplayName(DateStyle.SHORT, locale).takeIf { show }
+            shortMonthName(date.month, locale).takeIf { show }
         }
     ChartCard(title) { BarChart(values, labels, average = average) }
 }

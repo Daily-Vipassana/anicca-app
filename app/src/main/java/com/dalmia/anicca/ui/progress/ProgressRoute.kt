@@ -50,6 +50,7 @@ import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import kotlinx.datetime.toLocalDateTime
 
 /** The tabs at the top of Progress. All time has no period. */
 internal enum class ProgressTab(
@@ -108,7 +109,7 @@ fun ProgressRoute(
                         PeriodCards(
                             period,
                             loaded,
-                            now.atZone(zone).toLocalDate(),
+                            now.toLocalDateTime(zone).date,
                             zone,
                             // A tab sliding in shows the current period, as it will once it settles.
                             back = if (page == pages.settledPage) back else 0,

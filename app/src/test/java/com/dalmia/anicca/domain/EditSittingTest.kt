@@ -1,26 +1,32 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import kotlin.time.Instant
 
 class EditSittingTest {
-    private val kolkata = ZoneId.of("Asia/Kolkata")
+    private val kolkata = TimeZoneContext.System.get("Asia/Kolkata")
 
     private fun at(
         date: String,
         time: String,
-    ): ZonedDateTime = ZonedDateTime.of(LocalDate.parse(date), LocalTime.parse(time), kolkata)
+    ): Instant =
+        LocalDateTime(LocalDate.parse(date), LocalTime.parse(time))
+            .toInstant(kolkata, TransitionHandler.USE_OFFSET_BEFORE)
 
     private val now = at("2026-12-15", "09:00")
 
     private val timed =
         Sitting(
             id = "timed-1",
-            startedAt = at("2026-12-15", "06:02:37").toInstant(),
+            startedAt = at("2026-12-15", "06:02:37"),
             timeSatSeconds = 30 * 60 + 52L,
             source = SittingSource.PLAYER,
             startWithAnapana = true,
@@ -33,7 +39,7 @@ class EditSittingTest {
         val draft = ManualSittingDraft.editing(timed, kolkata)
 
         assertThat(draft.date).isEqualTo(LocalDate.parse("2026-12-15"))
-        assertThat(draft.startTime).isEqualTo(LocalTime.of(6, 2))
+        assertThat(draft.startTime).isEqualTo(LocalTime(6, 2))
     }
 
     @Test
@@ -50,17 +56,17 @@ class EditSittingTest {
         val draft = ManualSittingDraft.editing(short, kolkata)
 
         assertThat(draft.durationMinutes).isEqualTo(1)
-        assertThat(draft.problem(now)).isNull()
+        assertThat(draft.problem(now, kolkata)).isNull()
     }
 
     @Test
     fun `a sitting that started just before midnight shows the day before`() {
-        val late = timed.copy(startedAt = at("2026-12-14", "23:58:10").toInstant())
+        val late = timed.copy(startedAt = at("2026-12-14", "23:58:10"))
 
         val draft = ManualSittingDraft.editing(late, kolkata)
 
         assertThat(draft.date).isEqualTo(LocalDate.parse("2026-12-14"))
-        assertThat(draft.startTime).isEqualTo(LocalTime.of(23, 58))
+        assertThat(draft.startTime).isEqualTo(LocalTime(23, 58))
     }
 
     // Saving the edit
@@ -69,7 +75,7 @@ class EditSittingTest {
     fun `saving an edit keeps the sitting's id and source`() {
         val draft = ManualSittingDraft.editing(timed, kolkata).copy(durationMinutes = 45)
 
-        val edited = draft.applyTo(timed, now)
+        val edited = draft.applyTo(timed, now, kolkata)
 
         assertThat(edited.id).isEqualTo("timed-1")
         assertThat(edited.source).isEqualTo(SittingSource.PLAYER)
@@ -80,7 +86,7 @@ class EditSittingTest {
     fun `a new duration replaces the time sat`() {
         val draft = ManualSittingDraft.editing(timed, kolkata).copy(durationMinutes = 45)
 
-        val edited = draft.applyTo(timed, now)
+        val edited = draft.applyTo(timed, now, kolkata)
 
         assertThat(edited.timeSatSeconds).isEqualTo(45 * 60L)
         assertThat(edited.startedAt).isEqualTo(timed.startedAt)
@@ -91,17 +97,17 @@ class EditSittingTest {
         val draft =
             ManualSittingDraft
                 .editing(timed, kolkata)
-                .copy(date = LocalDate.parse("2026-12-13"), startTime = LocalTime.of(19, 30))
+                .copy(date = LocalDate.parse("2026-12-13"), startTime = LocalTime(19, 30))
 
-        val edited = draft.applyTo(timed, now)
+        val edited = draft.applyTo(timed, now, kolkata)
 
-        assertThat(edited.startedAt).isEqualTo(at("2026-12-13", "19:30").toInstant())
+        assertThat(edited.startedAt).isEqualTo(at("2026-12-13", "19:30"))
         assertThat(edited.timeSatSeconds).isEqualTo(timed.timeSatSeconds)
     }
 
     @Test
     fun `saving without changes keeps the exact start and time sat`() {
-        val edited = ManualSittingDraft.editing(timed, kolkata).applyTo(timed, now)
+        val edited = ManualSittingDraft.editing(timed, kolkata).applyTo(timed, now, kolkata)
 
         assertThat(edited).isEqualTo(timed)
     }
@@ -119,7 +125,7 @@ class EditSittingTest {
             )
         val draft = ManualSittingDraft.editing(withParts, kolkata).copy(durationMinutes = 45)
 
-        val edited = draft.applyTo(withParts, now)
+        val edited = draft.applyTo(withParts, now, kolkata)
 
         assertThat(edited.partSeconds).isNull()
     }
@@ -128,17 +134,17 @@ class EditSittingTest {
     fun `a new start time keeps the time sat in each part`() {
         val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 1252L, Section.METTA to 0L)
         val withParts = timed.copy(partSeconds = parts)
-        val draft = ManualSittingDraft.editing(withParts, kolkata).copy(startTime = LocalTime.of(5, 0))
+        val draft = ManualSittingDraft.editing(withParts, kolkata).copy(startTime = LocalTime(5, 0))
 
-        val edited = draft.applyTo(withParts, now)
+        val edited = draft.applyTo(withParts, now, kolkata)
 
         assertThat(edited.partSeconds).isEqualTo(parts)
     }
 
     @Test(expected = IllegalArgumentException::class)
     fun `an edit that starts in the future cannot be saved`() {
-        val draft = ManualSittingDraft.editing(timed, kolkata).copy(startTime = LocalTime.of(9, 5))
+        val draft = ManualSittingDraft.editing(timed, kolkata).copy(startTime = LocalTime(9, 5))
 
-        draft.applyTo(timed, now)
+        draft.applyTo(timed, now, kolkata)
     }
 }

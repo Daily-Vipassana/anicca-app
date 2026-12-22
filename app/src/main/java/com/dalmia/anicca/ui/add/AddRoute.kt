@@ -15,15 +15,17 @@ import com.dalmia.anicca.domain.ManualSittingDraft
 import com.dalmia.anicca.domain.minutesSat
 import com.dalmia.anicca.ui.nav.AppNavigator
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZonedDateTime
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.toLocalDateTime
 
 /** Keeps the form across rotation: epoch day, second of day, minutes. */
 internal val DraftSaver =
     Saver<ManualSittingDraft, List<Long>>(
-        save = { listOf(it.date.toEpochDay(), it.startTime.toSecondOfDay().toLong(), it.durationMinutes.toLong()) },
-        restore = { ManualSittingDraft(LocalDate.ofEpochDay(it[0]), LocalTime.ofSecondOfDay(it[1]), it[2].toInt()) },
+        save = { listOf(it.date.toEpochDays(), it.startTime.toSecondOfDay().toLong(), it.durationMinutes.toLong()) },
+        restore = {
+            ManualSittingDraft(LocalDate.fromEpochDays(it[0]), LocalTime.fromSecondOfDay(it[1].toInt()), it[2].toInt())
+        },
     )
 
 /**
@@ -39,25 +41,27 @@ fun AddRoute(
     val clock = container.clock
     val scope = rememberCoroutineScope()
     var draft by rememberSaveable(stateSaver = DraftSaver) {
-        mutableStateOf(ManualSittingDraft.startingAt(ZonedDateTime.now(clock)))
+        mutableStateOf(ManualSittingDraft.startingAt(clock.now(), clock.zone))
     }
     var saving by remember { mutableStateOf(false) }
-    val now = ZonedDateTime.now(clock)
+    val now = clock.now()
+    val zone = clock.zone
 
     AddSittingScreen(
         state =
             AddSittingState(
                 draft = draft,
-                today = now.toLocalDate(),
-                problem = draft.problem(now),
+                today = now.toLocalDateTime(zone).date,
+                problem = draft.problem(now, zone),
                 saving = saving,
             ),
         onClose = navigator::back,
         onSave = {
-            val at = ZonedDateTime.now(clock)
-            if (!saving && draft.problem(at) == null) {
+            val at = clock.now()
+            val atZone = clock.zone
+            if (!saving && draft.problem(at, atZone) == null) {
                 saving = true
-                val sitting = draft.toSitting(at)
+                val sitting = draft.toSitting(at, atZone)
                 scope.launch {
                     container.sittings.add(sitting)
                     container.analytics.log(AppEvent.SITTING_ADDED, minutesSat(sitting.timeSatSeconds))

@@ -21,8 +21,8 @@ import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.common.sittingWhen
 import com.dalmia.anicca.ui.common.streakBanner
 import com.dalmia.anicca.ui.common.title
-import java.time.Instant
-import java.time.ZoneId
+import kotlinx.datetime.TimeZone
+import kotlin.time.Instant
 
 @Immutable
 data class SittingCardState(
@@ -60,7 +60,7 @@ fun homeState(
     paused: PausedSitting?,
     user: User?,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
     res: Resources,
 ): HomeState {
     val units = durationUnits(res)

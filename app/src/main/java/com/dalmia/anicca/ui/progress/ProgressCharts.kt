@@ -64,9 +64,12 @@ import com.dalmia.anicca.ui.theme.AppType
 import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.LocalPalette
 import com.dalmia.anicca.ui.theme.Palette
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.plus
 import java.text.NumberFormat
-import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 /** "2h 40m", "37m", "1,250h": like formatShareTime, but whole minutes only, so "0m" under a minute. */
@@ -302,7 +305,7 @@ internal fun YearGrid(
     modifier: Modifier = Modifier,
 ) {
     val gridStart = Period.WEEK.startOf(start)
-    val columns = (ChronoUnit.DAYS.between(gridStart, start.plusDays(days.size - 1L)) / DAYS_PER_WEEK + 1).toInt()
+    val columns = gridStart.daysUntil(start.plus(days.size - 1, DateTimeUnit.DAY)) / DAYS_PER_WEEK + 1
     val measurer = rememberTextMeasurer()
     val letterHeight =
         with(LocalDensity.current) {
@@ -312,7 +315,7 @@ internal fun YearGrid(
                 .toDp()
         }
 
-    fun column(date: LocalDate) = ChronoUnit.DAYS.between(gridStart, date) / DAYS_PER_WEEK
+    fun column(date: LocalDate) = gridStart.daysUntil(date) / DAYS_PER_WEEK
 
     val palette = LocalPalette.current
 
@@ -322,8 +325,8 @@ internal fun YearGrid(
             val square = Size(cell - AppSize.Hairline.toPx(), cell - AppSize.Hairline.toPx())
             val corner = CornerRadius(AppSize.Hairline.toPx())
             days.forEachIndexed { i, seconds ->
-                val date = start.plusDays(i.toLong())
-                val at = Offset(column(date) * cell, (date.dayOfWeek.value - 1) * cell)
+                val date = start.plus(i, DateTimeUnit.DAY)
+                val at = Offset(column(date) * cell, (date.dayOfWeek.isoDayNumber - 1) * cell)
                 // Nothing is drawn for days after today.
                 if (seconds != null) drawRoundRect(heat(seconds, palette.hairlineFaint), at, square, corner)
             }
@@ -335,7 +338,7 @@ internal fun YearGrid(
                 drawText(
                     text,
                     palette.ink,
-                    Offset(fit(column(start.withMonth(i + 1)) * cell, text), AppSpace.XS.toPx()),
+                    Offset(fit(column(LocalDate(start.year, i + 1, start.day)) * cell, text), AppSpace.XS.toPx()),
                 )
             }
         }
@@ -351,7 +354,7 @@ internal fun MonthCalendar(
     modifier: Modifier = Modifier,
 ) {
     val letters = stringArrayResource(R.array.home_day_letters)
-    val cells: List<Int?> = List(start.dayOfWeek.value - 1) { null } + days.indices
+    val cells: List<Int?> = List(start.dayOfWeek.isoDayNumber - 1) { null } + days.indices
     Column(modifier, verticalArrangement = Arrangement.spacedBy(AppSize.ChartBarGap)) {
         Row(horizontalArrangement = Arrangement.spacedBy(AppSize.ChartBarGap)) {
             letters.forEach {
@@ -372,7 +375,7 @@ internal fun MonthCalendar(
                             DayCell(
                                 day + 1,
                                 days[day],
-                                start.plusDays(day.toLong()) == today,
+                                start.plus(day, DateTimeUnit.DAY) == today,
                             )
                         }
                     }

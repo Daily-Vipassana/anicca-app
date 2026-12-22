@@ -1,8 +1,13 @@
 package com.dalmia.anicca.domain
 
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.ZoneId
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.yearMonth
 
 /** How a badge looks: a gold, silver or bronze medal, or a round badge with an icon. */
 enum class AchievementLook { GOLD, SILVER, BRONZE, FIRST, SHOWING_UP, TOTAL, COMEBACK, ANNIVERSARY }
@@ -63,7 +68,7 @@ data class Achievement(
 /** Each sitting's badges by sitting id, in [AchievementKind] order. Sittings with none are left out. */
 fun achievementsBySitting(
     sittings: List<Sitting>,
-    zone: ZoneId,
+    zone: TimeZone,
 ): Map<String, List<Achievement>> {
     val ordered = sittings.sortedWith(compareBy({ it.startedAt }, { it.id }))
     val result = mutableMapOf<String, List<Achievement>>()
@@ -90,8 +95,8 @@ fun achievementsBySitting(
     ordered.forEachIndexed { index, sitting ->
         val earned = mutableListOf<AchievementKind>()
         val years = mutableListOf<Int>()
-        val date = sitting.startedAt.atZone(zone).toLocalDate()
-        val month = YearMonth.from(date)
+        val date = sitting.startedAt.toLocalDateTime(zone).date
+        val month = date.yearMonth
         val week = weekStartOf(date)
         val time = sitting.timeSatSeconds
         val scopes = listOf<Any>(month, month.year, Unit)
@@ -132,14 +137,14 @@ fun achievementsBySitting(
         dayParts += timeOfDay(sitting.startedAt, zone)
         if (!hadBoth && dayParts.size == 2) {
             earned += AchievementKind.MORNING_AND_EVENING
-            val count = twiceDailyDays.merge(week, 1, Int::plus)
+            val count = twiceDailyDays.addOne(week)
             if (count == DAYS_IN_WEEK) earned += AchievementKind.TWICE_DAILY_WEEK
         }
-        if (newDay && daysInWeek.merge(week, 1, Int::plus) == DAYS_IN_WEEK) earned += AchievementKind.EVERY_DAY_WEEK
+        if (newDay && daysInWeek.addOne(week) == DAYS_IN_WEEK) earned += AchievementKind.EVERY_DAY_WEEK
 
         // Sittings come oldest first, so on reaching a new month the one before it is complete.
         previous?.let { prev ->
-            val prevMonth = YearMonth.from(prev)
+            val prevMonth = prev.yearMonth
             if (prevMonth != month) {
                 bestDaysEarlierMonth = maxOf(bestDaysEarlierMonth ?: 0, daysInMonth.getValue(prevMonth))
                 bestSittingsEarlierMonth = maxOf(bestSittingsEarlierMonth ?: 0, sittingsInMonth.getValue(prevMonth))
@@ -151,7 +156,7 @@ fun achievementsBySitting(
         bestDaysEarlierMonth?.let { best ->
             if (daysBefore <= best && daysAfter > best) earned += AchievementKind.MOST_DAYS_MONTH
         }
-        val sittingsAfter = sittingsInMonth.merge(month, 1, Int::plus)!!
+        val sittingsAfter = sittingsInMonth.addOne(month)
         bestSittingsEarlierMonth?.let { best ->
             if (sittingsAfter - 1 <= best && sittingsAfter > best) earned += AchievementKind.MOST_SITTINGS_MONTH
         }
@@ -166,7 +171,7 @@ fun achievementsBySitting(
         mettaSeconds += metta
 
         if (index > 0 && week !in weeksSat &&
-            week.minusWeeks(1) !in weeksSat
+            week.minus(1, DateTimeUnit.WEEK) !in weeksSat
         ) {
             earned += AchievementKind.BACK_AFTER_BREAK
         }
@@ -176,12 +181,12 @@ fun achievementsBySitting(
         val prev = previous
         if (start != null && prev != null) {
             MONTH_MARKS.forEach { (months, kind) ->
-                val mark = start.plusMonths(months)
+                val mark = start.plus(months, DateTimeUnit.MONTH)
                 if (prev < mark && date >= mark) earned += kind
             }
-            var year = 1L
-            while (start.plusYears(year) <= date) {
-                if (prev < start.plusYears(year)) years += year.toInt()
+            var year = 1
+            while (start.plus(year, DateTimeUnit.YEAR) <= date) {
+                if (prev < start.plus(year, DateTimeUnit.YEAR)) years += year
                 year++
             }
         }
@@ -203,6 +208,9 @@ private fun MutableMap<Any, Long>.beats(
     this[key] = maxOf(best ?: value, value)
     return best != null && value > best
 }
+
+/** Adds one to [key]'s count and returns the new count. */
+private fun <K> MutableMap<K, Int>.addOne(key: K): Int = ((this[key] ?: 0) + 1).also { this[key] = it }
 
 private fun crosses(
     before: Long,

@@ -1,19 +1,22 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneId
+import kotlin.time.Instant
 
 class StreakWeekTest {
-    private val zone: ZoneId = ZoneId.of("Asia/Kolkata")
+    private val zone: TimeZone = TimeZoneContext.System.get("Asia/Kolkata")
 
     // 2026-12-21 is a Monday.
     private fun at(
         local: String,
-        zone: ZoneId = this.zone,
-    ): Instant = LocalDateTime.parse(local).atZone(zone).toInstant()
+        zone: TimeZone = this.zone,
+    ): Instant = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     private fun sat(local: String) = Sitting(local, at(local), 3_600, SittingSource.MANUAL)
 
@@ -81,7 +84,7 @@ class StreakWeekTest {
     fun `the days follow the time zone the widget is drawn in`() {
         // 01:00 Tuesday in India is still Monday evening in London.
         val sittings = listOf(sat("2026-12-22T01:00"))
-        val london = ZoneId.of("Europe/London")
+        val london = TimeZoneContext.System.get("Europe/London")
 
         val state = streakWeek(sittings, at("2026-12-22T12:00", london), london)
 

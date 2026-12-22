@@ -49,10 +49,12 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneOffset
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 private const val MINUTES_PER_HOUR = 60
 private const val MAX_HOURS = ManualSittingDraft.MAX_DURATION_MINUTES / MINUTES_PER_HOUR
@@ -186,7 +188,7 @@ internal fun TimePickerSheet(
     PickerSheet(
         title = stringResource(R.string.add_start_time),
         onDismiss = onDismiss,
-        onDone = { onDone(LocalTime.of(pickerState.hour, pickerState.minute)) },
+        onDone = { onDone(LocalTime(pickerState.hour, pickerState.minute)) },
     ) {
         TimePicker(
             state = pickerState,
@@ -303,6 +305,6 @@ private fun StepButton(
     }
 }
 
-private fun LocalDate.toUtcMillis(): Long = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+private fun LocalDate.toUtcMillis(): Long = atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
 
-private fun Long.toUtcDate(): LocalDate = Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).toLocalDate()
+private fun Long.toUtcDate(): LocalDate = Instant.fromEpochMilliseconds(this).toLocalDateTime(TimeZone.UTC).date

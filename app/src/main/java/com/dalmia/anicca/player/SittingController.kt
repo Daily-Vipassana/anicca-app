@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import java.time.Clock
-import java.util.UUID
+import kotlin.time.Clock
+import kotlin.uuid.Uuid
 
 /**
  * Owns the one [TimedSession]. Ticks once a second while running, rings the bowls and saves
@@ -35,7 +35,7 @@ class SittingController(
     private val host: SittingHost,
     private val scope: CoroutineScope,
     private val analytics: Analytics,
-    private val newId: () -> String = { UUID.randomUUID().toString() },
+    private val newId: () -> String = { Uuid.random().toString() },
 ) : SittingPlayer {
     private val state = MutableStateFlow<PlayerStatus>(PlayerStatus.Idle)
     override val status: StateFlow<PlayerStatus> = state.asStateFlow()
@@ -43,8 +43,9 @@ class SittingController(
     private var ticker: Job? = null
 
     override fun start(plan: SittingPlan) {
-        val now = clock.instant()
-        state.value = PlayerStatus.Active(startedAt = now, session = TimedSession.start(plan, now.toEpochMilli()))
+        val now = clock.now()
+        state.value =
+            PlayerStatus.Active(startedAt = now, session = TimedSession.start(plan, now.toEpochMilliseconds()))
         bowls.playFull()
         host.keepAlive()
         startTicking()
@@ -183,7 +184,7 @@ class SittingController(
 
     private fun active() = (state.value as? PlayerStatus.Active)?.takeUnless { it.saving }
 
-    private fun nowMs() = clock.millis()
+    private fun nowMs() = clock.now().toEpochMilliseconds()
 
     private companion object {
         const val TICK_MS = 1_000L

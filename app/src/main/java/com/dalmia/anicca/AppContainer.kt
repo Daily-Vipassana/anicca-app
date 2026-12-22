@@ -29,6 +29,7 @@ import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.ThemeSettingsRepository
 import com.dalmia.anicca.domain.TipsRepository
+import com.dalmia.anicca.domain.ZonedClock
 import com.dalmia.anicca.player.ServiceSittingHost
 import com.dalmia.anicca.player.SittingController
 import com.dalmia.anicca.player.SittingPlayer
@@ -41,13 +42,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneId
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /** Everything screens need, built once. Tests build their own with fakes. */
 interface AppContainer {
-    val clock: Clock
+    val clock: ZonedClock
     val sittings: SittingRepository
     val pausedSitting: PausedSittingRepository
     val auth: AuthRepository
@@ -81,12 +83,10 @@ interface AppContainer {
 private val Context.settingsStore by preferencesDataStore(name = "settings")
 
 /** The phone's clock, always in the phone's current time zone, so a change shows without a restart. */
-internal object PhoneClock : Clock() {
-    override fun getZone(): ZoneId = ZoneId.systemDefault()
+internal object PhoneClock : ZonedClock {
+    override val zone: TimeZone get() = TimeZoneContext.System.currentTimeZone()
 
-    override fun withZone(zone: ZoneId): Clock = system(zone)
-
-    override fun instant(): Instant = Instant.now()
+    override fun now(): Instant = Clock.System.now()
 }
 
 class DefaultAppContainer(
@@ -94,7 +94,7 @@ class DefaultAppContainer(
     currentActivity: () -> Activity?,
     startedActivity: () -> Activity?,
 ) : AppContainer {
-    override val clock: Clock = PhoneClock
+    override val clock: ZonedClock = PhoneClock
     private val googleAuth = GoogleAuthRepository(context, currentActivity)
     override val auth: AuthRepository = googleAuth
 

@@ -1,21 +1,27 @@
 package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.minus
+import kotlinx.datetime.toInstant
 import org.junit.Test
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.YearMonth
-import java.time.ZoneId
+import kotlin.time.Instant
 
 class StreakTest {
-    private val zone: ZoneId = ZoneId.of("Asia/Kolkata")
+    private val zone: TimeZone = TimeZoneContext.System.get("Asia/Kolkata")
 
     /** Friday 18 December 2026, 9:00 AM in Kolkata. */
     private val friday: Instant = at("2026-12-18T09:00")
 
-    private fun at(local: String): Instant = LocalDateTime.parse(local).atZone(zone).toInstant()
+    private fun at(local: String): Instant =
+        LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     private fun sat(
         local: String,
@@ -78,7 +84,7 @@ class StreakTest {
 
     @Test
     fun `six weeks in a row with a sitting is a six week streak`() {
-        val sittings = (0L..5L).map { sat(LocalDateTime.parse("2026-12-14T06:00").minusWeeks(it).toString()) }
+        val sittings = (0..5).map { sat("${LocalDate.parse("2026-12-14").minus(it, DateTimeUnit.WEEK)}T06:00") }
 
         assertThat(weeklyStreak(sittings, friday, zone)).isEqualTo(6)
     }
@@ -128,7 +134,7 @@ class StreakTest {
         val sittings = listOf(sat("2026-12-14T01:30"))
 
         assertThat(daysThisWeek(sittings, friday, zone).count { it.sat }).isEqualTo(1)
-        assertThat(daysThisWeek(sittings, friday, ZoneId.of("UTC")).count { it.sat }).isEqualTo(0)
+        assertThat(daysThisWeek(sittings, friday, TimeZone.UTC).count { it.sat }).isEqualTo(0)
     }
 
     @Test
@@ -273,11 +279,11 @@ class StreakTest {
         val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 3))
 
         val (december, november) = rows[2] to rows[3]
-        assertThat(december.month).isEqualTo(YearMonth.of(2026, 12))
-        assertThat(december.days.map { it?.date?.dayOfMonth }).containsExactly(null, 1, 2, 3, 4, 5, 6).inOrder()
+        assertThat(december.month).isEqualTo(YearMonth(2026, 12))
+        assertThat(december.days.map { it?.date?.day }).containsExactly(null, 1, 2, 3, 4, 5, 6).inOrder()
         assertThat(december.namesMonth).isTrue()
-        assertThat(november.month).isEqualTo(YearMonth.of(2026, 11))
-        assertThat(november.days.map { it?.date?.dayOfMonth })
+        assertThat(november.month).isEqualTo(YearMonth(2026, 11))
+        assertThat(november.days.map { it?.date?.day })
             .containsExactly(30, null, null, null, null, null, null)
             .inOrder()
     }
@@ -308,7 +314,7 @@ class StreakTest {
         val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 2))
 
         assertThat(rows.last().namesMonth).isTrue()
-        assertThat(rows.last().month).isEqualTo(YearMonth.of(2026, 12))
+        assertThat(rows.last().month).isEqualTo(YearMonth(2026, 12))
     }
 
     // --- Morning and evening ---
@@ -341,7 +347,7 @@ class StreakTest {
 
     /** One sitting at 06:00 on the Monday of each of [weeks] weeks in a row, ending the week of 2026-12-14. */
     private fun weeksInARow(weeks: Int): List<Sitting> =
-        (0 until weeks).map { back -> sat("${LocalDate.parse("2026-12-14").minusWeeks(back.toLong())}T06:00") }
+        (0 until weeks).map { back -> sat("${LocalDate.parse("2026-12-14").minus(back, DateTimeUnit.WEEK)}T06:00") }
 
     private fun bannerWeeks(
         sittings: List<Sitting>,

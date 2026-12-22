@@ -9,11 +9,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalTime
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.time.LocalTime
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DataStoreReminderSettingsRepositoryTest {
@@ -33,8 +33,8 @@ class DataStoreReminderSettingsRepositoryTest {
 
             val settings = reminders.settings().first()
 
-            assertThat(settings.morning).isEqualTo(Reminder(enabled = true, time = LocalTime.of(6, 0)))
-            assertThat(settings.evening).isEqualTo(Reminder(enabled = true, time = LocalTime.of(19, 0)))
+            assertThat(settings.morning).isEqualTo(Reminder(enabled = true, time = LocalTime(6, 0)))
+            assertThat(settings.evening).isEqualTo(Reminder(enabled = true, time = LocalTime(19, 0)))
         }
 
     @Test
@@ -43,8 +43,8 @@ class DataStoreReminderSettingsRepositoryTest {
             val reminders = DataStoreReminderSettingsRepository(store)
             val changed =
                 ReminderSettings(
-                    morning = Reminder(enabled = false, time = LocalTime.of(5, 30)),
-                    evening = Reminder(enabled = true, time = LocalTime.of(21, 15)),
+                    morning = Reminder(enabled = false, time = LocalTime(5, 30)),
+                    evening = Reminder(enabled = true, time = LocalTime(21, 15)),
                 )
 
             reminders.save(changed)

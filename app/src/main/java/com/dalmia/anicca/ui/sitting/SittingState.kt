@@ -15,8 +15,8 @@ import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.common.sittingWhen
 import com.dalmia.anicca.ui.common.streakBanner
 import com.dalmia.anicca.ui.common.title
-import java.time.Instant
-import java.time.ZoneId
+import kotlinx.datetime.TimeZone
+import kotlin.time.Instant
 
 /** What the sitting screen and the share card show. */
 @Immutable
@@ -38,7 +38,7 @@ fun sittingState(
     sitting: Sitting,
     all: List<Sitting>,
     now: Instant,
-    zone: ZoneId,
+    zone: TimeZone,
     res: Resources,
 ): SittingState =
     SittingState(

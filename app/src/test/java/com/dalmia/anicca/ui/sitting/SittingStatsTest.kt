@@ -10,14 +10,15 @@ import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.TimeZone
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.LocalDateTime
-import java.time.ZoneOffset
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Instant
 
 /** Real text widths (native graphics), to check that Time and the streak banner fit. */
 @RunWith(AndroidJUnit4::class)
@@ -29,11 +30,11 @@ class SittingStatsTest {
 
     @Test
     fun `a 104 week streak banner and a long time each stay on one line`() {
-        val today = LocalDateTime.parse("2026-12-18T06:00").atZone(ZoneOffset.UTC)
+        val today = Instant.parse("2026-12-18T06:00:00Z")
         val weekly =
-            (0L until 104L).map { Sitting("w$it", today.minusWeeks(it).toInstant(), 4500, SittingSource.MANUAL) }
+            (0L until 104L).map { Sitting("w$it", today - (it * 7).days, 4500, SittingSource.MANUAL) }
         val res = RuntimeEnvironment.getApplication().resources
-        val state = sittingState(weekly.first(), weekly, today.toInstant(), ZoneOffset.UTC, res)
+        val state = sittingState(weekly.first(), weekly, today, TimeZone.UTC, res)
         compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onShare = {}, onDone = {}) } }
 
         assertThat(layoutOf("104 week streak").lineCount).isEqualTo(1)

@@ -12,7 +12,7 @@ import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.Section
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.time.Instant
+import kotlin.time.Instant
 
 /** The one paused sitting, kept on this phone only: it is not copied to the cloud. */
 class DataStorePausedSittingRepository(
@@ -22,7 +22,7 @@ class DataStorePausedSittingRepository(
         store.data.map { prefs ->
             val startedAt = prefs[STARTED_AT_MS] ?: return@map null
             PausedSitting(
-                startedAt = Instant.ofEpochMilli(startedAt),
+                startedAt = Instant.fromEpochMilliseconds(startedAt),
                 startWithAnapana = prefs[START_WITH_ANAPANA] ?: true,
                 timeSatSeconds = prefs[TIME_SAT_SECONDS] ?: 0,
                 sectionIndex = prefs[SECTION_INDEX] ?: 0,
@@ -38,7 +38,7 @@ class DataStorePausedSittingRepository(
 
     override suspend fun save(paused: PausedSitting) {
         store.edit {
-            it[STARTED_AT_MS] = paused.startedAt.toEpochMilli()
+            it[STARTED_AT_MS] = paused.startedAt.toEpochMilliseconds()
             it[START_WITH_ANAPANA] = paused.startWithAnapana
             it[TIME_SAT_SECONDS] = paused.timeSatSeconds
             it[SECTION_INDEX] = paused.sectionIndex
