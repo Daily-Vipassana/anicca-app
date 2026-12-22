@@ -82,7 +82,7 @@ internal fun NavTips(
             drawRect(AppColors.ScrimDark)
             val pad = AppSpace.XS.toPx()
             drawRoundRect(
-                Color.Black,
+                Color.Black, // same in both themes: a cut-out mask, never seen
                 topLeft = button.topLeft - Offset(pad, pad),
                 size = button.inflate(pad).size,
                 cornerRadius = CornerRadius(pad),

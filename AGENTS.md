@@ -102,7 +102,8 @@ Only Aman adds override labels.
   - 4px corner radius.
 - **Dark theme:** every screen has a light and a dark version. Any new or changed screen ships both.
   - Mockups show each new or changed screen in light and dark.
-  - Code uses only the theme colours in `ui.theme` (`AppColors.Ink`, `Surface`, …), which change with the theme. A colour that must stay the same in both themes needs a reason.
+  - Code uses only the theme colours in `ui.theme` (`AppColors.Ink`, `Surface`, …), which change with the theme. A colour that must stay the same in both themes needs a reason: end the line with `// same in both themes: <reason>`.
+  - Two tests enforce this in CI: `FixedColoursTest` fails on a colour typed into a screen, and `ContrastTest` fails when text is hard to read in either theme.
   - A new picture with dark grey parts gets a `_night` copy (`design/tools/svg2vector.py` writes it).
   - Aman checks the change on the emulator in both themes (Profile → Theme).
 - **Copy:**

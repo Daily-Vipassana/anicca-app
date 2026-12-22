@@ -52,7 +52,7 @@ val NightPalette =
         hairlineFaint = Color(0xFF3D3C39),
         futureDay = Color(0xFF3D3C39),
         switchOffLight = Color(0xFF55544F),
-        accentText = Color(0xFFFC5200),
+        accentText = Color(0xFFFF7A45),
         destructiveText = Color(0xFFF97066),
     )
 
