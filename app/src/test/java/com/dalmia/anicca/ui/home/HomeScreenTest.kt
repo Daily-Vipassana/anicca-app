@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.home
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
@@ -151,20 +152,23 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `shows the streak and the days this week`() {
+    fun `shows the streak and no count of days this week`() {
         show(mockupWeek)
 
         compose.onNodeWithText("6 week streak").assertIsDisplayed()
-        compose.onNodeWithText("4 days this week").assertIsDisplayed()
+        compose.onNodeWithTag(HomeTags.STREAK_CARD).assert(!hasText("this week", substring = true))
     }
 
     @Test
-    fun `one day sat reads as one day`() {
+    fun `one day sat shows no count of days this week`() {
         show(listOf(sitting("2026-12-18T06:00", 30)))
 
         // The sitting's own card has a "1 week streak" strip too.
-        compose.onNodeWithTag(HomeTags.STREAK_CARD).assertIsDisplayed().assertTextContains("1 week streak")
-        compose.onNodeWithText("1 day this week").assertIsDisplayed()
+        compose
+            .onNodeWithTag(HomeTags.STREAK_CARD)
+            .assertIsDisplayed()
+            .assertTextContains("1 week streak")
+            .assert(!hasText("this week", substring = true))
     }
 
     @Test
@@ -260,7 +264,7 @@ class HomeScreenTest {
         show()
 
         compose.onNodeWithText("0 week streak").assertIsDisplayed()
-        compose.onNodeWithText("0 days this week").assertIsDisplayed()
+        compose.onNodeWithTag(HomeTags.STREAK_CARD).assert(!hasText("this week", substring = true))
         compose.onNodeWithText("Begin your practice").assertIsDisplayed()
         compose.onNodeWithText("One hour for yourself").assertIsDisplayed()
         compose.onNodeWithText("Start your first sitting").assertIsDisplayed()
@@ -460,7 +464,8 @@ class HomeScreenTest {
     @Test
     fun `confirming Delete removes the sitting and updates the streak`() {
         show(mockupWeek)
-        compose.onNodeWithText("4 days this week").assertIsDisplayed()
+        // Wednesday: 45 minutes.
+        compose.onNodeWithTag(HomeTags.day(2), useUnmergedTree = true).assertWidthIsEqualTo(19.dp)
 
         compose.onNodeWithTag(HomeTags.more("2026-12-16T06:00")).performClick()
         compose.onNodeWithText("Delete").performClick()
@@ -471,7 +476,8 @@ class HomeScreenTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Delete this sitting?").assertDoesNotExist()
-        compose.onNodeWithText("3 days this week").assertIsDisplayed()
+        // Wednesday is now an empty dot.
+        compose.onNodeWithTag(HomeTags.day(2), useUnmergedTree = true).assertWidthIsEqualTo(6.dp)
         assertThat(
             container.sittings.all.value
                 .map { it.id },
@@ -516,7 +522,7 @@ class HomeScreenTest {
                 achievements = achievements,
                 streakBanner = streakBanner,
             )
-        val state = HomeState("A", null, StreakCardState(6, 4, emptyList()), null, listOf(card))
+        val state = HomeState("A", null, StreakCardState(6, emptyList()), null, listOf(card))
         compose.setContent {
             AniccaTheme {
                 HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})

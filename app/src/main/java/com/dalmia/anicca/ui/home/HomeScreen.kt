@@ -50,7 +50,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -230,14 +229,12 @@ private fun StreakCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             StreakFlame(state.weeks)
             Spacer(Modifier.width(AppSpace.MD))
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.home_streak, state.weeks), style = AppType.Title, color = AppColors.Ink)
-                Text(
-                    pluralStringResource(R.plurals.home_days_this_week, state.daysSat, state.daysSat),
-                    style = AppType.Meta.copy(fontWeight = FontWeight.Normal),
-                    color = AppColors.Ink,
-                )
-            }
+            Text(
+                stringResource(R.string.home_streak, state.weeks),
+                style = AppType.Title,
+                color = AppColors.Ink,
+                modifier = Modifier.weight(1f),
+            )
             Icon(
                 painterResource(R.drawable.ic_chevron_right),
                 contentDescription = null,
