@@ -22,12 +22,22 @@ name: 11 - Edit a sitting
     visible: "Start time"
     timeout: 5000
 - tapOn: "Save"
+# Save opens the new sitting's screen: Done goes back to Home
 - extendedWaitUntil:
-    visible: "1h"
+    visible: "Share"
     timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# The new sitting is the newest, so its card is the first one: remember its when-line to find it again
+- copyTextFrom: "Today at .* · Added manually"
 - takeScreenshot: 11-home
 # ⋯ → menu with Edit and Delete
-- tapOn: "More for this sitting"
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
 - assertVisible: "Edit"
 - assertVisible: "Delete"
 - takeScreenshot: 11-menu
@@ -47,12 +57,19 @@ name: 11 - Edit a sitting
 - tapOn: "Done"
 - assertVisible: "1h 15m"
 - takeScreenshot: 11-changed
-# Save → Home shows the same card with the new time, and only one card
+# Save → Home shows the same card with the new time
 - tapOn: "Save"
 - extendedWaitUntil:
     visible: "1h 15m"
     timeout: 10000
-- assertNotVisible: "1h"
 - assertVisible: "Progress"
 - takeScreenshot: 11-home-after
+# Deleting that card leaves no card with its when-line: the edit changed the card and did not add a second one
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${maestro.copiedText}"
 - stopRecording

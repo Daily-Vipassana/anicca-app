@@ -10,7 +10,7 @@ name: 07 - Streak calendar from Home
 - startRecording: 07-streak-and-progress-home
 - tapOn: "Continue with Google"
 - extendedWaitUntil:
-    visible: "0 week streak"
+    visible: "[0-9]+ week streak"
     timeout: 15000
 # The three tips show only for an account that has not seen them yet: skip them if they show
 # (15-nav-tips.yaml walks through them)
@@ -18,16 +18,15 @@ name: 07 - Streak calendar from Home
     text: "Skip"
     optional: true
 - assertNotVisible: "0 days this week"
-- assertVisible: "Begin your practice"
 - takeScreenshot: 07-home
-- tapOn: "0 week streak"
+- tapOn: "[0-9]+ week streak"
 - extendedWaitUntil:
     visible: "Back"
     timeout: 5000
-- assertVisible: "0 week streak"
+- assertVisible: "[0-9]+ week streak"
 - takeScreenshot: 07-calendar
 - tapOn: "Back"
-- assertVisible: "Begin your practice"
+- assertVisible: "Add a sitting by hand"
 # One short sitting, then Home shows it.
 - tapOn: "Sit"
 - tapOn: "START"
@@ -40,12 +39,26 @@ name: 07 - Streak calendar from Home
 - tapOn: "Pause"
 - tapOn: "FINISH"
 - tapOn: "Save sitting"
-# The sitting screen comes in its own PR; until then go back.
-- back
+# The sitting screen: Done goes back to Home
 - extendedWaitUntil:
-    visible: "1 week streak"
+    visible: "Done"
+    timeout: 5000
+- tapOn: "Done"
+# A sitting this week: the streak is at least 1 week
+- extendedWaitUntil:
+    visible: "[1-9][0-9]* week streak"
     timeout: 5000
 - assertNotVisible: "1 day this week"
 - assertNotVisible: "Begin your practice"
+# The new sitting is the newest, so its card is the first one: remember its when-line to find it again
+- copyTextFrom: "Today at .* · Tracked in-app"
 - takeScreenshot: 07-home-after-sitting
+# Delete the sitting this flow added, so the account is left as it was
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${maestro.copiedText}"
 - stopRecording

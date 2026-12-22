@@ -22,12 +22,22 @@ name: 13 - Share a sitting from Home
     visible: "Start time"
     timeout: 5000
 - tapOn: "Save"
+# Save opens the new sitting's screen: Done goes back to Home
 - extendedWaitUntil:
-    visible: "1h"
+    visible: "Share"
     timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# The new sitting is the newest, so its card is the first one: remember its when-line to find it again
+- copyTextFrom: "Today at .* · Added manually"
 - takeScreenshot: 13-home
 # Share row under the sky picture → the share screen for this sitting
-- tapOn: "Share"
+- tapOn:
+    text: "Share"
+    childOf:
+      containsChild: "${maestro.copiedText}"
 - extendedWaitUntil:
     visible: "Save image"
     timeout: 5000
@@ -38,6 +48,14 @@ name: 13 - Share a sitting from Home
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 5000
-- assertVisible: "1h"
+- assertVisible: "${maestro.copiedText}"
 - takeScreenshot: 13-home-after
+# Delete the sitting this flow added, so the account is left as it was
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${maestro.copiedText}"
 - stopRecording
