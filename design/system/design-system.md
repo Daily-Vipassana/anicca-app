@@ -150,6 +150,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Player controls**
 - **Playing:** "Skip to {next}" as an outlined button (`#5A5954` border) above an 88 px orange pause circle.
 - **Paused:** two 88 px circles: RESUME (orange) and FINISH (white outline). The time turns `#D6D5D0` and the header says "Paused".
+- **Saving:** one 88 px circle in the centre, the FINISH outline with a white 24 px spinner. RESUME and the down arrow are gone.
 
 **Buttons**
 - **Primary:** orange fill, white `title` text, 52–56 px high, 4 px radius, full width at the bottom of a screen or sheet.
