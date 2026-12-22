@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -21,6 +22,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Section
@@ -238,6 +242,71 @@ class ProgressScreenTest {
         compose.onNodeWithTag(ProgressTags.CHANGE_AVERAGE).assertDoesNotExist()
         // Total time really did drop, from 3h 1m to 2h.
         assertChange(ProgressTags.CHANGE_TOTAL, "34%", "Down")
+    }
+
+    // --- Swiping between tabs ---
+
+    private fun swipe(left: Boolean) =
+        compose.onNodeWithTag(ProgressTags.PAGES).performTouchInput { if (left) swipeLeft() else swipeRight() }
+
+    @Test
+    fun `swiping left on All time opens Week`() {
+        show(practice)
+
+        swipe(left = true)
+
+        compose.onNodeWithText("Week").assertIsSelected()
+        compose.onNodeWithText("Dec 14 - 20").assertIsDisplayed()
+    }
+
+    @Test
+    fun `swiping right on Week goes back to All time`() {
+        show(practice)
+        tap("Week")
+
+        swipe(left = false)
+
+        compose.onNodeWithText("All time").assertIsSelected()
+        compose.onNodeWithContentDescription("Previous").assertDoesNotExist()
+    }
+
+    @Test
+    fun `swiping right on All time and left on Year stays put`() {
+        show(practice)
+        swipe(left = false)
+        compose.onNodeWithText("All time").assertIsSelected()
+
+        tap("Year")
+        swipe(left = true)
+
+        compose.onNodeWithText("Year").assertIsSelected()
+    }
+
+    @Test
+    fun `a month swiped away and back opens on the current month`() {
+        show(practice)
+        tap("Month")
+        compose.onNodeWithContentDescription("Previous").performClick()
+        compose.onNodeWithText("November").assertIsDisplayed()
+
+        swipe(left = true)
+        swipe(left = false)
+
+        compose.onNodeWithText("Month").assertIsSelected()
+        compose.onNodeWithText("December").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a tab swiped away and back opens at the top`() {
+        show(practice)
+        tap("Week")
+        compose.onNodeWithText("Time per practice").performScrollTo()
+        compose.onNodeWithText("Dec 14 - 20").assertIsNotDisplayed()
+
+        swipe(left = true)
+        swipe(left = false)
+
+        compose.onNodeWithText("Dec 14 - 20").assertIsDisplayed()
     }
 
     // --- Moving between periods ---
