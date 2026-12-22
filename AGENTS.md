@@ -31,7 +31,7 @@ Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module
 | Package | What goes there | Rules |
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
-| `data` | Firestore (sittings, settings), Room (paused sitting), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
+| `data` | Firestore (sittings, settings), DataStore (the phone's copy of settings, and the paused sitting), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
 | `player` | The timed sitting: a foreground service, the bowl sounds, the notification | Keeps time with the screen off |
 | `ui` | Compose screens and view models | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |

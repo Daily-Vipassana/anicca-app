@@ -2,12 +2,15 @@ package com.dalmia.anicca.player
 
 import com.dalmia.anicca.domain.Analytics
 import com.dalmia.anicca.domain.AppEvent
+import com.dalmia.anicca.domain.PausedSitting
+import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimedSession
 import com.dalmia.anicca.domain.minutesSat
+import com.dalmia.anicca.domain.toPaused
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -21,11 +24,13 @@ import java.util.UUID
 
 /**
  * Owns the one [TimedSession]. Ticks once a second while running, rings the bowls and saves
- * the sitting when it completes. No Android code here: the service and sounds are passed in.
+ * the sitting when it completes. A paused sitting is kept on the phone, so it survives the app
+ * being closed. No Android code here: the service and sounds are passed in.
  */
 class SittingController(
     private val clock: Clock,
     private val sittings: SittingRepository,
+    private val paused: PausedSittingRepository,
     private val bowls: Bowls,
     private val host: SittingHost,
     private val scope: CoroutineScope,
@@ -43,6 +48,7 @@ class SittingController(
         bowls.playFull()
         host.keepAlive()
         startTicking()
+        forgetKept()
         analytics.log(AppEvent.SITTING_STARTED, null)
     }
 
@@ -50,6 +56,8 @@ class SittingController(
         val active = active() ?: return
         stopTicking()
         apply(active, active.session.pause(nowMs()))
+        val now = active() ?: return
+        if (now.session.isPaused) scope.launch { paused.save(now.session.toPaused(now.startedAt)) }
     }
 
     override fun resume() {
@@ -57,6 +65,16 @@ class SittingController(
         if (!active.session.isPaused) return
         state.value = active.copy(session = active.session.resume(nowMs()))
         startTicking()
+        forgetKept()
+    }
+
+    override fun resumeKept(kept: PausedSitting) {
+        if (active() != null) return resume()
+        state.value =
+            PlayerStatus.Active(startedAt = kept.startedAt, session = TimedSession.fromPaused(kept).resume(nowMs()))
+        host.keepAlive()
+        startTicking()
+        forgetKept()
     }
 
     override fun skipToNext() {
@@ -79,10 +97,13 @@ class SittingController(
         analytics.log(AppEvent.SITTING_ENDED_SAVED, minutesSat(session.timeSatSeconds))
         state.value = PlayerStatus.Idle
         host.release()
+        forgetKept()
         return id
     }
 
+    /** Also throws away a sitting kept on the phone, when the app was closed since. */
     override fun discard() {
+        forgetKept()
         val active = active() ?: return
         stopTicking()
         bowls.stop()
@@ -109,6 +130,7 @@ class SittingController(
                 analytics.log(AppEvent.SITTING_FINISHED, minutesSat(step.session.timeSatSeconds))
                 state.value = PlayerStatus.Completed(id)
                 host.release()
+                paused.clear()
             }
             return
         }
@@ -137,6 +159,10 @@ class SittingController(
             state.value = active.copy(session = session)
         }
         return id
+    }
+
+    private fun forgetKept() {
+        scope.launch { paused.clear() }
     }
 
     private fun startTicking() {

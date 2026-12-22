@@ -6,7 +6,6 @@ import android.net.NetworkCapabilities
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.domain.PausedSitting
@@ -14,7 +13,6 @@ import com.dalmia.anicca.reminders.NotificationAskOnce
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -30,14 +28,6 @@ class AndroidAccountStepsTest {
     val folder = TemporaryFolder()
 
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val db =
-        Room
-            .inMemoryDatabaseBuilder(context, AppDatabase::class.java)
-            .allowMainThreadQueries()
-            .build()
-
-    @After
-    fun tearDown() = db.close()
 
     @Test
     fun `wiping the phone removes the paused sitting, settings, saved answers and cached pictures`() =
@@ -46,7 +36,7 @@ class AndroidAccountStepsTest {
                 PreferenceDataStoreFactory.create(
                     scope = backgroundScope,
                 ) { File(folder.root, "s.preferences_pb") }
-            val paused = RoomPausedSittingRepository(db.pausedSittingDao())
+            val paused = DataStorePausedSittingRepository(settings)
             paused.save(
                 PausedSitting(
                     startedAt = Instant.parse("2026-12-14T06:00:00Z"),
@@ -61,7 +51,7 @@ class AndroidAccountStepsTest {
             asked.edit().putBoolean("asked", true).commit()
             File(context.cacheDir, "photo.jpg").writeText("photo")
 
-            wipePhone(context, db, settings)
+            wipePhone(context, settings)
 
             assertThat(paused.paused().first()).isNull()
             assertThat(settings.data.first().asMap()).isEmpty()

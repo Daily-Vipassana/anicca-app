@@ -5,7 +5,7 @@
 | Layer | What it checks | Tool | Where it lives | Runs |
 |---|---|---|---|---|
 | 1. Unit | Pure rules in `domain` (time sat, streak, under-10-min, reminders, progress, medals) | JUnit 4 + Truth | `app/src/test/java/…/domain/` | Every PR, seconds |
-| 2. Integration | Room DAOs and repositories (cloud store faked), player section logic | Robolectric | `app/src/test/java/…/data/`, `…/player/` | Every PR |
+| 2. Integration | DataStore and repositories (cloud store faked), player section logic | Robolectric | `app/src/test/java/…/data/`, `…/player/` | Every PR |
 | 3. UI | One screen: what it shows, tap → expected state | Compose UI test (on Robolectric) | `app/src/test/java/…/ui/<screen>/` | Every PR |
 | 4. End to end | A full user flow on a real emulator | Maestro | `maestro/flows/<NN>-<flow>.yaml` | Locally on the emulator for now (`scripts/verify.sh --e2e`); back in CI once real flows exist |
 | 5. Manual | What emulators can't do reliably | Aman's phone | phone checklist below | After merge |

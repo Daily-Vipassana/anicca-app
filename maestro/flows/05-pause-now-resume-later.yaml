@@ -1,0 +1,53 @@
+# Pause now, resume later (design/mockups/v1, row 5).
+# Also closes the app while paused: the sitting must still be on Home after it opens again.
+# Signs in first if needed: the emulator needs a Google account added in Settings.
+appId: com.dalmia.anicca.debug
+name: 05 - Pause now, resume later
+---
+- launchApp
+# Maestro runs a folder's flows in any order, so an earlier flow may have left the app signed out
+- extendedWaitUntil:
+    visible: "Continue with Google|Progress"
+    timeout: 10000
+- runFlow:
+    when:
+      visible: "Continue with Google"
+    commands:
+      - tapOn: "Continue with Google"
+      - extendedWaitUntil:
+          visible: "Progress"
+          timeout: 15000
+      - tapOn:
+          text: "Skip"
+          optional: true
+- startRecording: 05-pause-now-resume-later
+- tapOn: "Sit"
+- tapOn: "START"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: "Pause"
+    timeout: 5000
+- tapOn: "Pause"
+- tapOn: "Minimise"
+- assertVisible: "Paused sitting"
+- takeScreenshot: 05-home-paused
+# Close the app and open it again: the paused sitting is still there.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Paused sitting"
+    timeout: 10000
+- tapOn: "Resume"
+- assertVisible: "FINISH"
+- takeScreenshot: 05-resumed
+- tapOn: "Pause"
+- tapOn: "FINISH"
+- assertVisible: "End this sitting?"
+- tapOn: "Delete sitting"
+- assertVisible: "Home"
+- assertNotVisible: "Paused sitting"
+- stopRecording

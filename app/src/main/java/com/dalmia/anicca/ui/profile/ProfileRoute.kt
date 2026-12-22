@@ -152,6 +152,8 @@ fun ProfileRoute(
         },
         onLogOut = {
             scope.launch {
+                // A paused sitting belongs to this account: the next person must not see it.
+                container.player.discard()
                 container.auth.signOut()
                 navigator.welcome()
             }

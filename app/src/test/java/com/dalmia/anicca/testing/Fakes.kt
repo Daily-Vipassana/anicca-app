@@ -308,6 +308,10 @@ class FakeSittingPlayer : SittingPlayer {
         calls += "resume"
     }
 
+    override fun resumeKept(kept: PausedSitting) {
+        calls += "resumeKept"
+    }
+
     override fun skipToNext() {
         calls += "skip"
     }

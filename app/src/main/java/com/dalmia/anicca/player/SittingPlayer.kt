@@ -1,5 +1,6 @@
 package com.dalmia.anicca.player
 
+import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.TimedSession
 import kotlinx.coroutines.flow.StateFlow
@@ -32,6 +33,9 @@ interface SittingPlayer {
     fun pause()
 
     fun resume()
+
+    /** Carries on a sitting that was paused and kept on the phone, also after the app was closed. */
+    fun resumeKept(kept: PausedSitting)
 
     fun skipToNext()
 

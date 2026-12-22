@@ -394,11 +394,12 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `Resume opens the player`() {
+    fun `Resume carries on the paused sitting in the player`() {
         show(paused = paused())
 
         compose.onNodeWithText("Resume").performClick()
 
+        assertThat(container.player.calls).containsExactly("resumeKept")
         assertThat(navigator.visited).containsExactly("player")
     }
 
@@ -407,11 +408,8 @@ class HomeScreenTest {
         show(paused = paused())
 
         compose.onNodeWithText("Delete").performClick()
-        compose.waitForIdle()
 
-        assertThat(container.pausedSitting.current.value).isNull()
-        compose.onNodeWithText("Paused sitting").assertDoesNotExist()
-        compose.onNodeWithText("Begin your practice").assertIsDisplayed()
+        assertThat(container.player.calls).containsExactly("discard")
     }
 
     @Test
