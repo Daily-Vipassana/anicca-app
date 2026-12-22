@@ -13,6 +13,7 @@ import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
+import com.dalmia.anicca.domain.SettingsSync
 import com.dalmia.anicca.domain.SignInResult
 import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.Sitting
@@ -46,7 +47,19 @@ class FakeAppContainer(
     override val notifications: FakeNotificationAccess = FakeNotificationAccess(),
     override val analytics: FakeAnalytics = FakeAnalytics(),
     override val account: FakeAccountSteps = FakeAccountSteps(),
+    override val settingsSync: FakeSettingsSync = FakeSettingsSync(),
 ) : AppContainer
+
+/** Counts the waits. While [hold] is set, a wait lasts until it completes. */
+class FakeSettingsSync : SettingsSync {
+    var waits = 0
+    var hold: kotlinx.coroutines.CompletableDeferred<Unit>? = null
+
+    override suspend fun awaitLoaded() {
+        waits++
+        hold?.await()
+    }
+}
 
 /** Keeps every event logged, in order, with the one detail it carries: minutes or which reminder. */
 class FakeAnalytics : Analytics {
@@ -90,6 +103,8 @@ class FakeAccountSteps(
         holdDeleteSittings?.await()
         run("deleteSittings")
     }
+
+    override suspend fun deleteSettings() = run("deleteSettings")
 
     override suspend fun deleteUser() = run("deleteUser")
 

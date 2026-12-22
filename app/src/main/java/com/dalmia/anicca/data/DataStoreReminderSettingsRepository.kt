@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalTime
 
-/** Morning and evening reminder switches and times, kept on the phone. */
+/** Morning and evening reminder switches and times. Kept on the phone and copied to the cloud by [CloudSettingsSync]. */
 class DataStoreReminderSettingsRepository(
     private val store: DataStore<Preferences>,
 ) : ReminderSettingsRepository {

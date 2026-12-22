@@ -96,11 +96,60 @@ describe('bad sittings are refused', () => {
   }
 });
 
-describe('everything outside sittings is closed', () => {
-  it('even your own user document and other collections', async () => {
+describe('your own settings', () => {
+  const settings = (overrides = {}) => ({
+    nav_tips_seen: true,
+    morning_enabled: true,
+    morning_minute_of_day: 360,
+    evening_enabled: false,
+    evening_minute_of_day: 1200,
+    sit_start_with_anapana: true,
+    theme_mode: 'dark',
+    ...overrides,
+  });
+
+  it('you can save, read, change and delete them', async () => {
     const db = as('aman');
-    await assertFails(setDoc(doc(db, 'users/aman'), { name: 'Aman' }));
+    await assertSucceeds(setDoc(doc(db, 'users/aman'), settings()));
+    await assertSucceeds(getDoc(doc(db, 'users/aman')));
+    await assertSucceeds(setDoc(doc(db, 'users/aman'), { theme_mode: 'light' }, { merge: true }));
+    await assertSucceeds(deleteDoc(doc(db, 'users/aman')));
+  });
+
+  it('every setting may be left out', async () => {
+    await assertSucceeds(setDoc(doc(as('aman'), 'users/aman'), {}));
+  });
+
+  it('another account cannot read, change or delete them', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => setDoc(doc(ctx.firestore(), 'users/aman'), settings()));
+    const db = as('someone-else');
     await assertFails(getDoc(doc(db, 'users/aman')));
-    await assertFails(setDoc(doc(db, 'anything/else'), { a: 1 }));
+    await assertFails(setDoc(doc(db, 'users/aman'), settings()));
+    await assertFails(deleteDoc(doc(db, 'users/aman')));
+  });
+
+  it('signed out, nothing is allowed', async () => {
+    await assertFails(getDoc(doc(signedOut(), 'users/aman')));
+    await assertFails(setDoc(doc(signedOut(), 'users/aman'), settings()));
+  });
+
+  const bad = [
+    ['an unknown field', { name: 'Aman' }],
+    ['a switch that is not true or false', { morning_enabled: 'yes' }],
+    ['a time that is not a number', { morning_minute_of_day: '6:00' }],
+    ['a time past midnight', { evening_minute_of_day: 1440 }],
+    ['a negative time', { morning_minute_of_day: -1 }],
+    ['an unknown theme', { theme_mode: 'blue' }],
+  ];
+  for (const [what, fields] of bad) {
+    it(`refuses ${what}`, async () => {
+      await assertFails(setDoc(doc(as('aman'), 'users/aman'), settings(fields)));
+    });
+  }
+});
+
+describe('everything else is closed', () => {
+  it('other collections', async () => {
+    await assertFails(setDoc(doc(as('aman'), 'anything/else'), { a: 1 }));
   });
 });

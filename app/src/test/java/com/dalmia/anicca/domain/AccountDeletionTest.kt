@@ -20,6 +20,7 @@ class AccountDeletionTest {
                     "confirmAccount",
                     "stopSitting",
                     "deleteSittings",
+                    "deleteSettings",
                     "deleteUser",
                     "wipePhone",
                 ).inOrder()
@@ -56,6 +57,16 @@ class AccountDeletionTest {
     fun `when the sittings cannot be deleted, the account is kept`() =
         runTest {
             val steps = FakeAccountSteps(failAt = "deleteSittings")
+
+            assertThat(deleteAccount(steps)).isEqualTo(DeleteAccountResult.Failed)
+            assertThat(steps.ran).doesNotContain("deleteUser")
+            assertThat(steps.ran).doesNotContain("wipePhone")
+        }
+
+    @Test
+    fun `when the settings cannot be deleted, the account is kept`() =
+        runTest {
+            val steps = FakeAccountSteps(failAt = "deleteSettings")
 
             assertThat(deleteAccount(steps)).isEqualTo(DeleteAccountResult.Failed)
             assertThat(steps.ran).doesNotContain("deleteUser")
