@@ -27,6 +27,8 @@ jobs:
         env:
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
+      - name: Changelog page script
+        run: scripts/test-append-changelog.sh
 
   build:
     name: Format, lint, tests, coverage, APK
