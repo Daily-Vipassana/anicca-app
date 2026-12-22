@@ -74,12 +74,15 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import java.time.format.TextStyle as DateStyle
 
-/** Test tags for the arrow and percentage next to each number on the totals card. */
+/** Test tags on Progress: the arrow and percentage next to each number on the totals card, and the pages. */
 internal object ProgressTags {
     const val CHANGE_TOTAL = "change-total"
     const val CHANGE_SESSIONS = "change-sessions"
     const val CHANGE_DAYS = "change-days"
     const val CHANGE_AVERAGE = "change-average"
+
+    /** The pages under the tabs, swiped left and right. */
+    const val PAGES = "progress-pages"
 }
 
 /** All time: the totals, the streak card, then hours per month and average session length since the first session. */
