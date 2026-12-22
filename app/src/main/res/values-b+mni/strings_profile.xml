@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">হল্লু</string>
+    <string name="profile_reminders">নিংশিংহনবা</string>
+    <string name="profile_theme">থিম</string>
+    <string name="profile_theme_light">মঙাল</string>
+    <string name="profile_theme_dark">অমমবা</string>
+    <string name="profile_theme_device">দিভাইস</string>
+    <string name="profile_language">লোল</string>
+    <string name="profile_change_language">লোল হোংদোক্লু</string>
+    <string name="profile_morning">অয়ুক্কী ধ্যান</string>
+    <string name="profile_evening">নুমিদাংগী ধ্যান</string>
+    <string name="profile_change_time">মতম হোংদোক্লু</string>
+    <string name="profile_save">সেভ তৌ</string>
+    <string name="profile_contribute">শরুক য়াউবিয়ু</string>
+    <string name="profile_log_out">লোগ আউত</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">অহেনবা অপাম্বা</string>
+    <string name="profile_log_out_title">লোগ আউত তৌবা পামব্রা?</string>
+    <string name="profile_confirm">কনফার্ম তৌ</string>
+    <string name="profile_delete_account">একাউন্ত মুত্থৎলু</string>
+    <string name="profile_delete_title">নহাক্কী একাউন্ত মুত্থৎকদ্রা?</string>
+    <string name="profile_delete_text">নহাক্কী একাউন্ত অমসুং দেতা পুম্নমক মতম পুম্বগীদমক মুত্থৎকনি</string>
+    <string name="profile_cancel">কেন্সেল</string>
+    <string name="profile_delete">মুত্থৎলু</string>
+    <string name="profile_delete_no_connection">কনেক্সন লৈতে, অমুক হোৎনবিয়ু</string>
+    <string name="profile_delete_failed">করিগুম্বা অমা শোয়রে, অমুক হোৎনবিয়ু</string>
+    <string name="reminder_channel">নিংশিংহনবা</string>
+    <string name="reminder_morning_title">নহাক্কী অয়ুক্কী ধ্যান</string>
+    <string name="reminder_morning_body">নুমিৎ হৌদ্রিঙৈদা নশাগীদমক পুং অমা</string>
+    <string name="reminder_evening_title">নহাক্কী নুমিদাংগী ধ্যান</string>
+    <string name="reminder_evening_body">পুং অমগী শান্তিনা নুমিৎ অসি লোইশিল্লু</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">নহাক্কী হপ্তা %1$d মখা তানবা থম্মু</item>
+    </plurals>
+    <string name="reminder_streak_body">ঙসি ধ্যান অমনা মখা চত্থনগনি</string>
+</resources>

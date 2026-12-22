@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">ਤੁਹਾਡੀ ਹਫ਼ਤਾਵਾਰੀ ਲੜੀ ਅਤੇ ਇਸ ਹਫ਼ਤੇ ਦੇ ਦਿਨ</string>
+    <string name="widget_day_done">%1$s, ਹੋ ਗਿਆ</string>
+    <string name="widget_day_not_done">%1$s, ਨਹੀਂ ਹੋਇਆ</string>
+</resources>

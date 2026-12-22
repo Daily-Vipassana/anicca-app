@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ସାଧନା ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="edit_title">ସାଧନା ବଦଳାନ୍ତୁ</string>
+    <string name="add_save">ସେଭ କରନ୍ତୁ</string>
+    <string name="add_close">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="add_date">ତାରିଖ</string>
+    <string name="add_start_time">ଆରମ୍ଭ ସମୟ</string>
+    <string name="add_duration">ଅବଧି</string>
+    <string name="add_done">ହୋଇଗଲା</string>
+    <string name="add_hours">ଘଣ୍ଟା</string>
+    <string name="add_minutes">ମିନିଟ</string>
+    <string name="add_fewer_hours">କମ ଘଣ୍ଟା</string>
+    <string name="add_more_hours">ଅଧିକ ଘଣ୍ଟା</string>
+    <string name="add_fewer_minutes">କମ ମିନିଟ</string>
+    <string name="add_more_minutes">ଅଧିକ ମିନିଟ</string>
+</resources>

@@ -25,14 +25,17 @@ service cloud.firestore {
   // Same names as the synced settings in the app (data/CloudSettings.kt). Every field may be left out.
   function isValidSettings(s) {
     return s.keys().hasOnly(['nav_tips_seen', 'morning_enabled', 'evening_enabled', 'sit_start_with_anapana',
-                            'morning_minute_of_day', 'evening_minute_of_day', 'theme_mode'])
+                            'morning_minute_of_day', 'evening_minute_of_day', 'theme_mode', 'language'])
       && isBoolOrMissing(s, 'nav_tips_seen')
       && isBoolOrMissing(s, 'morning_enabled')
       && isBoolOrMissing(s, 'evening_enabled')
       && isBoolOrMissing(s, 'sit_start_with_anapana')
       && isMinuteOrMissing(s, 'morning_minute_of_day')
       && isMinuteOrMissing(s, 'evening_minute_of_day')
-      && (!('theme_mode' in s) || s.theme_mode in ['light', 'dark', 'device']);
+      && (!('theme_mode' in s) || s.theme_mode in ['light', 'dark', 'device'])
+      && (!('language' in s) || s.language in ['en', 'as', 'bn', 'brx', 'my', 'zh', 'doi', 'fr', 'de', 'gu', 'hi',
+                                               'ja', 'kn', 'ks', 'kok', 'ko', 'mai', 'ml', 'mni', 'mr', 'ne', 'or',
+                                               'pt', 'pa', 'ru', 'sa', 'sat', 'sd', 'es', 'ta', 'te', 'th', 'ur']);
   }
 
   function isBoolOrMissing(s, name) {

@@ -25,6 +25,7 @@ import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.AchievementKind
 import com.dalmia.anicca.domain.AppEvent
+import com.dalmia.anicca.domain.PartOfDay
 import com.dalmia.anicca.domain.ShareImage
 import com.dalmia.anicca.domain.ShareTheme
 import com.dalmia.anicca.domain.Sitting
@@ -96,9 +97,9 @@ class ShareScreenTest {
     /** Shows the card itself with [achievements], so the test does not depend on the achievement rules. */
     private fun showCard(
         achievements: List<Achievement>,
-        streakBanner: String? = "6 week streak",
+        streakWeeks: Int? = 6,
     ) {
-        val image = ShareImage(ShareTheme.DAWN, "Morning Vipassana", "1h 5m", achievements, streakBanner)
+        val image = ShareImage(ShareTheme.DAWN, PartOfDay.MORNING, 65 * 60L, achievements, streakWeeks)
         compose.setContent { AniccaTheme { ShareCard(image, Modifier.testTag(ShareTags.CARD)) } }
     }
 
@@ -147,7 +148,7 @@ class ShareScreenTest {
 
     @Test
     fun `the streak banner runs along the bottom edge of the image`() {
-        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakBanner = "10 week streak")
+        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakWeeks = 10)
 
         val card = compose.onNodeWithTag(ShareTags.CARD).getUnclippedBoundsInRoot()
         val banner = compose.onNodeWithTag(STREAK_BANNER_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
@@ -160,7 +161,7 @@ class ShareScreenTest {
 
     @Test
     fun `an image with no streak has no banner`() {
-        showCard(emptyList(), streakBanner = null)
+        showCard(emptyList(), streakWeeks = null)
 
         compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
     }

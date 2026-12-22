@@ -22,7 +22,7 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 - **Account and profile:** Google sign-in; profile with photo, name, email, log out, morning/evening reminders (on/off + time), and delete account.
 - **Sharing:** a share image via the Android Sharesheet.
 - **Home screen widget:** the weekly streak and this week's days, 4 × 1, follows the app theme.
-- **Not in v1:** guided recordings, backup/restore, courses, other languages, social, finder.
+- **Not in v1:** guided recordings, backup/restore, courses, social, finder.
 
 ## 3. Architecture
 
@@ -57,6 +57,7 @@ More in `docs/architecture.md`.
 | `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
 | `maestro test --exclude-tags=deletes-account maestro/flows` | End-to-end flows on a running emulator, except 14, which deletes the signed-in account |
 | `scripts/check-pr-rules.sh` | Diff rules (see §8) |
+| `uv run scripts/translations.py export [--ids a,b]` / `import <file>` | Writes every language's text to an Excel file for native speakers to check, and puts their corrections back into the language folders |
 | `scripts/test-rules.sh` | Firestore security rules tests on the local emulator. Run when `firestore.rules` changes |
 
 ## 6. Definition of done (every PR)
@@ -117,6 +118,13 @@ Only Aman adds override labels.
 - **Status:** shown with icons, not words (e.g. a green tick for a finished section).
 - **Code:** colours, sizes and spacing come from `ui.theme` only. No hard-coded hex values in screens.
 
+## 9a. Translations
+
+- Every word a person sees goes in `res/values/strings_*.xml`, and in every `values-*` language folder, in the same PR.
+- No English text typed into Kotlin. `HardcodedTextTest` fails on it.
+- Dates, times and numbers use the phone's language. Never `Locale.ENGLISH` or `Locale.US`.
+- The PR description lists every new or changed string id. Aman exports just those with `uv run scripts/translations.py export --ids <ids>` and sends them to native speakers to check.
+
 ## 10. Git and PR rules
 
 - Branch from `main`: `feat/<slice>`, `fix/<thing>`, `chore/<thing>`.
@@ -156,7 +164,7 @@ app/                     Android app
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row
-scripts/                 verify.sh, check-pr-rules.sh, google-services.sh, test-rules.sh
+scripts/                 verify.sh, check-pr-rules.sh, google-services.sh, test-rules.sh, translations.py
 firestore.rules          who may read and write what in Firestore (tests in firebase/rules-test/)
 docs/                    product, architecture, testing, dev-flow
 .claude/                 Claude Code skills, hooks, settings

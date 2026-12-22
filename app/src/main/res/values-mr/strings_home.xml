@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">स्वतः ध्यान जोडा</string>
+    <string name="home_profile">तुमची प्रोफाइल</string>
+    <string name="home_streak">सलग %1$d आठवडे</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">आठवडा</item>
+        <item quantity="other">आठवडे</item>
+    </plurals>
+    <string name="home_open_calendar">कॅलेंडर उघडा</string>
+    <string name="home_paused">थांबवलेले ध्यान</string>
+    <string name="home_paused_time">%1$s ध्यान</string>
+    <string name="home_delete">हटवा</string>
+    <string name="home_resume">पुन्हा सुरू करा</string>
+    <string name="home_empty_title">तुमचा अभ्यास सुरू करा</string>
+    <string name="home_empty_hint">एक तास स्वतःसाठी</string>
+    <string name="home_empty_start">तुमचे पहिले ध्यान सुरू करा</string>
+    <string-array name="home_day_letters">
+        <item>सो</item>
+        <item>मं</item>
+        <item>बु</item>
+        <item>गु</item>
+        <item>शु</item>
+        <item>श</item>
+        <item>र</item>
+    </string-array>
+    <string name="home_more">या ध्यानाचे अधिक पर्याय</string>
+    <string name="home_edit">बदला</string>
+    <string name="home_when_tracked">%1$s · ॲपमध्ये नोंदवले</string>
+    <string name="home_when_manual">%1$s · स्वतः जोडले</string>
+    <string name="home_open_sitting">ध्यान उघडा</string>
+    <string name="home_duration">कालावधी</string>
+    <string name="home_delete_title">हे ध्यान हटवायचे?</string>
+    <string name="home_delete_text">हे परत आणता येणार नाही</string>
+    <string name="home_cancel">रद्द करा</string>
+    <string name="home_tip_home">तुमची सर्व ध्याने</string>
+    <string name="home_tip_sit">नवीन ध्यान सुरू करा</string>
+    <string name="home_tip_progress">काळानुसार तुमची प्रगती पाहा</string>
+    <string name="home_tip_skip">वगळा</string>
+    <string name="home_tip_next">पुढे</string>
+    <string name="home_tip_done">झाले</string>
+    <string name="calendar_back">मागे</string>
+    <string name="calendar_streak">सलग आठवडे</string>
+    <string name="calendar_day_morning">%1$s, सकाळ</string>
+    <string name="calendar_day_evening">%1$s, संध्याकाळ</string>
+    <string name="calendar_day_both">%1$s, सकाळ आणि संध्याकाळ</string>
+    <plurals name="streak_banner">
+        <item quantity="one">सलग %1$d आठवडा</item>
+        <item quantity="other">सलग %1$d आठवडे</item>
+    </plurals>
+</resources>

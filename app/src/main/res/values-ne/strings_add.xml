@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ध्यान थप्नुहोस्</string>
+    <string name="edit_title">ध्यान सम्पादन गर्नुहोस्</string>
+    <string name="add_save">सेभ गर्नुहोस्</string>
+    <string name="add_close">बन्द गर्नुहोस्</string>
+    <string name="add_date">मिति</string>
+    <string name="add_start_time">सुरु समय</string>
+    <string name="add_duration">अवधि</string>
+    <string name="add_done">भयो</string>
+    <string name="add_hours">घण्टा</string>
+    <string name="add_minutes">मिनेट</string>
+    <string name="add_fewer_hours">कम घण्टा</string>
+    <string name="add_more_hours">बढी घण्टा</string>
+    <string name="add_fewer_minutes">कम मिनेट</string>
+    <string name="add_more_minutes">बढी मिनेट</string>
+</resources>

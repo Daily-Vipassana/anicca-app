@@ -9,7 +9,10 @@ import com.dalmia.anicca.domain.ThemeSettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/** Kept on the phone and copied to the cloud by [CloudSettingsSync], as "light", "dark" or "device". */
+/**
+ * Kept on the phone and copied to the cloud by [CloudSettingsSync]: the theme as "light", "dark" or "device",
+ * the language as its code, such as "hi".
+ */
 class DataStoreThemeSettingsRepository(
     private val store: DataStore<Preferences>,
 ) : ThemeSettingsRepository {
@@ -23,7 +26,14 @@ class DataStoreThemeSettingsRepository(
         store.edit { it[MODE] = mode.name.lowercase() }
     }
 
+    override fun language(): Flow<String?> = store.data.map { it[LANGUAGE] }
+
+    override suspend fun saveLanguage(code: String) {
+        store.edit { it[LANGUAGE] = code }
+    }
+
     private companion object {
         val MODE = stringPreferencesKey("theme_mode")
+        val LANGUAGE = stringPreferencesKey("language")
     }
 }

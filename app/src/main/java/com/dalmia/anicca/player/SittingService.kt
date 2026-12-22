@@ -17,6 +17,7 @@ import com.dalmia.anicca.AniccaApp
 import com.dalmia.anicca.MainActivity
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.Section
+import com.dalmia.anicca.localized
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,7 +38,7 @@ class SittingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        createChannel(this)
+        createChannel(localized())
         ServiceCompat.startForeground(
             this,
             NOTIFICATION_ID,
@@ -94,21 +95,22 @@ class SittingService : Service() {
                 Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_IMMUTABLE,
             )
+        val text = localized()
         val title =
             when (section) {
-                null -> getString(R.string.player_notification_title)
-                else -> getString(R.string.player_notification_section, getString(section.label()))
+                null -> text.getString(R.string.player_notification_title)
+                else -> text.getString(R.string.player_notification_section, text.getString(section.label()))
             }
         val action =
             if (paused) {
-                NotificationCompat.Action(0, getString(R.string.player_resume), serviceIntent(ACTION_RESUME))
+                NotificationCompat.Action(0, text.getString(R.string.player_resume), serviceIntent(ACTION_RESUME))
             } else {
-                NotificationCompat.Action(0, getString(R.string.player_pause), serviceIntent(ACTION_PAUSE))
+                NotificationCompat.Action(0, text.getString(R.string.player_pause), serviceIntent(ACTION_PAUSE))
             }
         return NotificationCompat
             .Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification_flame)
-            .setContentTitle(if (paused) getString(R.string.player_paused) else title)
+            .setSmallIcon(R.drawable.ic_notification_diya)
+            .setContentTitle(if (paused) text.getString(R.string.player_paused) else title)
             .setContentIntent(open)
             .setOngoing(true)
             .setSilent(true)

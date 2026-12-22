@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">ಪ್ರಗತಿ</string>
+    <string name="progress_tab_all_time">ಇದುವರೆಗೆ</string>
+    <string name="progress_tab_week">ವಾರ</string>
+    <string name="progress_tab_month">ತಿಂಗಳು</string>
+    <string name="progress_tab_year">ವರ್ಷ</string>
+    <string name="progress_previous">ಹಿಂದಿನ</string>
+    <string name="progress_next">ಮುಂದಿನ</string>
+    <string name="progress_total_time">ಒಟ್ಟು ಸಮಯ</string>
+    <string name="progress_sessions">ಧ್ಯಾನಗಳು</string>
+    <string name="progress_days">ದಿನಗಳು</string>
+    <string name="progress_average">ಸರಾಸರಿ</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">ಹೆಚ್ಚಾಗಿದೆ</string>
+    <string name="progress_down">ಕಡಿಮೆಯಾಗಿದೆ</string>
+    <string name="progress_hours_per_week">ವಾರಕ್ಕೆ ಗಂಟೆಗಳು</string>
+    <string name="progress_hours_per_month">ತಿಂಗಳಿಗೆ ಗಂಟೆಗಳು</string>
+    <string name="progress_hours_per_year">ವರ್ಷಕ್ಕೆ ಗಂಟೆಗಳು</string>
+    <string name="progress_average_length">ಸರಾಸರಿ ಧ್ಯಾನದ ಅವಧಿ</string>
+    <string name="progress_time_each_day">ಪ್ರತಿದಿನದ ಸಮಯ</string>
+    <string name="progress_morning_evening">ಬೆಳಿಗ್ಗೆ ಮತ್ತು ಸಂಜೆ</string>
+    <string name="progress_time_per_practice">ಪ್ರತಿ ಅಭ್ಯಾಸದ ಸಮಯ</string>
+    <string name="progress_session_length">ಧ್ಯಾನದ ಅವಧಿ</string>
+    <string name="progress_year_total">ವರ್ಷದ ಒಟ್ಟು ಸಮಯ</string>
+    <string name="progress_this_year">ಈ ವರ್ಷ</string>
+    <string name="progress_last_year">ಕಳೆದ ವರ್ಷ</string>
+    <string name="progress_less">ಕಡಿಮೆ</string>
+    <string name="progress_more">ಹೆಚ್ಚು</string>
+    <string name="progress_under_30m">30 ನಿ ಒಳಗೆ</string>
+    <string name="progress_30m_to_45m">30 ರಿಂದ 45 ನಿ</string>
+    <string name="progress_45m_to_1h">45 ನಿ ರಿಂದ 1 ಗಂ</string>
+    <string name="progress_1h_to_2h">1 ರಿಂದ 2 ಗಂ</string>
+    <string name="progress_2h_or_more">2 ಗಂ ಅಥವಾ ಹೆಚ್ಚು</string>
+</resources>

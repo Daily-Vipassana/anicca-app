@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">Retour</string>
+    <string name="sitting_share">Partager</string>
+    <string name="sitting_done">OK</string>
+    <string name="sitting_time">Temps</string>
+    <string name="share_title">Partager</string>
+    <string name="share_close">Fermer</string>
+    <string name="share_share">Partager</string>
+    <string name="share_save">Enregistrer l\'image</string>
+    <string name="share_saved">Enregistrée dans la galerie</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Je garde ma pratique quotidienne de Vipassana avec Anicca, une app gratuite pour les anciens étudiants\n%1$s</string>
+    <string name="sitting_title_morning">Méditation du matin</string>
+    <string name="sitting_title_afternoon">Méditation de l\'après-midi</string>
+    <string name="sitting_title_evening">Méditation du soir</string>
+    <string name="sitting_title_night">Méditation de nuit</string>
+    <string name="share_headline_morning">Vipassana du matin</string>
+    <string name="share_headline_afternoon">Vipassana de l\'après-midi</string>
+    <string name="share_headline_evening">Vipassana du soir</string>
+    <string name="share_headline_night">Vipassana de nuit</string>
+</resources>

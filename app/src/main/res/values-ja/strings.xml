@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">ホーム</string>
+    <string name="tab_sit">瞑想</string>
+    <string name="tab_progress">記録</string>
+    <string name="duration_hours">%1$s時間</string>
+    <string name="duration_minutes">%1$d分</string>
+    <string name="duration_seconds">%1$d秒</string>
+    <string name="day_today">今日</string>
+    <string name="day_yesterday">昨日</string>
+    <string name="day_at_time">%1$s %2$s</string>
+</resources>

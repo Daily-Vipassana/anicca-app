@@ -7,7 +7,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
-import java.util.Locale
 
 class ProgressTest {
     private val zone = ZoneId.of("Asia/Kolkata")
@@ -561,34 +560,5 @@ class ProgressTest {
 
         assertThat(firstSessionDate(sessions, zone)).isEqualTo(date(2026, 11, 1))
         assertThat(firstSessionDate(emptyList(), zone)).isNull()
-    }
-
-    // Names of periods
-
-    @Test
-    fun `a week inside one month names the month once`() {
-        val label = periodLabel(Period.WEEK, thisWeek, today, Locale.ENGLISH)
-
-        assertThat(label).isEqualTo("Dec 21 - 27")
-    }
-
-    @Test
-    fun `a week across two months or two years names both months`() {
-        assertThat(periodLabel(Period.WEEK, date(2026, 11, 30), today, Locale.ENGLISH)).isEqualTo("Nov 30 - Dec 6")
-        assertThat(periodLabel(Period.WEEK, date(2026, 12, 28), today, Locale.ENGLISH)).isEqualTo("Dec 28 - Jan 3")
-    }
-
-    @Test
-    fun `a month in this year has no year and an earlier one does`() {
-        assertThat(periodLabel(Period.MONTH, date(2026, 12, 1), today, Locale.ENGLISH)).isEqualTo("December")
-        assertThat(periodLabel(Period.MONTH, date(2026, 1, 1), today, Locale.ENGLISH)).isEqualTo("January")
-        assertThat(periodLabel(Period.MONTH, date(2025, 12, 1), today, Locale.ENGLISH)).isEqualTo("December 2025")
-    }
-
-    @Test
-    fun `a year is named by its number`() {
-        val label = periodLabel(Period.YEAR, date(2026, 1, 1), today, Locale.ENGLISH)
-
-        assertThat(label).isEqualTo("2026")
     }
 }

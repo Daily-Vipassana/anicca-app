@@ -279,14 +279,6 @@ class RemindersTest {
     }
 
     @Test
-    fun `reminder times read like a clock`() {
-        assertThat(Reminders.formatTime(LocalTime.of(6, 0))).isEqualTo("6:00 AM")
-        assertThat(Reminders.formatTime(LocalTime.of(19, 0))).isEqualTo("7:00 PM")
-        assertThat(Reminders.formatTime(LocalTime.of(0, 15))).isEqualTo("12:15 AM")
-        assertThat(Reminders.formatTime(LocalTime.of(12, 30))).isEqualTo("12:30 PM")
-    }
-
-    @Test
     fun `the picker shows a morning time as hour, minute and AM`() {
         assertThat(PickerTime.from(LocalTime.of(6, 0))).isEqualTo(PickerTime(hour = 6, minute = 0, pm = false))
     }

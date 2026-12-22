@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">मुखपृष्ठम्</string>
+    <string name="tab_sit">ध्यानम्</string>
+    <string name="tab_progress">प्रगतिः</string>
+    <string name="duration_hours">%1$s होरा</string>
+    <string name="duration_minutes">%1$d नि</string>
+    <string name="duration_seconds">%1$d क्ष</string>
+    <string name="day_today">अद्य</string>
+    <string name="day_yesterday">ह्यः</string>
+    <string name="day_at_time">%1$s, %2$s</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">ఆనాపాన</string>
+    <string name="section_vipassana">విపశ్యన</string>
+    <string name="section_metta">మెత్తా</string>
+    <string name="sit_title">ధ్యానం</string>
+    <string name="sit_close">మూసివేయండి</string>
+    <string name="sit_start_with_anapana">ఆనాపానతో ప్రారంభించండి</string>
+    <string name="sit_total">మొత్తం</string>
+    <string name="sit_start">ప్రారంభించండి</string>
+    <string name="sit_minutes">%1$d నిమి</string>
+    <string name="player_saving">సేవ్ అవుతోంది</string>
+    <string name="player_paused">ఆపబడింది</string>
+    <string name="player_minimise">చిన్నదిగా చేయి</string>
+    <string name="player_skip_to">%1$sకి వెళ్ళండి</string>
+    <string name="player_pause">ఆపు</string>
+    <string name="player_resume">కొనసాగించు</string>
+    <string name="player_resume_caps">కొనసాగించు</string>
+    <string name="player_finish_caps">ముగించు</string>
+    <string name="player_done">పూర్తయింది</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">ఈ ధ్యానాన్ని ముగించాలా?</string>
+    <string name="player_end_save">ధ్యానాన్ని సేవ్ చేయండి</string>
+    <string name="player_end_continue">ధ్యానాన్ని కొనసాగించండి</string>
+    <string name="player_end_delete">ధ్యానాన్ని తొలగించండి</string>
+    <string name="player_notification_channel">ధ్యానం</string>
+    <string name="player_notification_title">ధ్యానం</string>
+    <string name="player_notification_section">ధ్యానం · %1$s</string>
+</resources>

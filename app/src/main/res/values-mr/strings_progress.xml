@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">प्रगती</string>
+    <string name="progress_tab_all_time">आजवर</string>
+    <string name="progress_tab_week">आठवडा</string>
+    <string name="progress_tab_month">महिना</string>
+    <string name="progress_tab_year">वर्ष</string>
+    <string name="progress_previous">मागील</string>
+    <string name="progress_next">पुढील</string>
+    <string name="progress_total_time">एकूण वेळ</string>
+    <string name="progress_sessions">सत्रे</string>
+    <string name="progress_days">दिवस</string>
+    <string name="progress_average">सरासरी</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">वाढ</string>
+    <string name="progress_down">घट</string>
+    <string name="progress_hours_per_week">दर आठवड्याचे तास</string>
+    <string name="progress_hours_per_month">दर महिन्याचे तास</string>
+    <string name="progress_hours_per_year">दर वर्षाचे तास</string>
+    <string name="progress_average_length">सत्राची सरासरी लांबी</string>
+    <string name="progress_time_each_day">रोजचा वेळ</string>
+    <string name="progress_morning_evening">सकाळ आणि संध्याकाळ</string>
+    <string name="progress_time_per_practice">प्रत्येक साधनेचा वेळ</string>
+    <string name="progress_session_length">सत्राची लांबी</string>
+    <string name="progress_year_total">वर्षभरातील एकूण वेळ</string>
+    <string name="progress_this_year">हे वर्ष</string>
+    <string name="progress_last_year">मागील वर्ष</string>
+    <string name="progress_less">कमी</string>
+    <string name="progress_more">जास्त</string>
+    <string name="progress_under_30m">30 मि पेक्षा कमी</string>
+    <string name="progress_30m_to_45m">30 मि ते 45 मि</string>
+    <string name="progress_45m_to_1h">45 मि ते 1 ता</string>
+    <string name="progress_1h_to_2h">1 ता ते 2 ता</string>
+    <string name="progress_2h_or_more">2 ता किंवा अधिक</string>
+</resources>

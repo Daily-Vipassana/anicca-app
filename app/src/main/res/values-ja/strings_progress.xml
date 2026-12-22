@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">記録</string>
+    <string name="progress_tab_all_time">全期間</string>
+    <string name="progress_tab_week">週</string>
+    <string name="progress_tab_month">月</string>
+    <string name="progress_tab_year">年</string>
+    <string name="progress_previous">前へ</string>
+    <string name="progress_next">次へ</string>
+    <string name="progress_total_time">合計時間</string>
+    <string name="progress_sessions">回数</string>
+    <string name="progress_days">日数</string>
+    <string name="progress_average">平均</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">増加</string>
+    <string name="progress_down">減少</string>
+    <string name="progress_hours_per_week">週ごとの時間</string>
+    <string name="progress_hours_per_month">月ごとの時間</string>
+    <string name="progress_hours_per_year">年ごとの時間</string>
+    <string name="progress_average_length">1回の平均時間</string>
+    <string name="progress_time_each_day">毎日の時間</string>
+    <string name="progress_morning_evening">朝と夜</string>
+    <string name="progress_time_per_practice">実践ごとの時間</string>
+    <string name="progress_session_length">1回の長さ</string>
+    <string name="progress_year_total">年間の合計時間</string>
+    <string name="progress_this_year">今年</string>
+    <string name="progress_last_year">昨年</string>
+    <string name="progress_less">少</string>
+    <string name="progress_more">多</string>
+    <string name="progress_under_30m">30分未満</string>
+    <string name="progress_30m_to_45m">30〜45分</string>
+    <string name="progress_45m_to_1h">45分〜1時間</string>
+    <string name="progress_1h_to_2h">1〜2時間</string>
+    <string name="progress_2h_or_more">2時間以上</string>
+</resources>

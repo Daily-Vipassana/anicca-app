@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">返回</string>
+    <string name="profile_reminders">提醒</string>
+    <string name="profile_theme">主题</string>
+    <string name="profile_theme_light">浅色</string>
+    <string name="profile_theme_dark">深色</string>
+    <string name="profile_theme_device">跟随系统</string>
+    <string name="profile_language">语言</string>
+    <string name="profile_change_language">更改语言</string>
+    <string name="profile_morning">早上静坐</string>
+    <string name="profile_evening">晚上静坐</string>
+    <string name="profile_change_time">更改时间</string>
+    <string name="profile_save">保存</string>
+    <string name="profile_contribute">参与贡献</string>
+    <string name="profile_log_out">退出登录</string>
+    <string name="profile_am">上午</string>
+    <string name="profile_pm">下午</string>
+    <string name="profile_more">更多选项</string>
+    <string name="profile_log_out_title">要退出登录吗？</string>
+    <string name="profile_confirm">确认</string>
+    <string name="profile_delete_account">删除账号</string>
+    <string name="profile_delete_title">删除你的账号？</string>
+    <string name="profile_delete_text">你的账号和所有数据将被永久删除</string>
+    <string name="profile_cancel">取消</string>
+    <string name="profile_delete">删除</string>
+    <string name="profile_delete_no_connection">没有网络连接，请重试</string>
+    <string name="profile_delete_failed">出了点问题，请重试</string>
+    <string name="reminder_channel">提醒</string>
+    <string name="reminder_morning_title">你的早上静坐</string>
+    <string name="reminder_morning_body">在一天开始前，给自己一小时</string>
+    <string name="reminder_evening_title">你的晚上静坐</string>
+    <string name="reminder_evening_body">用一小时的宁静结束这一天</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">保持连续 %1$d 周</item>
+    </plurals>
+    <string name="reminder_streak_body">今天坐一次就能继续保持</string>
+</resources>

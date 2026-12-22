@@ -414,13 +414,4 @@ class StreakTest {
     fun `no sittings means no banners`() {
         assertThat(streakBannersBySitting(emptyList(), zone)).isEmpty()
     }
-
-    @Test
-    fun `banner text is always in weeks, also past a year`() {
-        assertThat(streakBannerText(4)).isEqualTo("4 week streak")
-        assertThat(streakBannerText(10)).isEqualTo("10 week streak")
-        assertThat(streakBannerText(25)).isEqualTo("25 week streak")
-        assertThat(streakBannerText(52)).isEqualTo("52 week streak")
-        assertThat(streakBannerText(104)).isEqualTo("104 week streak")
-    }
 }

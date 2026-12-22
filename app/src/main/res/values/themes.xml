@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The window behind the app before it draws: the light background, so opening does not flash. -->
-    <style name="Theme.Anicca" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.Anicca" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">#F2F1EE</item>
     </style>
 </resources>

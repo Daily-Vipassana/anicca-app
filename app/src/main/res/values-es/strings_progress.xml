@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">Progreso</string>
+    <string name="progress_tab_all_time">Desde siempre</string>
+    <string name="progress_tab_week">Semana</string>
+    <string name="progress_tab_month">Mes</string>
+    <string name="progress_tab_year">Año</string>
+    <string name="progress_previous">Anterior</string>
+    <string name="progress_next">Siguiente</string>
+    <string name="progress_total_time">Tiempo total</string>
+    <string name="progress_sessions">Sesiones</string>
+    <string name="progress_days">Días</string>
+    <string name="progress_average">Promedio</string>
+    <string name="progress_percent">%1$d %%</string>
+    <string name="progress_up">Sube</string>
+    <string name="progress_down">Baja</string>
+    <string name="progress_hours_per_week">Horas por semana</string>
+    <string name="progress_hours_per_month">Horas por mes</string>
+    <string name="progress_hours_per_year">Horas por año</string>
+    <string name="progress_average_length">Duración media de la sesión</string>
+    <string name="progress_time_each_day">Tiempo por día</string>
+    <string name="progress_morning_evening">Mañana y noche</string>
+    <string name="progress_time_per_practice">Tiempo por práctica</string>
+    <string name="progress_session_length">Duración de la sesión</string>
+    <string name="progress_year_total">Tiempo total del año</string>
+    <string name="progress_this_year">Este año</string>
+    <string name="progress_last_year">El año pasado</string>
+    <string name="progress_less">Menos</string>
+    <string name="progress_more">Más</string>
+    <string name="progress_under_30m">Menos de 30 min</string>
+    <string name="progress_30m_to_45m">De 30 a 45 min</string>
+    <string name="progress_45m_to_1h">De 45 min a 1 h</string>
+    <string name="progress_1h_to_2h">De 1 a 2 h</string>
+    <string name="progress_2h_or_more">2 h o más</string>
+</resources>

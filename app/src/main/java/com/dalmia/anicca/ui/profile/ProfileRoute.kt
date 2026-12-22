@@ -12,12 +12,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.core.os.ConfigurationCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.DeleteAccountResult
+import com.dalmia.anicca.domain.Languages
 import com.dalmia.anicca.domain.NotificationRules
 import com.dalmia.anicca.domain.NotificationStep
 import com.dalmia.anicca.domain.ReminderSettings
@@ -57,6 +60,11 @@ fun ProfileRoute(
     val settings by settingsFlow.collectAsStateWithLifecycle(initialValue = null)
     val themeFlow = remember(container) { container.themeSettings.mode() }
     val theme by themeFlow.collectAsStateWithLifecycle(initialValue = ThemeMode.DEVICE)
+    val languageFlow = remember(container) { container.themeSettings.language() }
+    val savedLanguage by languageFlow.collectAsStateWithLifecycle(initialValue = null)
+    // None saved: the app shows the phone's language, the first of the phone's languages it has.
+    val locales = ConfigurationCompat.getLocales(LocalConfiguration.current)
+    val language = savedLanguage ?: Languages.defaultFor((0 until locales.size()).mapNotNull { locales[it]?.language })
     val scope = rememberCoroutineScope()
 
     fun setEnabled(
@@ -116,6 +124,7 @@ fun ProfileRoute(
                 photoUrl = user?.photoUrl,
                 deleteDialog = deleteDialog,
                 theme = theme,
+                language = language,
             ),
         onBack = navigator::back,
         onToggle = { slot, on ->
@@ -175,6 +184,7 @@ fun ProfileRoute(
             }
         },
         onThemePicked = { scope.launch { container.themeSettings.save(it) } },
+        onLanguagePicked = { scope.launch { container.themeSettings.saveLanguage(it) } },
         modifier = modifier,
     )
 }

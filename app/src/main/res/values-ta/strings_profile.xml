@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">பின்செல்</string>
+    <string name="profile_reminders">நினைவூட்டல்கள்</string>
+    <string name="profile_theme">தீம்</string>
+    <string name="profile_theme_light">லைட்</string>
+    <string name="profile_theme_dark">டார்க்</string>
+    <string name="profile_theme_device">சாதனம்</string>
+    <string name="profile_language">மொழி</string>
+    <string name="profile_change_language">மொழியை மாற்று</string>
+    <string name="profile_morning">காலை தியானம்</string>
+    <string name="profile_evening">மாலை தியானம்</string>
+    <string name="profile_change_time">நேரத்தை மாற்று</string>
+    <string name="profile_save">சேமி</string>
+    <string name="profile_contribute">பங்களிக்கவும்</string>
+    <string name="profile_log_out">வெளியேறு</string>
+    <string name="profile_am">முற்பகல்</string>
+    <string name="profile_pm">பிற்பகல்</string>
+    <string name="profile_more">மேலும் விருப்பங்கள்</string>
+    <string name="profile_log_out_title">வெளியேற வேண்டுமா?</string>
+    <string name="profile_confirm">உறுதிசெய்</string>
+    <string name="profile_delete_account">கணக்கை நீக்கு</string>
+    <string name="profile_delete_title">உங்கள் கணக்கை நீக்கவா?</string>
+    <string name="profile_delete_text">உங்கள் கணக்கும் எல்லாத் தரவும் நிரந்தரமாக நீக்கப்படும்</string>
+    <string name="profile_cancel">ரத்துசெய்</string>
+    <string name="profile_delete">நீக்கு</string>
+    <string name="profile_delete_no_connection">இணைப்பு இல்லை, மீண்டும் முயலவும்</string>
+    <string name="profile_delete_failed">ஏதோ தவறு நடந்தது, மீண்டும் முயலவும்</string>
+    <string name="reminder_channel">நினைவூட்டல்கள்</string>
+    <string name="reminder_morning_title">உங்கள் காலை தியானம்</string>
+    <string name="reminder_morning_body">நாள் தொடங்கும் முன், உங்களுக்காக ஒரு மணி நேரம்</string>
+    <string name="reminder_evening_title">உங்கள் மாலை தியானம்</string>
+    <string name="reminder_evening_body">ஒரு மணி நேர அமைதியுடன் நாளை நிறைவுசெய்யுங்கள்</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">உங்கள் %1$d வாரத் தொடரைத் தொடருங்கள்</item>
+        <item quantity="other">உங்கள் %1$d வாரத் தொடரைத் தொடருங்கள்</item>
+    </plurals>
+    <string name="reminder_streak_body">இன்று ஒரு தியானம் தொடரைத் தொடர வைக்கும்</string>
+</resources>

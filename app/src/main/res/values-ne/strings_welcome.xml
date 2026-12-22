@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">आफ्नो विपश्यना अभ्यास जारी राख्नुहोस्</string>
+    <string name="welcome_continue">Google सँग जारी राख्नुहोस्</string>
+    <string name="welcome_signing_in">साइन इन हुँदैछ</string>
+    <string name="welcome_failed">साइन इन हुन सकेन, फेरि प्रयास गर्नुहोस्</string>
+    <string name="welcome_disclaimer">यो अनौपचारिक एप हो, Dhamma.org वा विपश्यना विशोधन विन्याससँग सम्बद्ध छैन</string>
+</resources>

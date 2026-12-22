@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">ہوم</string>
+    <string name="tab_sit">مراقبہٕ</string>
+    <string name="tab_progress">ترقی</string>
+    <string name="duration_hours">%1$s گَنٹہٕ</string>
+    <string name="duration_minutes">%1$d مِنَٹ</string>
+    <string name="duration_seconds">%1$d سیکَنڈ</string>
+    <string name="day_today">اَز</string>
+    <string name="day_yesterday">راتھ</string>
+    <string name="day_at_time">%1$s، %2$s بجہِ</string>
+</resources>

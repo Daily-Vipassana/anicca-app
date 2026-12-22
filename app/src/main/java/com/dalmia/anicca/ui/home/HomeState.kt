@@ -1,5 +1,6 @@
 package com.dalmia.anicca.ui.home
 
+import android.content.res.Resources
 import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.PausedSitting
@@ -12,12 +13,14 @@ import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.domain.achievementsBySitting
 import com.dalmia.anicca.domain.formatSectionClock
 import com.dalmia.anicca.domain.formatSittingDuration
-import com.dalmia.anicca.domain.sittingTitle
-import com.dalmia.anicca.domain.sittingWhen
-import com.dalmia.anicca.domain.streakBannerText
+import com.dalmia.anicca.domain.partOfDay
 import com.dalmia.anicca.domain.streakBannersBySitting
 import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.domain.timeOfDay
+import com.dalmia.anicca.ui.common.durationUnits
+import com.dalmia.anicca.ui.common.sittingWhen
+import com.dalmia.anicca.ui.common.streakBanner
+import com.dalmia.anicca.ui.common.title
 import java.time.Instant
 import java.time.ZoneId
 
@@ -58,7 +61,9 @@ fun homeState(
     user: User?,
     now: Instant,
     zone: ZoneId,
+    res: Resources,
 ): HomeState {
+    val units = durationUnits(res)
     val achievements = achievementsBySitting(sittings, zone)
     val banners = streakBannersBySitting(sittings, zone)
     return HomeState(
@@ -70,18 +75,18 @@ fun homeState(
             sittings.sortedByDescending { it.startedAt }.map {
                 SittingCardState(
                     id = it.id,
-                    whenLine = sittingWhen(it.startedAt, now, zone),
+                    whenLine = sittingWhen(res, it.startedAt, now, zone),
                     source = it.source,
-                    title = sittingTitle(it.startedAt, zone),
-                    time = formatSittingDuration(it.timeSatSeconds),
+                    title = partOfDay(it.startedAt, zone).title(res),
+                    time = formatSittingDuration(it.timeSatSeconds, units),
                     sky = timeOfDay(it.startedAt, zone),
                     parts =
                         Section.entries.mapNotNull { section ->
                             val seconds = it.partSeconds?.get(section) ?: 0
-                            if (seconds > 0) section to formatSittingDuration(seconds) else null
+                            if (seconds > 0) section to formatSittingDuration(seconds, units) else null
                         },
                     achievements = achievements[it.id].orEmpty(),
-                    streakBanner = banners[it.id]?.let(::streakBannerText),
+                    streakBanner = banners[it.id]?.let { weeks -> streakBanner(res, weeks) },
                 )
             },
     )

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">选择语言</string>
+    <string name="language_continue">继续</string>
+    <string name="language_search">搜索</string>
+    <string name="language_none">未找到语言</string>
+    <string name="language_clear_search">清除搜索</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">명상 추가</string>
+    <string name="edit_title">명상 수정</string>
+    <string name="add_save">저장</string>
+    <string name="add_close">닫기</string>
+    <string name="add_date">날짜</string>
+    <string name="add_start_time">시작 시간</string>
+    <string name="add_duration">시간</string>
+    <string name="add_done">완료</string>
+    <string name="add_hours">시간</string>
+    <string name="add_minutes">분</string>
+    <string name="add_fewer_hours">시간 줄이기</string>
+    <string name="add_more_hours">시간 늘리기</string>
+    <string name="add_fewer_minutes">분 줄이기</string>
+    <string name="add_more_minutes">분 늘리기</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">പുരോഗതി</string>
+    <string name="progress_tab_all_time">ഇതുവരെ</string>
+    <string name="progress_tab_week">ആഴ്ച</string>
+    <string name="progress_tab_month">മാസം</string>
+    <string name="progress_tab_year">വർഷം</string>
+    <string name="progress_previous">മുമ്പത്തേത്</string>
+    <string name="progress_next">അടുത്തത്</string>
+    <string name="progress_total_time">ആകെ സമയം</string>
+    <string name="progress_sessions">ധ്യാനങ്ങൾ</string>
+    <string name="progress_days">ദിവസങ്ങൾ</string>
+    <string name="progress_average">ശരാശരി</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">കൂടി</string>
+    <string name="progress_down">കുറഞ്ഞു</string>
+    <string name="progress_hours_per_week">ആഴ്ചയിലെ മണിക്കൂറുകൾ</string>
+    <string name="progress_hours_per_month">മാസത്തിലെ മണിക്കൂറുകൾ</string>
+    <string name="progress_hours_per_year">വർഷത്തിലെ മണിക്കൂറുകൾ</string>
+    <string name="progress_average_length">ശരാശരി ധ്യാന ദൈർഘ്യം</string>
+    <string name="progress_time_each_day">ഓരോ ദിവസത്തെയും സമയം</string>
+    <string name="progress_morning_evening">രാവിലെയും വൈകുന്നേരവും</string>
+    <string name="progress_time_per_practice">ഓരോ പരിശീലനത്തിനുമുള്ള സമയം</string>
+    <string name="progress_session_length">ധ്യാന ദൈർഘ്യം</string>
+    <string name="progress_year_total">വർഷം മുഴുവനുമുള്ള ആകെ സമയം</string>
+    <string name="progress_this_year">ഈ വർഷം</string>
+    <string name="progress_last_year">കഴിഞ്ഞ വർഷം</string>
+    <string name="progress_less">കുറവ്</string>
+    <string name="progress_more">കൂടുതൽ</string>
+    <string name="progress_under_30m">30 മിനിറ്റിൽ താഴെ</string>
+    <string name="progress_30m_to_45m">30 മുതൽ 45 മിനിറ്റ്</string>
+    <string name="progress_45m_to_1h">45 മിനിറ്റ് മുതൽ 1 മണിക്കൂർ</string>
+    <string name="progress_1h_to_2h">1 മുതൽ 2 മണിക്കൂർ</string>
+    <string name="progress_2h_or_more">2 മണിക്കൂറോ അതിലധികമോ</string>
+</resources>

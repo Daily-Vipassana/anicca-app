@@ -21,20 +21,29 @@ import com.dalmia.anicca.ui.progress.ProgressRoute
 import com.dalmia.anicca.ui.share.ShareRoute
 import com.dalmia.anicca.ui.sit.SitRoute
 import com.dalmia.anicca.ui.sitting.SittingRoute
+import com.dalmia.anicca.ui.welcome.LanguageRoute
 import com.dalmia.anicca.ui.welcome.WelcomeRoute
 import kotlinx.coroutines.flow.first
 
-/** The whole app. Signed out → Welcome. Signed in → Home. */
+/** The whole app. Signed out → Welcome. Signed in with no language saved → the language screen. Else Home. */
 @Composable
 fun AppNavHost() {
-    val auth = LocalAppContainer.current.auth
-    val signedIn by produceState<Boolean?>(initialValue = null, auth) { value = auth.user.first() != null }
-    val start = signedIn ?: return
+    val container = LocalAppContainer.current
+    val startRoute by produceState<String?>(initialValue = null, container) {
+        value =
+            when {
+                container.auth.user.first() == null -> Routes.WELCOME
+                container.themeSettings.language().first() == null -> Routes.LANGUAGE
+                else -> Routes.HOME
+            }
+    }
+    val start = startRoute ?: return
     val controller = rememberNavController()
     val navigator = remember(controller) { NavControllerNavigator(controller) }
 
-    NavHost(controller, startDestination = if (start) Routes.HOME else Routes.WELCOME) {
+    NavHost(controller, startDestination = start) {
         composable(Routes.WELCOME) { WelcomeRoute(navigator) }
+        composable(Routes.LANGUAGE) { LanguageRoute(navigator) }
         composable(Routes.HOME) { HomeRoute(navigator) }
         composable(Routes.SIT) { SitRoute(navigator) }
         composable(Routes.PLAYER) { PlayerRoute(navigator) }

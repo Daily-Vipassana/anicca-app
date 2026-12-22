@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">Halten Sie Ihre Vipassana-Praxis lebendig</string>
+    <string name="welcome_continue">Weiter mit Google</string>
+    <string name="welcome_signing_in">Anmeldung läuft</string>
+    <string name="welcome_failed">Anmeldung fehlgeschlagen, bitte erneut versuchen</string>
+    <string name="welcome_disclaimer">Dies ist eine inoffizielle App, nicht verbunden mit Dhamma.org oder dem Vipassana Research Institute</string>
+</resources>

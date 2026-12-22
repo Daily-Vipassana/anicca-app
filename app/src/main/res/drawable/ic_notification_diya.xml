@@ -8,4 +8,7 @@
     <path
         android:pathData="M26 3C34 15 41 23 41 34c0 10-7 16-15 16s-15-6-15-16C11 23 18 15 26 3z"
         android:fillColor="#FFFFFF"/>
+    <path
+        android:pathData="M3 53h46c-3 7-11 10-23 10S6 60 3 53z"
+        android:fillColor="#FFFFFF"/>
 </vector>

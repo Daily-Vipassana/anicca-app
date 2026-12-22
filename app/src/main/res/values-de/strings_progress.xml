@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">Fortschritt</string>
+    <string name="progress_tab_all_time">Gesamt</string>
+    <string name="progress_tab_week">Woche</string>
+    <string name="progress_tab_month">Monat</string>
+    <string name="progress_tab_year">Jahr</string>
+    <string name="progress_previous">Zurück</string>
+    <string name="progress_next">Weiter</string>
+    <string name="progress_total_time">Gesamtzeit</string>
+    <string name="progress_sessions">Meditationen</string>
+    <string name="progress_days">Tage</string>
+    <string name="progress_average">Durchschnitt</string>
+    <string name="progress_percent">%1$d %%</string>
+    <string name="progress_up">Gestiegen</string>
+    <string name="progress_down">Gesunken</string>
+    <string name="progress_hours_per_week">Stunden pro Woche</string>
+    <string name="progress_hours_per_month">Stunden pro Monat</string>
+    <string name="progress_hours_per_year">Stunden pro Jahr</string>
+    <string name="progress_average_length">Durchschnittliche Dauer</string>
+    <string name="progress_time_each_day">Zeit pro Tag</string>
+    <string name="progress_morning_evening">Morgens und abends</string>
+    <string name="progress_time_per_practice">Zeit pro Übung</string>
+    <string name="progress_session_length">Dauer der Meditation</string>
+    <string name="progress_year_total">Gesamtzeit im Jahr</string>
+    <string name="progress_this_year">Dieses Jahr</string>
+    <string name="progress_last_year">Letztes Jahr</string>
+    <string name="progress_less">Weniger</string>
+    <string name="progress_more">Mehr</string>
+    <string name="progress_under_30m">Unter 30 min</string>
+    <string name="progress_30m_to_45m">30 bis 45 min</string>
+    <string name="progress_45m_to_1h">45 min bis 1 h</string>
+    <string name="progress_1h_to_2h">1 bis 2 h</string>
+    <string name="progress_2h_or_more">2 h oder mehr</string>
+</resources>

@@ -4,9 +4,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 import java.util.UUID
 
 /** Why a hand-added sitting can't be saved yet. The form shows it with colour, never words. */
@@ -100,32 +98,27 @@ data class ManualSittingDraft(
 private const val SECONDS_PER_MINUTE = 60L
 private const val MINUTES_PER_HOUR = 60
 
-private val weekdayDate = DateTimeFormatter.ofPattern("EEE d MMM", Locale.ENGLISH)
-private val weekdayDateYear = DateTimeFormatter.ofPattern("EEE d MMM yyyy", Locale.ENGLISH)
-private val clockTime = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
-
-/** The Date row: "Today", "Yesterday", "Thu 10 Dec", or with the year if it's not this year. */
-fun formatManualDate(
+/** The Date row: today, yesterday, else the date ("Thu 10 Dec"), with the year if it's not this year. */
+fun manualDay(
     date: LocalDate,
     today: LocalDate,
-): String =
-    when {
-        date == today -> "Today"
-        date == today.minusDays(1) -> "Yesterday"
-        date.year == today.year -> weekdayDate.format(date)
-        else -> weekdayDateYear.format(date)
+): SittingDay =
+    when (date) {
+        today -> SittingDay.Today
+        today.minusDays(1) -> SittingDay.Yesterday
+        else -> SittingDay.Date(date, withYear = date.year != today.year)
     }
 
-/** The Start time row, e.g. "7:00 PM". */
-fun formatManualTime(time: LocalTime): String = clockTime.format(time)
-
-/** The Duration row, e.g. "1h", "1h 35m", "30m". Zero parts are left out. */
-fun formatManualDuration(minutes: Int): String {
-    val hours = minutes / MINUTES_PER_HOUR
-    val rest = minutes % MINUTES_PER_HOUR
+/** The Duration row, e.g. "1h", "1h 35m", "30m", "0m". Zero parts are left out. */
+fun formatManualDuration(
+    minutes: Int,
+    units: DurationUnits,
+): String {
+    val hours = (minutes / MINUTES_PER_HOUR).toLong()
+    val rest = (minutes % MINUTES_PER_HOUR).toLong()
     return when {
-        hours > 0 && rest > 0 -> "${hours}h ${rest}m"
-        hours > 0 -> "${hours}h"
-        else -> "${rest}m"
+        hours > 0 && rest > 0 -> "${units.hours(hours)} ${units.minutes(rest)}"
+        hours > 0 -> units.hours(hours)
+        else -> units.minutes(rest)
     }
 }

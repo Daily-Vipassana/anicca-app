@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">ਵਾਪਸ</string>
+    <string name="profile_reminders">ਰਿਮਾਈਂਡਰ</string>
+    <string name="profile_theme">ਥੀਮ</string>
+    <string name="profile_theme_light">ਲਾਈਟ</string>
+    <string name="profile_theme_dark">ਡਾਰਕ</string>
+    <string name="profile_theme_device">ਡਿਵਾਈਸ</string>
+    <string name="profile_language">ਭਾਸ਼ਾ</string>
+    <string name="profile_change_language">ਭਾਸ਼ਾ ਬਦਲੋ</string>
+    <string name="profile_morning">ਸਵੇਰ ਦੀ ਸਾਧਨਾ</string>
+    <string name="profile_evening">ਸ਼ਾਮ ਦੀ ਸਾਧਨਾ</string>
+    <string name="profile_change_time">ਸਮਾਂ ਬਦਲੋ</string>
+    <string name="profile_save">ਸੰਭਾਲੋ</string>
+    <string name="profile_contribute">ਯੋਗਦਾਨ ਪਾਓ</string>
+    <string name="profile_log_out">ਲੌਗ ਆਊਟ</string>
+    <string name="profile_am">ਪੂ.ਦੁ.</string>
+    <string name="profile_pm">ਬਾ.ਦੁ.</string>
+    <string name="profile_more">ਹੋਰ ਵਿਕਲਪ</string>
+    <string name="profile_log_out_title">ਕੀ ਤੁਸੀਂ ਲੌਗ ਆਊਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
+    <string name="profile_confirm">ਪੁਸ਼ਟੀ ਕਰੋ</string>
+    <string name="profile_delete_account">ਖਾਤਾ ਮਿਟਾਓ</string>
+    <string name="profile_delete_title">ਕੀ ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਉਣਾ ਹੈ?</string>
+    <string name="profile_delete_text">ਤੁਹਾਡਾ ਖਾਤਾ ਅਤੇ ਤੁਹਾਡਾ ਸਾਰਾ ਡਾਟਾ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ</string>
+    <string name="profile_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="profile_delete">ਮਿਟਾਓ</string>
+    <string name="profile_delete_no_connection">ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ, ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="profile_delete_failed">ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ, ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="reminder_channel">ਰਿਮਾਈਂਡਰ</string>
+    <string name="reminder_morning_title">ਤੁਹਾਡੀ ਸਵੇਰ ਦੀ ਸਾਧਨਾ</string>
+    <string name="reminder_morning_body">ਦਿਨ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ, ਆਪਣੇ ਲਈ ਇੱਕ ਘੰਟਾ</string>
+    <string name="reminder_evening_title">ਤੁਹਾਡੀ ਸ਼ਾਮ ਦੀ ਸਾਧਨਾ</string>
+    <string name="reminder_evening_body">ਇੱਕ ਘੰਟੇ ਦੀ ਸ਼ਾਂਤੀ ਨਾਲ ਦਿਨ ਪੂਰਾ ਕਰੋ</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">ਆਪਣੀ %1$d ਹਫ਼ਤੇ ਦੀ ਲੜੀ ਜਾਰੀ ਰੱਖੋ</item>
+        <item quantity="other">ਆਪਣੀ %1$d ਹਫ਼ਤੇ ਦੀ ਲੜੀ ਜਾਰੀ ਰੱਖੋ</item>
+    </plurals>
+    <string name="reminder_streak_body">ਅੱਜ ਇੱਕ ਸਾਧਨਾ ਇਸਨੂੰ ਜਾਰੀ ਰੱਖੇਗੀ</string>
+</resources>

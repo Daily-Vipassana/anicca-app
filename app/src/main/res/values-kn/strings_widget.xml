@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">ನಿಮ್ಮ ವಾರದ ಸರಣಿ ಮತ್ತು ಈ ವಾರದ ದಿನಗಳು</string>
+    <string name="widget_day_done">%1$s, ಮುಗಿದಿದೆ</string>
+    <string name="widget_day_not_done">%1$s, ಮುಗಿದಿಲ್ಲ</string>
+</resources>

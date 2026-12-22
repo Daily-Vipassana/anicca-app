@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">पछाडि</string>
+    <string name="profile_reminders">रिमाइन्डर</string>
+    <string name="profile_theme">थिम</string>
+    <string name="profile_theme_light">उज्यालो</string>
+    <string name="profile_theme_dark">अँध्यारो</string>
+    <string name="profile_theme_device">डिभाइस</string>
+    <string name="profile_language">भाषा</string>
+    <string name="profile_change_language">भाषा बदल्नुहोस्</string>
+    <string name="profile_morning">बिहानको ध्यान</string>
+    <string name="profile_evening">साँझको ध्यान</string>
+    <string name="profile_change_time">समय बदल्नुहोस्</string>
+    <string name="profile_save">सेभ गर्नुहोस्</string>
+    <string name="profile_contribute">योगदान गर्नुहोस्</string>
+    <string name="profile_log_out">लगआउट</string>
+    <string name="profile_am">पूर्वाह्न</string>
+    <string name="profile_pm">अपराह्न</string>
+    <string name="profile_more">थप विकल्प</string>
+    <string name="profile_log_out_title">के तपाईं लगआउट गर्न चाहनुहुन्छ?</string>
+    <string name="profile_confirm">पक्का गर्नुहोस्</string>
+    <string name="profile_delete_account">खाता मेटाउनुहोस्</string>
+    <string name="profile_delete_title">आफ्नो खाता मेटाउने?</string>
+    <string name="profile_delete_text">तपाईंको खाता र सबै डेटा सधैँका लागि मेटिनेछ</string>
+    <string name="profile_cancel">रद्द गर्नुहोस्</string>
+    <string name="profile_delete">मेटाउनुहोस्</string>
+    <string name="profile_delete_no_connection">इन्टरनेट छैन, फेरि प्रयास गर्नुहोस्</string>
+    <string name="profile_delete_failed">केही गडबड भयो, फेरि प्रयास गर्नुहोस्</string>
+    <string name="reminder_channel">रिमाइन्डर</string>
+    <string name="reminder_morning_title">तपाईंको बिहानको ध्यान</string>
+    <string name="reminder_morning_body">दिन सुरु हुनुअघि आफ्नै लागि एक घण्टा</string>
+    <string name="reminder_evening_title">तपाईंको साँझको ध्यान</string>
+    <string name="reminder_evening_body">एक घण्टाको शान्तिसँग दिन टुङ्ग्याउनुहोस्</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">लगातार %1$d हप्ता, यसलाई जारी राख्नुहोस्</item>
+        <item quantity="other">लगातार %1$d हप्ता, यसलाई जारी राख्नुहोस्</item>
+    </plurals>
+    <string name="reminder_streak_body">आज एक पटक ध्यान गर्दा यो जारी रहन्छ</string>
+</resources>

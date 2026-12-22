@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">অগ্রগতি</string>
+    <string name="progress_tab_all_time">সব সময়</string>
+    <string name="progress_tab_week">সপ্তাহ</string>
+    <string name="progress_tab_month">মাস</string>
+    <string name="progress_tab_year">বছর</string>
+    <string name="progress_previous">আগের</string>
+    <string name="progress_next">পরের</string>
+    <string name="progress_total_time">মোট সময়</string>
+    <string name="progress_sessions">ধ্যান</string>
+    <string name="progress_days">দিন</string>
+    <string name="progress_average">গড়</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">বেড়েছে</string>
+    <string name="progress_down">কমেছে</string>
+    <string name="progress_hours_per_week">সপ্তাহে ঘণ্টা</string>
+    <string name="progress_hours_per_month">মাসে ঘণ্টা</string>
+    <string name="progress_hours_per_year">বছরে ঘণ্টা</string>
+    <string name="progress_average_length">ধ্যানের গড় সময়</string>
+    <string name="progress_time_each_day">প্রতিদিনের সময়</string>
+    <string name="progress_morning_evening">সকাল ও সন্ধ্যা</string>
+    <string name="progress_time_per_practice">অনুশীলন অনুযায়ী সময়</string>
+    <string name="progress_session_length">ধ্যানের সময়কাল</string>
+    <string name="progress_year_total">বছর জুড়ে মোট সময়</string>
+    <string name="progress_this_year">এই বছর</string>
+    <string name="progress_last_year">গত বছর</string>
+    <string name="progress_less">কম</string>
+    <string name="progress_more">বেশি</string>
+    <string name="progress_under_30m">৩০ মি-এর কম</string>
+    <string name="progress_30m_to_45m">৩০ মি থেকে ৪৫ মি</string>
+    <string name="progress_45m_to_1h">৪৫ মি থেকে ১ ঘ</string>
+    <string name="progress_1h_to_2h">১ ঘ থেকে ২ ঘ</string>
+    <string name="progress_2h_or_more">২ ঘ বা বেশি</string>
+</resources>

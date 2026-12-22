@@ -19,6 +19,7 @@ import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.ReminderMessage
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.reminderName
+import com.dalmia.anicca.localized
 import com.dalmia.anicca.ui.theme.AppColors
 
 /** Posts a reminder on the "reminders" channel and counts it. Tapping it opens the app. */
@@ -41,7 +42,7 @@ class ReminderNotifier(
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_notification_flame)
+                .setSmallIcon(R.drawable.ic_notification_diya)
                 .setColor(AppColors.Accent.toArgb())
                 .setContentTitle(title)
                 .setContentText(body)
@@ -53,8 +54,9 @@ class ReminderNotifier(
         analytics.log(AppEvent.REMINDER_SHOWN, reminder = reminderName(message))
     }
 
-    private fun words(message: ReminderMessage): Pair<String, String> =
-        when (message) {
+    private fun words(message: ReminderMessage): Pair<String, String> {
+        val context = context.localized()
+        return when (message) {
             is ReminderMessage.Sit -> {
                 when (message.slot) {
                     ReminderSlot.MORNING -> {
@@ -74,12 +76,13 @@ class ReminderNotifier(
                     context.getString(R.string.reminder_streak_body)
             }
         }
+    }
 
     private fun createChannel() {
         val channel =
             NotificationChannel(
                 CHANNEL_ID,
-                context.getString(R.string.reminder_channel),
+                context.localized().getString(R.string.reminder_channel),
                 NotificationManager.IMPORTANCE_DEFAULT,
             )
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)

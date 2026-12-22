@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ధ్యానాన్ని జోడించండి</string>
+    <string name="edit_title">ధ్యానాన్ని సవరించండి</string>
+    <string name="add_save">సేవ్ చేయండి</string>
+    <string name="add_close">మూసివేయండి</string>
+    <string name="add_date">తేదీ</string>
+    <string name="add_start_time">ప్రారంభ సమయం</string>
+    <string name="add_duration">వ్యవధి</string>
+    <string name="add_done">పూర్తయింది</string>
+    <string name="add_hours">గంటలు</string>
+    <string name="add_minutes">నిమిషాలు</string>
+    <string name="add_fewer_hours">గంటలు తగ్గించండి</string>
+    <string name="add_more_hours">గంటలు పెంచండి</string>
+    <string name="add_fewer_minutes">నిమిషాలు తగ్గించండి</string>
+    <string name="add_more_minutes">నిమిషాలు పెంచండి</string>
+</resources>

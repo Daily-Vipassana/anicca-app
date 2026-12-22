@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">अपन भाषा चुनू</string>
+    <string name="language_continue">आगाँ बढ़ू</string>
+    <string name="language_search">खोजू</string>
+    <string name="language_none">कोनो भाषा नहि भेटल</string>
+    <string name="language_clear_search">खोज मेटाउ</string>
+</resources>

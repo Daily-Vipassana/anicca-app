@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">విజయాలు</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d విజయం</item>
+        <item quantity="other">%1$d విజయాలు</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">ఈ నెలలో అతి పొడవైన ధ్యానం</string>
+    <string name="achievement_longest_year">ఈ సంవత్సరం అతి పొడవైన ధ్యానం</string>
+    <string name="achievement_longest_ever">ఇప్పటివరకు అతి పొడవైన ధ్యానం</string>
+    <string name="achievement_longest_anapana_month">ఈ నెలలో అతి పొడవైన ఆనాపాన</string>
+    <string name="achievement_longest_anapana_year">ఈ సంవత్సరం అతి పొడవైన ఆనాపాన</string>
+    <string name="achievement_longest_anapana_ever">ఇప్పటివరకు అతి పొడవైన ఆనాపాన</string>
+    <string name="achievement_longest_vipassana_month">ఈ నెలలో అతి పొడవైన విపశ్యన</string>
+    <string name="achievement_longest_vipassana_year">ఈ సంవత్సరం అతి పొడవైన విపశ్యన</string>
+    <string name="achievement_longest_vipassana_ever">ఇప్పటివరకు అతి పొడవైన విపశ్యన</string>
+    <string name="achievement_longest_metta_month">ఈ నెలలో అతి పొడవైన మెత్తా</string>
+    <string name="achievement_longest_metta_year">ఈ సంవత్సరం అతి పొడవైన మెత్తా</string>
+    <string name="achievement_longest_metta_ever">ఇప్పటివరకు అతి పొడవైన మెత్తా</string>
+    <string name="achievement_second_longest_month">ఈ నెలలో 2వ అతి పొడవైన ధ్యానం</string>
+    <string name="achievement_third_longest_month">ఈ నెలలో 3వ అతి పొడవైన ధ్యానం</string>
+    <string name="achievement_first_sitting">మొదటి ధ్యానం</string>
+    <string name="achievement_first_hour">మొదటి గంట</string>
+    <string name="achievement_first_two_hours">మొదటి 2 గంటలు</string>
+    <string name="achievement_first_no_skips">ఏదీ దాటవేయని మొదటి ధ్యానం</string>
+    <string name="achievement_morning_and_evening">ఉదయం మరియు సాయంత్రం</string>
+    <string name="achievement_twice_daily_week">వారం పాటు రోజుకు రెండుసార్లు</string>
+    <string name="achievement_every_day_week">ఈ వారం ప్రతిరోజూ</string>
+    <string name="achievement_most_days_month">ఒక నెలలో అత్యధిక రోజులు</string>
+    <string name="achievement_most_sittings_month">ఒక నెలలో అత్యధిక ధ్యానాలు</string>
+    <string name="achievement_hours_10">10 గంటల ధ్యానం</string>
+    <string name="achievement_hours_50">50 గంటల ధ్యానం</string>
+    <string name="achievement_hours_100">100 గంటల ధ్యానం</string>
+    <string name="achievement_hours_500">500 గంటల ధ్యానం</string>
+    <string name="achievement_hours_1000">1,000 గంటల ధ్యానం</string>
+    <string name="achievement_sittings_100">100 ధ్యానాలు</string>
+    <string name="achievement_sittings_365">365 ధ్యానాలు</string>
+    <string name="achievement_sittings_1000">1,000 ధ్యానాలు</string>
+    <string name="achievement_metta_hours_10">10 గంటల మెత్తా</string>
+    <string name="achievement_metta_hours_100">100 గంటల మెత్తా</string>
+    <string name="achievement_back_after_break">విరామం తర్వాత మళ్ళీ</string>
+    <string name="achievement_months_1">1 నెల సాధన</string>
+    <string name="achievement_months_3">3 నెలల సాధన</string>
+    <string name="achievement_months_6">6 నెలల సాధన</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d సంవత్సరం సాధన</item>
+        <item quantity="other">%1$d సంవత్సరాల సాధన</item>
+    </plurals>
+</resources>

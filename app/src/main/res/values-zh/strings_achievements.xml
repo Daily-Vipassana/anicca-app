@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">成就</string>
+    <plurals name="achievements_count">
+        <item quantity="other">%1$d 项成就</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">本月最长静坐</string>
+    <string name="achievement_longest_year">今年最长静坐</string>
+    <string name="achievement_longest_ever">历来最长静坐</string>
+    <string name="achievement_longest_anapana_month">本月最长安那般那</string>
+    <string name="achievement_longest_anapana_year">今年最长安那般那</string>
+    <string name="achievement_longest_anapana_ever">历来最长安那般那</string>
+    <string name="achievement_longest_vipassana_month">本月最长内观</string>
+    <string name="achievement_longest_vipassana_year">今年最长内观</string>
+    <string name="achievement_longest_vipassana_ever">历来最长内观</string>
+    <string name="achievement_longest_metta_month">本月最长慈心禅</string>
+    <string name="achievement_longest_metta_year">今年最长慈心禅</string>
+    <string name="achievement_longest_metta_ever">历来最长慈心禅</string>
+    <string name="achievement_second_longest_month">本月第二长静坐</string>
+    <string name="achievement_third_longest_month">本月第三长静坐</string>
+    <string name="achievement_first_sitting">第一次静坐</string>
+    <string name="achievement_first_hour">第一个小时</string>
+    <string name="achievement_first_two_hours">第一次满 2 小时</string>
+    <string name="achievement_first_no_skips">第一次没有跳过的静坐</string>
+    <string name="achievement_morning_and_evening">早晚都坐</string>
+    <string name="achievement_twice_daily_week">一周每天两次</string>
+    <string name="achievement_every_day_week">本周每天都坐</string>
+    <string name="achievement_most_days_month">单月最多天数</string>
+    <string name="achievement_most_sittings_month">单月最多次数</string>
+    <string name="achievement_hours_10">静坐 10 小时</string>
+    <string name="achievement_hours_50">静坐 50 小时</string>
+    <string name="achievement_hours_100">静坐 100 小时</string>
+    <string name="achievement_hours_500">静坐 500 小时</string>
+    <string name="achievement_hours_1000">静坐 1,000 小时</string>
+    <string name="achievement_sittings_100">100 次静坐</string>
+    <string name="achievement_sittings_365">365 次静坐</string>
+    <string name="achievement_sittings_1000">1,000 次静坐</string>
+    <string name="achievement_metta_hours_10">10 小时慈心禅</string>
+    <string name="achievement_metta_hours_100">100 小时慈心禅</string>
+    <string name="achievement_back_after_break">中断后重新开始</string>
+    <string name="achievement_months_1">练习 1 个月</string>
+    <string name="achievement_months_3">练习 3 个月</string>
+    <string name="achievement_months_6">练习 6 个月</string>
+    <plurals name="achievement_years">
+        <item quantity="other">练习 %1$d 年</item>
+    </plurals>
+</resources>

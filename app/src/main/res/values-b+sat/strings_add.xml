@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ᱫᱷᱭᱟᱱ ᱥᱮᱞᱮᱫ ᱢᱮ</string>
+    <string name="edit_title">ᱫᱷᱭᱟᱱ ᱥᱟᱯᱲᱟᱣ ᱢᱮ</string>
+    <string name="add_save">ᱥᱟᱺᱪᱟᱣ</string>
+    <string name="add_close">ᱵᱚᱸᱫᱚ</string>
+    <string name="add_date">ᱛᱟᱨᱤᱠ</string>
+    <string name="add_start_time">ᱮᱛᱦᱚᱵ ᱚᱠᱛᱚ</string>
+    <string name="add_duration">ᱡᱤᱞᱤᱧ</string>
+    <string name="add_done">ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="add_hours">ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="add_minutes">ᱢᱤᱱᱤᱴ</string>
+    <string name="add_fewer_hours">ᱠᱚᱢ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="add_more_hours">ᱟᱹᱰᱤ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="add_fewer_minutes">ᱠᱚᱢ ᱢᱤᱱᱤᱴ</string>
+    <string name="add_more_minutes">ᱟᱹᱰᱤ ᱢᱤᱱᱤᱴ</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">Ajouter une méditation</string>
+    <string name="edit_title">Modifier la méditation</string>
+    <string name="add_save">Enregistrer</string>
+    <string name="add_close">Fermer</string>
+    <string name="add_date">Date</string>
+    <string name="add_start_time">Heure de début</string>
+    <string name="add_duration">Durée</string>
+    <string name="add_done">OK</string>
+    <string name="add_hours">Heures</string>
+    <string name="add_minutes">Minutes</string>
+    <string name="add_fewer_hours">Moins d\'heures</string>
+    <string name="add_more_hours">Plus d\'heures</string>
+    <string name="add_fewer_minutes">Moins de minutes</string>
+    <string name="add_more_minutes">Plus de minutes</string>
+</resources>

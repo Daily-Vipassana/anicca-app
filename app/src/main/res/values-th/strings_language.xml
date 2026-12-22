@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">เลือกภาษาของคุณ</string>
+    <string name="language_continue">ดำเนินการต่อ</string>
+    <string name="language_search">ค้นหา</string>
+    <string name="language_none">ไม่พบภาษา</string>
+    <string name="language_clear_search">ล้างการค้นหา</string>
+</resources>

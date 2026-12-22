@@ -6,6 +6,7 @@ import android.app.Application
 import android.app.NotificationManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Sitting
@@ -85,6 +86,18 @@ class ReminderAlarmTest {
             val posted = notifications.allNotifications.single()
             assertThat(shadowOf(posted).contentTitle.toString()).isEqualTo("Your evening sitting")
             assertThat(shadowOf(posted).contentText.toString()).isEqualTo("Close the day with an hour of stillness")
+        }
+
+    @Test
+    fun `the reminder shows the diya icon`() =
+        runTest {
+            alarmAt("2026-12-15T19:00").fire(ReminderSlot.EVENING)
+
+            assertThat(
+                notifications.allNotifications
+                    .single()
+                    .smallIcon.resId,
+            ).isEqualTo(R.drawable.ic_notification_diya)
         }
 
     @Test

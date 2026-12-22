@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">पिच्छें</string>
+    <string name="sitting_share">शेयर करो</string>
+    <string name="sitting_done">होई गेआ</string>
+    <string name="sitting_time">समां</string>
+    <string name="share_title">शेयर करो</string>
+    <string name="share_close">बंद करो</string>
+    <string name="share_share">शेयर करो</string>
+    <string name="share_save">तस्वीर सेव करो</string>
+    <string name="share_saved">गैलरी च सेव होई</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca कन्नै मेरा रोज दा विपश्यना अभ्यास जारी ऐ, पराने साधकें आस्तै इक मुफ्त ऐप\n%1$s</string>
+    <string name="sitting_title_morning">सवेरे दा ध्यान</string>
+    <string name="sitting_title_afternoon">दपैहरी दा ध्यान</string>
+    <string name="sitting_title_evening">संञां दा ध्यान</string>
+    <string name="sitting_title_night">रातीं दा ध्यान</string>
+    <string name="share_headline_morning">सवेरे दी विपश्यना</string>
+    <string name="share_headline_afternoon">दपैहरी दी विपश्यना</string>
+    <string name="share_headline_evening">संञां दी विपश्यना</string>
+    <string name="share_headline_night">रातीं दी विपश्यना</string>
+</resources>

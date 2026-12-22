@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">뒤로</string>
+    <string name="profile_reminders">알림</string>
+    <string name="profile_theme">테마</string>
+    <string name="profile_theme_light">밝게</string>
+    <string name="profile_theme_dark">어둡게</string>
+    <string name="profile_theme_device">기기 설정</string>
+    <string name="profile_language">언어</string>
+    <string name="profile_change_language">언어 변경</string>
+    <string name="profile_morning">아침 명상</string>
+    <string name="profile_evening">저녁 명상</string>
+    <string name="profile_change_time">시간 변경</string>
+    <string name="profile_save">저장</string>
+    <string name="profile_contribute">기여하기</string>
+    <string name="profile_log_out">로그아웃</string>
+    <string name="profile_am">오전</string>
+    <string name="profile_pm">오후</string>
+    <string name="profile_more">더보기</string>
+    <string name="profile_log_out_title">로그아웃할까요?</string>
+    <string name="profile_confirm">확인</string>
+    <string name="profile_delete_account">계정 삭제</string>
+    <string name="profile_delete_title">계정을 삭제할까요?</string>
+    <string name="profile_delete_text">계정과 모든 데이터가 영구적으로 삭제됩니다</string>
+    <string name="profile_cancel">취소</string>
+    <string name="profile_delete">삭제</string>
+    <string name="profile_delete_no_connection">연결되지 않았습니다. 다시 시도하세요</string>
+    <string name="profile_delete_failed">문제가 발생했습니다. 다시 시도하세요</string>
+    <string name="reminder_channel">알림</string>
+    <string name="reminder_morning_title">아침 명상 시간입니다</string>
+    <string name="reminder_morning_body">하루를 시작하기 전, 나를 위한 한 시간</string>
+    <string name="reminder_evening_title">저녁 명상 시간입니다</string>
+    <string name="reminder_evening_body">고요한 한 시간으로 하루를 마무리하세요</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">%1$d주 연속 기록을 이어가세요</item>
+    </plurals>
+    <string name="reminder_streak_body">오늘 한 번 명상하면 기록이 이어집니다</string>
+</resources>
