@@ -1,0 +1,142 @@
+name: changelog
+
+# Adds one line to the changelog page on the website
+# (https://dailyvipassana.org/changelog) for every pull request merged into
+# main. Claude writes the line, by .github/changelog-rules.md, for a person
+# using the app rather than as the pull request title. The line is committed
+# to the anicca-website repo, whose own deploy then publishes it.
+#
+# Needs the WEBSITE_TOKEN secret: a GitHub token of a repository admin that can
+# write to Daily-Vipassana/anicca-website. The website's main only takes pull
+# requests, and only an admin is allowed past that.
+
+# pull_request_target, not pull_request, so a merged pull request from someone
+# else's copy of the repo gets its line too: on pull_request GitHub hands the
+# run no secrets. pull_request_target runs this file as it is on main, which
+# nobody outside can change. That is only safe because these jobs check out
+# main and never run the pull request's code.
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+
+jobs:
+  # Claude reads text anyone can write in a pull request, so it runs in a job
+  # of its own that never sees WEBSITE_TOKEN. Only the sentence leaves it.
+  write:
+    # closed also fires when a pull request is closed without merging. The
+    # repository check keeps someone's copy of this repo from running it.
+    if: github.event.pull_request.merged && github.repository == 'Daily-Vipassana/anicca-app'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      line: ${{ steps.line.outputs.line }}
+      claude_failed: ${{ steps.entry.outcome == 'failure' }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          # The merged commit is needed by name below, so shallow will not do.
+          fetch-depth: 0
+
+      - name: Collect what the pull request did
+        env:
+          # Through the environment, not ${{ }} in the script: the title and
+          # description are written by whoever opened the pull request.
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          {
+            printf 'Title: %s\n\nDescription:\n%s\n\nFiles changed:\n' "$TITLE" "$BODY"
+            git show --stat --format= "$SHA" || true
+          } > pr.md
+
+      - name: Write the line
+        # Kept going so a failure here loses the wording, never the line: the
+        # step below falls back to the pull request title, and the last step
+        # of the publish job fails the run so the fallback is noticed.
+        continue-on-error: true
+        id: entry
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Without this the action swaps the run's identity for a GitHub App
+          # token, which fails here. This step only reads pr.md and writes
+          # entry.txt, so the token every run already has is enough.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: '--allowed-tools "Read,Write"'
+          prompt: |
+            Read .github/changelog-rules.md, then read pr.md. It describes one
+            pull request that just merged into the Anicca app. Following the
+            rules, write either the one sentence or exactly SKIP to entry.txt,
+            and nothing else.
+
+      - name: Pick the line
+        id: line
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # One line only, without a list dash or a full stop at the end.
+          LINE=$(head -1 entry.txt 2>/dev/null | sed -E 's/^[-*] *//; s/ *$//; s/\.$//')
+          [ -n "$LINE" ] || LINE=$(printf '%s' "$TITLE" | head -1 | sed -E 's/ *\(#[0-9]+\) *$//')
+          # SKIP is a word Claude writes on purpose, not an empty file, so a
+          # failure above still falls back to the title.
+          if [ "$LINE" = "SKIP" ]; then
+            echo "Nothing a person using the app can see. No line."
+            LINE=""
+          fi
+          echo "line=$LINE" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: write
+    if: needs.write.outputs.line != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Daily-Vipassana/anicca-website
+          path: website
+          token: ${{ secrets.WEBSITE_TOKEN }}
+
+      - name: Add the line to the website
+        env:
+          LINE: ${{ needs.write.outputs.line }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          URL: ${{ github.event.pull_request.html_url }}
+          WEBSITE_TOKEN: ${{ secrets.WEBSITE_TOKEN }}
+        run: |
+          cd website
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The website's main can move while this runs: another merge here,
+          # or a website pull request. Then the push is refused, so start
+          # again from the new main, up to five times.
+          for try in 1 2 3 4 5; do
+            ../scripts/append-changelog.sh site/changelog/index.html "$LINE" "$NUMBER" "$URL"
+            git diff --quiet && { echo "#$NUMBER is already on the page."; exit 0; }
+            git commit -q -m "Changelog: anicca-app #${NUMBER}" -- site/changelog/index.html
+            if git push "https://x-access-token:${WEBSITE_TOKEN}@github.com/Daily-Vipassana/anicca-website.git" HEAD:main; then
+              exit 0
+            fi
+            sleep $((try * 5))
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          echo "::error::Could not push to the website's main after five tries."
+          exit 1
+
+      - name: Fail if Claude could not write the line
+        if: needs.write.outputs.claude_failed == 'true'
+        run: |
+          echo "::error::Claude could not write the line, so the pull request title was used instead. The line landed; the wording did not."
+          exit 1

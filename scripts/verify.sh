@@ -9,6 +9,9 @@ step() { printf '\n==> %s\n' "$1"; }
 step "PR rules"
 scripts/check-pr-rules.sh "${BASE_REF:-origin/main}"
 
+step "Changelog page script"
+scripts/test-append-changelog.sh
+
 step "Firebase config"
 scripts/google-services.sh
 
