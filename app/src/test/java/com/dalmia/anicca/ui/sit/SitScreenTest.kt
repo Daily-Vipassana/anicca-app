@@ -84,4 +84,11 @@ class SitScreenTest {
 
         assertThat(closed).isTrue()
     }
+
+    @Test
+    fun `the top bar has no title`() {
+        show()
+
+        compose.onNodeWithText("Sit").assertDoesNotExist()
+    }
 }
