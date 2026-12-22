@@ -41,6 +41,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
 
 /** Everything screens need, built once. Tests build their own with fakes. */
 interface AppContainer {
@@ -77,13 +79,22 @@ interface AppContainer {
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
 
+/** The phone's clock, always in the phone's current time zone, so a change shows without a restart. */
+internal object PhoneClock : Clock() {
+    override fun getZone(): ZoneId = ZoneId.systemDefault()
+
+    override fun withZone(zone: ZoneId): Clock = system(zone)
+
+    override fun instant(): Instant = Instant.now()
+}
+
 class DefaultAppContainer(
     context: Context,
     currentActivity: () -> Activity?,
     startedActivity: () -> Activity?,
 ) : AppContainer {
     private val database = AppDatabase.create(context)
-    override val clock: Clock = Clock.systemDefaultZone()
+    override val clock: Clock = PhoneClock
     private val googleAuth = GoogleAuthRepository(context, currentActivity)
     override val auth: AuthRepository = googleAuth
 
