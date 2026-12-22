@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -185,7 +186,18 @@ private fun Stat(
 ) {
     Column(modifier) {
         Text(label, style = AppType.Meta, color = AppColors.Ink)
-        Text(value, style = AppType.StatHero, color = AppColors.Ink)
+        // One line always: a long value ("105 weeks") is drawn a little smaller to fit its half.
+        Text(
+            value,
+            style = AppType.StatHero,
+            color = AppColors.Ink,
+            maxLines = 1,
+            autoSize =
+                TextAutoSize.StepBased(
+                    minFontSize = AppType.Title.fontSize,
+                    maxFontSize = AppType.StatHero.fontSize,
+                ),
+        )
     }
 }
 

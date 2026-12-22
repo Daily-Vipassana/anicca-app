@@ -4,6 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.BiasAlignment
@@ -11,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import com.dalmia.anicca.R
 import com.dalmia.anicca.ui.theme.AppColors
@@ -34,13 +37,27 @@ fun StreakFlame(
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
         )
-        Text(
-            weeks.toString(),
-            style = style,
-            color = AppColors.OnAccent,
-            modifier = Modifier.align(NumberPosition),
-        )
+        FlameNumber(weeks, width, style, Modifier.align(NumberPosition))
     }
+}
+
+/** The week count, drawn smaller when it is too wide for the drop (three digits, or a big phone font). */
+@Composable
+internal fun FlameNumber(
+    weeks: Int,
+    flameWidth: Dp,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        weeks.toString(),
+        style = style,
+        color = AppColors.OnAccent,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        autoSize = TextAutoSize.StepBased(minFontSize = AppType.FlameNumberMin, maxFontSize = style.fontSize),
+        modifier = modifier.width(flameWidth / 2),
+    )
 }
 
 private val NumberPosition = BiasAlignment(horizontalBias = 0f, verticalBias = 0.1f)

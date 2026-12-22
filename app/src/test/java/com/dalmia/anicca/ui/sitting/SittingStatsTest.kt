@@ -1,0 +1,49 @@
+package com.dalmia.anicca.ui.sitting
+
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.ui.theme.AniccaTheme
+import com.google.common.truth.Truth.assertThat
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+
+/** Real text widths (native graphics), to check that Time and Streak fit. */
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w390dp-h844dp")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class SittingStatsTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Test
+    fun `a three digit streak and a long time each stay on one line`() {
+        val today = LocalDateTime.parse("2026-12-18T06:00").atZone(ZoneOffset.UTC)
+        val weekly =
+            (0L until 105L).map { Sitting("w$it", today.minusWeeks(it).toInstant(), 4500, SittingSource.MANUAL) }
+        val state = sittingState(weekly.first(), weekly, today.toInstant(), ZoneOffset.UTC)
+        compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onShare = {}, onDone = {}) } }
+
+        assertOneFullLine("105 weeks")
+        assertOneFullLine("1h 15m")
+    }
+
+    private fun assertOneFullLine(text: String) {
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose
+            .onNodeWithText(text)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get -> assertThat(get(layouts)).isTrue() }
+        assertThat(layouts.single().lineCount).isEqualTo(1)
+        assertThat(layouts.single().hasVisualOverflow).isFalse()
+    }
+}
