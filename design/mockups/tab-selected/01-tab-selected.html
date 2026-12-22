@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected tab</title>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:block;src:url(../../system/assets/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:block;src:url(../../system/assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{color-scheme:light}
+body{margin:0;background:#E9E8E4;font-family:Inter,system-ui,sans-serif;color:#21211F}
+header.flow{padding:24px 32px 8px}
+header.flow h1{font-size:22px;margin:0 0 4px}
+header.flow p{margin:0;font-size:14px}
+header.flow a{color:#C2410C}
+.row{display:flex;gap:48px;padding:24px 32px 48px;overflow-x:auto;align-items:flex-start}
+figure.screen{margin:0;flex:0 0 auto;scroll-margin:24px}
+figure.screen figcaption{font-size:13px;font-weight:600;margin:0 0 10px;max-width:390px}
+figure.screen .frame{width:390px;height:844px;overflow:hidden;border-radius:4px;box-shadow:0 1px 0 #D6D5D0,0 8px 24px rgba(0,0,0,.08);background:#fff;position:relative}
+figure.screen:target .frame{outline:3px solid #FC5200;outline-offset:4px}
+</style>
+</head>
+<body>
+<header class="flow"><h1>Selected tab</h1><p>The selected tab in the bottom bar shows its icon and label in orange. 4 screens, light and dark.</p><p><a href="index.md">All flows</a></p></header>
+<div class="row">
+<figure class="screen" id="T1HomeLight">
+<figcaption>Light: on Home, Home is orange</figcaption>
+<div class="frame"><div style="width:390px;height:844px;box-sizing:border-box;background:#F2F1EE;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column"><div style="background:#FFFFFF;padding:16px 20px;font-size:17px;font-weight:600;color:#21211F;border-bottom:1px solid #E0E0DE">Home</div><div style="flex-grow:1"></div><div style="background:#FFFFFF;border-top:1px solid #E0E0DE;display:flex;justify-content:space-evenly;align-items:center;padding:8px 0 20px"><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#C2410C;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</span><span style="width:64px;height:64px;border-radius:32px;background:#FC5200;color:#FFFFFF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center">Sit</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:400;color:#21211F;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#21211F" stroke-width="2.5" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</span></div></div></div>
+</figure>
+<figure class="screen" id="T1HomeDark">
+<figcaption>Dark: on Home, Home is orange</figcaption>
+<div class="frame"><div style="width:390px;height:844px;box-sizing:border-box;background:#1C1C1A;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column"><div style="background:#2A2927;padding:16px 20px;font-size:17px;font-weight:600;color:#FFFFFF;border-bottom:1px solid #3D3C39">Home</div><div style="flex-grow:1"></div><div style="background:#2A2927;border-top:1px solid #3D3C39;display:flex;justify-content:space-evenly;align-items:center;padding:8px 0 20px"><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#FF7A45;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</span><span style="width:64px;height:64px;border-radius:32px;background:#FC5200;color:#FFFFFF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center">Sit</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:400;color:#FFFFFF;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</span></div></div></div>
+</figure>
+<figure class="screen" id="T2ProgressLight">
+<figcaption>Light: on Progress, Progress is orange</figcaption>
+<div class="frame"><div style="width:390px;height:844px;box-sizing:border-box;background:#F2F1EE;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column"><div style="background:#FFFFFF;padding:16px 20px;font-size:17px;font-weight:600;color:#21211F;border-bottom:1px solid #E0E0DE">Progress</div><div style="flex-grow:1"></div><div style="background:#FFFFFF;border-top:1px solid #E0E0DE;display:flex;justify-content:space-evenly;align-items:center;padding:8px 0 20px"><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:400;color:#21211F;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#21211F" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</span><span style="width:64px;height:64px;border-radius:32px;background:#FC5200;color:#FFFFFF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center">Sit</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#C2410C;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</span></div></div></div>
+</figure>
+<figure class="screen" id="T2ProgressDark">
+<figcaption>Dark: on Progress, Progress is orange</figcaption>
+<div class="frame"><div style="width:390px;height:844px;box-sizing:border-box;background:#1C1C1A;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column"><div style="background:#2A2927;padding:16px 20px;font-size:17px;font-weight:600;color:#FFFFFF;border-bottom:1px solid #3D3C39">Progress</div><div style="flex-grow:1"></div><div style="background:#2A2927;border-top:1px solid #3D3C39;display:flex;justify-content:space-evenly;align-items:center;padding:8px 0 20px"><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:400;color:#FFFFFF;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</span><span style="width:64px;height:64px;border-radius:32px;background:#FC5200;color:#FFFFFF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center">Sit</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#FF7A45;min-width:88px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="2.5" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</span></div></div></div>
+</figure>
+</div>
+</body>
+</html>
