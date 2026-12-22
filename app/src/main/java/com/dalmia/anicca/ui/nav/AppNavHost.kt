@@ -4,10 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.ui.add.AddRoute
 import com.dalmia.anicca.ui.add.EditRoute
@@ -41,8 +43,20 @@ fun AppNavHost() {
         composable(Routes.ADD) { AddRoute(navigator) }
         composable(Routes.EDIT) { EditRoute(navigator, it.arguments?.getString("id").orEmpty()) }
         composable(Routes.PROFILE) { ProfileRoute(navigator) }
-        composable(Routes.SITTING) { SittingRoute(navigator, it.arguments?.getString("id").orEmpty()) }
+        sittingScreen(navigator)
         composable(Routes.SHARE) { ShareRoute(navigator, it.arguments?.getString("id").orEmpty()) }
+    }
+}
+
+/** The sitting screen. Shared with tests, so they use the real route and its petals switch. */
+internal fun NavGraphBuilder.sittingScreen(navigator: AppNavigator) {
+    composable(Routes.SITTING, arguments = listOf(navArgument("petals") { defaultValue = true })) {
+        SittingRoute(
+            navigator,
+            it.arguments?.getString("id").orEmpty(),
+            petals =
+                it.arguments?.getBoolean("petals") ?: true,
+        )
     }
 }
 
@@ -71,7 +85,10 @@ internal class NavControllerNavigator(
 
     override fun profile() = go(Routes.PROFILE)
 
-    override fun sitting(id: String) = go(Routes.sitting(id))
+    override fun sitting(
+        id: String,
+        petals: Boolean,
+    ) = go(Routes.sitting(id, petals))
 
     override fun share(id: String) = go(Routes.share(id))
 

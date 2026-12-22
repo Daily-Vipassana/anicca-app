@@ -11,10 +11,13 @@ object Routes {
     const val ADD = "add"
     const val EDIT = "edit/{id}"
     const val PROFILE = "profile"
-    const val SITTING = "sitting/{id}"
+    const val SITTING = "sitting/{id}?petals={petals}"
     const val SHARE = "share/{id}"
 
-    fun sitting(id: String) = "sitting/$id"
+    fun sitting(
+        id: String,
+        petals: Boolean,
+    ) = "sitting/$id?petals=$petals"
 
     fun share(id: String) = "share/$id"
 
@@ -49,7 +52,11 @@ interface AppNavigator {
 
     fun profile()
 
-    fun sitting(id: String)
+    /** One sitting's screen. Petals fall only right after it is saved, not when opened from Home. */
+    fun sitting(
+        id: String,
+        petals: Boolean = true,
+    )
 
     fun share(id: String)
 }

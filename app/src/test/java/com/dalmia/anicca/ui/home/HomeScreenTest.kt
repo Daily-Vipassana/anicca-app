@@ -4,7 +4,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -190,9 +189,21 @@ class HomeScreenTest {
     fun `a sitting card shows the time under a Duration label, below the title`() {
         show(listOf(sitting("2026-12-17T06:05", 75)))
 
-        val title = compose.onNodeWithText("Morning Sitting").getUnclippedBoundsInRoot()
-        val label = compose.onNodeWithText("Duration").assertIsDisplayed().getUnclippedBoundsInRoot()
-        val time = compose.onNodeWithText("1h 15m").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val title = compose.onNodeWithText("Morning Sitting", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val label =
+            compose
+                .onNodeWithText(
+                    "Duration",
+                    useUnmergedTree = true,
+                ).assertIsDisplayed()
+                .getUnclippedBoundsInRoot()
+        val time =
+            compose
+                .onNodeWithText(
+                    "1h 15m",
+                    useUnmergedTree = true,
+                ).assertIsDisplayed()
+                .getUnclippedBoundsInRoot()
         assertThat(label.top).isGreaterThan(title.top)
         assertThat(time.top).isGreaterThan(label.top)
         assertThat(time.left).isEqualTo(title.left)
@@ -203,14 +214,14 @@ class HomeScreenTest {
         val parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2_700L, Section.METTA to 600L)
         show(listOf(sitting("2026-12-17T06:05", 65, partSeconds = parts)))
 
-        val title = compose.onNodeWithText("Morning Sitting").getUnclippedBoundsInRoot()
+        val title = compose.onNodeWithText("Morning Sitting", useUnmergedTree = true).getUnclippedBoundsInRoot()
         val columns =
             listOf("Duration", "Anapana", "Vipassana", "Metta").map {
-                compose.onNodeWithText(it).assertIsDisplayed().getUnclippedBoundsInRoot()
+                compose.onNodeWithText(it, useUnmergedTree = true).assertIsDisplayed().getUnclippedBoundsInRoot()
             }
-        compose.onNodeWithText("1h 5m").assertIsDisplayed()
-        compose.onNodeWithText("45m").assertIsDisplayed()
-        assertThat(compose.onAllNodesWithText("10m").fetchSemanticsNodes()).hasSize(2)
+        compose.onNodeWithText("1h 5m", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("45m", useUnmergedTree = true).assertIsDisplayed()
+        assertThat(compose.onAllNodesWithText("10m", useUnmergedTree = true).fetchSemanticsNodes()).hasSize(2)
         assertThat(columns.map { it.top }.distinct()).hasSize(1)
         assertThat(columns.map { it.left }).isInStrictOrder()
         assertThat(columns.first().top).isGreaterThan(title.bottom)
@@ -361,12 +372,34 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `tapping a sitting card does nothing`() {
+    fun `tapping a sitting card opens its session screen without petals`() {
         show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
 
-        compose.onNodeWithText("Evening Sitting").assertHasNoClickAction()
+        compose.onNodeWithTag(HomeTags.card("abc")).performClick()
 
-        assertThat(navigator.visited).isEmpty()
+        assertThat(navigator.visited).containsExactly("sitting:abc:no-petals")
+    }
+
+    @Test
+    fun `Share and the more button on a card do not open the session`() {
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc")))
+
+        compose.onNodeWithTag(HomeTags.share("abc")).performScrollTo().performClick()
+        compose.onNodeWithTag(HomeTags.more("abc")).performScrollTo().performClick()
+
+        assertThat(navigator.visited).containsExactly("share:abc")
+    }
+
+    @Test
+    fun `a sitting card shows the title first, then when it was`() {
+        show(listOf(sitting("2026-12-17T19:30", 60)))
+
+        val title = compose.onNodeWithText("Evening Sitting", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val whenLine =
+            compose
+                .onNodeWithText("Yesterday at 7:30 PM · Tracked in-app", useUnmergedTree = true)
+                .getUnclippedBoundsInRoot()
+        assertThat(whenLine.top).isGreaterThan(title.bottom)
     }
 
     @Test
@@ -525,7 +558,7 @@ class HomeScreenTest {
         val state = HomeState("A", null, StreakCardState(6, emptyList()), null, listOf(card))
         compose.setContent {
             AniccaTheme {
-                HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})
+                HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})
             }
         }
     }
@@ -543,8 +576,10 @@ class HomeScreenTest {
     fun `the first sitting shows its achievements on the card`() {
         show(listOf(sitting("2026-12-17T06:05", 75)))
 
-        compose.onNodeWithText("Achievements").assertIsDisplayed()
-        assertThat(compose.onAllNodesWithTag(AchievementTags.BADGE).fetchSemanticsNodes()).isNotEmpty()
+        compose.onNodeWithText("Achievements", useUnmergedTree = true).assertIsDisplayed()
+        assertThat(
+            compose.onAllNodesWithTag(AchievementTags.BADGE, useUnmergedTree = true).fetchSemanticsNodes(),
+        ).isNotEmpty()
     }
 
     @Test
@@ -559,29 +594,29 @@ class HomeScreenTest {
     fun `a card with one achievement shows the badge and its name`() {
         showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)))
 
-        compose.onNodeWithText("Achievements").assertIsDisplayed()
-        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(1)
-        compose.onNodeWithText("Longest sitting this month").assertIsDisplayed()
-        compose.onNodeWithContentDescription("1 achievement").assertIsDisplayed()
+        compose.onNodeWithText("Achievements", useUnmergedTree = true).assertIsDisplayed()
+        compose.onAllNodesWithTag(AchievementTags.BADGE, useUnmergedTree = true).assertCountEquals(1)
+        compose.onNodeWithText("Longest sitting this month", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithContentDescription("1 achievement", useUnmergedTree = true).assertIsDisplayed()
     }
 
     @Test
     fun `a card with five achievements shows three badges and +2, without names`() {
         showCard(five, parts = listOf(Section.ANAPANA to "10m", Section.VIPASSANA to "45m", Section.METTA to "10m"))
 
-        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(3)
-        compose.onNodeWithText("+2").assertIsDisplayed()
-        compose.onNodeWithContentDescription("5 achievements").assertIsDisplayed()
-        compose.onNodeWithText("Longest sitting this month").assertDoesNotExist()
+        compose.onAllNodesWithTag(AchievementTags.BADGE, useUnmergedTree = true).assertCountEquals(3)
+        compose.onNodeWithText("+2", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithContentDescription("5 achievements", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Longest sitting this month", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
     fun `achievements sit between the times and the sky strip`() {
         showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)))
 
-        val time = compose.onNodeWithText("1h 5m").getUnclippedBoundsInRoot()
-        val label = compose.onNodeWithText("Achievements").getUnclippedBoundsInRoot()
-        val share = compose.onNodeWithTag(HomeTags.share("today")).getUnclippedBoundsInRoot()
+        val time = compose.onNodeWithText("1h 5m", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val label = compose.onNodeWithText("Achievements", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val share = compose.onNodeWithTag(HomeTags.share("today"), useUnmergedTree = true).getUnclippedBoundsInRoot()
         assertThat(label.top).isGreaterThan(time.bottom)
         assertThat(share.top).isGreaterThan(label.bottom)
     }
@@ -598,7 +633,11 @@ class HomeScreenTest {
         show(listOf(sitting("2026-12-17T06:05", 30)) + earlier)
 
         // The streak card at the top says "10 week streak" too.
-        compose.onNode(hasText("10 week streak") and hasAnyAncestor(hasTestTag(STREAK_BANNER_TAG))).assertIsDisplayed()
+        compose
+            .onNode(
+                hasText("10 week streak") and hasAnyAncestor(hasTestTag(STREAK_BANNER_TAG)),
+                useUnmergedTree = true,
+            ).assertIsDisplayed()
     }
 
     @Test
@@ -623,9 +662,15 @@ class HomeScreenTest {
     fun `a card with a streak banner shows it above Achievements`() {
         showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakBanner = "52 week streak")
 
-        val banner = compose.onNodeWithTag(STREAK_BANNER_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
-        val label = compose.onNodeWithText("Achievements").getUnclippedBoundsInRoot()
-        compose.onNodeWithText("52 week streak").assertIsDisplayed()
+        val banner =
+            compose
+                .onNodeWithTag(
+                    STREAK_BANNER_TAG,
+                    useUnmergedTree = true,
+                ).assertIsDisplayed()
+                .getUnclippedBoundsInRoot()
+        val label = compose.onNodeWithText("Achievements", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        compose.onNodeWithText("52 week streak", useUnmergedTree = true).assertIsDisplayed()
         assertThat(label.top).isAtLeast(banner.bottom)
     }
 

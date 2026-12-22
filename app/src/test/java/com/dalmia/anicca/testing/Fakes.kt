@@ -247,8 +247,11 @@ class FakeNavigator : AppNavigator {
         visited += "profile"
     }
 
-    override fun sitting(id: String) {
-        visited += "sitting:$id"
+    override fun sitting(
+        id: String,
+        petals: Boolean,
+    ) {
+        visited += if (petals) "sitting:$id" else "sitting:$id:no-petals"
     }
 
     override fun share(id: String) {

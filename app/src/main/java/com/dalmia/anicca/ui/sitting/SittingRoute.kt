@@ -18,14 +18,15 @@ import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 
 /**
- * One sitting, right after it is saved: at the end of a timed sitting, or after adding one by hand.
- * Petals fall once when it opens. If the sitting no longer exists (deleted), goes home.
+ * One sitting: right after it is saved (end of a timed sitting, or adding one by hand), or opened from Home.
+ * With [petals], petals fall once when it opens. If the sitting no longer exists (deleted), goes home.
  */
 @Composable
 fun SittingRoute(
     navigator: AppNavigator,
     id: String,
     modifier: Modifier = Modifier,
+    petals: Boolean = true,
 ) {
     val container = LocalAppContainer.current
     val sittings by remember(container) { container.sittings.sittings() }.collectAsStateWithLifecycle(null)
@@ -41,7 +42,7 @@ fun SittingRoute(
     }
     // Saved as soon as they start, so coming back from Share or turning the phone does not play them again.
     var petalsStarted by rememberSaveable { mutableStateOf(false) }
-    var showPetals by remember { mutableStateOf(!petalsStarted) }
+    var showPetals by remember { mutableStateOf(petals && !petalsStarted) }
     LaunchedEffect(Unit) { petalsStarted = true }
     Box(modifier.fillMaxSize()) {
         SittingScreen(

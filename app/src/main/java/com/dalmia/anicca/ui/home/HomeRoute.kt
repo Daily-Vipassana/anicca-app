@@ -64,6 +64,7 @@ fun HomeRoute(
         onEdit = navigator::edit,
         onDelete = { id -> scope.launch { container.sittings.delete(id) } },
         onShare = navigator::share,
+        onOpen = { id -> navigator.sitting(id, petals = false) },
         showTips = !tipsSeen,
         onTipsDone = { scope.launch { container.tips.markSeen() } },
         modifier = modifier,

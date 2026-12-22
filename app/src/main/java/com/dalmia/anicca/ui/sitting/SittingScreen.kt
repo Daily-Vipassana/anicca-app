@@ -264,7 +264,7 @@ private fun AchievementList(
                 Modifier.fillMaxWidth().heightIn(min = AppSize.TouchMin).padding(vertical = AppSpace.SM),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Badge(achievement, AppSize.MedalIcon, showRibbon = true)
+                Badge(achievement, AppSize.MedalIcon, whole = true)
                 Spacer(Modifier.width(AppSpace.MD))
                 Text(achievement.label(), style = AppType.Title, color = AppColors.Ink)
             }

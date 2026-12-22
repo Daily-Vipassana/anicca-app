@@ -192,6 +192,22 @@ class SittingScreenTest {
     }
 
     @Test
+    fun `1st 2nd and 3rd badges show their names and no plain number`() {
+        showScreen(
+            listOf(
+                Achievement(AchievementKind.LONGEST_MONTH),
+                Achievement(AchievementKind.SECOND_LONGEST_MONTH),
+                Achievement(AchievementKind.THIRD_LONGEST_MONTH),
+            ),
+        )
+
+        compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(3)
+        listOf("Longest sitting this month", "2nd longest sitting this month", "3rd longest sitting this month")
+            .forEach { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
+        listOf("1", "2", "3").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
+    }
+
+    @Test
     fun `five achievements show a row each and Done stays on screen`() {
         showScreen(five)
 
