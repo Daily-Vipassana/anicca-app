@@ -11,10 +11,8 @@
     <string name="sit_start">START</string>
     <string name="sit_minutes">%1$d min</string>
 
-    <string name="player_headline">Sitting</string>
     <string name="player_saving">Saving</string>
     <string name="player_paused">Paused</string>
-    <string name="player_time_sat">TIME SAT</string>
     <string name="player_minimise">Minimise</string>
     <string name="player_skip_to">Skip to %1$s</string>
     <string name="player_pause">Pause</string>

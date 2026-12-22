@@ -30,7 +30,8 @@ step "Debug APK"
 if [[ "${1:-}" == "--e2e" ]]; then
   step "End-to-end flows (needs a running emulator)"
   adb install -r app/build/outputs/apk/debug/app-debug.apk
-  maestro test maestro/flows
+  # 14-delete-your-account.yaml deletes the signed-in account, so it is left out
+  maestro test --exclude-tags=deletes-account maestro/flows
 fi
 
 printf '\n✓ All checks passed. Coverage report: app/build/reports/kover/htmlDebug/index.html\n'

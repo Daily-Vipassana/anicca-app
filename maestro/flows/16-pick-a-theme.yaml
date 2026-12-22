@@ -1,9 +1,24 @@
 # Mockup row 1 · Pick a theme on Profile (design/mockups/dark-mode/01-pick-a-theme.html)
-# Starts signed in: the emulator needs a Google account added in Settings first (see 01-sign-in.yaml).
+# Signs in first if needed: the emulator needs a Google account added in Settings.
 appId: com.dalmia.anicca.debug
 name: 16 - Pick a theme on Profile
 ---
 - launchApp
+# Maestro runs a folder's flows in any order, so an earlier flow may have left the app signed out
+- extendedWaitUntil:
+    visible: "Continue with Google|Progress"
+    timeout: 10000
+- runFlow:
+    when:
+      visible: "Continue with Google"
+    commands:
+      - tapOn: "Continue with Google"
+      - extendedWaitUntil:
+          visible: "Progress"
+          timeout: 15000
+      - tapOn:
+          text: "Skip"
+          optional: true
 - startRecording: 16-pick-a-theme
 - tapOn: "Your profile"
 - extendedWaitUntil:

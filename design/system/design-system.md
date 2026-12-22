@@ -89,7 +89,6 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 | label | 15 / 500 | `AppType.Label` | Row values |
 | meta | 14 / 500 | `AppType.Meta` | "Today at 6:02 AM" |
 | caption | 12 / 400 | `AppType.Caption` | Day letters, stat labels |
-| overline | 12 / 600, +1.5, caps | `AppType.Overline` | "TIME SAT" |
 | tab | 11 / 600 | `AppType.Tab` | Bottom bar |
 
 **Spacing:** a 4 px grid (`AppSpace.XS` 4 … `XXL` 32).
@@ -279,4 +278,4 @@ In the app, import SVGs as Android vector drawables (Android Studio: New → Vec
 - [ ] No internal rules, thresholds or implementation words ("sections", "logic", "10 minutes").
 - [ ] Units written out: "6 weeks", "45 min", "1h 0m".
 - [ ] "Vipassana" appears where the user needs context (welcome tagline). No other branding.
-- [ ] Sentence case. Only TIME SAT, START, RESUME and FINISH are in capitals.
+- [ ] Sentence case. Only START, RESUME and FINISH are in capitals.
