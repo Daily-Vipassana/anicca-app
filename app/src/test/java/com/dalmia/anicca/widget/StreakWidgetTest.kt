@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.graphics.Typeface
 import android.text.Spanned
 import android.text.style.StyleSpan
+import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
@@ -23,6 +24,8 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.time.Instant
 
 @RunWith(AndroidJUnit4::class)
@@ -55,6 +58,40 @@ class StreakWidgetTest {
         assertThat(view.findViewById<TextView>(R.id.widget_weeks).text.toString()).isEqualTo("Weeks")
         assertThat(view.findViewById<android.view.View>(R.id.widget_streak).contentDescription)
             .isEqualTo("6 week streak")
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Config(fontScale = 1.3f)
+    fun `Weeks is not cut off in a one row widget with large text`() {
+        val root = drawn(state)
+        val dp = app.resources.displayMetrics.density
+        // ponytail: 72dp is about the shortest row launchers give a one-row widget.
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec((320 * dp).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((72 * dp).toInt(), View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, root.measuredWidth, root.measuredHeight)
+
+        val weeks = root.findViewById<TextView>(R.id.widget_weeks)
+        assertThat(weeks.height).isAtLeast(weeks.layout.height)
+    }
+
+    @Test
+    fun `each day circle fits inside its column on a narrow widget`() {
+        val root = drawn(state)
+        val dp = app.resources.displayMetrics.density
+        // ponytail: 320dp is about the narrowest a 4-wide widget gets.
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec((320 * dp).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((72 * dp).toInt(), View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, root.measuredWidth, root.measuredHeight)
+
+        val today = root.findViewById<View>(R.id.widget_day_1)
+        val picture = today.parent as View
+        val column = picture.parent as View
+        assertThat(picture.width).isAtMost(column.width)
     }
 
     @Test
