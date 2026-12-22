@@ -22,12 +22,23 @@ name: 12 - Delete a sitting
     visible: "Start time"
     timeout: 5000
 - tapOn: "Save"
+# Save opens the new sitting's screen: Done goes back to Home
 - extendedWaitUntil:
-    visible: "1h"
+    visible: "Share"
     timeout: 10000
-- assertVisible: "1 week streak"
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# A sitting this week: the streak is at least 1 week
+- assertVisible: "[1-9][0-9]* week streak"
+# The new sitting is the newest, so its card is the first one: remember its when-line to find it again
+- copyTextFrom: "Today at .* · Added manually"
 # ⋯ → Delete → the confirm dialog
-- tapOn: "More for this sitting"
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
 - tapOn: "Delete"
 - assertVisible: "Delete this sitting?"
 - assertVisible: "This can't be undone"
@@ -35,16 +46,16 @@ name: 12 - Delete a sitting
 # Cancel keeps it
 - tapOn: "Cancel"
 - assertNotVisible: "Delete this sitting?"
-- assertVisible: "1h"
-# ⋯ → Delete → Delete removes it: back to the empty Home
-- tapOn: "More for this sitting"
+- assertVisible: "${maestro.copiedText}"
+# ⋯ → Delete → Delete removes it, and the account is left as it was
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
 - tapOn: "Delete"
 - assertVisible: "Delete this sitting?"
 - tapOn: "Delete"
-- extendedWaitUntil:
-    visible: "Begin your practice"
-    timeout: 10000
-- assertNotVisible: "1h"
-- assertVisible: "0 week streak"
+- assertNotVisible: "${maestro.copiedText}"
+- assertVisible: "[0-9]+ week streak"
 - takeScreenshot: 12-home-after
 - stopRecording

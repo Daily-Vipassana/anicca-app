@@ -54,7 +54,7 @@ More in `docs/architecture.md`.
 | `./gradlew koverVerifyDebug` | Coverage gate: ≥80% lines on `domain` + `data` |
 | `./gradlew koverHtmlReportDebug` | Coverage report (`app/build/reports/kover/`) |
 | `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
-| `maestro test maestro/flows` | End-to-end flows on a running emulator |
+| `maestro test --exclude-tags=deletes-account maestro/flows` | End-to-end flows on a running emulator, except 14, which deletes the signed-in account |
 | `scripts/check-pr-rules.sh` | Diff rules (see §8) |
 | `scripts/test-rules.sh` | Firestore security rules tests on the local emulator. Run when `firestore.rules` changes |
 

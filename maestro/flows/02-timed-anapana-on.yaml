@@ -1,8 +1,24 @@
-# Timed sitting, Anapana on (design/mockups/timed, row 1). Needs a signed-in debug build.
+# Timed sitting, Anapana on (design/mockups/timed, row 1).
+# Signs in first if needed: the emulator needs a Google account added in Settings.
 appId: com.dalmia.anicca.debug
 name: 02 - Timed sitting, Anapana on
 ---
 - launchApp
+# Maestro runs a folder's flows in any order, so an earlier flow may have left the app signed out
+- extendedWaitUntil:
+    visible: "Continue with Google|Progress"
+    timeout: 10000
+- runFlow:
+    when:
+      visible: "Continue with Google"
+    commands:
+      - tapOn: "Continue with Google"
+      - extendedWaitUntil:
+          visible: "Progress"
+          timeout: 15000
+      - tapOn:
+          text: "Skip"
+          optional: true
 - startRecording: 02-timed-anapana-on
 - tapOn: "Sit"
 # Sit remembers the switch: turn it back on if an earlier flow left it off.

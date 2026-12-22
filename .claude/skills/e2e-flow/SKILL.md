@@ -16,7 +16,11 @@ description: Add or update a Maestro end-to-end flow that runs on an Android emu
 - Long recordings in tests:
   - Use the debug-only short test clips, so flows finish in seconds.
   - Never wait for real audio.
-- Google sign-in on CI: the debug build has a test sign-in path behind a debug-only flag. Don't automate the real Google account screen.
+- Signing in opens Google's account sheet. Don't automate it: on a local run, tap the account by hand.
+- Flows run on an account that already has sittings and has already seen the tips:
+  - Make the tips' Skip `optional: true`. Never check a fixed streak number or the empty Home.
+  - Find the card the flow added by its when-line (`copyTextFrom`, then `childOf: containsChild`), and delete it at the end.
+  - Maestro runs a folder's flows in any order. A flow without `clearState` signs in first when the welcome screen shows.
 
 ## Template
 ```yaml
@@ -26,12 +30,17 @@ name: 04 End before 10 minutes
 - launchApp:
     clearState: true
 - startRecording: 04-end-early
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+- tapOn:
+    text: "Skip"
+    optional: true
 - tapOn: "Sit"
-- tapOn:
-    id: "start"
-- tapOn:
-    id: "pause"
-- tapOn: "Finish"
+- tapOn: "START"
+- tapOn: "Pause"
+- tapOn: "FINISH"
 - assertVisible: "End this sitting?"
 - tapOn: "Continue sitting"
 - assertVisible: "TIME SAT"
@@ -41,7 +50,7 @@ name: 04 End before 10 minutes
 ## Run locally
 1. Start the emulator in Android Studio.
 2. Run `./gradlew installDebug`.
-3. Run `maestro test maestro/flows/04-end-early.yaml`. Run all flows with `maestro test maestro/flows`.
+3. Run `maestro test maestro/flows/01-sign-in.yaml`. Run all flows except 14, which deletes the signed-in account, with `maestro test --exclude-tags=deletes-account maestro/flows`.
 4. Watch the recording. Check it matches the mockup flow screen by screen.
 
-CI runs all flows on API 26 (small phone), 34 and 36 (large phone) and uploads the videos to the PR.
+CI does not run the flows yet. Run them locally before a PR that changes a flow.

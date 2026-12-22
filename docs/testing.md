@@ -44,19 +44,39 @@ One file per row on the mockup canvas:
 
 | File | Flow |
 |---|---|
-| `01-sign-in.yaml` | Welcome → Google sign-in → empty Home |
-| `02-full-guided-skip-share.yaml` | Sit → full guided → skip ahead → finish → share |
-| `03-short-sat-to-end.yaml` | Brief instructions, Vipassana + Metta → sit to the end → medal |
-| `04-end-early.yaml` | End before 10 min → sheet → Continue / Save / Delete |
-| `05-pause-resume.yaml` | Pause → leave → Resume from Home |
-| `06-add-by-hand.yaml` | + → date/time/duration → card appears |
-| `07-streak-progress.yaml` | Streak card → calendar → Progress |
-| `08-profile-reminders.yaml` | Profile → reminder on/off → change time → three dots → logout → Cancel, then Confirm |
+| `00-smoke.yaml` | The app opens on the welcome screen |
+| `01-sign-in.yaml` | Welcome → Google sign-in → Home |
+| `02-sitting-and-share.yaml` | Sit → START → FINISH → save → sitting screen → share → Done → the card on Home → ⋯ offers Delete but no Edit |
+| `02-timed-anapana-on.yaml` | Sit with Start with Anapana on → skip to Vipassana → end without saving |
+| `03-timed-anapana-off.yaml` | Sit with Start with Anapana off → Vipassana and Metta only → skip to Metta → end without saving |
+| `06-add-a-sitting-by-hand.yaml` | + → change duration and date → Save → sitting screen → Done → the card on Home |
+| `07-streak-and-progress-home.yaml` | Streak card → calendar → back; a short sitting → a streak of at least 1 week |
+| `07-streak-and-progress-progress.yaml` | Home → Progress → Home |
+| `08-profile-reminders-and-log-out.yaml` | Profile → reminder on/off → change time → three dots → logout → Cancel, then Confirm |
 | `11-edit-a-sitting.yaml` | Card ⋯ → Edit → change duration → Save → same card updated |
 | `12-delete-a-sitting.yaml` | Card ⋯ → Delete → Cancel keeps it → Delete removes it |
-| `14-delete-your-account.yaml` | Profile → three dots → Delete account → Cancel keeps it → Delete → welcome. Really deletes the emulator's account |
+| `13-share-from-home.yaml` | Share under a card → the share screen → Close → Home |
+| `14-delete-your-account.yaml` | Profile → three dots → Delete account → Cancel keeps it → Delete → welcome. Really deletes the signed-in account |
+| `15-nav-tips.yaml` | First time on Home: three tips → Next → Next → Done. On an account that has seen them, checks they stay hidden |
+| `16-open-a-session-from-home.yaml` | Tap a card → its sitting screen → Done → Home |
+| `16-pick-a-theme.yaml` | Profile → Theme → Dark, kept after a restart → back to Device |
 
-Each flow records a video. CI uploads the videos to the PR.
+Each flow records a video.
+
+### Running them on the emulator
+
+1. Add a Google account in the emulator's Settings, and install the debug app.
+2. Run every flow except 14:
+   ```bash
+   maestro test --exclude-tags=deletes-account maestro/flows
+   ```
+   `scripts/verify.sh --e2e` runs the same. Run 14 only with an account you do not need: it deletes the account and all its sittings.
+3. Each flow that signs in opens Google's account sheet. The flows do not tap it: tap the account by hand when it shows.
+
+The flows work on an account that already has sittings and has already seen the tips:
+- They check the streak as a pattern ("at least 1 week"), not a fixed number.
+- They find the card they added by its when-line, and delete it at the end, so the account ends as it started.
+- Maestro runs a folder's flows in any order, so each flow signs in on its own when it needs to.
 
 ## Phone checklist (manual, after merge)
 
