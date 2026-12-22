@@ -21,7 +21,6 @@
   </div>
 
   <div style="margin-top:36px;text-align:center">
-    <div style="font-size:12px;font-weight:600;letter-spacing:1.5px;color:#FFFFFF">TIME SAT</div>
     <div style="font-size:88px;font-weight:600;letter-spacing:-2px;line-height:1.05;font-variant-numeric:tabular-nums;color:{{timeColor}}">{{sat}}</div>
   </div>
 
@@ -115,7 +114,7 @@ class Component extends DCLogic {
     const idx = S.rows.findIndex((r) => r[1] === 'cur');
     const next = S.rows[idx + 1];
     return {
-      headline: paused ? 'Paused' : 'Sitting',
+      headline: paused ? 'Paused' : '',
       sat: S.sat,
       timeColor: paused ? '#D6D5D0' : '#FFFFFF',
       chapters,

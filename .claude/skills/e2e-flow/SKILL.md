@@ -43,7 +43,7 @@ name: 04 End before 10 minutes
 - tapOn: "FINISH"
 - assertVisible: "End this sitting?"
 - tapOn: "Continue sitting"
-- assertVisible: "TIME SAT"
+- assertVisible: "Pause"
 - stopRecording
 ```
 

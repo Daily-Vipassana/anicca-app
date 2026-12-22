@@ -60,7 +60,6 @@ object AppType {
     val Label = style(15, 500, tabular = true)
     val Meta = style(14, 500)
     val Caption = style(12, 400)
-    val Overline = style(12, 600, letterSpacing = 1.5)
     val Tab = style(11, 600)
     val FlameNumber = style(15, 700, tabular = true)
 

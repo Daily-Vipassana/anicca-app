@@ -37,7 +37,6 @@ name: 02 - Timed sitting, Anapana on
       visible: "Allow"
     commands:
       - tapOn: "Allow"
-- assertVisible: "TIME SAT"
 - assertVisible: "Skip to Vipassana"
 - tapOn: "Skip to Vipassana"
 - assertVisible: "Skip to Metta"

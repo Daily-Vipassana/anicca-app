@@ -18,7 +18,7 @@ Many old students stop practising after their 10-day course. This app makes dail
 - Sounds: the full singing bowl at the start and when the sitting ends on its own; a soft bowl at each section change.
 
 ### Player
-- Black screen. Large "TIME SAT" counter.
+- Black screen. A large timer, with no label above it.
 - Section rows:
   - finished: green tick
   - current: orange dot + progress bar
