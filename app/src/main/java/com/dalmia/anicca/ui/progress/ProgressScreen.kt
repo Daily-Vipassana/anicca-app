@@ -307,10 +307,11 @@ private fun KeyItem(
     label: String,
     dashed: Boolean,
 ) {
+    val color = if (dashed) AppColors.Ink else AppColors.Accent
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpace.SM)) {
         Canvas(Modifier.size(AppSpace.LG, AppSpace.XS)) {
             drawLine(
-                if (dashed) AppColors.InkSoft else AppColors.Accent,
+                color,
                 Offset(0f, size.height / 2),
                 Offset(size.width, size.height / 2),
                 size.height,
@@ -465,7 +466,8 @@ private fun Change(
                     .clip(AppShape.Pill)
                     .background(if (up) AppColors.Done else AppColors.Destructive)
                     .rotate(if (up) 0f else HALF_TURN),
-            tint = AppColors.Surface,
+            // White on the green or red circle in both themes.
+            tint = AppColors.OnAccent,
         )
         Text(
             stringResource(R.string.progress_percent, abs(percent)),

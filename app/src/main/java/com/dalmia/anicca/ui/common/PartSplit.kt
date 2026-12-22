@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,6 +31,8 @@ import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
 
 /** The colour of each part in the split. */
+@Composable
+@ReadOnlyComposable
 fun Section.color(): Color =
     when (this) {
         Section.ANAPANA -> AppColors.BarPast

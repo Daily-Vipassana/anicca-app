@@ -1,12 +1,23 @@
 # Makes the Progress mockups: python3 design/mockups/progress/source/make.py design/mockups/progress
 # Then the PNGs: node design/mockups/progress/source/snap.cjs design/mockups/progress (needs: cd design/tools && npm install && npx playwright install chromium)
+# Dark versions: THEME=dark python3 design/mockups/progress/source/make.py design/mockups/progress
+import os
 import random
 import sys
 from datetime import date, timedelta
 
 OUT = sys.argv[1]  # folder
-INK, OR, PALE, MID, DEEP, DARK = "#21211F", "#FC5200", "#FDC3A6", "#FDA97F", "#C9502B", "#43423F"
-LINE, FAINT, BG = "#E0E0DE", "#F0EFEC", "#F2F1EE"
+NIGHT = os.environ.get("THEME") == "dark"
+# Colours that follow the theme (tokens.json color and color.night), then the ones that never change.
+INK = "#FFFFFF" if NIGHT else "#21211F"
+SURF = "#2A2927" if NIGHT else "#FFFFFF"
+BG = "#1C1C1A" if NIGHT else "#F2F1EE"
+LINE = "#3D3C39" if NIGHT else "#E0E0DE"
+FAINT = "#3D3C39" if NIGHT else "#F0EFEC"
+FUTURE = "#3D3C39" if NIGHT else "#ECEBE7"
+DARK = "#5A5954" if NIGHT else "#43423F"
+OR, PALE, MID, DEEP = "#FC5200", "#FDC3A6", "#FDA97F", "#C9502B"
+WHITE, FIXED_INK = "#FFFFFF", "#21211F"  # white on orange, green and red; dark numbers on the light shades
 GREEN, RED = "#22A35A", "#B42318"
 MEDAL_FILL, MEDAL_BORDER = "#FFF4D6", "#E8B12C"
 W = 326  # content width inside a card: 390 - 2*12 page padding - 2*20 card padding
@@ -16,13 +27,13 @@ def arrow(up, size=18):
     color = GREEN if up else RED
     path = "M12 18V6M7 11l5-5 5 5" if up else "M12 6v12M7 13l5 5 5-5"
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0">'
-            f'<circle cx="12" cy="12" r="12" fill="{color}"/><path d="{path}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+            f'<circle cx="12" cy="12" r="12" fill="{color}"/><path d="{path}" fill="none" stroke="{WHITE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 SUN = f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 MOON = f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 FLAME = lambda s=20: f'<svg width="{s}" height="{int(s*1.23)}" viewBox="0 0 52 64" aria-hidden="true"><path d="M26 3C34 15 41 23 41 34c0 10-7 16-15 16s-15-6-15-16C11 23 18 15 26 3z" fill="{OR}"/><path d="M5 51c4 7 12 10 21 10s17-3 21-10z" fill="{DARK}"/></svg>'
-TICK = f'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="{GREEN}"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+TICK = f'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="{GREEN}"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="{WHITE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICONS = {
     "cal": '<path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/>',
     "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
@@ -45,7 +56,7 @@ def badge(text, size=40):
 
 # ---------- layout ----------
 def card(inner, pad="20px"):
-    return f'<div style="background:#fff;border-radius:4px;padding:{pad};flex-shrink:0">{inner}</div>'
+    return f'<div style="background:{SURF};border-radius:4px;padding:{pad};flex-shrink:0">{inner}</div>'
 
 
 def title(text, right=""):
@@ -64,8 +75,8 @@ def hl():
 def header(selected):
     segs = "".join(
         f'<span style="flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;border-radius:3px;'
-        f'{"background:"+INK+";color:#fff" if s == selected else ""}">{s}</span>' for s in ["All time", "Week", "Month", "Year"])
-    return (f'<div style="background:#fff;flex-shrink:0;padding:14px 16px 12px">'
+        f'{"background:"+INK+";color:"+SURF if s == selected else ""}">{s}</span>' for s in ["All time", "Week", "Month", "Year"])
+    return (f'<div style="background:{SURF};flex-shrink:0;padding:14px 16px 12px">'
             f'<div style="font-size:17px;font-weight:600">Progress</div>'
             f'<div style="display:flex;height:36px;margin-top:12px;padding:2px;border:1px solid {LINE};border-radius:4px;box-sizing:border-box">{segs}</div></div>')
 
@@ -73,8 +84,8 @@ def header(selected):
 def scrolled_header(selected):
     segs = "".join(
         f'<span style="flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;border-radius:3px;'
-        f'{"background:"+INK+";color:#fff" if s == selected else ""}">{s}</span>' for s in ["All time", "Week", "Month", "Year"])
-    return (f'<div style="background:#fff;flex-shrink:0;padding:10px 16px;border-bottom:1px solid {LINE}">'
+        f'{"background:"+INK+";color:"+SURF if s == selected else ""}">{s}</span>' for s in ["All time", "Week", "Month", "Year"])
+    return (f'<div style="background:{SURF};flex-shrink:0;padding:10px 16px;border-bottom:1px solid {LINE}">'
             f'<div style="display:flex;height:36px;padding:2px;border:1px solid {LINE};border-radius:4px;box-sizing:border-box">{segs}</div></div>')
 
 
@@ -82,7 +93,7 @@ def nav():
     a = 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;min-height:44px'
     home = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>'
     prog = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>'
-    return (f'<nav style="flex-shrink:0;background:#fff;border-top:1px solid {LINE};display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:6px 8px 20px">'
+    return (f'<nav style="flex-shrink:0;background:{SURF};border-top:1px solid {LINE};display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:6px 8px 20px">'
             f'<span style="{a}">{home}Home</span>'
             f'<span style="{a};font-weight:600;color:{OR}"><span style="width:52px;height:52px;border-radius:26px;background:{OR};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>Sit</span>'
             f'<span style="{a};font-weight:600">{prog}Progress</span></nav>')
@@ -115,8 +126,8 @@ def bars_svg(vals, vmax, h=120, gap=6, colors=None, avg=None, avg_label=None, la
         if ends:
             for i, text, anchor in ((0, ends[0], "start"), (len(trend) - 1, ends[1], "end")):
                 x, y = i*(bw+gap)+bw/2, h - trend[i]/vmax*h
-                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{OR}" stroke="#fff" stroke-width="1.5"/>')
-                out.append(f'<text x="{0 if anchor == "start" else W}" y="{y-10:.1f}" text-anchor="{anchor}" font-size="13" font-weight="700" fill="{INK}" stroke="#fff" stroke-width="4" paint-order="stroke">{text}</text>')
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{OR}" stroke="{SURF}" stroke-width="1.5"/>')
+                out.append(f'<text x="{0 if anchor == "start" else W}" y="{y-10:.1f}" text-anchor="{anchor}" font-size="13" font-weight="700" fill="{INK}" stroke="{SURF}" stroke-width="4" paint-order="stroke">{text}</text>')
     if avg is not None:
         y = h - avg / vmax * h
         out.append(f'<line x1="0" x2="{W}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 3"/>')
@@ -206,10 +217,10 @@ def month_calendar():
             continue
         mins = sum(m for _, m in DEC.get(d.day, []))
         future = d.day > 22
-        bg = "#fff" if future else level(mins)
+        bg = SURF if future else level(mins)
         border = ""
-        ring = f"box-shadow:0 0 0 2px #fff,0 0 0 4px {INK};" if d.day == 22 else ""
-        color = "#fff" if bg == DEEP else INK
+        ring = f"box-shadow:0 0 0 2px {SURF},0 0 0 4px {INK};" if d.day == 22 else ""
+        color = WHITE if bg == DEEP else (INK if bg in (FAINT, SURF) else FIXED_INK)
         cells.append(f'<span style="height:36px;border-radius:4px;background:{bg};{border}{ring}box-sizing:border-box;font-size:12px;font-weight:600;color:{color};padding:9px 0 0 0;text-align:center">{d.day}</span>')
     head = "".join(f'<span style="text-align:center;font-size:12px">{x}</span>' for x in "MTWTFSS")
     return card(title("Time each day") +
@@ -304,7 +315,7 @@ def cumulative():
         out.append(f'<line x1="0" x2="{right}" y1="{y}" y2="{y}" stroke="{FAINT}" stroke-width="1"/>')
         out.append(f'<text x="2" y="{y-4}" font-size="11" fill="{INK}">{g}h</text>')
     out.append(f'<rect x="0" y="{h}" width="{right}" height="1" fill="{LINE}"/>')
-    out.append(f'<polyline points="{pts(Y25)}" fill="none" stroke="#9E9D98" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round"/>')
+    out.append(f'<polyline points="{pts(Y25)}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round"/>')
     out.append(f'<polyline points="{pts(Y26)}" fill="none" stroke="{OR}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>')
     y26 = h - Y26[-1] / vmax * h
     y25 = h - Y25[-1] / vmax * h
@@ -316,7 +327,7 @@ def cumulative():
     svg = f'<svg width="{W}" height="{h+20}" style="display:block;font-family:Inter,sans-serif;overflow:visible" aria-hidden="true">{"".join(out)}</svg>'
     key = (f'<div style="display:flex;gap:16px;font-size:13px;font-weight:600;margin-top:8px">'
            f'<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:4px;background:{OR};border-radius:2px"></span>This year</span>'
-           f'<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:0;border-top:3px dashed #9E9D98"></span>Last year</span></div>')
+           f'<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:0;border-top:3px dashed {INK}"></span>Last year</span></div>')
     return card(title("Total time over the year") + key + f'<div style="margin-top:18px">{svg}</div>')
 
 
@@ -340,8 +351,8 @@ def year_heatmap():
             if d.year != 2026:
                 continue
             if d > date(2026, 12, 22):
-                col = "#fff"
-                out.append(f'<rect x="{c*cell:.2f}" y="{r*cell:.2f}" width="{size:.2f}" height="{size:.2f}" rx="1" fill="#fff" stroke="{LINE}" stroke-width="0.8"/>')
+                col = SURF
+                out.append(f'<rect x="{c*cell:.2f}" y="{r*cell:.2f}" width="{size:.2f}" height="{size:.2f}" rx="1" fill="{SURF}" stroke="{LINE}" stroke-width="0.8"/>')
                 continue
             p = 0.40 + 0.25 * (c / cols)
             mins = 0 if rnd.random() > p else rnd.choice([40, 55, 60, 65, 90, 110, 130])
@@ -494,7 +505,7 @@ def week_days():
     out.append(f'<rect x="0" y="{h}" width="{W}" height="1" fill="{LINE}"/>')
     y = h - usual / vmax * h
     out.append(f'<line x1="0" x2="{W}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 3"/>')
-    out.append(f'<text x="{W}" y="{y-6:.1f}" text-anchor="end" font-size="12" font-weight="600" fill="{INK}" stroke="#fff" stroke-width="4" paint-order="stroke">Average {usual}m</text>')
+    out.append(f'<text x="{W}" y="{y-6:.1f}" text-anchor="end" font-size="12" font-weight="600" fill="{INK}" stroke="{SURF}" stroke-width="4" paint-order="stroke">Average {usual}m</text>')
     svg = f'<svg width="{W}" height="{h+24}" style="display:block;font-family:Inter,sans-serif;overflow:visible" aria-hidden="true">{"".join(out)}</svg>'
     return card(title("Time each day") + f'<div style="margin-top:28px">{svg}</div>')
 
@@ -635,7 +646,7 @@ def last_month_calendar():
             cells.append('<span></span>')
             continue
         bg = level(NOV.get(d.day, 0))
-        color = "#fff" if bg == DEEP else INK
+        color = WHITE if bg == DEEP else (INK if bg in (FAINT, SURF) else FIXED_INK)
         cells.append(f'<span style="height:36px;border-radius:4px;background:{bg};box-sizing:border-box;font-size:12px;font-weight:600;color:{color};padding:9px 0 0 0;text-align:center">{d.day}</span>')
     head = "".join(f'<span style="text-align:center;font-size:12px">{x}</span>' for x in "MTWTFSS")
     return card(title("Time each day") +
@@ -672,7 +683,7 @@ def week_page(label, days, today, prev, forward, parts, extra=""):
     out.append(f'<line x1="0" x2="{tx}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 3"/>')
     out.append(f'<text x="{tx + tag_w/2}" y="{y-16:.1f}" text-anchor="middle" font-size="11" font-weight="600" fill="{INK}">Average</text>')
     out.append(f'<rect x="{tx}" y="{y-11:.1f}" width="{tag_w}" height="22" rx="4" fill="{INK}"/>')
-    out.append(f'<text x="{tx + tag_w/2}" y="{y+4.5:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{usual}m</text>')
+    out.append(f'<text x="{tx + tag_w/2}" y="{y+4.5:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="{SURF}">{usual}m</text>')
     each_day = card(title("Time each day") + f'<div style="margin-top:28px"><svg width="{W}" height="{h+24}" style="display:block;font-family:Inter,sans-serif;overflow:visible" aria-hidden="true">{"".join(out)}</svg></div>')
     # morning and evening
     def row(icon, slot):
@@ -720,7 +731,7 @@ def recent_chart(name, vals, labels, fmt, current_last=True):
     out.append(f'<line x1="0" x2="{tx}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 3"/>')
     out.append(f'<text x="{tx + tag_w/2}" y="{y-16:.1f}" text-anchor="middle" font-size="11" font-weight="600" fill="{INK}">Average</text>')
     out.append(f'<rect x="{tx}" y="{y-11:.1f}" width="{tag_w}" height="22" rx="4" fill="{INK}"/>')
-    out.append(f'<text x="{tx + tag_w/2}" y="{y+4.5:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{fmt(avg)}</text>')
+    out.append(f'<text x="{tx + tag_w/2}" y="{y+4.5:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="{SURF}">{fmt(avg)}</text>')
     svg = f'<svg width="{W}" height="{h+24}" style="display:block;font-family:Inter,sans-serif;overflow:visible" aria-hidden="true">{"".join(out)}</svg>'
     return card(title(name) + f'<div style="margin-top:28px">{svg}</div>')
 
@@ -739,10 +750,10 @@ EACH_YEAR = recent_chart("Hours per year", [140, 181], {0: "2025", 1: "2026"}, h
 # ---------- final mockups: 390 x 844 screens, one file per flow ----------
 def nav():
     """Copied from the current bottom bar (design/mockups/streak-banner/01-streak-banner.html), Progress selected."""
-    return ('<nav style="flex-shrink:0;background:#FFFFFF;border-top:1px solid #E0E0DE;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:6px 8px 20px">'
-            '<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#21211F" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</span>'
+    return (f'<nav style="flex-shrink:0;background:{SURF};border-top:1px solid {LINE};display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:6px 8px 20px">'
+            f'<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Home</span>'
             '<span style="display:flex;justify-content:center"><span style="width:64px;height:64px;border-radius:32px;background:#FC5200;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">Sit</span></span>'
-            '<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#21211F" stroke-width="2.5" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</span>'
+            f'<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;min-height:44px;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</span>'
             '</nav>')
 
 
@@ -775,17 +786,17 @@ def streak_card(weeks, days):
         if size:
             dot = f'<div style="width:{size}px;height:{size}px;border-radius:50%;background:#FC5200"></div>'
         else:
-            dot = '<div style="width:6px;height:6px;border-radius:50%;background:#ECEBE7"></div>'
+            dot = f'<div style="width:6px;height:6px;border-radius:50%;background:{FUTURE}"></div>'
         cells += (f'<div style="display:flex;flex-direction:column;align-items:center;gap:6px">'
                   f'<div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center">{dot}</div>'
                   f'<span style="font-size:12px;font-weight:{700 if i == 1 else 400}">{letter}</span></div>')
     fs = 18 if weeks < 100 else 14
-    return ('<div style="padding:16px;background:#FFFFFF;border-radius:4px;display:flex;flex-direction:column;gap:16px;flex-shrink:0">'
+    return (f'<div style="padding:16px;background:{SURF};border-radius:4px;display:flex;flex-direction:column;gap:16px;flex-shrink:0">'
             '<div style="display:flex;align-items:center;gap:14px">'
             '<svg width="44" height="54" viewBox="0 0 52 64" role="img" aria-label="streak"><path d="M26 3C34 15 41 23 41 34c0 10-7 16-15 16s-15-6-15-16C11 23 18 15 26 3z" fill="#FC5200"/><path d="M5 51c4 7 12 10 21 10s17-3 21-10z" fill="#43423F"/>'
             f'<text x="26" y="41" text-anchor="middle" font-size="{fs}" font-weight="700" fill="#FFFFFF" font-family="Inter, sans-serif">{weeks}</text></svg>'
             f'<div style="flex-grow:1;font-size:17px;font-weight:600">{weeks} week streak</div>'
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21211F" stroke-width="2" stroke-linecap="round" aria-label="Open the streak calendar"><path d="M9 6l6 6-6 6"/></svg></div>'
+            f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round" aria-label="Open the streak calendar"><path d="M9 6l6 6-6 6"/></svg></div>'
             f'<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr))">{cells}</div></div>')
 
 
@@ -885,10 +896,12 @@ figure.screen .frame{width:390px;height:844px;overflow:hidden;border-radius:4px;
 
 import os
 os.makedirs(OUT, exist_ok=True)
+SUFFIX = "-dark" if NIGHT else ""
 for n, name, slug, screens in FLOWS:
-    figs = "".join(phone(sid, cap, tab, body, sc) for sid, cap, tab, body, sc in screens)
+    name = f"{name}, dark" if NIGHT else name
+    figs = "".join(phone(sid + ("Dark" if NIGHT else ""), cap, tab, body, sc) for sid, cap, tab, body, sc in screens)
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{int(n)} · {name}</title>{STYLE}</head><body>'
             f'<header class="flow"><h1>{int(n)} · {name}</h1><p>{len(screens)} screen{"s" if len(screens) > 1 else ""}, left to right.</p><p><a href="index.html">All flows</a></p></header>'
             f'<div class="row">{figs}</div></body></html>')
-    open(f"{OUT}/{n}-{slug}.html", "w").write(page)
+    open(f"{OUT}/{n}-{slug}{SUFFIX}.html", "w").write(page)
 print("written", [f"{n}-{slug}" for n, _, slug, _ in FLOWS])

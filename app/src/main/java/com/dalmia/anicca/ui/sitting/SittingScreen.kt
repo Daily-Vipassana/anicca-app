@@ -44,8 +44,8 @@ import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.ui.achievements.Badge
 import com.dalmia.anicca.ui.achievements.label
-import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.common.PartSplit
+import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape

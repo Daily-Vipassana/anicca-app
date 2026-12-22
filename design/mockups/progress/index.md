@@ -1,4 +1,4 @@
-Approved by Aman on 2026-12-22
+Light screens approved by Aman on 2026-12-22. Dark screens (the `-dark` pages, added for dark mode from #99): waiting for approval.
 
 # Mockups: Progress, with All time, Week, Month and Year
 
@@ -6,47 +6,47 @@ Hand-written HTML (no canvas). Open any `.html` file in a browser. PNGs are prev
 
 ## 1 · All time
 
-[Open flow](01-all-time.html)
+[Open flow](01-all-time.html) · [Dark](01-all-time-dark.html)
 
-- [After tapping Progress: All time opens first](png/01-AllTop.png)
-- [After scrolling down](png/01-AllEnd.png)
+- [After tapping Progress: All time opens first](png/01-AllTop.png) · [dark](png/01-AllTopDark.png)
+- [After scrolling down](png/01-AllEnd.png) · [dark](png/01-AllEndDark.png)
 
 ## 2 · Week
 
-[Open flow](02-week.html)
+[Open flow](02-week.html) · [Dark](02-week-dark.html)
 
-- [After tapping Week](png/02-WeekTop.png)
-- [After scrolling down](png/02-WeekEnd.png)
-- [After tapping the back arrow 3 times: a week across two months](png/02-WeekPast.png)
+- [After tapping Week](png/02-WeekTop.png) · [dark](png/02-WeekTopDark.png)
+- [After scrolling down](png/02-WeekEnd.png) · [dark](png/02-WeekEndDark.png)
+- [After tapping the back arrow 3 times: a week across two months](png/02-WeekPast.png) · [dark](png/02-WeekPastDark.png)
 
 ## 3 · Month
 
-[Open flow](03-month.html)
+[Open flow](03-month.html) · [Dark](03-month-dark.html)
 
-- [After tapping Month](png/03-MonthTop.png)
-- [After scrolling down](png/03-MonthMid.png)
-- [At the bottom](png/03-MonthEnd.png)
-- [After tapping the back arrow: last month](png/03-MonthPast.png)
+- [After tapping Month](png/03-MonthTop.png) · [dark](png/03-MonthTopDark.png)
+- [After scrolling down](png/03-MonthMid.png) · [dark](png/03-MonthMidDark.png)
+- [At the bottom](png/03-MonthEnd.png) · [dark](png/03-MonthEndDark.png)
+- [After tapping the back arrow: last month](png/03-MonthPast.png) · [dark](png/03-MonthPastDark.png)
 
 ## 4 · Year
 
-[Open flow](04-year.html)
+[Open flow](04-year.html) · [Dark](04-year-dark.html)
 
-- [After tapping Year](png/04-YearTop.png)
-- [After scrolling down](png/04-YearEnd.png)
+- [After tapping Year](png/04-YearTop.png) · [dark](png/04-YearTopDark.png)
+- [After scrolling down](png/04-YearEnd.png) · [dark](png/04-YearEndDark.png)
 
 ## 5 · New person
 
-[Open flow](05-new-person.html)
+[Open flow](05-new-person.html) · [Dark](05-new-person-dark.html)
 
-- [No sessions yet](png/05-Empty.png)
-- [After the first session, on Week](png/05-FirstWeek.png)
+- [No sessions yet](png/05-Empty.png) · [dark](png/05-EmptyDark.png)
+- [After the first session, on Week](png/05-FirstWeek.png) · [dark](png/05-FirstWeekDark.png)
 
 ## 6 · Big numbers
 
-[Open flow](06-big-numbers.html)
+[Open flow](06-big-numbers.html) · [Dark](06-big-numbers-dark.html)
 
-- [Three years of practice](png/06-AllBig.png)
+- [Three years of practice](png/06-AllBig.png) · [dark](png/06-AllBigDark.png)
 
 ## Rules
 
@@ -82,10 +82,11 @@ Hand-written HTML (no canvas). Open any `.html` file in a browser. PNGs are prev
 
 **Year**
 - Hours per year: one bar per year, with the hours on top. No average line.
-- Total time over the year: this year's running total against last year's.
+- Total time over the year: this year's running total (orange) against last year's (dashed, in the text colour).
 - Time each day: a small square for every day of the year, shaded by time.
 
 **Everywhere**
+- Dark mode: the same screens in the dark grey theme. Day numbers stay dark on the light shades and white on the darkest, in both themes. The up and down arrows stay white on green and red.
 - Hours per week, Hours per month and Hours per year show only when at least 2 weeks, months or years have sessions.
 - Nothing is drawn for days after today.
 - Time per practice counts only sessions that saved their parts (timed in the app). It is hidden when a period has none.

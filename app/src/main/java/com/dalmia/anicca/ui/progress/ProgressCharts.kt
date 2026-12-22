@@ -56,6 +56,9 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.LightPalette
+import com.dalmia.anicca.ui.theme.LocalPalette
+import com.dalmia.anicca.ui.theme.Palette
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -257,7 +260,7 @@ internal fun RunningTotalChart(
         if (lastYear != null) {
             drawPath(
                 line(lastYear),
-                palette.inkSoft,
+                palette.ink,
                 style = Stroke(AppSize.ChartDashedLine.toPx(), pathEffect = dashes()),
             )
         }
@@ -393,13 +396,7 @@ private fun DayCell(
             .then(if (shade != null) Modifier.background(shade, AppShape.Base) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        val number =
-            when (shade) {
-                null, none -> AppColors.Ink
-                AppColors.Heat4 -> AppColors.OnAccent
-                // The light shades keep dark numbers in both themes.
-                else -> LightPalette.ink
-            }
+        val number = dayNumberColor(shade, none, AppColors.Ink)
         Text("$day", style = BarLabel, color = number)
     }
 }
@@ -411,7 +408,7 @@ private fun Modifier.todayRing(color: Color) =
         // The stroke is centred on its path: a gap of one ring width, then half the ring.
         val out = ring + ring / 2
         drawRoundRect(
-            palette.ink,
+            color,
             Offset(-out, -out),
             Size(size.width + 2 * out, size.height + 2 * out),
             CornerRadius(AppSpace.XS.toPx() + out),
@@ -641,6 +638,21 @@ internal fun stackedTops(
     }
     return aTop to bTop
 }
+
+/**
+ * The colour of a day's number on the month calendar. With no time (or no shade) it follows the theme's [ink].
+ * On the darkest shade it is white. On the lighter shades it stays dark in both themes, so it can be read.
+ */
+internal fun dayNumberColor(
+    shade: Color?,
+    none: Color,
+    ink: Color,
+): Color =
+    when (shade) {
+        null, none -> ink
+        AppColors.Heat4 -> AppColors.OnAccent
+        else -> LightPalette.ink
+    }
 
 /** [left] moved so [text] stays inside the chart. */
 private fun DrawScope.fit(

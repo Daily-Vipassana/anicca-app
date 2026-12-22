@@ -26,6 +26,8 @@ import com.dalmia.anicca.testing.FakeSittingRepository
 import com.dalmia.anicca.ui.common.StreakCardTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.dalmia.anicca.ui.theme.AppColors
+import com.dalmia.anicca.ui.theme.LightPalette
+import com.dalmia.anicca.ui.theme.NightPalette
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
@@ -75,11 +77,14 @@ class ProgressScreenTest {
             },
     )
 
-    private fun show(sittings: List<Sitting>) {
+    private fun show(
+        sittings: List<Sitting>,
+        dark: Boolean = false,
+    ) {
         val repo = FakeSittingRepository().apply { all.value = sittings }
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides FakeAppContainer(sittings = repo)) {
-                AniccaTheme { ProgressRoute(navigator) }
+                AniccaTheme(dark = dark) { ProgressRoute(navigator) }
             }
         }
     }
@@ -419,6 +424,33 @@ class ProgressScreenTest {
     }
 
     @Test
+    fun `every tab shows its cards in the dark theme`() {
+        show(practice, dark = true)
+
+        compose.onNodeWithText("Hours per month").performScrollTo().assertIsDisplayed()
+        tap("Week")
+        compose.onNodeWithText("Time each day").performScrollTo().assertIsDisplayed()
+        tap("Month")
+        compose.onNodeWithText("Session length").performScrollTo().assertIsDisplayed()
+        tap("Year")
+        compose.onNodeWithText("Total time over the year").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `day numbers stay readable on every shade in both themes`() {
+        val none = NightPalette.hairlineFaint
+        // No time: the theme's own text colour.
+        assertThat(dayNumberColor(none, none, NightPalette.ink)).isEqualTo(NightPalette.ink)
+        assertThat(dayNumberColor(null, none, NightPalette.ink)).isEqualTo(NightPalette.ink)
+        // Light shades: dark numbers even in the dark theme.
+        listOf(AppColors.Heat1, AppColors.Heat2, AppColors.Heat3).forEach {
+            assertThat(dayNumberColor(it, none, NightPalette.ink)).isEqualTo(LightPalette.ink)
+        }
+        // The darkest shade: white.
+        assertThat(dayNumberColor(AppColors.Heat4, none, NightPalette.ink)).isEqualTo(AppColors.OnAccent)
+    }
+
+    @Test
     fun `crowded labels above the bars alternate rows`() {
         val raised = raisedLabels(listOf(0f..40f, 35f..75f, 70f..110f, null, 150f..190f), gap = 4f)
 
@@ -488,13 +520,13 @@ class ProgressScreenTest {
 
     @Test
     fun `a day is shaded by its time, from none to 2 hours or more`() {
-        assertThat(heat(0)).isEqualTo(AppColors.HeatNone)
-        assertThat(heat(1)).isEqualTo(AppColors.Heat1)
-        assertThat(heat(45 * 60 - 1)).isEqualTo(AppColors.Heat1)
-        assertThat(heat(45 * 60)).isEqualTo(AppColors.Heat2)
-        assertThat(heat(75 * 60 - 1)).isEqualTo(AppColors.Heat2)
-        assertThat(heat(75 * 60)).isEqualTo(AppColors.Heat3)
-        assertThat(heat(120 * 60 - 1)).isEqualTo(AppColors.Heat3)
-        assertThat(heat(120 * 60)).isEqualTo(AppColors.Heat4)
+        assertThat(heat(0, AppColors.Done)).isEqualTo(AppColors.Done)
+        assertThat(heat(1, AppColors.Done)).isEqualTo(AppColors.Heat1)
+        assertThat(heat(45 * 60 - 1, AppColors.Done)).isEqualTo(AppColors.Heat1)
+        assertThat(heat(45 * 60, AppColors.Done)).isEqualTo(AppColors.Heat2)
+        assertThat(heat(75 * 60 - 1, AppColors.Done)).isEqualTo(AppColors.Heat2)
+        assertThat(heat(75 * 60, AppColors.Done)).isEqualTo(AppColors.Heat3)
+        assertThat(heat(120 * 60 - 1, AppColors.Done)).isEqualTo(AppColors.Heat3)
+        assertThat(heat(120 * 60, AppColors.Done)).isEqualTo(AppColors.Heat4)
     }
 }

@@ -38,6 +38,8 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.LocalPalette
+import com.dalmia.anicca.ui.theme.Palette
 import java.time.Instant
 import java.time.ZoneId
 
@@ -123,6 +125,7 @@ fun StreakCard(
                 modifier = Modifier.size(AppSize.ChevronSmall),
             )
         }
+        val palette = LocalPalette.current
         Row(Modifier.fillMaxWidth()) {
             state.days.forEachIndexed { index, day ->
                 Column(
@@ -130,7 +133,7 @@ fun StreakCard(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(Modifier.size(AppSize.DayBubbleSlot), contentAlignment = Alignment.Center) {
-                        Box(Modifier.testTag(StreakCardTags.day(index)).size(day.size.dp).bubble(day.style))
+                        Box(Modifier.testTag(StreakCardTags.day(index)).size(day.size.dp).bubble(day.style, palette))
                     }
                     Spacer(Modifier.height(AppSpace.XS))
                     Text(
@@ -147,12 +150,16 @@ fun StreakCard(
     }
 }
 
-private fun Modifier.bubble(style: BubbleStyle): Modifier =
+/** [palette] is read in the composable that calls this, since a modifier cannot read the theme itself. */
+private fun Modifier.bubble(
+    style: BubbleStyle,
+    palette: Palette,
+): Modifier =
     clip(AppShape.Pill).then(
         when (style) {
             BubbleStyle.SAT -> Modifier.background(AppColors.Accent)
             BubbleStyle.TODAY_RING -> Modifier.border(AppSize.TodayRing, AppColors.Accent, AppShape.Pill)
-            BubbleStyle.EMPTY -> Modifier.background(AppColors.Hairline)
-            BubbleStyle.FUTURE -> Modifier.background(AppColors.FutureDay)
+            BubbleStyle.EMPTY -> Modifier.background(palette.hairline)
+            BubbleStyle.FUTURE -> Modifier.background(palette.futureDay)
         },
     )
