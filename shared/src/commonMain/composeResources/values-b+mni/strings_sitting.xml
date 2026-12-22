@@ -9,6 +9,10 @@
     <string name="share_share">শেয়র তৌ</string>
     <string name="share_save">ফোতো সেভ তৌ</string>
     <string name="share_saved">গেলেরিদা সেভ তৌরে</string>
+    <string name="share_photos_off_title">Photosতা চংবগী ময়াম পীবিয়ু</string>
+    <string name="share_photos_off_message">ফোতো সেভ তৌনবগীদমক, Settingsতা Aniccabu Photosতা হাপচিনবা য়াহনবিয়ু</string>
+    <string name="share_photos_not_now">হৌজিক নত্তে</string>
+    <string name="share_photos_open_settings">Settings হাংদোকপিয়ু</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca-গা লোয়ননা নুমিৎ খুদিংগী বিপশ্যনা অভ্যাস চত্থরি, অরিবা সাধকশিংগীদমক্তা শেল য়াদবা এপ অমা\n%1$s</string>
     <string name="sitting_title_morning">অয়ুক্কী ধ্যান</string>

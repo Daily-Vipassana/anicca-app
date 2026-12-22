@@ -9,6 +9,10 @@
     <string name="share_share">แชร์</string>
     <string name="share_save">บันทึกรูปภาพ</string>
     <string name="share_saved">บันทึกในแกลเลอรีแล้ว</string>
+    <string name="share_photos_off_title">อนุญาตให้เข้าถึงรูปภาพ</string>
+    <string name="share_photos_off_message">หากต้องการบันทึกรูปภาพ ให้อนุญาต Anicca เพิ่มลงในรูปภาพในการตั้งค่า</string>
+    <string name="share_photos_not_now">ไม่ใช่ตอนนี้</string>
+    <string name="share_photos_open_settings">เปิดการตั้งค่า</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">ฝึกวิปัสสนาทุกวันอย่างต่อเนื่องด้วย Anicca แอปฟรีสำหรับศิษย์เก่า\n%1$s</string>
     <string name="sitting_title_morning">นั่งสมาธิตอนเช้า</string>

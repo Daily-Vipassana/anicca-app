@@ -84,6 +84,7 @@ import com.dalmia.anicca.ui.common.monthLetter
 import com.dalmia.anicca.ui.common.periodLabel
 import com.dalmia.anicca.ui.common.rememberAppStrings
 import com.dalmia.anicca.ui.common.shortMonthName
+import com.dalmia.anicca.ui.common.stringArrayResource
 import com.dalmia.anicca.ui.common.stringResource
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
@@ -99,7 +100,6 @@ import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringArrayResource
 import kotlin.math.abs
 import kotlin.time.Instant
 

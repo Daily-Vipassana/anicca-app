@@ -9,6 +9,10 @@
     <string name="share_share">شیئر کٔرِو</string>
     <string name="share_save">تصویر محفوظ کٔرِو</string>
     <string name="share_saved">گیلری منٛز محفوظ گۄو</string>
+    <string name="share_photos_off_title">Photos تام رَسٲیی دِیِو</string>
+    <string name="share_photos_off_message">تصویر محفوظ کرنہٕ خٲطرٕ، Settings منٛز دِیِو Anicca یس Photos منٛز شٲمِل کرنٕچ اِجازَت</string>
+    <string name="share_photos_not_now">وۄنۍ نہٕ</string>
+    <string name="share_photos_open_settings">Settings کھولِو</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca سٟتۍ چھُس پنٕنۍ روزانہ وپاسنا مشق جٲری تھاوان، پرانیٚن طالبِ علمن خٲطرٕ اَکھ مفت ایپ\n%1$s</string>
     <string name="sitting_title_morning">صُبحُک مراقبہٕ</string>

@@ -9,6 +9,10 @@
     <string name="share_share">ᱦᱟᱹᱴᱤᱧ</string>
     <string name="share_save">ᱪᱤᱛᱟᱹᱨ ᱥᱟᱺᱪᱟᱣ</string>
     <string name="share_saved">ᱜᱮᱞᱟᱨᱤ ᱨᱮ ᱥᱟᱺᱪᱟᱣ ᱮᱱᱟ</string>
+    <string name="share_photos_off_title">Photos ᱨᱮ ᱦᱩᱠᱩᱢ ᱮᱢ ᱢᱮ</string>
+    <string name="share_photos_off_message">ᱪᱤᱛᱟᱹᱨ ᱥᱟᱺᱪᱟᱣ ᱞᱟᱹᱜᱤᱫ, Settings ᱨᱮ Anicca ᱫᱚ Photos ᱨᱮ ᱥᱮᱞᱮᱫ ᱞᱟᱹᱜᱤᱫ ᱦᱩᱠᱩᱢ ᱮᱢ ᱢᱮ</string>
+    <string name="share_photos_not_now">ᱱᱤᱛᱚᱜ ᱫᱚ ᱵᱟᱝ</string>
+    <string name="share_photos_open_settings">Settings ᱡᱷᱤᱡᱽ ᱢᱮ</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca ᱥᱟᱶ ᱤᱧᱟᱜ ᱫᱤᱱᱟᱹᱢ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ ᱥᱟᱫᱷᱚᱱᱟ ᱞᱟᱦᱟᱜ ᱠᱟᱱᱟ, ᱢᱟᱨᱮ ᱥᱟᱫᱷᱚᱠ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱯᱷᱨᱤ ᱮᱯ\n%1$s</string>
     <string name="sitting_title_morning">ᱥᱮᱛᱟᱜ ᱫᱷᱭᱟᱱ</string>

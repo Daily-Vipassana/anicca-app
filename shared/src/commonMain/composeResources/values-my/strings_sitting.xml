@@ -9,6 +9,10 @@
     <string name="share_share">မျှဝေရန်</string>
     <string name="share_save">ပုံ သိမ်းရန်</string>
     <string name="share_saved">ဓာတ်ပုံပြခန်းတွင် သိမ်းပြီး</string>
+    <string name="share_photos_off_title">ဓာတ်ပုံများ သုံးခွင့်ပြုပါ</string>
+    <string name="share_photos_off_message">ပုံသိမ်းရန် Settings တွင် Anicca ကို ဓာတ်ပုံများထဲ ထည့်ခွင့်ပြုပါ</string>
+    <string name="share_photos_not_now">ယခု မလုပ်ပါ</string>
+    <string name="share_photos_open_settings">Settings ဖွင့်ရန်</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca ဖြင့် နေ့စဉ် ဝိပဿနာ ကျင့်စဉ်ကို ထိန်းသိမ်းနေပါသည်၊ ကျောင်းသားဟောင်းများအတွက် အခမဲ့ အက်ပ်\n%1$s</string>
     <string name="sitting_title_morning">နံနက် တရားထိုင်ချိန်</string>

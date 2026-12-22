@@ -9,6 +9,10 @@
     <string name="share_share">Teilen</string>
     <string name="share_save">Bild speichern</string>
     <string name="share_saved">In der Galerie gespeichert</string>
+    <string name="share_photos_off_title">Zugriff auf Fotos erlauben</string>
+    <string name="share_photos_off_message">Um Bilder zu speichern, erlaube Anicca in den Einstellungen, Fotos hinzuzufügen</string>
+    <string name="share_photos_not_now">Nicht jetzt</string>
+    <string name="share_photos_open_settings">Einstellungen öffnen</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Ich halte meine tägliche Vipassana-Praxis mit Anicca aufrecht, einer kostenlosen App für alte Schüler\n%1$s</string>
     <string name="sitting_title_morning">Morgenmeditation</string>

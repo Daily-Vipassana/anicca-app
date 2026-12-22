@@ -10,6 +10,10 @@
     <string name="share_share">Share</string>
     <string name="share_save">Save image</string>
     <string name="share_saved">Saved to Gallery</string>
+    <string name="share_photos_off_title">Allow Photos access</string>
+    <string name="share_photos_off_message">To save images, let Anicca add to Photos in Settings</string>
+    <string name="share_photos_not_now">Not now</string>
+    <string name="share_photos_open_settings">Open Settings</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Keeping up my daily Vipassana practice with Anicca, a free app for old students\n%1$s</string>
     <string name="website_url" translatable="false">https://dailyvipassana.org</string>

@@ -19,14 +19,15 @@ import com.dalmia.anicca.data.logWarning
 import com.dalmia.anicca.domain.AccountSteps
 import com.dalmia.anicca.domain.Analytics
 import com.dalmia.anicca.domain.AppEvent
-import com.dalmia.anicca.domain.NotificationAccess
-import com.dalmia.anicca.domain.NotificationState
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.ZonedClock
 import com.dalmia.anicca.player.Bowls
+import com.dalmia.anicca.player.IosSittingAudio
 import com.dalmia.anicca.player.SittingController
 import com.dalmia.anicca.player.SittingHost
 import com.dalmia.anicca.player.SittingPlayer
+import com.dalmia.anicca.reminders.IosNotificationAccess
+import com.dalmia.anicca.reminders.countReminderTaps
 import com.google.firebase.firestore.FirebaseFirestore
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.analytics.analytics
@@ -43,7 +44,6 @@ import okio.Path.Companion.toPath
 import platform.Foundation.NSCachesDirectory
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileManager
-import platform.Foundation.NSURL
 import platform.Foundation.NSUserDomainMask
 import platform.Network.nw_path_get_status
 import platform.Network.nw_path_monitor_create
@@ -51,8 +51,6 @@ import platform.Network.nw_path_monitor_set_queue
 import platform.Network.nw_path_monitor_set_update_handler
 import platform.Network.nw_path_monitor_start
 import platform.Network.nw_path_status_satisfied
-import platform.UIKit.UIApplication
-import platform.UIKit.UIApplicationOpenSettingsURLString
 import platform.UIKit.UIViewController
 import platform.darwin.dispatch_get_main_queue
 import kotlin.time.Clock
@@ -61,6 +59,8 @@ import kotlin.time.Instant
 /** Connects Firebase, from GoogleService-Info.plist. Swift calls it once, when the app starts. */
 fun startFirebase() {
     Firebase.initialize()
+    // Here, at app start, so a reminder tap that opens the app is counted.
+    countReminderTaps(container.analytics)
 }
 
 /** The app's one container, built on first use. */
@@ -112,19 +112,7 @@ class IosAppContainer : AppContainer {
             .also { appScope.launch { it.run() } }
     override val settingsSync = cloudSettings
 
-    // ponytail: reminders are not scheduled on the iPhone yet, so the switch is allowed and only saves the setting.
-    override val notifications =
-        object : NotificationAccess {
-            override fun state() = NotificationState.ALLOWED
-
-            override fun shouldExplain() = false
-
-            override fun openSettings() {
-                NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let {
-                    UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null)
-                }
-            }
-        }
+    override val notifications = IosNotificationAccess()
 
     override val analytics =
         object : Analytics {
@@ -142,7 +130,8 @@ class IosAppContainer : AppContainer {
             }
         }
 
-    // ponytail: silent bowls and no background keep-alive; the iPhone's sounds and timer in the background come later.
+    // The bowls do nothing here: on iPhone the whole sitting plays as one track (IosSittingAudio), which also
+    // keeps the app running with the screen locked. So a bowl can never play twice.
     override val player: SittingPlayer =
         SittingController(
             clock,
@@ -162,6 +151,8 @@ class IosAppContainer : AppContainer {
             appScope,
             analytics,
         )
+
+    private val sittingAudio = IosSittingAudio(player, appScope)
 
     private val network = NetworkWatch()
 
@@ -190,6 +181,10 @@ class IosAppContainer : AppContainer {
                 wipeCaches()
             }
         }
+
+    init {
+        keepWidgetInStep(this, appScope)
+    }
 }
 
 /** Removes the cached Google photo and share image. The folder itself stays. */

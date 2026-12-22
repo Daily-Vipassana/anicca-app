@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">你的早上静坐</string>
+    <string name="reminder_morning_body">在一天开始前，给自己一小时</string>
+    <string name="reminder_evening_title">你的晚上静坐</string>
+    <string name="reminder_evening_body">用一小时的宁静结束这一天</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">保持连续 %1$d 周</item>
+    </plurals>
+    <string name="reminder_streak_body">今天坐一次就能继续保持</string>
+</resources>

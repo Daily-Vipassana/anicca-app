@@ -6,11 +6,13 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.intl.Locale
 import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.ResourceEnvironment
+import org.jetbrains.compose.resources.StringArrayResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 import org.jetbrains.compose.resources.pluralStringResource as composePluralStringResource
+import org.jetbrains.compose.resources.stringArrayResource as composeStringArrayResource
 import org.jetbrains.compose.resources.stringResource as composeStringResource
 
 /**
@@ -56,6 +58,16 @@ fun pluralStringResource(
     count: Int,
     vararg formatArgs: Any,
 ): String = withArgs(LocalLocale.current, composePluralStringResource(id, count), formatArgs)
+
+/**
+ * Like Compose's stringArrayResource, but redrawn when the language changes: the iPhone switches language
+ * without restarting the screens (see InChosenLanguage), and reading the locale here is what tells Compose to.
+ */
+@Composable
+fun stringArrayResource(id: StringArrayResource): List<String> {
+    LocalLocale.current
+    return composeStringArrayResource(id)
+}
 
 /** Text with no arguments is shown as it is, "%%" included, as on Android. */
 private fun withArgs(

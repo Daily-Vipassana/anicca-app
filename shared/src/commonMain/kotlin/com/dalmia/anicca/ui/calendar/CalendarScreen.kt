@@ -46,6 +46,7 @@ import com.dalmia.anicca.shared.resources.home_streak
 import com.dalmia.anicca.shared.resources.ic_back
 import com.dalmia.anicca.ui.common.WeekFire
 import com.dalmia.anicca.ui.common.dayName
+import com.dalmia.anicca.ui.common.stringArrayResource
 import com.dalmia.anicca.ui.common.stringResource
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
@@ -54,7 +55,6 @@ import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
 import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringArrayResource
 
 /** Test tags. */
 object CalendarTags {

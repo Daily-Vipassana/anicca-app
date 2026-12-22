@@ -9,6 +9,10 @@
     <string name="share_share">शेयर करू</string>
     <string name="share_save">छवि सहेजू</string>
     <string name="share_saved">गैलरीमे सहेजल गेल</string>
+    <string name="share_photos_off_title">Photos क अनुमति दिअ</string>
+    <string name="share_photos_off_message">छवि सहेजबाक लेल, Settings मे Anicca केँ Photos मे जोड़बाक अनुमति दिअ</string>
+    <string name="share_photos_not_now">एखन नहि</string>
+    <string name="share_photos_open_settings">Settings खोलू</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca संग अपन दैनिक विपश्यना अभ्यास जारी राखि रहल छी, पुरान साधक लेल एकटा निःशुल्क ऐप\n%1$s</string>
     <string name="sitting_title_morning">भोरक ध्यान</string>

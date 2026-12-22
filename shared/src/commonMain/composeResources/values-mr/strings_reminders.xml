@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">तुमचे सकाळचे ध्यान</string>
+    <string name="reminder_morning_body">दिवस सुरू होण्यापूर्वी एक तास स्वतःसाठी</string>
+    <string name="reminder_evening_title">तुमचे संध्याकाळचे ध्यान</string>
+    <string name="reminder_evening_body">एक तास शांततेत दिवस संपवा</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">सलग %1$d आठवडा, असेच सुरू ठेवा</item>
+        <item quantity="other">सलग %1$d आठवडे, असेच सुरू ठेवा</item>
+    </plurals>
+    <string name="reminder_streak_body">आज एकदा ध्यान केल्याने हे सुरू राहील</string>
+</resources>

@@ -59,7 +59,8 @@ File: `widget.json` in the App Group container (`FileManager.containerURL(forSec
   "weekStart": "2026-12-21",
   "done": [true, true, false, false, false, false, false],
   "weeks": 6,
-  "theme": "DEVICE"
+  "theme": "DEVICE",
+  "language": "hi"
 }
 ```
 
@@ -69,9 +70,10 @@ File: `widget.json` in the App Group container (`FileManager.containerURL(forSec
 | `done` | 7 values, Monday first: whether that day has a sitting |
 | `weeks` | The weekly streak, from the shared `weeklyStreak` |
 | `theme` | Profile → Theme: `LIGHT`, `DARK` or `DEVICE` |
+| `language` | The account's language, such as `hi`, for the widget's words and day letters. Left out when none is saved: the widget follows the phone's language |
 
 When the app writes it:
-- after any change to the sittings or to Profile → Theme, then it calls `WidgetCenter.shared.reloadAllTimelines()`
+- after any change to the sittings, to Profile → Theme or to the account's language, then it calls `WidgetCenter.shared.reloadAllTimelines()`
 - on sign-out and account deletion, it deletes the file, so the widget shows no streak
 
 Without the app, the widget moves on by itself at midnight:

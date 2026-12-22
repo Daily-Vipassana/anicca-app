@@ -6,15 +6,16 @@ import SwiftUI
 struct StreakWidgetView: View {
     let week: StreakWeek
     let palette: Palette
+    let words: Words
 
     var body: some View {
         HStack(spacing: 4) {
-            Fire(weeks: week.weeks, palette: palette)
+            Fire(weeks: week.weeks, palette: palette, words: words)
             HStack(spacing: 0) {
                 ForEach(0..<7, id: \.self) { i in
-                    DayView(mark: week.days[i], date: week.dates[i], letter: Words.string("home_day_letters_\(i)"), palette: palette)
+                    DayView(mark: week.days[i], date: week.dates[i], letter: words.string("home_day_letters_\(i)"), palette: palette)
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(Words.string(week.days[i].isDone ? "widget_day_done" : "widget_day_not_done", Words.dayName(i)))
+                        .accessibilityLabel(words.string(week.days[i].isDone ? "widget_day_done" : "widget_day_not_done", words.dayName(i)))
                 }
             }
         }
@@ -36,6 +37,7 @@ func palette(theme: String?, phoneDark: Bool) -> Palette {
 private struct Fire: View {
     let weeks: Int
     let palette: Palette
+    let words: Words
 
     var body: some View {
         let lit = weeks > 0
@@ -49,7 +51,7 @@ private struct Fire: View {
                         .foregroundColor(Palette.light.ink) // same in both themes: always on orange or grey
                         .position(x: 18, y: 29)
                 )
-            Text(Words.weeks(weeks))
+            Text(words.weeks(weeks))
                 .font(Inter.bold(15))
                 .foregroundColor(lit ? palette.accentText : palette.ink)
                 .lineLimit(1)
@@ -57,7 +59,7 @@ private struct Fire: View {
         }
         .frame(width: 52)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Words.string("home_streak", weeks))
+        .accessibilityLabel(words.string("home_streak", weeks))
     }
 }
 
@@ -171,25 +173,39 @@ enum Inter {
     }
 }
 
-/// The widget's words, from Localizable.xcstrings (made from the Android strings).
-enum Words {
-    static let bundle = Bundle(for: BundleToken.self)
+/// The widget's words, from Localizable.xcstrings (made from the Android strings), in the account's language
+/// from widget.json, or the phone's when there is none.
+struct Words {
+    let bundle: Bundle
+    let locale: Locale
 
-    static func string(_ key: String, _ args: CVarArg...) -> String {
+    init(language: String? = nil) {
+        let base = Bundle(for: BundleToken.self)
+        if let language,
+           let match = Bundle.preferredLocalizations(from: base.localizations, forPreferences: [language]).first,
+           let path = base.path(forResource: match, ofType: "lproj"),
+           let chosen = Bundle(path: path) {
+            bundle = chosen
+            locale = Locale(identifier: match)
+        } else {
+            bundle = base
+            locale = Locale(identifier: base.preferredLocalizations.first ?? "en")
+        }
+    }
+
+    func string(_ key: String, _ args: CVarArg...) -> String {
         let format = NSLocalizedString(key, bundle: bundle, comment: "")
         return args.isEmpty ? format : String(format: format, locale: locale, arguments: args)
     }
 
-    static func weeks(_ count: Int) -> String { string("home_streak_weeks", count) }
+    func weeks(_ count: Int) -> String { string("home_streak_weeks", count) }
 
-    /// "Monday" for 0, in the language the widget's words are in.
-    static func dayName(_ index: Int) -> String {
+    /// "Monday" for 0, in the language of the words.
+    func dayName(_ index: Int) -> String {
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = locale
         return calendar.standaloneWeekdaySymbols[(index + 1) % 7]
     }
-
-    static var locale: Locale { Locale(identifier: bundle.preferredLocalizations.first ?? "en") }
 }
 
 private final class BundleToken {}

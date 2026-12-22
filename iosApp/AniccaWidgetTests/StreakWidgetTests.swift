@@ -62,11 +62,24 @@ final class StreakWidgetTests: XCTestCase {
     }
 
     func testWeeksWordAndScreenReaderText() {
-        XCTAssertEqual(Words.weeks(1), "Week")
-        XCTAssertEqual(Words.weeks(6), "Weeks")
-        XCTAssertEqual(Words.string("home_streak", 6), "6 week streak")
-        XCTAssertEqual(Words.string("widget_day_done", Words.dayName(0)), "Monday, done")
-        XCTAssertEqual(Words.string("widget_day_not_done", Words.dayName(6)), "Sunday, not done")
+        let words = Words(language: "en")
+        XCTAssertEqual(words.weeks(1), "Week")
+        XCTAssertEqual(words.weeks(6), "Weeks")
+        XCTAssertEqual(words.string("home_streak", 6), "6 week streak")
+        XCTAssertEqual(words.string("widget_day_done", words.dayName(0)), "Monday, done")
+        XCTAssertEqual(words.string("widget_day_not_done", words.dayName(6)), "Sunday, not done")
+    }
+
+    func testWordsFollowTheAccountsLanguageNotThePhones() {
+        let hindi = Words(language: "hi")
+        XCTAssertEqual(hindi.string("home_day_letters_0"), "सो")
+        XCTAssertEqual(hindi.dayName(0), "सोमवार")
+        XCTAssertEqual(Words(language: "zh").string("home_day_letters_0"), "一")
+    }
+
+    func testSnapshotFileReadsTheLanguage() throws {
+        let json = #"{"weekStart":"2026-12-21","done":[true,true,false,false,false,false,false],"weeks":6,"theme":"DARK","language":"hi"}"#
+        XCTAssertEqual(try JSONDecoder().decode(StreakSnapshot.self, from: Data(json.utf8)).language, "hi")
     }
 
     /// Writes the four mockup states, light and dark, as PNGs when SHOTS_DIR is set
@@ -84,7 +97,7 @@ final class StreakWidgetTests: XCTestCase {
         ]
         for (name, snap) in states {
             for (mode, colors) in [("Light", Palette.light), ("Dark", Palette.night)] {
-                let card = StreakWidgetView(week: streakWeek(snap, now: tuesday(), calendar: calendar), palette: colors)
+                let card = StreakWidgetView(week: streakWeek(snap, now: tuesday(), calendar: calendar), palette: colors, words: Words(language: "en"))
                     .padding(16)
                     .frame(width: 338, height: 158)
                     .background(colors.surface)

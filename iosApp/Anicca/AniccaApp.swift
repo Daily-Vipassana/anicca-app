@@ -1,9 +1,11 @@
 import Shared
 import SwiftUI
+import WidgetKit
 
 @main
 struct AniccaApp: App {
     init() {
+        IosWidgetKt.reloadWidgets = { WidgetCenter.shared.reloadAllTimelines() }
         IosAppContainerKt.startFirebase()
     }
 

@@ -2,6 +2,7 @@ package com.dalmia.anicca.domain
 
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
@@ -26,6 +27,14 @@ sealed interface ReminderMessage {
         val weeks: Int,
     ) : ReminderMessage
 }
+
+/** A reminder set ahead of time, for the iPhone, which runs no app code when a reminder fires. */
+data class UpcomingReminder(
+    val slot: ReminderSlot,
+    val date: LocalDate,
+    val at: Instant,
+    val message: ReminderMessage,
+)
 
 /** When reminders fire and what they say. All times are the phone's local time. */
 object Reminders {
@@ -101,6 +110,33 @@ object Reminders {
         }
         return ReminderMessage.Sit(slot)
     }
+
+    /**
+     * Every reminder of the [days] days from today on, later than [now], each saying what
+     * [messageAt] would say when it fires if no sitting is added before then. Quiet ones are left out.
+     */
+    fun upcoming(
+        settings: ReminderSettings,
+        now: Instant,
+        zone: TimeZone,
+        sittings: List<Sitting>,
+        days: Int = UPCOMING_DAYS,
+    ): List<UpcomingReminder> {
+        val today = now.toLocalDateTime(zone).date
+        return (0 until days).flatMap { day ->
+            val date = today.plus(day, DateTimeUnit.DAY)
+            ReminderSlot.entries.mapNotNull { slot ->
+                val at =
+                    LocalDateTime(date, reminderFor(settings, slot).time)
+                        .toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
+                if (at <= now) return@mapNotNull null
+                messageAt(settings, slot, at, zone, sittings)?.let { UpcomingReminder(slot, date, at, it) }
+            }
+        }
+    }
+
+    /** How far ahead the iPhone sets its reminders. */
+    const val UPCOMING_DAYS = 7
 }
 
 private val NOON = LocalTime(12, 0)

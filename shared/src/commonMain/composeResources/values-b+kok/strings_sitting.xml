@@ -9,6 +9,10 @@
     <string name="share_share">शेअर करात</string>
     <string name="share_save">फोटो सांबाळात</string>
     <string name="share_saved">गॅलरींत सांबाळ्ळो</string>
+    <string name="share_photos_off_title">Photos वापरपाक परवानगी दियात</string>
+    <string name="share_photos_off_message">फोटो सांबाळपाक, Settings हांगा Aniccaक Photos हांगा जोडूंक दियात</string>
+    <string name="share_photos_not_now">आतां न्हय</string>
+    <string name="share_photos_open_settings">Settings उगडात</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca वांगडा म्हजो दिसपट्टो विपश्यना अभ्यास चालू आसा, पोन्न्या साधकांखातीर एक फुकट ॲप\n%1$s</string>
     <string name="sitting_title_morning">सकाळचें ध्यान</string>

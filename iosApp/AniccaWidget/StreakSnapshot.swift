@@ -10,6 +10,8 @@ struct StreakSnapshot: Codable, Equatable {
     var weeks: Int
     /// "LIGHT", "DARK" or "DEVICE", the same as Profile → Theme.
     var theme: String
+    /// The account's language, such as "hi". Nil (left out of the file) follows the phone.
+    var language: String? = nil
 
     static let appGroup = "group.com.dalmia.anicca"
     static let fileName = "widget.json"

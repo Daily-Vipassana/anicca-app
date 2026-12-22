@@ -9,6 +9,10 @@
     <string name="share_share">共有</string>
     <string name="share_save">画像を保存</string>
     <string name="share_saved">ギャラリーに保存しました</string>
+    <string name="share_photos_off_title">写真へのアクセスを許可</string>
+    <string name="share_photos_off_message">画像を保存するには、設定で Anicca に写真への追加を許可してください</string>
+    <string name="share_photos_not_now">今はしない</string>
+    <string name="share_photos_open_settings">設定を開く</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">旧生のための無料アプリ Anicca で、毎日のヴィパッサナーの実践を続けています\n%1$s</string>
     <string name="sitting_title_morning">朝の瞑想</string>

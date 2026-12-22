@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">Ihre Morgenmeditation</string>
+    <string name="reminder_morning_body">Eine Stunde für sich, bevor der Tag beginnt</string>
+    <string name="reminder_evening_title">Ihre Abendmeditation</string>
+    <string name="reminder_evening_body">Beenden Sie den Tag mit einer Stunde Stille</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">Halten Sie Ihre %1$d-Wochen-Serie</item>
+        <item quantity="other">Halten Sie Ihre %1$d-Wochen-Serie</item>
+    </plurals>
+    <string name="reminder_streak_body">Eine Meditation heute hält sie am Laufen</string>
+</resources>

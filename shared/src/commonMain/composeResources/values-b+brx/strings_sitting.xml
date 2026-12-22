@@ -9,6 +9,10 @@
     <string name="share_share">शेयर</string>
     <string name="share_save">सावगारि थिना दोन</string>
     <string name="share_saved">गेलारिआव थिना दोनबाय</string>
+    <string name="share_photos_off_title">Photosआव हाबनो गनां हो</string>
+    <string name="share_photos_off_message">सावगारि थिना दोननो, Settingsआव Aniccaखौ Photosआव दाजाबनो हो</string>
+    <string name="share_photos_not_now">दानो नङा</string>
+    <string name="share_photos_open_settings">Settings खेव</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca जों आंनि सानफ्रोमबोनि विपश्यना अभ्यास सालाय लांदों, गोजाम साधकनि थाखाय मोनसे बेसेनगैयै एप\n%1$s</string>
     <string name="sitting_title_morning">फुङानि ध्यान</string>

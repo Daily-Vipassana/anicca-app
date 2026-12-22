@@ -33,8 +33,8 @@ struct StreakWidget: Widget {
         StaticConfiguration(kind: "StreakWidget", provider: StreakProvider()) { entry in
             StreakEntryView(entry: entry)
         }
-        .configurationDisplayName(Words.string("home_app_name"))
-        .description(Words.string("widget_description"))
+        .configurationDisplayName(Words().string("home_app_name"))
+        .description(Words().string("widget_description"))
         .supportedFamilies([.systemMedium])
     }
 }
@@ -45,7 +45,7 @@ struct StreakEntryView: View {
 
     var body: some View {
         let palette = palette(theme: entry.snapshot?.theme, phoneDark: colorScheme == .dark)
-        let content = StreakWidgetView(week: streakWeek(entry.snapshot, now: entry.date), palette: palette)
+        let content = StreakWidgetView(week: streakWeek(entry.snapshot, now: entry.date), palette: palette, words: Words(language: entry.snapshot?.language))
         if #available(iOS 17.0, *) {
             content.containerBackground(palette.surface, for: .widget)
         } else {

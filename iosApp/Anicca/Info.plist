@@ -6,5 +6,11 @@
 	<true/>
 	<key>GOOGLE_ANALYTICS_ADID_COLLECTION_ENABLED</key>
 	<false/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Anicca saves your session images to Photos</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 </dict>
 </plist>

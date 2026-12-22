@@ -9,6 +9,10 @@
     <string name="share_share">Поделиться</string>
     <string name="share_save">Сохранить картинку</string>
     <string name="share_saved">Сохранено в галерее</string>
+    <string name="share_photos_off_title">Разрешите доступ к Фото</string>
+    <string name="share_photos_off_message">Чтобы сохранять картинки, разрешите Anicca добавлять в Фото в Настройках</string>
+    <string name="share_photos_not_now">Не сейчас</string>
+    <string name="share_photos_open_settings">Открыть Настройки</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Поддерживаю ежедневную практику Випассаны с Anicca, бесплатным приложением для старых студентов\n%1$s</string>
     <string name="sitting_title_morning">Утренняя медитация</string>

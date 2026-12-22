@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">Your morning sitting</string>
+    <string name="reminder_morning_body">One hour for yourself, before the day begins</string>
+    <string name="reminder_evening_title">Your evening sitting</string>
+    <string name="reminder_evening_body">Close the day with an hour of stillness</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">Keep your %1$d week streak</item>
+        <item quantity="other">Keep your %1$d week streak</item>
+    </plurals>
+    <string name="reminder_streak_body">One sitting today keeps it going</string>
+</resources>

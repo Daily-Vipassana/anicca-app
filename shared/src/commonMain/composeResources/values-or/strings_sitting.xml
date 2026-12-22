@@ -9,6 +9,10 @@
     <string name="share_share">ସେୟାର କରନ୍ତୁ</string>
     <string name="share_save">ଛବି ସେଭ କରନ୍ତୁ</string>
     <string name="share_saved">ଗ୍ୟାଲେରୀରେ ସେଭ ହେଲା</string>
+    <string name="share_photos_off_title">Photos ଆକ୍ସେସ ଅନୁମତି ଦିଅନ୍ତୁ</string>
+    <string name="share_photos_off_message">ଛବି ସେଭ କରିବାକୁ, Settings ରେ Anicca କୁ Photos ରେ ଯୋଡ଼ିବାକୁ ଦିଅନ୍ତୁ</string>
+    <string name="share_photos_not_now">ଏବେ ନୁହେଁ</string>
+    <string name="share_photos_open_settings">Settings ଖୋଲନ୍ତୁ</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca ସହ ମୋର ଦୈନିକ ବିପଶ୍ୟନା ଅଭ୍ୟାସ ଜାରି ରଖିଛି, ପୁରୁଣା ସାଧକଙ୍କ ପାଇଁ ଏକ ମାଗଣା ଆପ\n%1$s</string>
     <string name="sitting_title_morning">ସକାଳ ସାଧନା</string>

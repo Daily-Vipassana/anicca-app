@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">ᱟᱢᱟᱜ ᱥᱮᱛᱟᱜ ᱫᱷᱭᱟᱱ</string>
+    <string name="reminder_morning_body">ᱫᱤᱱ ᱮᱛᱦᱚᱵ ᱞᱟᱦᱟ ᱨᱮ, ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="reminder_evening_title">ᱟᱢᱟᱜ ᱟᱭᱩᱵ ᱫᱷᱭᱟᱱ</string>
+    <string name="reminder_evening_body">ᱢᱤᱫ ᱜᱷᱚᱬᱴᱟ ᱥᱟᱱᱛᱤ ᱥᱟᱶ ᱫᱤᱱ ᱢᱩᱪᱟᱹᱫ ᱢᱮ</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">ᱟᱢᱟᱜ %1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱫᱚᱦᱚ ᱢᱮ</item>
+        <item quantity="two">ᱟᱢᱟᱜ %1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱫᱚᱦᱚ ᱢᱮ</item>
+        <item quantity="other">ᱟᱢᱟᱜ %1$d ᱦᱟᱯᱛᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱫᱚᱦᱚ ᱢᱮ</item>
+    </plurals>
+    <string name="reminder_streak_body">ᱛᱮᱦᱮᱧ ᱢᱤᱫ ᱫᱷᱭᱟᱱ ᱫᱚ ᱱᱚᱶᱟ ᱞᱟᱜᱟᱛᱟᱨ ᱫᱚᱦᱚᱭᱟ</string>
+</resources>

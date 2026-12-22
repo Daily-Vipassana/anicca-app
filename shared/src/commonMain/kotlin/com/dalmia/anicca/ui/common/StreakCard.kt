@@ -48,7 +48,6 @@ import com.dalmia.anicca.ui.theme.AppType
 import com.dalmia.anicca.ui.theme.LocalPalette
 import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringArrayResource
 
 /** Test tags, also handy for Maestro. */
 object StreakCardTags {

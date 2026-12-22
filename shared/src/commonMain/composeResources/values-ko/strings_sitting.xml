@@ -9,6 +9,10 @@
     <string name="share_share">공유</string>
     <string name="share_save">이미지 저장</string>
     <string name="share_saved">갤러리에 저장됨</string>
+    <string name="share_photos_off_title">사진 접근 허용</string>
+    <string name="share_photos_off_message">이미지를 저장하려면 설정에서 Anicca가 사진에 추가하도록 허용하세요</string>
+    <string name="share_photos_not_now">나중에</string>
+    <string name="share_photos_open_settings">설정 열기</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">구수련생을 위한 무료 앱 Anicca로 매일 위빠사나 수행을 이어가고 있어요\n%1$s</string>
     <string name="sitting_title_morning">아침 명상</string>

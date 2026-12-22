@@ -64,6 +64,7 @@ import com.dalmia.anicca.shared.resources.progress_more
 import com.dalmia.anicca.shared.resources.progress_under_30m
 import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.common.rememberAppStrings
+import com.dalmia.anicca.ui.common.stringArrayResource
 import com.dalmia.anicca.ui.common.stringResource
 import com.dalmia.anicca.ui.common.wholeNumber
 import com.dalmia.anicca.ui.theme.AppColors
@@ -82,7 +83,6 @@ import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringArrayResource
 
 /** "2h 40m", "37m", "1,250h": like formatShareTime, but whole minutes only, so "0m" under a minute. */
 fun progressTime(

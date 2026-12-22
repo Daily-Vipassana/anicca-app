@@ -9,6 +9,10 @@
     <string name="share_share">شيئر ڪريو</string>
     <string name="share_save">تصوير محفوظ ڪريو</string>
     <string name="share_saved">گيلري ۾ محفوظ ٿي وئي</string>
+    <string name="share_photos_off_title">Photos تائين رسائي ڏيو</string>
+    <string name="share_photos_off_message">تصويرون محفوظ ڪرڻ لاءِ، Settings ۾ Anicca کي Photos ۾ شامل ڪرڻ ڏيو</string>
+    <string name="share_photos_not_now">هاڻي نه</string>
+    <string name="share_photos_open_settings">Settings کوليو</string>
     <string name="share_brand">Anicca</string>
     <string name="share_message">Anicca سان پنهنجي روزاني وپاسنا مشق جاري رکي رهيو آهيان، پراڻن شاگردن لاءِ هڪ مفت ايپ\n%1$s</string>
     <string name="sitting_title_morning">صبح جو مراقبو</string>
