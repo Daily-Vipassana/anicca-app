@@ -18,7 +18,7 @@ class DataStoreSitSettingsRepository(
         store.edit { it[ANAPANA] = on }
     }
 
-    private companion object {
+    internal companion object {
         val ANAPANA = booleanPreferencesKey("sit_start_with_anapana")
     }
 }

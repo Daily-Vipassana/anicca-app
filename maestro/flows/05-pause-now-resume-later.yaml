@@ -42,7 +42,8 @@ name: 05 - Pause now, resume later
     visible: "Paused sitting"
     timeout: 10000
 - tapOn: "Resume"
-- assertVisible: "FINISH"
+# Running again where it stopped.
+- assertVisible: "Skip to Vipassana"
 - takeScreenshot: 05-resumed
 - tapOn: "Pause"
 - tapOn: "FINISH"

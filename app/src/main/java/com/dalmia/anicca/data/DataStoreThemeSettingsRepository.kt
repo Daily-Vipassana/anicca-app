@@ -32,7 +32,7 @@ class DataStoreThemeSettingsRepository(
         store.edit { it[LANGUAGE] = code }
     }
 
-    private companion object {
+    internal companion object {
         val MODE = stringPreferencesKey("theme_mode")
         val LANGUAGE = stringPreferencesKey("language")
     }
