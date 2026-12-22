@@ -57,10 +57,10 @@ import com.dalmia.anicca.domain.runningTotalByMonth
 import com.dalmia.anicca.domain.secondsPerDay
 import com.dalmia.anicca.domain.secondsPerPeriod
 import com.dalmia.anicca.domain.showsChart
+import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.domain.totals
 import com.dalmia.anicca.ui.common.PartSplit
 import com.dalmia.anicca.ui.common.StreakCard
-import com.dalmia.anicca.ui.common.streakCardState
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -74,12 +74,15 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import java.time.format.TextStyle as DateStyle
 
-/** Test tags for the arrow and percentage next to each number on the totals card. */
+/** Test tags on Progress: the arrow and percentage next to each number on the totals card, and the pages. */
 internal object ProgressTags {
     const val CHANGE_TOTAL = "change-total"
     const val CHANGE_SESSIONS = "change-sessions"
     const val CHANGE_DAYS = "change-days"
     const val CHANGE_AVERAGE = "change-average"
+
+    /** The pages under the tabs, swiped left and right. */
+    const val PAGES = "progress-pages"
 }
 
 /** All time: the totals, the streak card, then hours per month and average session length since the first session. */
@@ -92,7 +95,7 @@ internal fun AllTimeCards(
 ) {
     val today = now.atZone(zone).toLocalDate()
     val all = remember(sittings) { totals(sittings, zone) }
-    val streak = remember(sittings, now) { streakCardState(sittings, now, zone) }
+    val streak = remember(sittings, now) { streakWeek(sittings, now, zone) }
     val months = remember(sittings, today) { monthsSinceFirst(sittings, today, zone) }
     val hours =
         remember(sittings, months) {

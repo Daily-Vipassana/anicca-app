@@ -6,6 +6,11 @@
     <string name="home_profile">Your profile</string>
     <!-- "6 week streak": "week" stays singular in English, as in the mockups. -->
     <string name="home_streak" tools:ignore="PluralsCandidate">%1$d week streak</string>
+    <!-- Under the fire in the streak card and the widget. -->
+    <plurals name="home_streak_weeks">
+        <item quantity="one">Week</item>
+        <item quantity="other">Weeks</item>
+    </plurals>
     <string name="home_open_calendar">Open the streak calendar</string>
     <string name="home_paused">Paused sitting</string>
     <string name="home_paused_time">%1$s sat</string>
@@ -39,5 +44,8 @@
     <string name="home_tip_next">Next</string>
     <string name="home_tip_done">Done</string>
     <string name="calendar_back">Back</string>
-    <string name="calendar_week_kept">Streak kept</string>
+    <string name="calendar_streak">week streak</string>
+    <string name="calendar_day_morning">%1$s, morning</string>
+    <string name="calendar_day_evening">%1$s, evening</string>
+    <string name="calendar_day_both">%1$s, morning and evening</string>
 </resources>

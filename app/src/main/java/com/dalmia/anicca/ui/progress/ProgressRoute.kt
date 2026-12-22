@@ -13,22 +13,26 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,6 +48,7 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /** The tabs at the top of Progress. All time has no period. */
@@ -67,40 +72,50 @@ fun ProgressRoute(
     val sittings by remember(container) { container.sittings.sittings() }.collectAsStateWithLifecycle(null)
     val now = rememberNow(container.clock)
     val zone = container.clock.zone
-    var tab by rememberSaveable { mutableStateOf(ProgressTab.ALL_TIME) }
+    val pages = rememberPagerState { ProgressTab.entries.size }
     // How many weeks, months or years before the current one the tab shows. A new tab starts at the current one.
     var back by rememberSaveable { mutableIntStateOf(0) }
-    val scroll = rememberScrollState()
+    // drop(1): the first value is the page already open, which must keep its [back] after the screen turns.
+    LaunchedEffect(pages) { snapshotFlow { pages.settledPage }.drop(1).collect { back = 0 } }
     val scope = rememberCoroutineScope()
 
     Column(modifier.fillMaxSize().background(AppColors.Background)) {
-        Header(tab) { picked ->
-            tab = picked
-            back = 0
-            scope.launch { scroll.scrollTo(0) }
+        Header(ProgressTab.entries[pages.targetPage]) { picked ->
+            // Tapping the open tab goes back to the current period; another tab resets it once it settles.
+            if (picked.ordinal == pages.settledPage) back = 0
+            scope.launch { pages.animateScrollToPage(picked.ordinal) }
         }
         val loaded = sittings
-        val period = tab.period
-        Box(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(scroll)
-                .padding(AppSpace.MD),
-        ) {
-            if (loaded != null) {
-                if (period == null) {
-                    AllTimeCards(loaded, now, zone, onStreak = navigator::calendar)
-                } else {
-                    PeriodCards(
-                        period,
-                        loaded,
-                        now.atZone(zone).toLocalDate(),
-                        zone,
-                        back,
-                        onBack = { back++ },
-                        onNext = { back-- },
-                    )
+        HorizontalPager(
+            pages,
+            Modifier.weight(1f).fillMaxWidth().testTag(ProgressTags.PAGES),
+            verticalAlignment = Alignment.Top,
+        ) { page ->
+            val period = ProgressTab.entries[page].period
+            val scroll = rememberScrollState()
+            // A tab sliding in opens at the top; the open tab keeps its place when the screen turns.
+            LaunchedEffect(Unit) { if (page != pages.settledPage) scroll.scrollTo(0) }
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scroll)
+                    .padding(AppSpace.MD),
+            ) {
+                if (loaded != null) {
+                    if (period == null) {
+                        AllTimeCards(loaded, now, zone, onStreak = navigator::calendar)
+                    } else {
+                        PeriodCards(
+                            period,
+                            loaded,
+                            now.atZone(zone).toLocalDate(),
+                            zone,
+                            // A tab sliding in shows the current period, as it will once it settles.
+                            back = if (page == pages.settledPage) back else 0,
+                            onBack = { back++ },
+                            onNext = { back-- },
+                        )
+                    }
                 }
             }
         }

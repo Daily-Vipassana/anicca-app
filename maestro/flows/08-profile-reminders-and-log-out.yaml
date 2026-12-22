@@ -52,8 +52,11 @@ name: 08 - Profile, reminders and logout
 - tapOn: "Save"
 - assertVisible: "6:00 AM"
 
-# Three dots → Logout asks first; Cancel keeps you signed in
+# Three dots → Contribute sits above Logout (design/mockups/profile-contribute)
+# Logout asks first; Cancel keeps you signed in
 - tapOn: "More options"
+- assertVisible: "Contribute"
+- takeScreenshot: 08-menu
 - tapOn: "Logout"
 - assertVisible: "Do you want to logout?"
 - takeScreenshot: 08-log-out-dialog

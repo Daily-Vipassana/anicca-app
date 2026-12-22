@@ -109,14 +109,21 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Mockups:** 02, F2Home.
 
 **Streak card**
-- White card with:
-  - the streak flame holding the week count (`assets/icons/streak-flame.svg`),
-  - "N week streak",
-  - a row of 7 day bubbles. A bubble's size grows with the minutes sat that day (12–30 px). Today is a 24 px orange ring until you sit. Future days are a small `#ECEBE7` dot.
+- White card, one row:
+  - the week fire (`assets/icons/week-fire.svg`, orange, grey with no streak) with the week count inside and "Weeks" under it ("Week" for 1),
+  - 7 day circles of one size (`assets/icons/day-*.svg`): orange with a white tick when done, grey filled when missed, a grey ring with the date for days still to come. Today is an orange ring with the date until done, then the tick circle with an extra orange ring. Today's letter is bold.
+  - an arrow on the right.
 - Tapping it opens the streak calendar.
-- With no streak, the flame is grey (`streak-flame-empty.svg`).
-- **When:** top of Home, always, and on Progress All time once there is a session.
+- **When:** top of Home, always, and on Progress.
 - **Rule:** any sitting in a week keeps the streak. There are no goals.
+- **Mockups:** `design/mockups/home-widget/` (2 · Home streak card).
+
+**Home screen widget**
+- The same row as the streak card, without the arrow, plus the small Anicca lamp logo in the top-right corner.
+- Size 4 × 1, not resizable.
+- 16 px corners like other Android widgets (the one exception to 4 px).
+- Tap opens the app. Follows Profile → Theme.
+- **Mockups:** `design/mockups/home-widget/`.
 
 **Streak banner**
 - Orange (`accent`), the white fire icon (`assets/icons/streak-fire.svg`) and white bold text: "N week streak", always in weeks ("52 week streak", not years).
@@ -144,11 +151,14 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
   - Home card and share image: the round part only, the same size as the other badges
 - **Mockups:** `design/mockups/home-card-medals/`.
 
-**Day bubble calendar**
-- 12 weeks × 7 days of bubbles sized by minutes.
-- A week with at least one sitting gets a small flame at the end of the row. A week of all zeros breaks the streak.
+**Streak calendar**
+- The week fire from the streak card at twice the size, with "week streak" under it. The number is only in the fire.
+- One row per week, Monday to Sunday, this week at the top. A day with a session is one circle of one size: orange for morning (before 12 noon), ink for evening, left half orange and right half ink for both. Other days are a small dot.
+- The month is named on the left of the row that holds its 1st, and on the oldest row, with the year for an earlier year ("Nov 2025").
+- A week that holds a 1st, not on a Monday, is two rows: the new month from the 1st, then the old month up to its last day.
+- Goes back to the week of the first session, at least 12 weeks.
 - View only.
-- **Mockups:** 07, F7Calendar.
+- **Mockups:** 07, F7Calendar, `design/mockups/streak-calendar-days/`.
 
 **Sit screen (switch rows)**
 - Black screen, title "Sit · English only".
@@ -232,7 +242,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
   - The streak card from Home. Its arrow opens the streak calendar.
   - Hours per month and Average session length: each has one bar per month since the first session, an orange line through the top of each bar, the first and latest values at its ends, and the percentage from the first month to the latest.
 - **Week:**
-  - Time each day: one bar per day with its time on top. A dashed line and a dark tag show the average time per day over the last 12 weeks.
+  - Time each day: one bar per day with its time on top. A dashed line and a dark tag show the average time on the days with a session over the last 12 weeks.
   - Hours per week: the last 12 weeks, with the same dashed line and tag.
   - Morning and evening: a dot for each day with a session before noon (sun) and from noon (moon).
   - Time per practice: Anapana, Vipassana and Metta for the week, in the part colours.
@@ -259,9 +269,10 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 | File | What |
 |---|---|
 | `assets/icons/logo-diya.svg` | App mark: flame and diya base |
-| `assets/icons/streak-flame.svg`, `streak-flame-empty.svg` | Streak flame with the number |
+| `assets/icons/week-fire.svg` | Week fire with the number (streak card, widget), tinted orange or grey |
+| `assets/icons/day-done.svg`, `day-done-today.svg`, `day-ring.svg`, `day-missed.svg` | Day circles in the streak card and widget |
 | `assets/icons/streak-fire.svg` | Fire on the streak banner |
-| `assets/icons/flame-small.svg`, `notification-flame.svg` | Small flame, white flame for the notification |
+| `assets/icons/notification-flame.svg` | White flame for the notification |
 | `assets/icons/medal.svg` | Gold medal |
 | `assets/icons/section-*.svg` | Done / skipped / current / next |
 | `assets/icons/{play,pause,skip-next,add,close,back,chevron-*,share,home,progress,more,edit,delete}.svg` | UI icons. Stroke icons use `currentColor` |
@@ -269,7 +280,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 | `assets/illustrations/sky-strip-{dawn,dusk}.svg` | 374 × 96 card strip |
 | `assets/fonts/` | Inter variable font (SIL OFL, licence included) |
 
-In the app, import SVGs as Android vector drawables (Android Studio: New → Vector Asset → Local file) and keep the same names in snake_case. For example, `streak-flame.svg` becomes `ic_streak_flame`.
+In the app, import SVGs as Android vector drawables (Android Studio: New → Vector Asset → Local file) and keep the same names in snake_case. For example, `logo-diya.svg` becomes `ic_logo_diya`.
 
 ## 5. Copy rules (checklist)
 

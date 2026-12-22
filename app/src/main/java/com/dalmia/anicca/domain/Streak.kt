@@ -3,10 +3,10 @@ package com.dalmia.anicca.domain
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
-import kotlin.math.min
-import kotlin.math.roundToInt
 
 /*
  * The weekly streak (Strava rule): a calendar week, Monday 00:00 local time to Sunday 23:59,
@@ -20,12 +20,12 @@ fun weekStartOf(date: LocalDate): LocalDate = date.with(TemporalAdjusters.previo
 /** Where a day sits relative to today. */
 enum class DayKind { PAST, TODAY, FUTURE }
 
-/** One day: how long was sat and in how many sittings. */
+/** One day: in how many sittings, and whether any were in the morning or evening. */
 data class DaySat(
     val date: LocalDate,
     val kind: DayKind,
-    val secondsSat: Long,
     val sittings: Int,
+    val times: Set<TimeOfDay> = emptySet(),
 ) {
     val sat: Boolean get() = sittings > 0
 }
@@ -34,8 +34,31 @@ data class DaySat(
 data class CalendarWeek(
     val start: LocalDate,
     val days: List<DaySat>,
-) {
-    val keptStreak: Boolean get() = days.any { it.sat }
+)
+
+/**
+ * One row on screen: a week, or the part of a week in one month. [days] runs Monday to Sunday,
+ * with null for a day of the other month. [namesMonth] when the row holds its month's 1st, or is the oldest row.
+ */
+data class CalendarRow(
+    val month: YearMonth,
+    val days: List<DaySat?>,
+    val namesMonth: Boolean,
+)
+
+/** A week that holds a 1st, not on Monday, splits in two: the new month's row on top, the old month's under it. */
+fun calendarRows(weeks: List<CalendarWeek>): List<CalendarRow> {
+    val rows =
+        weeks.flatMap { week ->
+            week.days.map { YearMonth.from(it.date) }.distinct().reversed().map { month ->
+                CalendarRow(
+                    month = month,
+                    days = week.days.map { day -> day.takeIf { YearMonth.from(it.date) == month } },
+                    namesMonth = week.days.any { it.date == month.atDay(1) },
+                )
+            }
+        }
+    return rows.mapIndexed { index, row -> if (index == rows.lastIndex) row.copy(namesMonth = true) else row }
 }
 
 /** Number of weeks in a row with a sitting, ending this week (or last week while this one is empty). */
@@ -87,59 +110,41 @@ fun daysThisWeek(
     zone: ZoneId,
 ): List<DaySat> {
     val today = now.atZone(zone).toLocalDate()
-    return weekDays(weekStartOf(today), today, sittings.byDay(zone))
+    return weekDays(weekStartOf(today), today, sittings.byDay(zone), zone)
 }
 
-/** The streak calendar: [weeks] weeks, this week first. */
+/**
+ * The streak calendar, this week first: back to the week of the first sitting,
+ * and never fewer than [CALENDAR_WEEKS] weeks.
+ */
 fun streakCalendar(
     sittings: List<Sitting>,
     now: Instant,
     zone: ZoneId,
-    weeks: Int = CALENDAR_WEEKS,
+    weeks: Int = calendarWeeks(sittings, now, zone),
 ): List<CalendarWeek> {
     val today = now.atZone(zone).toLocalDate()
     val thisWeek = weekStartOf(today)
     val byDay = sittings.byDay(zone)
     return (0 until weeks).map { back ->
         val start = thisWeek.minusWeeks(back.toLong())
-        CalendarWeek(start, weekDays(start, today, byDay))
+        CalendarWeek(start, weekDays(start, today, byDay, zone))
     }
 }
-
-/** Size of a day bubble in the Home streak card: 12–30 by minutes sat, a 24 ring for today, else a 6 dot. */
-fun homeBubbleSize(day: DaySat): Int =
-    when {
-        day.sat -> grow(day.secondsSat, HOME_MIN, HOME_MAX)
-        day.kind == DayKind.TODAY -> HOME_TODAY
-        else -> HOME_DOT
-    }
-
-/** Size of a day bubble in the streak calendar: 10–28 by minutes sat, else a 4 dot. */
-fun calendarBubbleSize(day: DaySat): Int =
-    if (day.sat) grow(day.secondsSat, CALENDAR_MIN, CALENDAR_MAX) else CALENDAR_DOT
 
 const val CALENDAR_WEEKS = 12
 
-private const val HOME_MIN = 12
-private const val HOME_MAX = 30
-private const val HOME_TODAY = 24
-private const val HOME_DOT = 6
-private const val CALENDAR_MIN = 10
-private const val CALENDAR_MAX = 28
-private const val CALENDAR_DOT = 4
-
-/** Bubbles grow up to two hours, then stay the same size. */
-private const val FULL_SIZE_MINUTES = 120.0
-private const val DAYS_IN_WEEK = 7L
-
-private fun grow(
-    seconds: Long,
-    smallest: Int,
-    largest: Int,
+private fun calendarWeeks(
+    sittings: List<Sitting>,
+    now: Instant,
+    zone: ZoneId,
 ): Int {
-    val minutes = min(seconds / 60.0, FULL_SIZE_MINUTES)
-    return (smallest + minutes / FULL_SIZE_MINUTES * (largest - smallest)).roundToInt()
+    val first = sittings.minOfOrNull { it.localDate(zone) } ?: return CALENDAR_WEEKS
+    val back = ChronoUnit.WEEKS.between(weekStartOf(first), weekStartOf(now.atZone(zone).toLocalDate()))
+    return maxOf(CALENDAR_WEEKS, back.toInt() + 1)
 }
+
+private const val DAYS_IN_WEEK = 7L
 
 /** The local day [this] sitting started on. */
 fun Sitting.localDate(zone: ZoneId): LocalDate = startedAt.atZone(zone).toLocalDate()
@@ -150,6 +155,7 @@ private fun weekDays(
     start: LocalDate,
     today: LocalDate,
     byDay: Map<LocalDate, List<Sitting>>,
+    zone: ZoneId,
 ): List<DaySat> =
     (0 until DAYS_IN_WEEK).map { offset ->
         val date = start.plusDays(offset)
@@ -162,7 +168,7 @@ private fun weekDays(
                     date == today -> DayKind.TODAY
                     else -> DayKind.FUTURE
                 },
-            secondsSat = onDay.sumOf { it.timeSatSeconds },
             sittings = onDay.size,
+            times = onDay.mapTo(mutableSetOf()) { timeOfDay(it.startedAt, zone) },
         )
     }

@@ -6,6 +6,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.YearMonth
 import java.time.ZoneId
 
 class StreakTest {
@@ -181,12 +182,11 @@ class StreakTest {
     }
 
     @Test
-    fun `time sat adds up across sittings on the same day`() {
+    fun `sittings on the same day are counted together`() {
         val sittings = listOf(sat("2026-12-15T06:00", minutes = 60), sat("2026-12-15T19:00", minutes = 30))
 
         val tuesday = daysThisWeek(sittings, friday, zone)[1]
 
-        assertThat(tuesday.secondsSat).isEqualTo(90 * 60)
         assertThat(tuesday.sittings).isEqualTo(2)
         assertThat(tuesday.sat).isTrue()
     }
@@ -196,7 +196,6 @@ class StreakTest {
         val monday = daysThisWeek(emptyList(), friday, zone)[0]
 
         assertThat(monday.sat).isFalse()
-        assertThat(monday.secondsSat).isEqualTo(0)
     }
 
     @Test
@@ -232,24 +231,13 @@ class StreakTest {
     }
 
     @Test
-    fun `a week with a sitting kept the streak and an empty week did not`() {
-        val sittings = listOf(sat("2026-12-09T06:00"))
-
-        val weeks = streakCalendar(sittings, friday, zone)
-
-        assertThat(weeks[0].keptStreak).isFalse()
-        assertThat(weeks[1].keptStreak).isTrue()
-        assertThat(weeks[2].keptStreak).isFalse()
-    }
-
-    @Test
     fun `the calendar puts each sitting on its local day`() {
         val sittings = listOf(sat("2026-12-10T19:00", minutes = 45))
 
         val thursday = streakCalendar(sittings, friday, zone)[1].days[3]
 
         assertThat(thursday.date).isEqualTo(LocalDate.parse("2026-12-10"))
-        assertThat(thursday.secondsSat).isEqualTo(45 * 60)
+        assertThat(thursday.sittings).isEqualTo(1)
         assertThat(thursday.kind).isEqualTo(DayKind.PAST)
     }
 
@@ -263,74 +251,90 @@ class StreakTest {
     }
 
     @Test
-    fun `sittings older than twelve weeks are left out of the calendar`() {
-        val sittings = listOf(sat("2026-09-27T06:00"))
+    fun `the calendar reaches back to the week of the first sitting`() {
+        // Sunday 27 September is in the week of Monday 21 September, 12 weeks before this one.
+        val sittings = listOf(sat("2026-09-27T06:00"), sat("2026-12-15T06:00"))
 
         val weeks = streakCalendar(sittings, friday, zone)
 
-        assertThat(weeks.none { it.keptStreak }).isTrue()
+        assertThat(weeks).hasSize(13)
+        assertThat(weeks.last().start).isEqualTo(LocalDate.parse("2026-09-21"))
+        assertThat(weeks.last().days[6].sat).isTrue()
     }
 
     @Test
-    fun `the calendar can show a different number of weeks`() {
-        assertThat(streakCalendar(emptyList(), friday, zone, weeks = 4)).hasSize(4)
-    }
-
-    // --- Bubble sizes ---
-
-    private fun day(
-        kind: DayKind,
-        minutes: Long = 0,
-        sittings: Int = if (minutes > 0) 1 else 0,
-    ) = DaySat(LocalDate.parse("2026-12-14"), kind, minutes * 60, sittings)
-
-    @Test
-    fun `a past day with no sitting is a small dot on Home`() {
-        assertThat(homeBubbleSize(day(DayKind.PAST))).isEqualTo(6)
+    fun `with less history the calendar still shows twelve weeks`() {
+        assertThat(streakCalendar(listOf(sat("2026-12-15T06:00")), friday, zone)).hasSize(12)
     }
 
     @Test
-    fun `a future day is a small dot on Home`() {
-        assertThat(homeBubbleSize(day(DayKind.FUTURE))).isEqualTo(6)
+    fun `a week holding a 1st splits into the new month on top and the old month under it`() {
+        // The week of Monday 30 November holds Tuesday 1 December.
+        val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 3))
+
+        val (december, november) = rows[2] to rows[3]
+        assertThat(december.month).isEqualTo(YearMonth.of(2026, 12))
+        assertThat(december.days.map { it?.date?.dayOfMonth }).containsExactly(null, 1, 2, 3, 4, 5, 6).inOrder()
+        assertThat(december.namesMonth).isTrue()
+        assertThat(november.month).isEqualTo(YearMonth.of(2026, 11))
+        assertThat(november.days.map { it?.date?.dayOfMonth })
+            .containsExactly(30, null, null, null, null, null, null)
+            .inOrder()
     }
 
     @Test
-    fun `today before sitting is a 24 size ring on Home`() {
-        assertThat(homeBubbleSize(day(DayKind.TODAY))).isEqualTo(24)
+    fun `a week without a 1st stays one row and names no month`() {
+        val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 2))
+
+        assertThat(rows).hasSize(2)
+        assertThat(rows[0].namesMonth).isFalse()
+        assertThat(rows[0].days.none { it == null }).isTrue()
     }
 
     @Test
-    fun `a sat day on Home grows with minutes from 12 to 30`() {
-        assertThat(homeBubbleSize(day(DayKind.PAST, minutes = 1))).isEqualTo(12)
-        assertThat(homeBubbleSize(day(DayKind.PAST, minutes = 62))).isEqualTo(21)
-        assertThat(homeBubbleSize(day(DayKind.TODAY, minutes = 121))).isEqualTo(30)
+    fun `a month starting on a Monday does not split its week`() {
+        // Monday 1 June 2026.
+        val june = streakCalendar(emptyList(), at("2026-06-03T09:00"), zone, weeks = 1)
+
+        val rows = calendarRows(june)
+
+        assertThat(rows).hasSize(1)
+        assertThat(rows[0].namesMonth).isTrue()
     }
 
     @Test
-    fun `bubbles stop growing after two hours`() {
-        assertThat(homeBubbleSize(day(DayKind.PAST, minutes = 300))).isEqualTo(30)
-        assertThat(calendarBubbleSize(day(DayKind.PAST, minutes = 300))).isEqualTo(28)
+    fun `the oldest row names its month even without a 1st`() {
+        // Over 2 weeks the oldest starts on Monday 7 December and holds no 1st.
+        val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 2))
+
+        assertThat(rows.last().namesMonth).isTrue()
+        assertThat(rows.last().month).isEqualTo(YearMonth.of(2026, 12))
+    }
+
+    // --- Morning and evening ---
+
+    /** Last week's Thursday, 10 December, with sittings starting at [times]. */
+    private fun thursdayWith(vararg times: String) =
+        streakCalendar(times.map { sat("2026-12-10T$it") }, friday, zone)[1].days[3].times
+
+    @Test
+    fun `a sitting before noon makes the day a morning`() {
+        assertThat(thursdayWith("11:59")).containsExactly(TimeOfDay.MORNING)
     }
 
     @Test
-    fun `a sitting of under a minute still shows the smallest bubble`() {
-        val short = DaySat(LocalDate.parse("2026-12-14"), DayKind.PAST, secondsSat = 20, sittings = 1)
-
-        assertThat(homeBubbleSize(short)).isEqualTo(12)
-        assertThat(calendarBubbleSize(short)).isEqualTo(10)
+    fun `a sitting at noon makes the day an evening`() {
+        assertThat(thursdayWith("12:00")).containsExactly(TimeOfDay.EVENING)
     }
 
     @Test
-    fun `a calendar day grows with minutes from 10 to 28`() {
-        assertThat(calendarBubbleSize(day(DayKind.PAST, minutes = 60))).isEqualTo(19)
-        assertThat(calendarBubbleSize(day(DayKind.PAST, minutes = 120))).isEqualTo(28)
+    fun `sittings before and after noon make the day both`() {
+        assertThat(thursdayWith("06:00", "06:30", "19:00")).containsExactly(TimeOfDay.MORNING, TimeOfDay.EVENING)
     }
 
     @Test
-    fun `an empty calendar day is a tiny dot`() {
-        assertThat(calendarBubbleSize(day(DayKind.PAST))).isEqualTo(4)
-        assertThat(calendarBubbleSize(day(DayKind.TODAY))).isEqualTo(4)
-        assertThat(calendarBubbleSize(day(DayKind.FUTURE))).isEqualTo(4)
+    fun `a day with no sitting is neither morning nor evening`() {
+        assertThat(thursdayWith()).isEmpty()
     }
 
     // --- Streak banner ---

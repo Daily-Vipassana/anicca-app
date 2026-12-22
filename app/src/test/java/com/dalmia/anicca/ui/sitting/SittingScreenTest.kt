@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -17,6 +18,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Achievement
@@ -219,6 +222,24 @@ class SittingScreenTest {
             "100 hours sat",
             "3 months of practice",
         ).forEach { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onNodeWithText("Share").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h640dp") // a short phone, so the page has to scroll
+    fun `the sky scrolls away with the rest, and Share and Done stay on screen`() {
+        showScreen(five)
+        val skyBottom = { compose.onNodeWithTag(SittingTags.SKY).getBoundsInRoot().bottom }
+        val before = skyBottom()
+        compose.onNodeWithTag(SittingTags.STATUS_STRIP).assertDoesNotExist()
+
+        // Drag the page up by the sky, the way a thumb would.
+        compose.onNodeWithTag(SittingTags.SKY).performTouchInput { swipeUp() }
+
+        assertThat(skyBottom()).isLessThan(before)
+        // Once scrolled, a page-coloured strip sits behind the clock so the text never runs under it.
+        compose.onNodeWithTag(SittingTags.STATUS_STRIP).assertExists()
         compose.onNodeWithText("Done").assertIsDisplayed()
         compose.onNodeWithText("Share").assertIsDisplayed()
     }

@@ -33,7 +33,7 @@ data (Firestore sittings, Room paused sitting and phone-only sittings, repositor
     - section skipping
     - the under-10-minute decision
     - the weekly streak (Strava rule)
-    - the 12-week calendar
+    - the streak calendar
     - progress totals
     - reminder suppression when you've already sat
     - morning/evening labels

@@ -52,7 +52,7 @@ One file per row on the mockup canvas:
 | `06-add-a-sitting-by-hand.yaml` | + → change duration and date → Save → sitting screen → Done → the card on Home |
 | `07-streak-and-progress-home.yaml` | Streak card → calendar → back; a short sitting → a streak of at least 1 week |
 | `07-streak-and-progress-progress.yaml` | Home → Progress → Home |
-| `08-profile-reminders-and-log-out.yaml` | Profile → reminder on/off → change time → three dots → logout → Cancel, then Confirm |
+| `08-profile-reminders-and-log-out.yaml` | Profile → reminder on/off → change time → three dots show Contribute → logout → Cancel, then Confirm |
 | `11-edit-a-sitting.yaml` | Card ⋯ → Edit → change duration → Save → same card updated |
 | `12-delete-a-sitting.yaml` | Card ⋯ → Delete → Cancel keeps it → Delete removes it |
 | `13-share-from-home.yaml` | Share under a card → the share screen → Close → Home |

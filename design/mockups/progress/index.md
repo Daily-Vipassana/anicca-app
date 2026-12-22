@@ -69,7 +69,7 @@ Hand-written HTML (no canvas). Open any `.html` file in a browser. PNGs are prev
 - Hours per month and Average session length: one bar per month since the first session, an orange line through the top of each bar, the first and latest values at its ends, and the percentage from the first month to the latest.
 
 **Week**
-- Time each day: one bar per day with its time on top. A dashed line and a dark tag show the average time per day over the last 12 weeks.
+- Time each day: one bar per day with its time on top. A dashed line and a dark tag show the average time on the days with a session over the last 12 weeks.
 - Hours per week: the last 12 weeks, with the average as the same dashed line and tag.
 - Morning and evening: a dot for each day with a session before noon (sun) and from noon (moon).
 - Time per practice: Anapana, Vipassana and Metta for the week.

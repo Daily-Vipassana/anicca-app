@@ -52,7 +52,10 @@ Many old students stop practising after their 10-day course. This app makes dail
 ### Streak
 - **Strava rule:** at least one sitting in a calendar week keeps the streak alive.
 - No goals and no "x of y" wording anywhere.
-- Streak calendar: 12 weeks, view only.
+- Streak calendar: every week back to the first session (at least 12), view only.
+
+### Home screen widget
+- Weekly streak and this week's days, 4 × 1, follows the app theme. Tap opens the app.
 
 ### Add a sitting by hand
 - Fields: date, start time, duration. Save is at the top right.
@@ -76,7 +79,7 @@ Many old students stop practising after their 10-day course. This app makes dail
   - Sunday, if no sitting yet this week: "Keep your N week streak": "One sitting today keeps it going"
 - Reminders don't fire if you have already sat in that slot.
 - Data storage: one switch, "Store all meditation sessions only on the phone", off for everyone at first. Off, sessions are saved in the account in the cloud. On, they are saved only on this phone, and are lost if the person uninstalls the app or logs in on a new device. Each way asks to confirm first, then moves every session and deletes it from the old place. Both need a connection. The choice follows the account like the other settings; the sessions do not. Logging out hides the phone's sessions, and logging back in shows them again.
-- Logout and Delete account sit in the three-dots menu at the top right of Profile. Each asks to confirm first. Delete account deletes every sitting and the settings in the cloud, the account, and everything the app keeps on the phone, then shows the welcome screen. It needs a connection. Google confirms the account first.
+- Contribute, Logout and Delete account sit in the three-dots menu at the top right of Profile. Contribute opens https://dailyvipassana.org in the browser, where the WhatsApp community and the ways to help are. Logout and Delete account each ask to confirm first. Delete account deletes every sitting and the settings in the cloud, the account, and everything the app keeps on the phone, then shows the welcome screen. It needs a connection. Google confirms the account first.
 
 ### Share
 - One share image (4:5) via the Android Sharesheet (`ACTION_SEND`), with a Save image option. Rules in `design/mockups/share-image/index.md`.
@@ -88,7 +91,6 @@ Many old students stop practising after their 10-day course. This app makes dail
 - Backup and restore
 - Course and seva history (10-day, 20-day, …)
 - Hindi and other languages
-- Home-screen widget (streak + minutes per day)
 - Daily streaks
 - Yearly recap
 

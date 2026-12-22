@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -109,7 +110,8 @@ object ProfileTags {
 
 /**
  * Profile: photo, name, email, the two reminders, the theme and where the sessions are stored.
- * Logout and Delete account sit in the three-dots menu, and each asks first.
+ * Contribute, Logout and Delete account sit in the three-dots menu.
+ * Contribute opens the website; Logout and Delete account each ask first.
  * The photo is the same Google photo as the Home avatar, with the first letter underneath.
  * The storage switch only asks; it changes once the sessions have moved.
  */
@@ -326,13 +328,15 @@ private fun ThemeMode.label() =
         ThemeMode.DEVICE -> R.string.profile_theme_device
     }
 
-/** Copies Home's three-dots menu: Logout, then Delete account in red. */
+/** Copies Home's three-dots menu: Contribute, Logout, then Delete account in red. */
 @Composable
 private fun ProfileMenu(
     onLogOut: () -> Unit,
     onDeleteAccount: () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
+    val website = stringResource(R.string.website_url)
     val moreLabel = stringResource(R.string.profile_more)
     Box {
         Box(
@@ -361,6 +365,14 @@ private fun ProfileMenu(
             shadowElevation = AppElevation.None,
             border = BorderStroke(AppSize.Hairline, AppColors.Hairline),
         ) {
+            MenuRow(stringResource(R.string.profile_contribute), AppColors.Ink) {
+                open = false
+                try {
+                    uriHandler.openUri(website)
+                } catch (_: IllegalArgumentException) {
+                    // No browser on the phone: the tap does nothing.
+                }
+            }
             MenuRow(stringResource(R.string.profile_log_out), AppColors.Ink) {
                 open = false
                 onLogOut()

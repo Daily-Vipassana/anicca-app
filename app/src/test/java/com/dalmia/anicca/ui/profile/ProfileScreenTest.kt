@@ -7,6 +7,8 @@ import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -97,10 +99,22 @@ class ProfileScreenTest {
         compose.waitForIdle()
     }
 
+    // The links Profile asked the phone to open; set [noBrowser] to make opening fail like a phone without a browser.
+    private val opened = mutableListOf<String>()
+    private var noBrowser = false
+    private val uriHandler =
+        object : UriHandler {
+            override fun openUri(uri: String) {
+                if (noBrowser) throw IllegalArgumentException("Can't open $uri.")
+                opened += uri
+            }
+        }
+
     private fun showRoute() {
         compose.setContent {
             CompositionLocalProvider(
                 LocalAppContainer provides container,
+                LocalUriHandler provides uriHandler,
                 LocalActivityResultRegistryOwner provides registryOwner,
                 LocalLifecycleOwner provides lifecycleOwner,
             ) {
@@ -457,11 +471,30 @@ class ProfileScreenTest {
     }
 
     @Test
-    fun `the three dots show logout and delete account`() {
+    fun `the three dots show contribute, logout and delete account`() {
         openMenu()
 
+        compose.onNodeWithText("Contribute").assertIsDisplayed()
         compose.onNodeWithText("Logout").assertIsDisplayed()
         compose.onNodeWithText("Delete account").assertIsDisplayed()
+    }
+
+    @Test
+    fun `tapping contribute opens the website and closes the menu`() {
+        openMenu()
+        compose.onNodeWithText("Contribute").performClick()
+
+        assertThat(opened).containsExactly("https://dailyvipassana.org")
+        compose.onNodeWithText("Logout").assertDoesNotExist()
+    }
+
+    @Test
+    fun `tapping contribute on a phone with no browser stays on profile`() {
+        noBrowser = true
+        openMenu()
+        compose.onNodeWithText("Contribute").performClick()
+
+        compose.onNodeWithText("Reminders").assertIsDisplayed()
     }
 
     @Test

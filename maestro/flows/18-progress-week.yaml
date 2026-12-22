@@ -65,8 +65,9 @@ name: 18 - Progress - Week
     selected: true
     containsChild: "All time"
 
-# Week: this week's name between the arrows, only the back arrow, then the totals
-- tapOn: "Week"
+# Week, by swiping left from All time: this week's name between the arrows, only the back arrow, then the totals
+- swipe:
+    direction: LEFT
 - extendedWaitUntil:
     visible: "Time each day"
     timeout: 5000
@@ -100,6 +101,17 @@ name: 18 - Progress - Week
 - assertVisible: "Total time"
 - assertVisible: "Time each day"
 - takeScreenshot: 18-week-past
+
+# Swiping right goes back to All time
+- swipe:
+    direction: RIGHT
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 5000
+- assertVisible:
+    selected: true
+    containsChild: "All time"
+- assertNotVisible: "Previous"
 
 # Delete the sessions this flow added, so the account is left as it was
 - tapOn: "Home"
