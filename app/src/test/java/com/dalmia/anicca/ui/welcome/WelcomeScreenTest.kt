@@ -3,6 +3,7 @@ package com.dalmia.anicca.ui.welcome
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -110,6 +111,32 @@ class WelcomeScreenTest {
 
         sync.hold?.complete(Unit)
         compose.waitForIdle()
+        assertThat(navigator.visited).containsExactly("home")
+    }
+
+    @Test
+    fun `when the account's language restarts the screen mid sign-in, Home still opens`() {
+        val sync = FakeSettingsSync().apply { hold = CompletableDeferred() }
+        val navigator = FakeNavigator()
+        val container =
+            FakeAppContainer(
+                auth = FakeAuthRepository(SignInResult.SignedIn),
+                settingsSync = sync,
+                themeSettings = FakeThemeSettingsRepository().apply { pickedLanguage.value = "hi" },
+            )
+        val restarts = StateRestorationTester(compose)
+        restarts.setContent {
+            CompositionLocalProvider(LocalAppContainer provides container) {
+                AniccaTheme { WelcomeRoute(navigator) }
+            }
+        }
+        compose.onNodeWithText("Continue with Google").performClick()
+        compose.waitForIdle()
+
+        restarts.emulateSavedInstanceStateRestore()
+        sync.hold?.complete(Unit)
+        compose.waitForIdle()
+
         assertThat(navigator.visited).containsExactly("home")
     }
 
