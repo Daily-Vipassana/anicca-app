@@ -221,7 +221,7 @@ fun Badge(
                 AchievementLook.TOTAL -> {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         BadgeIcon(R.drawable.ic_badge_bars, part(22f))
-                        BadgeText(number.orEmpty(), part(16f), LightPalette.ink)
+                        BadgeText(number.orEmpty(), part(16f), LightPalette.ink) // same in both themes: on a light disc
                     }
                 }
 
@@ -239,7 +239,12 @@ private fun BadgeIcon(
     @DrawableRes icon: Int,
     size: Dp,
 ) {
-    Icon(painterResource(icon), contentDescription = null, tint = LightPalette.ink, modifier = Modifier.size(size))
+    Icon(
+        painterResource(icon),
+        contentDescription = null,
+        tint = LightPalette.ink, // same in both themes: on a light disc
+        modifier = Modifier.size(size),
+    )
 }
 
 /** Text that grows with the badge, not with the phone's font size, so it always fits the circle. */
