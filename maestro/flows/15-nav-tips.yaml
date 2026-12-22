@@ -1,6 +1,8 @@
 # Mockup row 1 · First time on Home: three tips (design/mockups/nav-tutorial/01-first-time-on-home-three-tips.html)
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
-# A new install shows the three tips over Home; Done hides them, and they stay hidden after a restart.
+# The tips show once per account, and the account keeps that on every phone. So this flow needs an
+# account that has not seen them: run it right after 14-delete-your-account.yaml, which deletes the account.
+# Done hides them, and they stay hidden after a restart.
 appId: com.dalmia.anicca.debug
 name: 15 - Three tips on the bottom bar
 ---
