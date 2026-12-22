@@ -4,7 +4,7 @@ Approved by Aman on 2026-12-23
 
 A sketch, not made from the design system: the message is iOS's own alert, so it looks the same as every other iPhone alert, in light and dark.
 
-[png](png/01-photos-access.png). Aman chose the right-hand option, "Show a message".
+[Open the mockup](01-photos-access.html) · [png](png/01-photos-access.png). Aman chose the right-hand option, "Show a message".
 
 ## 1 · Save image on the share screen, after the person refused Photos access earlier
 
