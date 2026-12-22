@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_app_name">Anicca</string>
-    <string name="home_add">Añadir una meditación a mano</string>
+    <string name="home_add">Añadir una meditación manualmente</string>
     <string name="home_profile">Tu perfil</string>
     <string name="home_streak">Racha de semanas: %1$d</string>
     <plurals name="home_streak_weeks">

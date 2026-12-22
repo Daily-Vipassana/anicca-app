@@ -1,6 +1,7 @@
 package com.dalmia.anicca.ui.common
 
 import android.content.res.Resources
+import android.text.BidiFormatter
 import android.text.format.DateFormat
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.DurationUnits
@@ -31,11 +32,18 @@ fun durationUnits(res: Resources): DurationUnits {
     )
 }
 
-/** "6:02 AM", in the language's own order. */
+/**
+ * "6:02 AM", in the language's own order. In a right-to-left language a time in Latin letters is marked
+ * as left to right, so Urdu shows "6:02 AM" and not "AM 6:02".
+ */
 fun clockTime(
     res: Resources,
     time: LocalTime,
-): String = format(res.locale(), time, skeleton = "jmm", english = "h:mm a")
+): String =
+    BidiFormatter
+        .getInstance(
+            res.locale(),
+        ).unicodeWrap(format(res.locale(), time, skeleton = "jmm", english = "h:mm a"))
 
 /** "Today", "Yesterday", "Thursday", "December 3", "December 3, 2025": a sitting card's day. */
 fun cardDay(

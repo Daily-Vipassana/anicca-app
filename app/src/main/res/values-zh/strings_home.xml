@@ -40,7 +40,7 @@
     <string name="home_tip_next">下一步</string>
     <string name="home_tip_done">完成</string>
     <string name="calendar_back">返回</string>
-    <string name="calendar_streak">周连续</string>
+    <string name="calendar_streak">连续周数</string>
     <string name="calendar_day_morning">%1$s，早上</string>
     <string name="calendar_day_evening">%1$s，晚上</string>
     <string name="calendar_day_both">%1$s，早上和晚上</string>

@@ -5,7 +5,7 @@
     <string name="profile_theme">वर्णविन्यासः</string>
     <string name="profile_theme_light">प्रकाशः</string>
     <string name="profile_theme_dark">अन्धकारः</string>
-    <string name="profile_theme_device">उपकरणानुसारम्</string>
+    <string name="profile_theme_device">उपकरणम्</string>
     <string name="profile_language">भाषा</string>
     <string name="profile_change_language">भाषां परिवर्तयतु</string>
     <string name="profile_morning">प्रातःकालीनं ध्यानम्</string>

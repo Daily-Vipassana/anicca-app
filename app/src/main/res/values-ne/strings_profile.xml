@@ -5,7 +5,7 @@
     <string name="profile_theme">थिम</string>
     <string name="profile_theme_light">उज्यालो</string>
     <string name="profile_theme_dark">अँध्यारो</string>
-    <string name="profile_theme_device">डिभाइस अनुसार</string>
+    <string name="profile_theme_device">डिभाइस</string>
     <string name="profile_language">भाषा</string>
     <string name="profile_change_language">भाषा बदल्नुहोस्</string>
     <string name="profile_morning">बिहानको ध्यान</string>

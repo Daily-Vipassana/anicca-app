@@ -3,8 +3,8 @@
     <string name="profile_back">পিছনে</string>
     <string name="profile_reminders">রিমাইন্ডার</string>
     <string name="profile_theme">থিম</string>
-    <string name="profile_theme_light">হালকা</string>
-    <string name="profile_theme_dark">গাঢ়</string>
+    <string name="profile_theme_light">লাইট</string>
+    <string name="profile_theme_dark">ডার্ক</string>
     <string name="profile_theme_device">ডিভাইস</string>
     <string name="profile_language">ভাষা</string>
     <string name="profile_change_language">ভাষা বদলান</string>

@@ -3,8 +3,8 @@
     <string name="profile_back">पाछाँ</string>
     <string name="profile_reminders">रिमाइंडर</string>
     <string name="profile_theme">थीम</string>
-    <string name="profile_theme_light">हल्लुक</string>
-    <string name="profile_theme_dark">गाढ़</string>
+    <string name="profile_theme_light">लाइट</string>
+    <string name="profile_theme_dark">डार्क</string>
     <string name="profile_theme_device">डिवाइस</string>
     <string name="profile_language">भाषा</string>
     <string name="profile_change_language">भाषा बदलू</string>

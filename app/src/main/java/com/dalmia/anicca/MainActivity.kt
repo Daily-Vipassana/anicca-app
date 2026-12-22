@@ -33,6 +33,11 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         val container = (application as AniccaApp).container
         countReminderTap(intent, restored = savedInstanceState != null)
+        // ponytail: one blocking read of a small local file, so the first frame already has the right theme.
+        // It must come before the collectors below: one of them starting the first read of the same file
+        // and then waiting for the main thread, while this read blocks it, freezes the app on its splash screen.
+        val modes = container.themeSettings.mode()
+        val startMode = runBlocking { modes.first() }
         // Keep reminder alarms in step with the settings: on every start and every change.
         lifecycleScope.launch {
             container.reminderSettings.settings().collect { ReminderScheduler(applicationContext).schedule(it) }
@@ -46,9 +51,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-        // ponytail: one blocking read of a small local file, so the first frame already has the right theme.
-        val modes = container.themeSettings.mode()
-        val startMode = runBlocking { modes.first() }
         setContent {
             val mode by modes.collectAsStateWithLifecycle(startMode)
             val dark = mode.isDark(phoneDark = isSystemInDarkTheme())

@@ -24,7 +24,7 @@
     <string name="achievement_first_sitting">Première méditation</string>
     <string name="achievement_first_hour">Première heure</string>
     <string name="achievement_first_two_hours">2 premières heures</string>
-    <string name="achievement_first_no_skips">Première méditation sans saut</string>
+    <string name="achievement_first_no_skips">Première méditation sans interruption d’étape</string>
     <string name="achievement_morning_and_evening">Matin et soir</string>
     <string name="achievement_twice_daily_week">Deux fois par jour pendant une semaine</string>
     <string name="achievement_every_day_week">Chaque jour cette semaine</string>

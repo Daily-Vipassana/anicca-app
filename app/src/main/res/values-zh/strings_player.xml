@@ -2,7 +2,7 @@
 <resources>
     <string name="section_anapana">安那般那</string>
     <string name="section_vipassana">内观</string>
-    <string name="section_metta">慈悲观</string>
+    <string name="section_metta">慈心禅</string>
     <string name="sit_title">静坐</string>
     <string name="sit_close">关闭</string>
     <string name="sit_start_with_anapana">从安那般那开始</string>

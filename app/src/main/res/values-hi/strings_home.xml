@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="home_app_name">Anicca</string>
-    <string name="home_add">ख़ुद ध्यान जोड़ें</string>
+    <string name="home_add">ध्यान सत्र दर्ज करें</string>
     <string name="home_profile">आपकी प्रोफ़ाइल</string>
     <string name="home_streak">लगातार %1$d हफ़्ते</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">

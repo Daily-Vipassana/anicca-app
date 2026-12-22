@@ -3,9 +3,9 @@
     <string name="profile_back">मागे</string>
     <string name="profile_reminders">स्मरणपत्रे</string>
     <string name="profile_theme">थीम</string>
-    <string name="profile_theme_light">फिकट</string>
-    <string name="profile_theme_dark">गडद</string>
-    <string name="profile_theme_device">डिव्हाइसप्रमाणे</string>
+    <string name="profile_theme_light">लाइट</string>
+    <string name="profile_theme_dark">डार्क</string>
+    <string name="profile_theme_device">डिव्हाइस</string>
     <string name="profile_language">भाषा</string>
     <string name="profile_change_language">भाषा बदला</string>
     <string name="profile_morning">सकाळचे ध्यान</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="home_app_name">Anicca</string>
-    <string name="home_add">Ajouter une méditation à la main</string>
+    <string name="home_add">Ajouter une méditation manuellement</string>
     <string name="home_profile">Votre profil</string>
     <string name="home_streak">Série de semaines : %1$d</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
@@ -42,13 +42,13 @@
     <string name="home_tip_next">Suivant</string>
     <string name="home_tip_done">OK</string>
     <string name="calendar_back">Retour</string>
-    <string name="calendar_streak">semaines de série</string>
+    <string name="calendar_streak">semaines consécutives</string>
     <string name="calendar_day_morning">%1$s, matin</string>
     <string name="calendar_day_evening">%1$s, soir</string>
     <string name="calendar_day_both">%1$s, matin et soir</string>
     <plurals name="streak_banner">
-        <item quantity="one">%1$d semaine de série</item>
-        <item quantity="many">%1$d de semaines de série</item>
-        <item quantity="other">%1$d semaines de série</item>
+        <item quantity="one">%1$d semaine consécutive</item>
+        <item quantity="many">%1$d de semaines consécutives</item>
+        <item quantity="other">%1$d semaines consécutives</item>
     </plurals>
 </resources>

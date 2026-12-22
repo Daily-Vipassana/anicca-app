@@ -14,9 +14,9 @@
     <string name="achievement_longest_vipassana_month">本月最长内观</string>
     <string name="achievement_longest_vipassana_year">今年最长内观</string>
     <string name="achievement_longest_vipassana_ever">历来最长内观</string>
-    <string name="achievement_longest_metta_month">本月最长慈悲观</string>
-    <string name="achievement_longest_metta_year">今年最长慈悲观</string>
-    <string name="achievement_longest_metta_ever">历来最长慈悲观</string>
+    <string name="achievement_longest_metta_month">本月最长慈心禅</string>
+    <string name="achievement_longest_metta_year">今年最长慈心禅</string>
+    <string name="achievement_longest_metta_ever">历来最长慈心禅</string>
     <string name="achievement_second_longest_month">本月第二长静坐</string>
     <string name="achievement_third_longest_month">本月第三长静坐</string>
     <string name="achievement_first_sitting">第一次静坐</string>
@@ -36,8 +36,8 @@
     <string name="achievement_sittings_100">100 次静坐</string>
     <string name="achievement_sittings_365">365 次静坐</string>
     <string name="achievement_sittings_1000">1,000 次静坐</string>
-    <string name="achievement_metta_hours_10">10 小时慈悲观</string>
-    <string name="achievement_metta_hours_100">100 小时慈悲观</string>
+    <string name="achievement_metta_hours_10">10 小时慈心禅</string>
+    <string name="achievement_metta_hours_100">100 小时慈心禅</string>
     <string name="achievement_back_after_break">中断后重新开始</string>
     <string name="achievement_months_1">练习 1 个月</string>
     <string name="achievement_months_3">练习 3 个月</string>

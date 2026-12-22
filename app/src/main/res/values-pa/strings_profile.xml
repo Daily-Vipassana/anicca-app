@@ -3,8 +3,8 @@
     <string name="profile_back">ਵਾਪਸ</string>
     <string name="profile_reminders">ਰਿਮਾਈਂਡਰ</string>
     <string name="profile_theme">ਥੀਮ</string>
-    <string name="profile_theme_light">ਹਲਕਾ</string>
-    <string name="profile_theme_dark">ਗੂੜ੍ਹਾ</string>
+    <string name="profile_theme_light">ਲਾਈਟ</string>
+    <string name="profile_theme_dark">ਡਾਰਕ</string>
     <string name="profile_theme_device">ਡਿਵਾਈਸ</string>
     <string name="profile_language">ਭਾਸ਼ਾ</string>
     <string name="profile_change_language">ਭਾਸ਼ਾ ਬਦਲੋ</string>

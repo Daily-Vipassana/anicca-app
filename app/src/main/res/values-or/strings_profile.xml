@@ -3,8 +3,8 @@
     <string name="profile_back">ପଛକୁ</string>
     <string name="profile_reminders">ସ୍ମାରକ</string>
     <string name="profile_theme">ଥିମ</string>
-    <string name="profile_theme_light">ହାଲୁକା</string>
-    <string name="profile_theme_dark">ଗାଢ଼</string>
+    <string name="profile_theme_light">ଲାଇଟ୍</string>
+    <string name="profile_theme_dark">ଡାର୍କ</string>
     <string name="profile_theme_device">ଡିଭାଇସ</string>
     <string name="profile_language">ଭାଷା</string>
     <string name="profile_change_language">ଭାଷା ବଦଳାନ୍ତୁ</string>

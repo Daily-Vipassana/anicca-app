@@ -3,9 +3,9 @@
     <string name="profile_back">واپس</string>
     <string name="profile_reminders">یاد دہانیاں</string>
     <string name="profile_theme">تھیم</string>
-    <string name="profile_theme_light">ہلکا</string>
-    <string name="profile_theme_dark">گہرا</string>
-    <string name="profile_theme_device">ڈیوائس کے مطابق</string>
+    <string name="profile_theme_light">لائٹ</string>
+    <string name="profile_theme_dark">ڈارک</string>
+    <string name="profile_theme_device">ڈیوائس</string>
     <string name="profile_language">زبان</string>
     <string name="profile_change_language">زبان بدلیں</string>
     <string name="profile_morning">صبح کا مراقبہ</string>

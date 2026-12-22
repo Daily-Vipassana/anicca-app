@@ -3,9 +3,9 @@
     <string name="profile_back">पिच्छें</string>
     <string name="profile_reminders">रिमाइंडर</string>
     <string name="profile_theme">थीम</string>
-    <string name="profile_theme_light">हल्की</string>
-    <string name="profile_theme_dark">गूढ़ी</string>
-    <string name="profile_theme_device">डिवाइस मताबक</string>
+    <string name="profile_theme_light">लाइट</string>
+    <string name="profile_theme_dark">डार्क</string>
+    <string name="profile_theme_device">डिवाइस</string>
     <string name="profile_language">भाशा</string>
     <string name="profile_change_language">भाशा बदलो</string>
     <string name="profile_morning">सवेरे दा ध्यान</string>

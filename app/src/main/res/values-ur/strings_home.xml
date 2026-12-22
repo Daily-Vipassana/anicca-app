@@ -47,6 +47,6 @@
     <string name="calendar_day_both">%1$s، صبح اور شام</string>
     <plurals name="streak_banner">
         <item quantity="one">%1$d ہفتے کا سلسلہ</item>
-        <item quantity="other">%1$d ہفتے کا سلسلہ</item>
+        <item quantity="other">%1$d ہفتوں کا سلسلہ</item>
     </plurals>
 </resources>

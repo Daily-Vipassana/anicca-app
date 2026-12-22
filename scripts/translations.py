@@ -65,6 +65,26 @@ def where(file_name):
     return stem.capitalize() or "Everywhere"
 
 
+def english_for(english, row_id):
+    """The English (file name, text) for a row. A plural form English lacks, such as Russian "few", gets "other"."""
+    name, _, key = row_id.partition("#")
+    return english.get(row_id) or (english.get(f"{name}#other") if key else None)
+
+
+def rows(english, translated):
+    """(row id, file name, English text) in English order. Plurals list the forms the language itself uses."""
+    done = set()
+    for row_id, (file_name, text) in english.items():
+        name, _, key = row_id.partition("#")
+        if not key or key.isdigit():
+            yield row_id, file_name, text
+        elif name not in done:
+            done.add(name)
+            own = [k for k in translated if k.partition("#")[0] == name] or [k for k in english if k.partition("#")[0] == name]
+            for k in own:
+                yield k, file_name, english_for(english, k)[1]
+
+
 def export(ids, out):
     english = read(RES / "values")
     wanted = set(ids.split(",")) if ids else None
@@ -76,7 +96,7 @@ def export(ids, out):
         translated = read(folder(code))
         sheet = book.create_sheet(language)
         sheet.append(HEADER)
-        for row_id, (file_name, text) in english.items():
+        for row_id, file_name, text in rows(english, translated):
             if wanted is None or row_id.split("#")[0] in wanted:
                 sheet.append([row_id, where(file_name), text, translated.get(row_id, ("", ""))[1], ""])
         for cell in sheet[1]:
@@ -116,9 +136,9 @@ def placeholders(text):
 def check(code, row_id, correction, english):
     if not code:
         return "the sheet name is not a known language"
-    if row_id not in english:
+    if not english_for(english, row_id):
         return "no such id in the English text"
-    wanted = placeholders(english[row_id][1])
+    wanted = placeholders(english_for(english, row_id)[1])
     if placeholders(correction) != wanted:
         return f"must keep exactly these %-codes: {' '.join(wanted) or 'none'}"
     return None

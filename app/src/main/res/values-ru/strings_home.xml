@@ -51,6 +51,6 @@
         <item quantity="one">%1$d неделя подряд</item>
         <item quantity="few">%1$d недели подряд</item>
         <item quantity="many">%1$d недель подряд</item>
-        <item quantity="other">%1$d недели подряд</item>
+        <item quantity="other">Недель подряд: %1$d</item>
     </plurals>
 </resources>

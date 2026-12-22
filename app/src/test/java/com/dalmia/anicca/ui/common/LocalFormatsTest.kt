@@ -32,6 +32,19 @@ class LocalFormatsTest {
     }
 
     @Test
+    fun `in Urdu a time in Latin letters is marked to read left to right`() {
+        val time = clockTime(resourcesIn("ur"), LocalTime.of(6, 0))
+
+        // Without the marks, the right-to-left line shows "AM 6:00".
+        assertThat(time).contains("\u202A6:00 AM\u202C")
+    }
+
+    @Test
+    fun `in English a time has no direction marks`() {
+        assertThat(clockTime(en, LocalTime.of(6, 0))).isEqualTo("6:00 AM")
+    }
+
+    @Test
     fun `every language can write every date and time the app shows`() {
         val today = LocalDate.of(2026, 12, 18)
         Languages.all.forEach { language ->
