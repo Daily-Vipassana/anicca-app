@@ -9,8 +9,9 @@ import com.dalmia.anicca.domain.achievementsBySitting
 import com.dalmia.anicca.domain.formatSittingDuration
 import com.dalmia.anicca.domain.sittingTitle
 import com.dalmia.anicca.domain.sittingWhen
+import com.dalmia.anicca.domain.streakBannerText
+import com.dalmia.anicca.domain.streakBannersBySitting
 import com.dalmia.anicca.domain.timeOfDay
-import com.dalmia.anicca.domain.weeklyStreak
 import java.time.Instant
 import java.time.ZoneId
 
@@ -21,14 +22,15 @@ data class SittingState(
     val title: String,
     val sky: TimeOfDay,
     val time: String,
-    val streakWeeks: Int,
+    /** "10 week streak" on the first sitting of a milestone week, else null. */
+    val streakBanner: String? = null,
     /** Every badge this sitting earned, in the order shown. */
     val achievements: List<Achievement> = emptyList(),
     /** Seconds sat in each part, in sitting order, leaving out parts with no time. Empty when not known. */
     val parts: List<Pair<Section, Long>> = emptyList(),
 )
 
-/** Turns one saved sitting (and all the others, for streak and achievements) into what the screen shows. */
+/** Turns one saved sitting (and all the others, for the streak banner and achievements) into what the screen shows. */
 fun sittingState(
     sitting: Sitting,
     all: List<Sitting>,
@@ -40,7 +42,7 @@ fun sittingState(
         title = sittingTitle(sitting.startedAt, zone),
         sky = timeOfDay(sitting.startedAt, zone),
         time = formatSittingDuration(sitting.timeSatSeconds),
-        streakWeeks = weeklyStreak(all, now, zone),
+        streakBanner = streakBannersBySitting(all, zone)[sitting.id]?.let(::streakBannerText),
         achievements = achievementsBySitting(all, zone)[sitting.id].orEmpty(),
         parts =
             Section.entries.mapNotNull { section ->

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
@@ -34,6 +35,7 @@ import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.achievements.AchievementTags
+import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
@@ -160,7 +162,8 @@ class HomeScreenTest {
     fun `one day sat reads as one day`() {
         show(listOf(sitting("2026-12-18T06:00", 30)))
 
-        compose.onNodeWithText("1 week streak").assertIsDisplayed()
+        // The sitting's own card has a "1 week streak" strip too.
+        compose.onNodeWithTag(HomeTags.STREAK_CARD).assertIsDisplayed().assertTextContains("1 week streak")
         compose.onNodeWithText("1 day this week").assertIsDisplayed()
     }
 
@@ -499,6 +502,7 @@ class HomeScreenTest {
     private fun showCard(
         achievements: List<Achievement>,
         parts: List<Pair<Section, String>> = emptyList(),
+        streakBanner: String? = null,
     ) {
         val card =
             SittingCardState(
@@ -510,6 +514,7 @@ class HomeScreenTest {
                 sky = TimeOfDay.MORNING,
                 parts = parts,
                 achievements = achievements,
+                streakBanner = streakBanner,
             )
         val state = HomeState("A", null, StreakCardState(6, 4, emptyList()), null, listOf(card))
         compose.setContent {
@@ -573,6 +578,56 @@ class HomeScreenTest {
         val share = compose.onNodeWithTag(HomeTags.share("today")).getUnclippedBoundsInRoot()
         assertThat(label.top).isGreaterThan(time.bottom)
         assertThat(share.top).isGreaterThan(label.bottom)
+    }
+
+    @Test
+    fun `the first sitting of a 10th week in a row shows the streak banner on its card`() {
+        val earlier =
+            (1L..9L).map {
+                sitting(
+                    LocalDateTime.parse("2026-12-07T06:00").minusWeeks(it - 1).toString(),
+                    60,
+                )
+            }
+        show(listOf(sitting("2026-12-17T06:05", 30)) + earlier)
+
+        // The streak card at the top says "10 week streak" too.
+        compose.onNode(hasText("10 week streak") and hasAnyAncestor(hasTestTag(STREAK_BANNER_TAG))).assertIsDisplayed()
+    }
+
+    @Test
+    fun `only the first sitting of a week gets the banner`() {
+        val earlier =
+            (1L..9L).map {
+                sitting(
+                    LocalDateTime.parse("2026-12-07T06:00").minusWeeks(it - 1).toString(),
+                    60,
+                )
+            }
+        val sittings =
+            earlier + sitting("2026-12-14T06:00", 30, id = "first") + sitting("2026-12-17T06:00", 30, id = "second")
+
+        val cards = homeState(sittings, null, null, clock.instant(), zone).cards.associate { it.id to it.streakBanner }
+
+        assertThat(cards["first"]).isEqualTo("10 week streak")
+        assertThat(cards["second"]).isNull()
+    }
+
+    @Test
+    fun `a card with a streak banner shows it above Achievements`() {
+        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakBanner = "52 week streak")
+
+        val banner = compose.onNodeWithTag(STREAK_BANNER_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
+        val label = compose.onNodeWithText("Achievements").getUnclippedBoundsInRoot()
+        compose.onNodeWithText("52 week streak").assertIsDisplayed()
+        assertThat(label.top).isAtLeast(banner.bottom)
+    }
+
+    @Test
+    fun `a card with no streak banner shows none`() {
+        showCard(emptyList())
+
+        compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
     }
 
     private fun paused() =

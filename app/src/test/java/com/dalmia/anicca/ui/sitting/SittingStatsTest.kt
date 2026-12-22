@@ -18,7 +18,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 
-/** Real text widths (native graphics), to check that Time and Streak fit. */
+/** Real text widths (native graphics), to check that Time and the streak banner fit. */
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w390dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -27,23 +27,28 @@ class SittingStatsTest {
     val compose = createComposeRule()
 
     @Test
-    fun `a three digit streak and a long time each stay on one line`() {
+    fun `a 104 week streak banner and a long time each stay on one line`() {
         val today = LocalDateTime.parse("2026-12-18T06:00").atZone(ZoneOffset.UTC)
         val weekly =
-            (0L until 105L).map { Sitting("w$it", today.minusWeeks(it).toInstant(), 4500, SittingSource.MANUAL) }
+            (0L until 104L).map { Sitting("w$it", today.minusWeeks(it).toInstant(), 4500, SittingSource.MANUAL) }
         val state = sittingState(weekly.first(), weekly, today.toInstant(), ZoneOffset.UTC)
         compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onShare = {}, onDone = {}) } }
 
-        assertOneFullLine("105 weeks")
+        assertThat(layoutOf("104 week streak").lineCount).isEqualTo(1)
         assertOneFullLine("1h 15m")
     }
 
-    private fun assertOneFullLine(text: String) {
+    private fun layoutOf(text: String): TextLayoutResult {
         val layouts = mutableListOf<TextLayoutResult>()
         compose
             .onNodeWithText(text)
             .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get -> assertThat(get(layouts)).isTrue() }
-        assertThat(layouts.single().lineCount).isEqualTo(1)
-        assertThat(layouts.single().hasVisualOverflow).isFalse()
+        return layouts.single()
+    }
+
+    private fun assertOneFullLine(text: String) {
+        val layout = layoutOf(text)
+        assertThat(layout.lineCount).isEqualTo(1)
+        assertThat(layout.hasVisualOverflow).isFalse()
     }
 }

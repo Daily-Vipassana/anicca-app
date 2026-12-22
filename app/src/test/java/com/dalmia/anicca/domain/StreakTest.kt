@@ -332,4 +332,91 @@ class StreakTest {
         assertThat(calendarBubbleSize(day(DayKind.TODAY))).isEqualTo(4)
         assertThat(calendarBubbleSize(day(DayKind.FUTURE))).isEqualTo(4)
     }
+
+    // --- Streak banner ---
+
+    /** One sitting at 06:00 on the Monday of each of [weeks] weeks in a row, ending the week of 2026-12-14. */
+    private fun weeksInARow(weeks: Int): List<Sitting> =
+        (0 until weeks).map { back -> sat("${LocalDate.parse("2026-12-14").minusWeeks(back.toLong())}T06:00") }
+
+    private fun bannerWeeks(
+        sittings: List<Sitting>,
+        id: String,
+    ): Int? = streakBannersBySitting(sittings, zone)[id]
+
+    @Test
+    fun `the first sitting of every week in a row gets a banner with the streak so far`() {
+        val sittings = weeksInARow(104)
+
+        assertThat(streakBannersBySitting(sittings, zone).values.sorted()).isEqualTo((1..104).toList())
+    }
+
+    @Test
+    fun `each week's banner counts the weeks so far`() {
+        val sittings = weeksInARow(5)
+
+        assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isEqualTo(5)
+        assertThat(bannerWeeks(sittings, "2026-12-07T06:00")).isEqualTo(4)
+    }
+
+    @Test
+    fun `the second sitting of a week gets no banner`() {
+        val sittings = weeksInARow(4) + sat("2026-12-16T06:00")
+
+        assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isEqualTo(4)
+        assertThat(bannerWeeks(sittings, "2026-12-16T06:00")).isNull()
+    }
+
+    @Test
+    fun `when the first sitting of a week is deleted the next one gets the banner`() {
+        val sittings = weeksInARow(4).filterNot { it.id == "2026-12-14T06:00" } + sat("2026-12-16T06:00")
+
+        assertThat(bannerWeeks(sittings, "2026-12-16T06:00")).isEqualTo(4)
+    }
+
+    @Test
+    fun `a sitting added by hand earlier in the week takes the banner`() {
+        val sittings = weeksInARow(4) + sat("2026-12-14T05:00").copy(source = SittingSource.MANUAL)
+
+        assertThat(bannerWeeks(sittings, "2026-12-14T05:00")).isEqualTo(4)
+        assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isNull()
+    }
+
+    @Test
+    fun `two sittings at the same time are ordered by id`() {
+        val sittings = weeksInARow(3) + sat("2026-12-21T06:00", id = "b0") + sat("2026-12-21T06:00", id = "a1")
+
+        assertThat(bannerWeeks(sittings, "a1")).isEqualTo(4)
+        assertThat(bannerWeeks(sittings, "b0")).isNull()
+    }
+
+    @Test
+    fun `a week with no sitting starts the count again`() {
+        // Three weeks, a week with nothing, then one more: a 1 week streak, not 4.
+        val sittings = weeksInARow(5).filterNot { it.id == "2026-12-07T06:00" }
+
+        assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isEqualTo(1)
+    }
+
+    @Test
+    fun `later sittings never change an earlier banner`() {
+        val sittings = weeksInARow(4)
+        val later = sittings + sat("2026-12-21T06:00") + sat("2026-12-28T06:00")
+
+        assertThat(bannerWeeks(later, "2026-12-14T06:00")).isEqualTo(4)
+    }
+
+    @Test
+    fun `no sittings means no banners`() {
+        assertThat(streakBannersBySitting(emptyList(), zone)).isEmpty()
+    }
+
+    @Test
+    fun `banner text is always in weeks, also past a year`() {
+        assertThat(streakBannerText(4)).isEqualTo("4 week streak")
+        assertThat(streakBannerText(10)).isEqualTo("10 week streak")
+        assertThat(streakBannerText(25)).isEqualTo("25 week streak")
+        assertThat(streakBannerText(52)).isEqualTo("52 week streak")
+        assertThat(streakBannerText(104)).isEqualTo("104 week streak")
+    }
 }

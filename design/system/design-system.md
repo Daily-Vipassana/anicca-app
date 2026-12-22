@@ -113,6 +113,13 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **When:** top of Home, always.
 - **Rule:** any sitting in a week keeps the streak. There are no goals.
 
+**Streak banner**
+- Orange (`accent`), the white fire icon (`assets/icons/streak-fire.svg`) and white bold text: "N week streak", always in weeks ("52 week streak", not years).
+- **Sitting screen:** full width, directly under the sky. **Home card:** a small 4 px banner inside the card, above Achievements. **Share image:** a full-width strip along the bottom edge.
+- **When, sitting screen and Home card:** on the first sitting of each week (earliest first), with the weekly streak at that week. Counted only from sittings up to that week, so later sittings never change it.
+- **When, share image:** on every sitting, with the weekly streak at that sitting.
+- **Mockups:** `design/mockups/streak-banner/`.
+
 **Sitting card**
 - White card with:
   - the when-line (`meta`), the title (`cardTitle`), and the time on the right (`stat`),
@@ -192,14 +199,14 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Mockups:** row 10.
 
 **Share card**
-- One 4:5 image (1080 × 1350): a gradient by time of day (gold for a streak milestone, deep green for the month's longest), a sun/moon circle top left, the diya and "Anicca" top right, then "Morning Vipassana", the time and one line in white. Rules: `design/mockups/share-image/index.md`.
+- One 4:5 image (1080 × 1350): a gradient by time of day (deep green for a gold longest medal), a sun/moon circle top left, the diya and "Anicca" top right, then "Morning Vipassana", the time and any achievements in white, and the streak banner along the bottom edge. Rules: `design/mockups/share-image/index.md`.
 - Below the card: Share (primary, opens the Android Sharesheet) and Save image (secondary).
 
 **Sky hero (sitting screen)**
 - A 300 px dawn or dusk illustration with round white back and share buttons on top. It is the "map" of a sitting (`assets/illustrations/sky-dawn.svg`, `sky-dusk.svg`).
 
 **Part split (sitting screen)**
-- Under Time and Streak: one 12 px bar split by the time in each part, then a row per part (a colour square, the part name, its time), with hairlines between rows.
+- Under Time: one 12 px bar split by the time in each part, then a row per part (a colour square, the part name, its time), with hairlines between rows.
 - Part colours: Anapana `chart.barPast`, Vipassana `accent`, Metta `inkSoft`. A part with no time is left out.
 - **When:** a timed sitting with part times. A sitting added by hand, or saved before part times were kept, shows nothing here.
 
@@ -209,6 +216,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 |---|---|
 | `assets/icons/logo-diya.svg` | App mark: flame and diya base |
 | `assets/icons/streak-flame.svg`, `streak-flame-empty.svg` | Streak flame with the number |
+| `assets/icons/streak-fire.svg` | Fire on the streak banner |
 | `assets/icons/flame-small.svg`, `notification-flame.svg` | Small flame, white flame for the notification |
 | `assets/icons/medal.svg` | Gold medal |
 | `assets/icons/section-*.svg` | Done / skipped / current / next |

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "design/system/assets"
 OUT = ROOT / "app/src/main/res/drawable"
 NS = "{http://www.w3.org/2000/svg}"
-INHERITED = ("fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin")
+INHERITED = ("fill", "fill-rule", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin")
 
 
 def color(value):
@@ -58,6 +58,8 @@ def path_xml(d, style, indent):
     attrs = [f'android:pathData="{d}"']
     if fill and fill != "none":
         attrs.append(f'android:fillColor="{fill}"')
+        if style.get("fill-rule") == "evenodd":
+            attrs.append('android:fillType="evenOdd"')
     if stroke and stroke != "none":
         attrs.append(f'android:strokeColor="{stroke}"')
         attrs.append(f'android:strokeWidth="{style.get("stroke-width", "1")}"')

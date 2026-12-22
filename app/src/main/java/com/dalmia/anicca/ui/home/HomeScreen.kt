@@ -64,6 +64,7 @@ import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.achievements.BadgeRow
+import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.common.StreakFlame
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.nav.BottomBar
@@ -447,6 +448,17 @@ private fun SittingCard(
                     }
                 }
             }
+        }
+        card.streakBanner?.let {
+            StreakBanner(
+                it,
+                AppType.Label,
+                PaddingValues(horizontal = AppSpace.MD, vertical = AppSpace.SM),
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = AppSpace.LG, end = AppSpace.LG, bottom = AppSpace.MD)
+                    .clip(AppShape.Base),
+            )
         }
         if (card.achievements.isNotEmpty()) {
             BadgeRow(
