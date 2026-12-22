@@ -67,14 +67,6 @@ fun SitScreen(
                     tint = AppColors.DarkText,
                 )
             }
-            Text(
-                stringResource(R.string.sit_title),
-                style = AppType.Title,
-                color = AppColors.DarkText,
-                modifier = Modifier.weight(1f),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            )
-            Spacer(Modifier.size(AppSize.TouchMin))
         }
         Spacer(Modifier.weight(1f))
         HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.DarkHairline)
