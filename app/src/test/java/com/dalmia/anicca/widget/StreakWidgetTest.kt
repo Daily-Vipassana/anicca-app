@@ -1,5 +1,6 @@
 package com.dalmia.anicca.widget
 
+import android.app.AlarmManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Typeface
@@ -15,8 +16,14 @@ import com.dalmia.anicca.domain.DayMark
 import com.dalmia.anicca.domain.StreakWeek
 import com.dalmia.anicca.domain.ThemeMode
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
+import java.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class StreakWidgetTest {
@@ -115,5 +122,16 @@ class StreakWidgetTest {
             Intent.ACTION_TIMEZONE_CHANGED,
         ).forEach { assertThat(receivers(Intent(it))).contains(StreakWidget::class.java.name) }
         assertThat(StreakWidget.refreshIntent(app).component?.className).isEqualTo(StreakWidget::class.java.name)
+    }
+
+    @Test
+    fun `when reading the sessions takes too long, the widget tries again in 15 minutes`() {
+        val now = Instant.parse("2026-12-22T00:05:00Z")
+        runBlocking {
+            StreakWidget.refresh(app, flow { awaitCancellation() }, flowOf(ThemeMode.DEVICE), timeoutMs = 10, now = now)
+        }
+
+        val alarms = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms
+        assertThat(alarms.map { it.triggerAtMs }).containsExactly(now.plus(StreakWidget.RETRY_AFTER).toEpochMilli())
     }
 }

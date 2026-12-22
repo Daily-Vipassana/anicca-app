@@ -37,6 +37,7 @@ import com.dalmia.anicca.ui.theme.Palette
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -62,15 +63,7 @@ class StreakWidget : AppWidgetProvider() {
         val pending = goAsync()
         scope.launch {
             try {
-                // Firestore answers from the phone's copy, but a cold start can still hang: keep what is shown then.
-                val sittings = withTimeoutOrNull(READ_TIMEOUT_MS) { container.sittings.sittings().first() }
-                val mode = container.themeSettings.mode().first()
-                if (sittings != null) {
-                    show(context, sittings, mode)
-                } else {
-                    // Try again soon, so a slow start just after midnight does not leave yesterday showing.
-                    scheduleRefresh(context, Instant.now().plus(RETRY_AFTER))
-                }
+                refresh(context, container.sittings.sittings(), container.themeSettings.mode())
             } finally {
                 pending.finish()
             }
@@ -80,7 +73,7 @@ class StreakWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_REFRESH = "com.dalmia.anicca.widget.REFRESH"
         private const val READ_TIMEOUT_MS = 8_000L
-        private val RETRY_AFTER = Duration.ofMinutes(15)
+        internal val RETRY_AFTER: Duration = Duration.ofMinutes(15)
         private const val BIG_NUMBER = 100
         private const val FIRE_NUMBER_SP = 19f
         private const val FIRE_NUMBER_SMALL_SP = 14f
@@ -124,6 +117,24 @@ class StreakWidget : AppWidgetProvider() {
                 R.id.widget_letter_5,
                 R.id.widget_letter_6,
             )
+
+        /** Reads the sittings and redraws. If the read takes too long, keeps what is shown and tries again soon. */
+        internal suspend fun refresh(
+            context: Context,
+            sittings: Flow<List<Sitting>>,
+            mode: Flow<ThemeMode>,
+            timeoutMs: Long = READ_TIMEOUT_MS,
+            now: Instant = Instant.now(),
+        ) {
+            // Firestore answers from the phone's copy, but a cold start can still hang.
+            val list = withTimeoutOrNull(timeoutMs) { sittings.first() }
+            if (list != null) {
+                show(context, list, mode.first(), now)
+            } else {
+                // Try again soon, so a slow start just after midnight does not leave yesterday showing.
+                scheduleRefresh(context, now.plus(RETRY_AFTER))
+            }
+        }
 
         /** Redraws every placed widget. Does nothing when none is placed. */
         fun show(
