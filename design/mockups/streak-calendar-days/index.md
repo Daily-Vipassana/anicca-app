@@ -17,7 +17,7 @@ Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are prev
 
 ## Rules
 
-- The top uses the same orange fire as the home streak card, with "3 week streak" under it.
+- The top uses the same orange fire as the home streak card, with "week streak" under it. The number is only in the fire (Aman, 2026-12-22).
 - No small flame at the end of each week row.
 - Every day with a session is drawn at one size.
 - A session started before 12 noon is a morning session. From 12 noon on, it is an evening session.
