@@ -11,11 +11,8 @@
     <string name="profile_morning">ᱥᱮᱛᱟᱜ ᱫᱷᱭᱟᱱ</string>
     <string name="profile_evening">ᱟᱭᱩᱵ ᱫᱷᱭᱟᱱ</string>
     <string name="profile_change_time">ᱚᱠᱛᱚ ᱵᱚᱫᱚᱞ</string>
-    <string name="profile_save">ᱥᱟᱺᱪᱟᱣ</string>
     <string name="profile_contribute">ᱜᱚᱲᱚ ᱮᱢ</string>
     <string name="profile_log_out">ᱞᱚᱜ ᱟᱣᱴ</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">ᱟᱨᱦᱚᱸ ᱵᱟᱪᱷᱟᱣ</string>
     <string name="profile_log_out_title">ᱞᱚᱜ ᱟᱣᱴ ᱟᱢ ᱥᱮ?</string>
     <string name="profile_confirm">ᱯᱟᱠᱟᱹ</string>

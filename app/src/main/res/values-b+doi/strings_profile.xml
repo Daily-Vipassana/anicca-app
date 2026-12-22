@@ -11,11 +11,8 @@
     <string name="profile_morning">सवेरे दा ध्यान</string>
     <string name="profile_evening">संञां दा ध्यान</string>
     <string name="profile_change_time">समां बदलो</string>
-    <string name="profile_save">सेव करो</string>
     <string name="profile_contribute">योगदान देओ</string>
     <string name="profile_log_out">लॉग आउट</string>
-    <string name="profile_am">सवेर</string>
-    <string name="profile_pm">स’ञ</string>
     <string name="profile_more">होर विकल्प</string>
     <string name="profile_log_out_title">केह् तुस लॉग आउट करना चांह्दे ओ?</string>
     <string name="profile_confirm">पक्का करो</string>

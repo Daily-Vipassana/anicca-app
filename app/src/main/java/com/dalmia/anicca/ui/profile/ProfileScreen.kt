@@ -67,6 +67,7 @@ import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
 import com.dalmia.anicca.domain.ThemeMode
+import com.dalmia.anicca.ui.add.TimePickerSheet
 import com.dalmia.anicca.ui.common.LanguageList
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.common.clockTime
@@ -238,15 +239,15 @@ fun ProfileScreen(
         }
 
         picking?.let { slot ->
-            Sheet(title = stringResource(slot.label()), onDismiss = { picking = null }) {
-                TimePicker(
-                    initial = Reminders.reminderFor(state.settings, slot).time,
-                    onSave = {
-                        onTimePicked(slot, it)
-                        picking = null
-                    },
-                )
-            }
+            TimePickerSheet(
+                title = stringResource(slot.label()),
+                initial = Reminders.reminderFor(state.settings, slot).time,
+                onDismiss = { picking = null },
+                onDone = {
+                    onTimePicked(slot, it)
+                    picking = null
+                },
+            )
         }
 
         if (pickingLanguage) {
@@ -618,7 +619,7 @@ private fun ChoiceBox(
 /** How much of the screen the language sheet covers, so the list has room and Profile still shows above it. */
 private const val LANGUAGE_SHEET_HEIGHT = 0.85f
 
-/** The bottom sheet over a light screen, for picking a reminder time or the language. */
+/** The bottom sheet over a light screen, for picking the language. */
 @Composable
 private fun Sheet(
     title: String,

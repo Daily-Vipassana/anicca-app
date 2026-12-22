@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.core.app.ActivityOptionsCompat
 import androidx.lifecycle.Lifecycle
@@ -447,35 +449,33 @@ class ProfileScreenTest {
     }
 
     @Test
-    fun `tapping a time opens the picker at that time`() {
+    fun `tapping a time opens the clock picker at that time`() {
         showRoute()
 
         compose.onNodeWithText("6:00 AM").performClick()
+        compose.waitForIdle()
 
-        compose.onNodeWithText("Save").assertIsDisplayed()
-        compose.onNodeWithText("5").assertIsDisplayed()
-        compose.onNodeWithText("6").assertIsDisplayed()
-        compose.onNodeWithText("7").assertIsDisplayed()
-        compose.onNodeWithText("45").assertIsDisplayed()
-        compose.onNodeWithText("00").assertIsDisplayed()
-        compose.onNodeWithText("15").assertIsDisplayed()
-        compose.onNodeWithText("AM").assertIsDisplayed()
-        compose.onNodeWithText("PM").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertExists()
+        compose.onNodeWithText("06").assertExists()
+        compose.onNodeWithText("00").assertExists()
+        compose.onNodeWithText("AM").assertIsSelected()
     }
 
     @Test
-    fun `picking a time saves it and shows it on the button`() {
+    fun `picking an hour then any minute saves it and shows it on the button`() {
         showRoute()
 
         compose.onNodeWithText("6:00 AM").performClick()
-        compose.onNodeWithText("7").performClick()
-        compose.onNodeWithText("15").performClick()
-        compose.onNodeWithText("Save").performClick()
+        compose.onNodeWithContentDescription("7 o'clock").performClick()
+        compose.onNodeWithContentDescription("Select minutes", substring = true).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("5 minutes").performClick()
+        compose.onNodeWithText("Done").performScrollTo().performClick()
         compose.waitForIdle()
 
-        assertThat(container.reminderSettings.current.value.morning.time).isEqualTo(LocalTime.of(7, 15))
-        compose.onNodeWithText("7:15 AM").assertIsDisplayed()
-        compose.onNodeWithText("Save").assertDoesNotExist()
+        assertThat(container.reminderSettings.current.value.morning.time).isEqualTo(LocalTime.of(7, 5))
+        compose.onNodeWithText("7:05 AM").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertDoesNotExist()
     }
 
     @Test
@@ -486,22 +486,22 @@ class ProfileScreenTest {
 
         compose.onNodeWithText("7:00 AM").performClick()
         compose.onNodeWithText("PM").performClick()
-        compose.onNodeWithText("Save").performClick()
+        compose.onNodeWithText("Done").performScrollTo().performClick()
         compose.waitForIdle()
 
         assertThat(container.reminderSettings.current.value.evening.time).isEqualTo(LocalTime.of(19, 0))
     }
 
     @Test
-    fun `tapping outside the picker closes it without saving`() {
+    fun `closing the picker without Done keeps the old time`() {
         showRoute()
 
         compose.onNodeWithText("6:00 AM").performClick()
-        compose.onNodeWithText("7").performClick()
-        compose.onNodeWithText("Aman Dalmia").performClick()
+        compose.onNodeWithContentDescription("7 o'clock").performClick()
+        compose.onNodeWithContentDescription("Close sheet").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
 
-        compose.onNodeWithText("Save").assertDoesNotExist()
+        compose.onNodeWithText("Done").assertDoesNotExist()
         assertThat(container.reminderSettings.current.value.morning.time).isEqualTo(LocalTime.of(6, 0))
     }
 

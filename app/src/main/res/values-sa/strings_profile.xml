@@ -11,11 +11,8 @@
     <string name="profile_morning">प्रातःकालीनं ध्यानम्</string>
     <string name="profile_evening">सायंकालीनं ध्यानम्</string>
     <string name="profile_change_time">समयं परिवर्तयतु</string>
-    <string name="profile_save">रक्षतु</string>
     <string name="profile_contribute">योगदानं करोतु</string>
     <string name="profile_log_out">निर्गमनम्</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">अधिकविकल्पाः</string>
     <string name="profile_log_out_title">किं भवान् निर्गन्तुम् इच्छति?</string>
     <string name="profile_confirm">निश्चिनोतु</string>

@@ -124,6 +124,7 @@ fun AddSittingScreen(
 
         Picker.TIME -> {
             TimePickerSheet(
+                title = stringResource(R.string.add_start_time),
                 initial = state.draft.startTime,
                 onDismiss = close,
                 onDone = {

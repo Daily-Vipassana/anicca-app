@@ -11,11 +11,8 @@
     <string name="profile_morning">સવારની સાધના</string>
     <string name="profile_evening">સાંજની સાધના</string>
     <string name="profile_change_time">સમય બદલો</string>
-    <string name="profile_save">સાચવો</string>
     <string name="profile_contribute">યોગદાન આપો</string>
     <string name="profile_log_out">લૉગ આઉટ</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">વધુ વિકલ્પો</string>
     <string name="profile_log_out_title">શું તમે લૉગ આઉટ કરવા માંગો છો?</string>
     <string name="profile_confirm">ખાતરી કરો</string>

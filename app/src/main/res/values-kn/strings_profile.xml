@@ -11,11 +11,8 @@
     <string name="profile_morning">ಬೆಳಿಗ್ಗೆಯ ಧ್ಯಾನ</string>
     <string name="profile_evening">ಸಂಜೆಯ ಧ್ಯಾನ</string>
     <string name="profile_change_time">ಸಮಯ ಬದಲಿಸಿ</string>
-    <string name="profile_save">ಉಳಿಸಿ</string>
     <string name="profile_contribute">ಕೊಡುಗೆ ನೀಡಿ</string>
     <string name="profile_log_out">ಲಾಗ್ ಔಟ್</string>
-    <string name="profile_am">ಪೂರ್ವಾಹ್ನ</string>
-    <string name="profile_pm">ಅಪರಾಹ್ನ</string>
     <string name="profile_more">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು</string>
     <string name="profile_log_out_title">ಲಾಗ್ ಔಟ್ ಮಾಡಬೇಕೆ?</string>
     <string name="profile_confirm">ಖಚಿತಪಡಿಸಿ</string>

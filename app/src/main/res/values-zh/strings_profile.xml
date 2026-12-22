@@ -11,11 +11,8 @@
     <string name="profile_morning">早上静坐</string>
     <string name="profile_evening">晚上静坐</string>
     <string name="profile_change_time">更改时间</string>
-    <string name="profile_save">保存</string>
     <string name="profile_contribute">参与贡献</string>
     <string name="profile_log_out">退出登录</string>
-    <string name="profile_am">上午</string>
-    <string name="profile_pm">下午</string>
     <string name="profile_more">更多选项</string>
     <string name="profile_log_out_title">要退出登录吗？</string>
     <string name="profile_confirm">确认</string>

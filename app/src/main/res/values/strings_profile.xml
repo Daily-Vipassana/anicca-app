@@ -11,11 +11,8 @@
     <string name="profile_morning">Morning sitting</string>
     <string name="profile_evening">Evening sitting</string>
     <string name="profile_change_time">Change time</string>
-    <string name="profile_save">Save</string>
     <string name="profile_contribute">Contribute</string>
     <string name="profile_log_out">Logout</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">More options</string>
     <string name="profile_log_out_title">Do you want to logout?</string>
     <string name="profile_confirm">Confirm</string>

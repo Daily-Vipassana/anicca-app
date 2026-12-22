@@ -42,23 +42,27 @@ name: 08 - Profile, reminders and logout
 
 # Change the morning time
 - tapOn: "6:00 AM"
-- assertVisible: "Save"
-- tapOn: "7"
-- tapOn: "Save"
-- assertVisible: "7:00 AM"
-- assertNotVisible: "Save"
+- assertVisible: "Done"
+- tapOn: "7 o'clock"
+- tapOn: "Select minutes.*"
+- tapOn: "5 minutes"
+- tapOn: "Done"
+- assertVisible: "7:05 AM"
+- assertNotVisible: "Done"
 
 # Switch the morning reminder off: its time goes away
 - tapOn: "Morning sitting"
-- assertNotVisible: "7:00 AM"
+- assertNotVisible: "7:05 AM"
 - assertVisible: "7:00 PM"
 - takeScreenshot: 08-profile-morning-off
 
 # Put the morning reminder back as it was: the account keeps reminders for the next run
 - tapOn: "Morning sitting"
-- tapOn: "7:00 AM"
-- tapOn: "6"
-- tapOn: "Save"
+- tapOn: "7:05 AM"
+- tapOn: "6 o'clock"
+- tapOn: "Select minutes.*"
+- tapOn: "0 minutes"
+- tapOn: "Done"
 - assertVisible: "6:00 AM"
 
 # Three dots → Contribute sits above Logout (design/mockups/profile-contribute)

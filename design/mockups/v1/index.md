@@ -81,6 +81,7 @@ Open any `.html` file in a browser (no internet needed). PNGs are previews of th
 - [Home](png/08-F8Home.png)
 - [After tapping your photo: reminders on](png/08-F8Profile.png)
 - [After tapping a reminder time](png/08-F8Time.png)
+  - Replaced by `design/mockups/reminder-clock-picker/`
 - [After switching the morning reminder off](png/08-F8ProfileOff.png)
 
 ## 9 · Bottom bar (chosen: B · Home, Sit, Progress)

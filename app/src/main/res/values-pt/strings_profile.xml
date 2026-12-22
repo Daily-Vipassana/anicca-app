@@ -11,11 +11,8 @@
     <string name="profile_morning">Meditação da manhã</string>
     <string name="profile_evening">Meditação da noite</string>
     <string name="profile_change_time">Alterar horário</string>
-    <string name="profile_save">Salvar</string>
     <string name="profile_contribute">Contribuir</string>
     <string name="profile_log_out">Sair</string>
-    <string name="profile_am">AM</string>
-    <string name="profile_pm">PM</string>
     <string name="profile_more">Mais opções</string>
     <string name="profile_log_out_title">Quer sair da conta?</string>
     <string name="profile_confirm">Confirmar</string>
