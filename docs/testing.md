@@ -51,7 +51,7 @@ One file per row on the mockup canvas:
 | `05-pause-resume.yaml` | Pause → leave → Resume from Home |
 | `06-add-by-hand.yaml` | + → date/time/duration → card appears |
 | `07-streak-progress.yaml` | Streak card → calendar → Progress |
-| `08-profile-reminders.yaml` | Profile → reminder on/off → change time → three dots → log out → Cancel, then Confirm |
+| `08-profile-reminders.yaml` | Profile → reminder on/off → change time → three dots → logout → Cancel, then Confirm |
 | `11-edit-a-sitting.yaml` | Card ⋯ → Edit → change duration → Save → same card updated |
 | `12-delete-a-sitting.yaml` | Card ⋯ → Delete → Cancel keeps it → Delete removes it |
 | `14-delete-your-account.yaml` | Profile → three dots → Delete account → Cancel keeps it → Delete → welcome. Really deletes the emulator's account |

@@ -91,7 +91,7 @@ object ProfileTags {
 }
 
 /**
- * Profile: photo, name, email and the two reminders. Log out and Delete account sit in the three-dots menu, and each asks first.
+ * Profile: photo, name, email and the two reminders. Logout and Delete account sit in the three-dots menu, and each asks first.
  * The photo is the same Google photo as the Home avatar, with the first letter underneath.
  */
 @Composable
@@ -208,7 +208,7 @@ fun ProfileScreen(
     }
 }
 
-/** Copies Home's three-dots menu: Log out, then Delete account in red. */
+/** Copies Home's three-dots menu: Logout, then Delete account in red. */
 @Composable
 private fun ProfileMenu(
     onLogOut: () -> Unit,

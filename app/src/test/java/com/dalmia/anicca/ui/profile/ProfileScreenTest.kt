@@ -113,9 +113,9 @@ class ProfileScreenTest {
         compose.onNodeWithText("Aman Dalmia").assertIsDisplayed()
         compose.onNodeWithText("aman@example.com").assertIsDisplayed()
         compose.onNodeWithText("Reminders").assertIsDisplayed()
-        // Log out and Delete account wait behind the three dots.
+        // Logout and Delete account wait behind the three dots.
         compose.onNodeWithContentDescription("More options").assertIsDisplayed()
-        compose.onNodeWithText("Log out").assertDoesNotExist()
+        compose.onNodeWithText("Logout").assertDoesNotExist()
         compose.onNodeWithText("Delete account").assertDoesNotExist()
     }
 
@@ -428,29 +428,29 @@ class ProfileScreenTest {
 
     private fun openLogOutDialog() {
         openMenu()
-        compose.onNodeWithText("Log out").performClick()
+        compose.onNodeWithText("Logout").performClick()
     }
 
     @Test
-    fun `the three dots show log out and delete account`() {
+    fun `the three dots show logout and delete account`() {
         openMenu()
 
-        compose.onNodeWithText("Log out").assertIsDisplayed()
+        compose.onNodeWithText("Logout").assertIsDisplayed()
         compose.onNodeWithText("Delete account").assertIsDisplayed()
     }
 
     @Test
-    fun `tapping log out asks to confirm and does not log out yet`() {
+    fun `tapping logout asks to confirm and does not log you out yet`() {
         openLogOutDialog()
         compose.waitForIdle()
 
-        compose.onNodeWithText("Do you want to log out?").assertIsDisplayed()
+        compose.onNodeWithText("Do you want to logout?").assertIsDisplayed()
         assertThat(container.auth.current.value).isNotNull()
         assertThat(navigator.visited).isEmpty()
     }
 
     @Test
-    fun `cancel on log out keeps you signed in`() {
+    fun `cancel on logout keeps you signed in`() {
         openLogOutDialog()
 
         compose.onNodeWithText("Cancel").performClick()
@@ -462,7 +462,7 @@ class ProfileScreenTest {
     }
 
     @Test
-    fun `confirming log out signs out and opens the welcome screen`() {
+    fun `confirming logout signs out and opens the welcome screen`() {
         openLogOutDialog()
 
         compose.onNodeWithText("Confirm").performClick()

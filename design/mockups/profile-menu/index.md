@@ -2,15 +2,15 @@ Approved by Aman on 2026-12-22
 
 # Mockups: Profile menu
 
-Log out and Delete account move into a menu behind three dots at the top right of Profile. The Log out button and Advanced options are gone. Each asks before it acts.
+Logout and Delete account move into a menu behind three dots at the top right of Profile. The Logout button and Advanced options are gone. Each asks before it acts.
 
-## Log out
+## Logout
 
 [Open flow](01-log-out.html)
 
-- [Profile: three dots at the top right, no Log out button](png/01-P1Profile.png)
+- [Profile: three dots at the top right, no Logout button](png/01-P1Profile.png)
 - [After tapping the three dots](png/01-P1Menu.png)
-- [After tapping Log out](png/01-P1Confirm.png)
+- [After tapping Logout](png/01-P1Confirm.png)
 
 ## Delete your account
 

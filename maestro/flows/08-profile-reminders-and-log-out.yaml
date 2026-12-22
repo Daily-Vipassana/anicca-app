@@ -1,7 +1,7 @@
-# Mockup row 8 · Profile, reminders and log out (design/mockups/v1/08-profile-reminders-and-log-out.html)
+# Mockup row 8 · Profile, reminders and logout (design/mockups/v1/08-profile-reminders-and-log-out.html)
 # Starts signed in: the emulator needs a Google account added in Settings first (see 01-sign-in.yaml).
 appId: com.dalmia.anicca.debug
-name: 08 - Profile, reminders and log out
+name: 08 - Profile, reminders and logout
 ---
 - launchApp:
     clearState: true
@@ -25,7 +25,7 @@ name: 08 - Profile, reminders and log out
 - assertVisible: "6:00 AM"
 - assertVisible: "Evening sitting"
 - assertVisible: "7:00 PM"
-- assertNotVisible: "Log out"
+- assertNotVisible: "Logout"
 - takeScreenshot: 08-profile
 
 # Change the morning time
@@ -42,18 +42,18 @@ name: 08 - Profile, reminders and log out
 - assertVisible: "7:00 PM"
 - takeScreenshot: 08-profile-morning-off
 
-# Three dots → Log out asks first; Cancel keeps you signed in
+# Three dots → Logout asks first; Cancel keeps you signed in
 - tapOn: "More options"
-- tapOn: "Log out"
-- assertVisible: "Do you want to log out?"
+- tapOn: "Logout"
+- assertVisible: "Do you want to logout?"
 - takeScreenshot: 08-log-out-dialog
 - tapOn: "Cancel"
-- assertNotVisible: "Do you want to log out?"
+- assertNotVisible: "Do you want to logout?"
 - assertVisible: "Reminders"
 
-# Three dots → Log out → Confirm → welcome
+# Three dots → Logout → Confirm → welcome
 - tapOn: "More options"
-- tapOn: "Log out"
+- tapOn: "Logout"
 - tapOn: "Confirm"
 - extendedWaitUntil:
     visible: "Continue with Google"
