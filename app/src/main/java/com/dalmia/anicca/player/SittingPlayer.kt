@@ -10,10 +10,11 @@ sealed interface PlayerStatus {
     /** No sitting going. */
     data object Idle : PlayerStatus
 
-    /** A sitting running or paused. */
+    /** A sitting running or paused. [saving] once it has ended, until it is saved: every command is ignored. */
     data class Active(
         val startedAt: Instant,
         val session: TimedSession,
+        val saving: Boolean = false,
     ) : PlayerStatus
 
     /** The last section ran out and the sitting was saved with this id. */

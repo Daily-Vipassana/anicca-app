@@ -59,7 +59,7 @@ fun AddRoute(
                 saving = true
                 val sitting = draft.toSitting(at)
                 scope.launch {
-                    container.sittings.save(sitting)
+                    container.sittings.add(sitting)
                     container.analytics.log(AppEvent.SITTING_ADDED, minutesSat(sitting.timeSatSeconds))
                     navigator.back()
                     navigator.sitting(sitting.id)

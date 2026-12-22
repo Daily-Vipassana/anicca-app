@@ -54,6 +54,7 @@ fun PlayerRoute(
 
     PlayerScreen(
         session = active.session,
+        saving = active.saving,
         showEndSheet = endSheet,
         actions =
             PlayerActions(
