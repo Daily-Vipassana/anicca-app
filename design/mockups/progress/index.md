@@ -89,7 +89,7 @@ Hand-written HTML (no canvas). Open any `.html` file in a browser. PNGs are prev
 - Dark mode: the same screens in the dark grey theme. Day numbers stay dark on the light shades and white on the darkest, in both themes. The up and down arrows stay white on green and red.
 - Hours per week, Hours per month and Hours per year show only when at least 2 weeks, months or years have sessions.
 - Nothing is drawn for days after today.
-- Time per practice counts only sessions that saved their parts (timed in the app). It is hidden when a period has none.
+- Time per practice counts only sessions that saved their parts (timed in the app). A part under a minute is left out. The card is hidden when a period has none.
 - Times are written as "2h 40m", "37m", "181h".
 - No "sit", "sat" or "sitting" in this screen's text.
 

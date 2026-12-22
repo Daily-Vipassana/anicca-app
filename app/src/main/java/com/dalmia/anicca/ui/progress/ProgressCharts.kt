@@ -190,9 +190,10 @@ internal fun BarChart(
         if (labelBars) {
             val labels =
                 values.mapIndexed { i, v ->
-                    if (v == null || v <= 0) return@mapIndexed null
-                    val text = measurer.measure(progressTime(v, locale), BarLabel)
-                    Triple(v, text, fit(center(i) - text.size.width / 2f, text))
+                    val label = barLabel(v, locale) ?: return@mapIndexed null
+                    val text = measurer.measure(label, BarLabel)
+                    // barLabel is null for a missing value, so v is set here.
+                    Triple(v ?: 0L, text, fit(center(i) - text.size.width / 2f, text))
                 }
             val raised = raisedLabels(labels.map { it?.let { (_, text, left) -> left..left + text.size.width } }, gap)
             labels.forEachIndexed { i, label ->
@@ -591,6 +592,12 @@ private fun DrawScope.drawLabel(
     // Fill must be named: without it the text keeps the stroke style from the line above.
     drawText(text, palette.ink, topLeft, drawStyle = Fill)
 }
+
+/** The time written over a bar, or null under a minute: it would read "0m". */
+internal fun barLabel(
+    seconds: Long?,
+    locale: Locale,
+): String? = seconds?.takeIf { it >= SECONDS_PER_MINUTE }?.let { progressTime(it, locale) }
 
 /**
  * Which labels above the bars move up one row. Each entry is the label's left-to-right span, or null for a bar

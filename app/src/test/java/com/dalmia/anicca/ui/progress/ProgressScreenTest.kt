@@ -394,6 +394,22 @@ class ProgressScreenTest {
     }
 
     @Test
+    fun `Time per practice leaves out a part under a minute`() {
+        // Anapana skipped after 10 seconds, Metta ended after 40.
+        val skipped =
+            session("skip", "2026-12-14T06:00", minutes = 11, timed = true)
+                .copy(partSeconds = mapOf(Section.ANAPANA to 10L, Section.VIPASSANA to 610L, Section.METTA to 40L))
+        show(listOf(skipped))
+
+        tap("Week")
+
+        compose.onNodeWithText("Vipassana").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Anapana").assertDoesNotExist()
+        compose.onNodeWithText("Metta").assertDoesNotExist()
+        compose.onNodeWithText("0m").assertDoesNotExist()
+    }
+
+    @Test
     fun `an empty week shows no arrow on its average`() {
         // Last week had sessions; this week (Dec 14 - 20) has none yet.
         show(listOf(session("c", "2026-12-10T06:00", minutes = 60), session("d", "2026-12-08T19:00", minutes = 120)))
@@ -448,6 +464,14 @@ class ProgressScreenTest {
         }
         // The darkest shade: white.
         assertThat(dayNumberColor(AppColors.Heat4, none, NightPalette.ink)).isEqualTo(AppColors.OnAccent)
+    }
+
+    @Test
+    fun `a bar under a minute gets no label, not 0m`() {
+        assertThat(barLabel(20, Locale.US)).isNull()
+        assertThat(barLabel(null, Locale.US)).isNull()
+        assertThat(barLabel(60, Locale.US)).isEqualTo("1m")
+        assertThat(barLabel(3 * 3_600 + 11 * 60, Locale.US)).isEqualTo("3h 11m")
     }
 
     @Test

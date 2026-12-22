@@ -285,7 +285,9 @@ private fun TrendCard(
 }
 
 @Composable
-private fun PracticeCard(parts: Map<Section, Long>) {
+private fun PracticeCard(all: Map<Section, Long>) {
+    // Times are whole minutes here, so a part under a minute would read "0m": leave it out like an empty one.
+    val parts = all.filterValues { it >= SECONDS_PER_MINUTE }
     if (parts.isEmpty()) return
     val locale = LocalLocale.current.platformLocale
     ChartCard(R.string.progress_time_per_practice) { PartSplit(parts.toList(), time = { progressTime(it, locale) }) }
@@ -495,3 +497,5 @@ private const val RECENT = 12
 
 /** Hours per month names its first, middle and last month. */
 private val MONTH_LABELS = setOf(0, 5, 11)
+
+private const val SECONDS_PER_MINUTE = 60L
