@@ -4,6 +4,7 @@ name: claude-review
 # a test for every changed behaviour, matches the mockups, follows AGENTS.md.
 # Needs one secret: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) or ANTHROPIC_API_KEY.
 # Without it this check fails (red), so a green tick always means Claude really reviewed.
+# The check also fails when Claude's verdict is CHANGES NEEDED, so a review with a blocking problem stops the merge.
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
@@ -55,3 +56,19 @@ jobs:
             Post inline comments only for real problems, then one summary comment ending with the verdict line.
           claude_args: |
             --allowedTools "Read,Glob,Grep,mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr checks:*),Bash(gh run view:*),Bash(git log:*),Bash(git diff:*),Bash(git show:*)"
+
+      - name: Fail when Claude asks for changes
+        if: steps.secret.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The summary comment links to this run, so an older review never counts.
+          body=$(gh pr view ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --json comments \
+            --jq '[.comments[] | select(.body | contains("runs/${{ github.run_id }}"))] | last | .body // ""')
+          if grep -q 'Verdict: APPROVE' <<<"$body"; then exit 0; fi
+          if grep -q 'Verdict: CHANGES NEEDED' <<<"$body"; then
+            echo "::error::Claude asked for changes. $(grep -o 'Verdict: CHANGES NEEDED[^*]*' <<<"$body" | head -1)"
+            exit 1
+          fi
+          echo "::error::This run's review has no verdict line, so it does not count as a pass."
+          exit 1
