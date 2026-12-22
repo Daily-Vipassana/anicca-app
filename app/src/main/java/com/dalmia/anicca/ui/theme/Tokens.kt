@@ -208,6 +208,7 @@ object AppSize {
     val CalendarRow = 42.dp
     val CalendarDay = 26.dp
     val CalendarDot = 4.dp
+    val CalendarMonthColumn = 52.dp
     val ChevronSmall = 18.dp
     val MenuIcon = 20.dp
     val MenuWidth = 180.dp

@@ -52,7 +52,7 @@ Many old students stop practising after their 10-day course. This app makes dail
 ### Streak
 - **Strava rule:** at least one sitting in a calendar week keeps the streak alive.
 - No goals and no "x of y" wording anywhere.
-- Streak calendar: 12 weeks, view only.
+- Streak calendar: every week back to the first session (at least 12), view only.
 
 ### Home screen widget
 - Weekly streak and this week's days, 4 × 1, follows the app theme. Tap opens the app.

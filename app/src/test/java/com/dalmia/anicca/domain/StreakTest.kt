@@ -250,12 +250,37 @@ class StreakTest {
     }
 
     @Test
-    fun `sittings older than twelve weeks are left out of the calendar`() {
-        val sittings = listOf(sat("2026-09-27T06:00"))
+    fun `the calendar reaches back to the week of the first sitting`() {
+        // Sunday 27 September is in the week of Monday 21 September, 12 weeks before this one.
+        val sittings = listOf(sat("2026-09-27T06:00"), sat("2026-12-15T06:00"))
 
         val weeks = streakCalendar(sittings, friday, zone)
 
-        assertThat(weeks.none { week -> week.days.any { it.sat } }).isTrue()
+        assertThat(weeks).hasSize(13)
+        assertThat(weeks.last().start).isEqualTo(LocalDate.parse("2026-09-21"))
+        assertThat(weeks.last().days[6].sat).isTrue()
+    }
+
+    @Test
+    fun `with less history the calendar still shows twelve weeks`() {
+        assertThat(streakCalendar(listOf(sat("2026-12-15T06:00")), friday, zone)).hasSize(12)
+    }
+
+    @Test
+    fun `a week holding the 1st of a month names it, other weeks do not`() {
+        val weeks = streakCalendar(emptyList(), friday, zone)
+
+        // The week of Monday 30 November holds Tuesday 1 December.
+        assertThat(weeks[2].monthNamed).isEqualTo(LocalDate.parse("2026-12-01"))
+        assertThat(weeks[1].monthNamed).isNull()
+    }
+
+    @Test
+    fun `the oldest week names its month even without a 1st`() {
+        // Over 4 weeks the oldest starts on Monday 23 November and holds no 1st.
+        val oldest = streakCalendar(emptyList(), friday, zone, weeks = 4).last()
+
+        assertThat(oldest.monthNamed).isEqualTo(LocalDate.parse("2026-11-23"))
     }
 
     @Test

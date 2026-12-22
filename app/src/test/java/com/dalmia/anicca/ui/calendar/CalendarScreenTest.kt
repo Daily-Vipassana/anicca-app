@@ -1,9 +1,14 @@
 package com.dalmia.anicca.ui.calendar
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -11,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
@@ -122,6 +128,29 @@ class CalendarScreenTest {
         compose.onNodeWithContentDescription("0 week streak").assertIsDisplayed()
         compose.onAllNodesWithContentDescription("morning", substring = true).assertCountEquals(0)
         compose.onAllNodesWithContentDescription("evening", substring = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun `the month is named on the week holding its 1st, with the year for an earlier year`() {
+        show(sittings + sitting("2025-11-04T06:00", 30))
+
+        // Tuesday 1 December is in the third row.
+        compose.onNodeWithTag(CalendarTags.week(2)).assert(hasAnyDescendant(hasText("Dec")))
+        compose.onNodeWithTag(CalendarTags.LIST).performScrollToNode(hasText("Nov 2025"))
+        compose.onNodeWithText("Nov 2025").assertIsDisplayed()
+    }
+
+    @Test
+    fun `scrolling down reaches a session from more than twelve weeks ago`() {
+        show(sittings + sitting("2026-03-03T19:00", 30))
+
+        // Tuesday 3 March 2026 is 41 weeks before this week.
+        compose.onNodeWithTag(CalendarTags.LIST).performScrollToNode(hasTestTag(CalendarTags.week(41)))
+        compose
+            .onNodeWithTag(
+                CalendarTags.day(41, 1),
+            ).assertIsDisplayed()
+            .assertContentDescriptionEquals("Tuesday, evening")
     }
 
     @Test

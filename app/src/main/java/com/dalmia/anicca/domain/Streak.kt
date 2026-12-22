@@ -4,6 +4,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 
 /*
@@ -32,7 +33,16 @@ data class DaySat(
 data class CalendarWeek(
     val start: LocalDate,
     val days: List<DaySat>,
-)
+    /** The bottom row of the calendar. */
+    val oldest: Boolean = false,
+) {
+    /**
+     * The day whose month the calendar names on this row: the 1st of a month when this week holds one,
+     * and the Monday on the oldest row, so the months below the last 1st are named too.
+     */
+    val monthNamed: LocalDate?
+        get() = days.firstOrNull { it.date.dayOfMonth == 1 }?.date ?: start.takeIf { oldest }
+}
 
 /** Number of weeks in a row with a sitting, ending this week (or last week while this one is empty). */
 fun weeklyStreak(
@@ -86,23 +96,36 @@ fun daysThisWeek(
     return weekDays(weekStartOf(today), today, sittings.byDay(zone), zone)
 }
 
-/** The streak calendar: [weeks] weeks, this week first. */
+/**
+ * The streak calendar, this week first: back to the week of the first sitting,
+ * and never fewer than [CALENDAR_WEEKS] weeks.
+ */
 fun streakCalendar(
     sittings: List<Sitting>,
     now: Instant,
     zone: ZoneId,
-    weeks: Int = CALENDAR_WEEKS,
+    weeks: Int = calendarWeeks(sittings, now, zone),
 ): List<CalendarWeek> {
     val today = now.atZone(zone).toLocalDate()
     val thisWeek = weekStartOf(today)
     val byDay = sittings.byDay(zone)
     return (0 until weeks).map { back ->
         val start = thisWeek.minusWeeks(back.toLong())
-        CalendarWeek(start, weekDays(start, today, byDay, zone))
+        CalendarWeek(start, weekDays(start, today, byDay, zone), oldest = back == weeks - 1)
     }
 }
 
 const val CALENDAR_WEEKS = 12
+
+private fun calendarWeeks(
+    sittings: List<Sitting>,
+    now: Instant,
+    zone: ZoneId,
+): Int {
+    val first = sittings.minOfOrNull { it.localDate(zone) } ?: return CALENDAR_WEEKS
+    val back = ChronoUnit.WEEKS.between(weekStartOf(first), weekStartOf(now.atZone(zone).toLocalDate()))
+    return maxOf(CALENDAR_WEEKS, back.toInt() + 1)
+}
 
 private const val DAYS_IN_WEEK = 7L
 

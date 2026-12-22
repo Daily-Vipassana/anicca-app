@@ -153,7 +153,9 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 
 **Streak calendar**
 - The week fire from the streak card at twice the size, with "week streak" under it. The number is only in the fire.
-- 12 weeks × 7 days. A day with a session is one circle of one size: orange for morning (before 12 noon), ink for evening, left half orange and right half ink for both. Other days are a small dot.
+- One row per week, Monday to Sunday, this week at the top. A day with a session is one circle of one size: orange for morning (before 12 noon), ink for evening, left half orange and right half ink for both. Other days are a small dot.
+- The month is named on the left of the row that holds its 1st, and on the oldest row, with the year for an earlier year ("Nov 2025").
+- Goes back to the week of the first session, at least 12 weeks.
 - View only.
 - **Mockups:** 07, F7Calendar, `design/mockups/streak-calendar-days/`.
 
