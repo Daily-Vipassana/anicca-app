@@ -19,6 +19,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
    - Use it only for the next thing to tap and for "your progress": the Sit button, primary buttons, the current section, the streak flame, this week's bar, switches that are on.
    - Never use orange for decoration.
 3. **Black for sitting:** the Sit and player screens are pure black with white text. This keeps them calm in a dark room and saves battery on OLED.
+   - **Dark theme:** every light screen also has a dark grey version (`color.night` in `tokens.json`). The Sit and player screens stay black in both themes, and so does the share image.
 4. **High contrast only**
    - Text on light screens is always ink `#21211F`. There is no grey secondary text.
    - On black, text is white. The one exception is `#D6D5D0` for paused time.
@@ -60,11 +61,14 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 | surface | `#FFFFFF` | `AppColors.Surface` | Cards, bars, sheets |
 | background | `#F2F1EE` | `AppColors.Background` | Light screen background |
 | hairline | `#E0E0DE` | `AppColors.Hairline` | Dividers on light |
+| night.background / surface | `#1C1C1A` / `#2A2927` | `NightPalette.background` / `surface` | Dark theme: screen and cards |
+| night.ink / hairline | `#FFFFFF` / `#3D3C39` | `NightPalette.ink` / `hairline` | Dark theme: text, dividers |
 | dark.background | `#000000` | `AppColors.DarkBackground` | Sit and player |
 | dark.hairline | `#33322F` | `AppColors.DarkHairline` | Dividers and tracks on black |
 | dark.textDim | `#D6D5D0` | `AppColors.DarkTextDim` | Paused time only |
 | status.done | `#22A35A` | `AppColors.Done` | Green tick |
-| status.destructive | `#B42318` | `AppColors.Destructive` | Delete, error messages |
+| status.destructive | `#B42318` | `AppColors.Destructive` | Red fills with white text: Delete in a confirm dialog, the sign-in error |
+| status.destructiveText | `#B42318` (dark theme `#F97066`) | `AppColors.DestructiveText` | Red text and the bin icon |
 | medal.fill / border | `#FFF4D6` / `#E8B12C` | `AppColors.MedalFill` / `MedalBorder` | Achievement card |
 
 **Type:** Inter, bundled in `assets/fonts/` (SIL OFL). Numbers that change (timers, durations, counts) use tabular figures.
@@ -168,7 +172,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Buttons**
 - **Primary:** orange fill, white `title` text, 52–56 px high, 4 px radius, full width at the bottom of a screen or sheet.
 - **Secondary:** white or transparent, 1 px ink border, ink text. Example: Share next to Done.
-- **Destructive:** a text-only button in `#B42318`. Example: "Delete sitting".
+- **Destructive:** a text-only button in `destructiveText` (`#B42318`, `#F97066` in the dark theme). Example: "Delete sitting".
 - **Destructive confirm:** in a confirm dialog only, a `#B42318` filled button with white text, 4 px radius, next to an ink text Cancel. Example: "Delete this sitting?".
 - **Text action on white:** `#C2410C` text. Example: Save in the add form.
 - Order: primary first. In sheets, the safe choice goes in the middle.

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,6 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -59,6 +62,7 @@ import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
+import com.dalmia.anicca.domain.ThemeMode
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppElevation
@@ -77,6 +81,7 @@ data class ProfileState(
     val photoUrl: String? = null,
     /** The "Delete your account?" dialog, or null when it is closed. */
     val deleteDialog: DeleteDialog? = null,
+    val theme: ThemeMode = ThemeMode.DEVICE,
 )
 
 /** The delete-account dialog: [busy] while the account is being deleted, [error] a message from the last try. */
@@ -91,7 +96,7 @@ object ProfileTags {
 }
 
 /**
- * Profile: photo, name, email and the two reminders. Logout and Delete account sit in the three-dots menu, and each asks first.
+ * Profile: photo, name, email, the two reminders and the theme. Logout and Delete account sit in the three-dots menu, and each asks first.
  * The photo is the same Google photo as the Home avatar, with the first letter underneath.
  */
 @Composable
@@ -104,6 +109,7 @@ fun ProfileScreen(
     onDeleteAccount: () -> Unit,
     onDeleteCancel: () -> Unit,
     onDeleteConfirm: () -> Unit,
+    onThemePicked: (ThemeMode) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var picking by remember { mutableStateOf<ReminderSlot?>(null) }
@@ -162,6 +168,15 @@ fun ProfileScreen(
                         onTimeClick = { picking = slot },
                     )
                 }
+                Text(
+                    stringResource(R.string.profile_theme),
+                    style = AppType.Title.copy(fontWeight = FontWeight.Bold),
+                    color = AppColors.Ink,
+                    modifier = Modifier.fillMaxWidth().padding(top = AppSpace.LG + AppSpace.XS, bottom = AppSpace.MD),
+                )
+                ThemeChoice(selected = state.theme, onPick = onThemePicked)
+                Spacer(Modifier.height(AppSpace.LG + AppSpace.XS))
+                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
             }
         }
 
@@ -184,6 +199,7 @@ fun ProfileScreen(
                 text = null,
                 confirm = R.string.profile_confirm,
                 confirmColor = AppColors.Ink,
+                confirmTextColor = AppColors.Surface,
                 onCancel = { confirmLogOut = false },
                 onConfirm = {
                     confirmLogOut = false
@@ -207,6 +223,64 @@ fun ProfileScreen(
         }
     }
 }
+
+/** Light | Dark | Device side by side, each with its icon. The picked one is orange. */
+@Composable
+private fun ThemeChoice(
+    selected: ThemeMode,
+    onPick: (ThemeMode) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(AppSize.TouchMin)
+            .clip(AppShape.Base)
+            .border(AppSize.Hairline, AppColors.Ink, AppShape.Base)
+            .selectableGroup(),
+    ) {
+        ThemeMode.entries.forEachIndexed { index, mode ->
+            if (index > 0) Box(Modifier.fillMaxHeight().width(AppSize.Hairline).background(AppColors.Ink))
+            val on = mode == selected
+            val color = if (on) AppColors.OnAccent else AppColors.Ink
+            Row(
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(if (on) AppColors.Accent else Color.Transparent)
+                    .selectable(selected = on, role = Role.RadioButton, onClick = { onPick(mode) }),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    painterResource(mode.icon()),
+                    contentDescription = null,
+                    tint = color,
+                    modifier = Modifier.size(AppSize.MenuIcon),
+                )
+                Spacer(Modifier.width(AppSpace.SM))
+                Text(
+                    stringResource(mode.label()),
+                    style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
+                    color = color,
+                )
+            }
+        }
+    }
+}
+
+private fun ThemeMode.icon() =
+    when (this) {
+        ThemeMode.LIGHT -> R.drawable.ic_theme_light
+        ThemeMode.DARK -> R.drawable.ic_theme_dark
+        ThemeMode.DEVICE -> R.drawable.ic_theme_device
+    }
+
+private fun ThemeMode.label() =
+    when (this) {
+        ThemeMode.LIGHT -> R.string.profile_theme_light
+        ThemeMode.DARK -> R.string.profile_theme_dark
+        ThemeMode.DEVICE -> R.string.profile_theme_device
+    }
 
 /** Copies Home's three-dots menu: Logout, then Delete account in red. */
 @Composable
@@ -247,7 +321,7 @@ private fun ProfileMenu(
                 open = false
                 onLogOut()
             }
-            MenuRow(stringResource(R.string.profile_delete_account), AppColors.Destructive) {
+            MenuRow(stringResource(R.string.profile_delete_account), AppColors.DestructiveText) {
                 open = false
                 onDeleteAccount()
             }
@@ -278,6 +352,7 @@ private fun ConfirmDialog(
     confirmColor: Color,
     onCancel: () -> Unit,
     onConfirm: () -> Unit,
+    confirmTextColor: Color = AppColors.OnAccent,
     busy: Boolean = false,
     @StringRes error: Int? = null,
 ) {
@@ -302,7 +377,7 @@ private fun ConfirmDialog(
                     Text(
                         stringResource(it),
                         style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
-                        color = AppColors.Destructive,
+                        color = AppColors.DestructiveText,
                         modifier = Modifier.padding(top = AppSpace.MD),
                     )
                 }
@@ -324,7 +399,7 @@ private fun ConfirmDialog(
                 colors =
                     ButtonDefaults.buttonColors(
                         containerColor = confirmColor,
-                        contentColor = AppColors.OnAccent,
+                        contentColor = confirmTextColor,
                     ),
                 modifier = Modifier.heightIn(min = AppSize.TouchMin),
             ) {

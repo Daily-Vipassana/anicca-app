@@ -209,7 +209,7 @@ private fun FormRow(
         Text(
             value,
             style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
-            color = if (isProblem) AppColors.Destructive else AppColors.Ink,
+            color = if (isProblem) AppColors.DestructiveText else AppColors.Ink,
         )
     }
 }

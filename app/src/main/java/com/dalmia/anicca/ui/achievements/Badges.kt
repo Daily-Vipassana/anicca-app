@@ -43,6 +43,7 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.LightPalette
 
 /** Test tags, also handy for Maestro. */
 object AchievementTags {
@@ -220,7 +221,7 @@ fun Badge(
                 AchievementLook.TOTAL -> {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         BadgeIcon(R.drawable.ic_badge_bars, part(22f))
-                        BadgeText(number.orEmpty(), part(16f), AppColors.Ink)
+                        BadgeText(number.orEmpty(), part(16f), LightPalette.ink)
                     }
                 }
 
@@ -238,7 +239,7 @@ private fun BadgeIcon(
     @DrawableRes icon: Int,
     size: Dp,
 ) {
-    Icon(painterResource(icon), contentDescription = null, tint = AppColors.Ink, modifier = Modifier.size(size))
+    Icon(painterResource(icon), contentDescription = null, tint = LightPalette.ink, modifier = Modifier.size(size))
 }
 
 /** Text that grows with the badge, not with the phone's font size, so it always fits the circle. */

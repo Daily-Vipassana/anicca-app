@@ -1,25 +1,108 @@
 package com.dalmia.anicca.ui.theme
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 // Every value here mirrors design/system/tokens.json. TokensMatchDesignSystemTest keeps them in sync.
 // Screens use these names only: no hex values or loose dp numbers in screen code.
 
+/** The colours that change with the theme. Sit and player stay black in both. */
+@Immutable
+data class Palette(
+    val ink: Color,
+    val inkSoft: Color,
+    val surface: Color,
+    val background: Color,
+    val hairline: Color,
+    val hairlineFaint: Color,
+    val futureDay: Color,
+    val switchOffLight: Color,
+    val accentText: Color,
+    val destructiveText: Color,
+)
+
+val LightPalette =
+    Palette(
+        ink = Color(0xFF21211F),
+        inkSoft = Color(0xFF43423F),
+        surface = Color(0xFFFFFFFF),
+        background = Color(0xFFF2F1EE),
+        hairline = Color(0xFFE0E0DE),
+        hairlineFaint = Color(0xFFF0EFEC),
+        futureDay = Color(0xFFECEBE7),
+        switchOffLight = Color(0xFFC8C7C2),
+        accentText = Color(0xFFC2410C),
+        destructiveText = Color(0xFFB42318),
+    )
+
+val NightPalette =
+    Palette(
+        ink = Color(0xFFFFFFFF),
+        inkSoft = Color(0xFF5A5954),
+        surface = Color(0xFF2A2927),
+        background = Color(0xFF1C1C1A),
+        hairline = Color(0xFF3D3C39),
+        hairlineFaint = Color(0xFF3D3C39),
+        futureDay = Color(0xFF3D3C39),
+        switchOffLight = Color(0xFF55544F),
+        accentText = Color(0xFFFC5200),
+        destructiveText = Color(0xFFF97066),
+    )
+
+/** The palette AniccaTheme picks. Wrap a part in LightPalette to keep it light in both themes. */
+val LocalPalette = staticCompositionLocalOf { LightPalette }
+
+/** [night] in the dark theme, else [light]. For pictures that have a `_night` copy. */
+@DrawableRes
+@Composable
+@ReadOnlyComposable
+fun themedDrawable(
+    @DrawableRes light: Int,
+    @DrawableRes night: Int,
+): Int = if (LocalPalette.current == NightPalette) night else light
+
 object AppColors {
     val Accent = Color(0xFFFC5200)
-    val AccentText = Color(0xFFC2410C)
     val OnAccent = Color(0xFFFFFFFF)
-    val Ink = Color(0xFF21211F)
-    val InkSoft = Color(0xFF43423F)
-    val Surface = Color(0xFFFFFFFF)
-    val Background = Color(0xFFF2F1EE)
-    val Hairline = Color(0xFFE0E0DE)
-    val HairlineFaint = Color(0xFFF0EFEC)
-    val FutureDay = Color(0xFFECEBE7)
-    val SwitchOffLight = Color(0xFFC8C7C2)
+
+    // These follow the theme, so they can only be read inside a composable.
+    val AccentText: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.accentText
+    val Ink: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.ink
+    val InkSoft: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.inkSoft
+    val Surface: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.surface
+    val Background: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.background
+    val Hairline: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.hairline
+    val HairlineFaint: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.hairlineFaint
+    val FutureDay: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.futureDay
+    val SwitchOffLight: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.switchOffLight
+    val DestructiveText: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.destructiveText
 
     val DarkBackground = Color(0xFF000000)
     val DarkText = Color(0xFFFFFFFF)

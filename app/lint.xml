@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <lint>
-    <!-- The one shared CompositionLocal: the app container, so screens can be tested with fakes. -->
+    <!-- The shared CompositionLocals: the app container, so screens can be tested with fakes,
+         and the theme's colours, so the light and dark themes share one set of names. -->
     <issue id="ComposeCompositionLocalUsage">
-        <option name="allowed-composition-locals" value="LocalAppContainer" />
+        <option name="allowed-composition-locals" value="LocalAppContainer,LocalPalette" />
     </issue>
 </lint>

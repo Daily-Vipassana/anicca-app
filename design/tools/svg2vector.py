@@ -121,6 +121,9 @@ def convert(svg: Path, name: str):
         f"{body}</vector>\n"
     )
     (OUT / f"{name}.xml").write_text(xml)
+    # The dark theme gets a copy with the dark grey lifted, so it still shows on the dark background.
+    if "#43423F" in xml:
+        (OUT / f"{name}_night.xml").write_text(xml.replace("#43423F", "#5A5954"))
 
 
 def main():

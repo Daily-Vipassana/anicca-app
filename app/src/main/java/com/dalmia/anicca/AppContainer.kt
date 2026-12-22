@@ -12,6 +12,7 @@ import com.dalmia.anicca.data.CloudSettingsSync
 import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
 import com.dalmia.anicca.data.DataStoreSitSettingsRepository
+import com.dalmia.anicca.data.DataStoreThemeSettingsRepository
 import com.dalmia.anicca.data.DataStoreTipsRepository
 import com.dalmia.anicca.data.FirebaseEventLog
 import com.dalmia.anicca.data.FirestoreSettingsDocs
@@ -27,6 +28,7 @@ import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SettingsSync
 import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.ThemeSettingsRepository
 import com.dalmia.anicca.domain.TipsRepository
 import com.dalmia.anicca.player.ServiceSittingHost
 import com.dalmia.anicca.player.SittingController
@@ -63,6 +65,9 @@ interface AppContainer {
     /** The one timed sitting, shared by the Sit and player screens and the background service. */
     val player: SittingPlayer
 
+    /** Light, dark or the same as the phone. */
+    val themeSettings: ThemeSettingsRepository
+
     /** Settings that follow the account to every phone. */
     val settingsSync: SettingsSync
 
@@ -90,6 +95,7 @@ class DefaultAppContainer(
         DataStoreReminderSettingsRepository(context.settingsStore)
     override val tips: TipsRepository = DataStoreTipsRepository(context.settingsStore)
     override val sitSettings: SitSettingsRepository = DataStoreSitSettingsRepository(context.settingsStore)
+    override val themeSettings: ThemeSettingsRepository = DataStoreThemeSettingsRepository(context.settingsStore)
 
     /** Lives as long as the app, so a sitting keeps going when its screen closes. */
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)

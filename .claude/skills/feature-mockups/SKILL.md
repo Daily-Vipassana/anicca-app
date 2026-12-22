@@ -54,12 +54,14 @@ Rules while drawing (from the design system):
   - units written out
   - never expose internal rules (e.g. the 10-minute rule)
 - Reuse the assets in `design/system/assets/` (diya, streak flame, sky, medal, section icons).
+- **Draw every new or changed screen twice: light and dark.** Dark uses the `color.night` tokens. Sit and player stay black in both.
 
 ## 3. Self-review (before showing Aman)
 
 Go through every screen and fix anything that fails:
 
 - [ ] Only token colours. No grey or low-contrast text.
+- [ ] Every screen has a dark version, and nothing on it is hard to read on dark grey.
 - [ ] Every one-liner has no full stop. No jargon ("sections", "logic", "WK").
 - [ ] The main action is obvious and in thumb reach. Nothing extra on the screen.
 - [ ] All states from step 1 are drawn.

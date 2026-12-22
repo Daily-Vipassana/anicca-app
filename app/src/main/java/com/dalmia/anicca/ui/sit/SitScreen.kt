@@ -32,6 +32,7 @@ import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.formatSittingDuration
 import com.dalmia.anicca.player.label
+import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -47,6 +48,7 @@ fun SitScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    StatusBarIcons(dark = false)
     val plan = SittingPlan(startWithAnapana)
     Column(
         modifier

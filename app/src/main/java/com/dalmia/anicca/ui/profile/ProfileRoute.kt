@@ -24,6 +24,7 @@ import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
+import com.dalmia.anicca.domain.ThemeMode
 import com.dalmia.anicca.domain.deleteAccount
 import com.dalmia.anicca.ui.nav.AppNavigator
 import kotlinx.coroutines.NonCancellable
@@ -54,6 +55,8 @@ fun ProfileRoute(
     val user by container.auth.user.collectAsStateWithLifecycle(initialValue = null)
     val settingsFlow = remember(repo) { repo.settings() }
     val settings by settingsFlow.collectAsStateWithLifecycle(initialValue = null)
+    val themeFlow = remember(container) { container.themeSettings.mode() }
+    val theme by themeFlow.collectAsStateWithLifecycle(initialValue = ThemeMode.DEVICE)
     val scope = rememberCoroutineScope()
 
     fun setEnabled(
@@ -112,6 +115,7 @@ fun ProfileRoute(
                 settings = current,
                 photoUrl = user?.photoUrl,
                 deleteDialog = deleteDialog,
+                theme = theme,
             ),
         onBack = navigator::back,
         onToggle = { slot, on ->
@@ -168,6 +172,7 @@ fun ProfileRoute(
                     }
             }
         },
+        onThemePicked = { scope.launch { container.themeSettings.save(it) } },
         modifier = modifier,
     )
 }

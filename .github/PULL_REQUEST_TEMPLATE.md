@@ -11,6 +11,7 @@
 - [ ] Each changed screen → Compose UI test
 - [ ] Each changed flow → Maestro flow in `maestro/flows/`
 - [ ] `scripts/verify.sh` passes locally
+- [ ] Screen changes checked in light and dark (Profile → Theme)
 
 ## Try it on the emulator
 <!-- Steps for Aman: check out the branch in Android Studio → Run → … -->

@@ -75,6 +75,9 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.LocalPalette
+import com.dalmia.anicca.ui.theme.Palette
+import com.dalmia.anicca.ui.theme.themedDrawable
 
 /** Test tags, also handy for Maestro. */
 object HomeTags {
@@ -178,7 +181,7 @@ private fun TopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painterResource(R.drawable.ic_logo_diya),
+            painterResource(themedDrawable(R.drawable.ic_logo_diya, R.drawable.ic_logo_diya_night)),
             contentDescription = null,
             modifier = Modifier.size(AppSize.TopBarLogoWidth, AppSize.TopBarLogoHeight),
         )
@@ -247,6 +250,7 @@ private fun StreakCard(
                 modifier = Modifier.size(AppSize.ChevronSmall),
             )
         }
+        val palette = LocalPalette.current
         Row(Modifier.fillMaxWidth()) {
             state.days.forEachIndexed { index, day ->
                 Column(
@@ -254,7 +258,7 @@ private fun StreakCard(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(Modifier.size(AppSize.DayBubbleSlot), contentAlignment = Alignment.Center) {
-                        Box(Modifier.testTag(HomeTags.day(index)).size(day.size.dp).bubble(day.style))
+                        Box(Modifier.testTag(HomeTags.day(index)).size(day.size.dp).bubble(day.style, palette))
                     }
                     Spacer(Modifier.height(AppSpace.XS))
                     Text(
@@ -271,13 +275,17 @@ private fun StreakCard(
     }
 }
 
-private fun Modifier.bubble(style: BubbleStyle): Modifier =
+/** [palette] is read in the composable that calls this, since a modifier cannot read the theme itself. */
+private fun Modifier.bubble(
+    style: BubbleStyle,
+    palette: Palette,
+): Modifier =
     clip(AppShape.Pill).then(
         when (style) {
             BubbleStyle.SAT -> Modifier.background(AppColors.Accent)
             BubbleStyle.TODAY_RING -> Modifier.border(AppSize.TodayRing, AppColors.Accent, AppShape.Pill)
-            BubbleStyle.EMPTY -> Modifier.background(AppColors.Hairline)
-            BubbleStyle.FUTURE -> Modifier.background(AppColors.FutureDay)
+            BubbleStyle.EMPTY -> Modifier.background(palette.hairline)
+            BubbleStyle.FUTURE -> Modifier.background(palette.futureDay)
         },
     )
 
@@ -315,7 +323,7 @@ private fun PausedCard(
                 .padding(horizontal = AppSpace.MD),
             contentAlignment = Alignment.Center,
         ) {
-            Text(stringResource(R.string.home_delete), style = ButtonText, color = AppColors.Destructive)
+            Text(stringResource(R.string.home_delete), style = ButtonText, color = AppColors.DestructiveText)
         }
         Spacer(Modifier.width(AppSpace.XS))
         Box(
@@ -346,7 +354,7 @@ private fun EmptyHome(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(
-            painterResource(R.drawable.img_sitting_figure),
+            painterResource(themedDrawable(R.drawable.img_sitting_figure, R.drawable.img_sitting_figure_night)),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxWidth().aspectRatio(EMPTY_ART_RATIO).clip(AppShape.Base),
@@ -476,8 +484,19 @@ private fun SittingCard(
         Image(
             painterResource(
                 when (card.sky) {
-                    TimeOfDay.MORNING -> R.drawable.img_sky_strip_dawn
-                    TimeOfDay.EVENING -> R.drawable.img_sky_strip_dusk
+                    TimeOfDay.MORNING -> {
+                        themedDrawable(
+                            R.drawable.img_sky_strip_dawn,
+                            R.drawable.img_sky_strip_dawn_night,
+                        )
+                    }
+
+                    TimeOfDay.EVENING -> {
+                        themedDrawable(
+                            R.drawable.img_sky_strip_dusk,
+                            R.drawable.img_sky_strip_dusk_night,
+                        )
+                    }
                 },
             ),
             contentDescription = null,
@@ -582,7 +601,7 @@ private fun MoreMenu(
             MenuRow(
                 icon = R.drawable.ic_delete,
                 label = stringResource(R.string.home_delete),
-                color = AppColors.Destructive,
+                color = AppColors.DestructiveText,
                 onClick = {
                     open = false
                     onDelete()

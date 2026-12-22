@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,11 +43,14 @@ import com.dalmia.anicca.domain.TimedSession
 import com.dalmia.anicca.domain.formatSectionClock
 import com.dalmia.anicca.domain.formatTimer
 import com.dalmia.anicca.player.label
+import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.LightPalette
+import com.dalmia.anicca.ui.theme.LocalPalette
 
 /**
  * The player: TIME SAT, the sections, Skip and Pause; when paused, RESUME and FINISH; the end sheet on top.
@@ -60,6 +64,7 @@ fun PlayerScreen(
     actions: PlayerActions,
     modifier: Modifier = Modifier,
 ) {
+    StatusBarIcons(dark = false)
     val paused = session.isPaused
     Box(modifier.fillMaxSize().background(AppColors.DarkBackground)) {
         Column(
@@ -166,7 +171,8 @@ fun PlayerScreen(
                 }
             }
         }
-        if (showEndSheet) EndSheet(actions)
+        // The player looks the same in both themes, so its end sheet stays light.
+        if (showEndSheet) CompositionLocalProvider(LocalPalette provides LightPalette) { EndSheet(actions) }
     }
 }
 
@@ -305,7 +311,7 @@ private fun EndSheet(actions: PlayerActions) {
                 Text(
                     stringResource(R.string.player_end_delete),
                     style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
-                    color = AppColors.Destructive,
+                    color = AppColors.DestructiveText,
                 )
             }
         }

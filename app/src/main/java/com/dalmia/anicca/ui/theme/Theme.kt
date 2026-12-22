@@ -1,19 +1,34 @@
 package com.dalmia.anicca.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 
-private val colors =
+private val lightColors =
     lightColorScheme(
         primary = AppColors.Accent,
         onPrimary = AppColors.OnAccent,
-        background = AppColors.Background,
-        onBackground = AppColors.Ink,
-        surface = AppColors.Surface,
-        onSurface = AppColors.Ink,
-        outline = AppColors.Hairline,
+        background = LightPalette.background,
+        onBackground = LightPalette.ink,
+        surface = LightPalette.surface,
+        onSurface = LightPalette.ink,
+        outline = LightPalette.hairline,
+        error = AppColors.Destructive,
+    )
+
+private val darkColors =
+    darkColorScheme(
+        primary = AppColors.Accent,
+        onPrimary = AppColors.OnAccent,
+        background = NightPalette.background,
+        onBackground = NightPalette.ink,
+        surface = NightPalette.surface,
+        onSurface = NightPalette.ink,
+        outline = NightPalette.hairline,
         error = AppColors.Destructive,
     )
 
@@ -29,8 +44,13 @@ private val typography =
         labelSmall = AppType.Tab,
     )
 
-/** The Anicca look: flat, one orange accent, Inter. Wrap every screen in this. */
+/** The Anicca look: flat, one orange accent, Inter. Wrap every screen in this. [dark] picks the dark grey colours. */
 @Composable
-fun AniccaTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = colors, typography = typography, content = content)
+fun AniccaTheme(
+    dark: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(LocalPalette provides if (dark) NightPalette else LightPalette) {
+        MaterialTheme(colorScheme = if (dark) darkColors else lightColors, typography = typography, content = content)
+    }
 }

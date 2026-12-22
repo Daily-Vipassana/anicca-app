@@ -3,6 +3,7 @@ package com.dalmia.anicca.data
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
+import com.dalmia.anicca.domain.ThemeMode
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -83,6 +84,7 @@ class CloudSettingsSyncTest {
             tips.markSeen()
             sit.saveStartWithAnapana(false)
             reminders.save(ReminderSettings(morning = Reminder(enabled = true, time = LocalTime.of(5, 45))))
+            DataStoreThemeSettingsRepository(store).save(ThemeMode.DARK)
 
             assertThat(docs.puts.reduce { all, next -> all + next })
                 .containsAtLeast(
@@ -94,6 +96,8 @@ class CloudSettingsSyncTest {
                     true,
                     "morning_minute_of_day",
                     345,
+                    "theme_mode",
+                    "dark",
                 )
         }
 
