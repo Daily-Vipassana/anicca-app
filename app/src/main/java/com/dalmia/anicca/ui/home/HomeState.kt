@@ -6,6 +6,7 @@ import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.domain.StreakWeek
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.domain.achievementsBySitting
@@ -15,9 +16,8 @@ import com.dalmia.anicca.domain.sittingTitle
 import com.dalmia.anicca.domain.sittingWhen
 import com.dalmia.anicca.domain.streakBannerText
 import com.dalmia.anicca.domain.streakBannersBySitting
+import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.domain.timeOfDay
-import com.dalmia.anicca.ui.common.StreakCardState
-import com.dalmia.anicca.ui.common.streakCardState
 import java.time.Instant
 import java.time.ZoneId
 
@@ -44,7 +44,7 @@ data class HomeState(
     val initial: String,
     /** The Google photo, or null to show only the letter. */
     val photoUrl: String?,
-    val streak: StreakCardState,
+    val streak: StreakWeek,
     /** "6:40", or null when nothing is paused. */
     val pausedTimeSat: String?,
     /** Newest first. */
@@ -64,7 +64,7 @@ fun homeState(
     return HomeState(
         initial = user?.initial().orEmpty(),
         photoUrl = user?.photoUrl,
-        streak = streakCardState(sittings, now, zone),
+        streak = streakWeek(sittings, now, zone),
         pausedTimeSat = paused?.let { formatSectionClock(it.timeSatSeconds) },
         cards =
             sittings.sortedByDescending { it.startedAt }.map {

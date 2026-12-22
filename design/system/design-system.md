@@ -109,14 +109,21 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Mockups:** 02, F2Home.
 
 **Streak card**
-- White card with:
-  - the streak flame holding the week count (`assets/icons/streak-flame.svg`),
-  - "N week streak",
-  - a row of 7 day bubbles. A bubble's size grows with the minutes sat that day (12–30 px). Today is a 24 px orange ring until you sit. Future days are a small `#ECEBE7` dot.
+- White card, one row:
+  - the week fire (`assets/icons/week-fire.svg`, orange, grey with no streak) with the week count inside and "Weeks" under it ("Week" for 1),
+  - 7 day circles of one size (`assets/icons/day-*.svg`): orange with a white tick when done, grey filled when missed, a grey ring with the date for days still to come. Today is an orange ring with the date until done, then the tick circle with an extra orange ring. Today's letter is bold.
+  - an arrow on the right.
 - Tapping it opens the streak calendar.
-- With no streak, the flame is grey (`streak-flame-empty.svg`).
-- **When:** top of Home, always, and on Progress All time once there is a session.
+- **When:** top of Home, always, and on Progress.
 - **Rule:** any sitting in a week keeps the streak. There are no goals.
+- **Mockups:** `design/mockups/home-widget/` (2 · Home streak card).
+
+**Home screen widget**
+- The same row as the streak card, without the arrow, plus the small Anicca lamp logo in the top-right corner.
+- Size 4 × 1, not resizable.
+- 16 px corners like other Android widgets (the one exception to 4 px).
+- Tap opens the app. Follows Profile → Theme.
+- **Mockups:** `design/mockups/home-widget/`.
 
 **Streak banner**
 - Orange (`accent`), the white fire icon (`assets/icons/streak-fire.svg`) and white bold text: "N week streak", always in weeks ("52 week streak", not years).
@@ -259,7 +266,9 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 | File | What |
 |---|---|
 | `assets/icons/logo-diya.svg` | App mark: flame and diya base |
-| `assets/icons/streak-flame.svg`, `streak-flame-empty.svg` | Streak flame with the number |
+| `assets/icons/streak-flame.svg`, `streak-flame-empty.svg` | Streak flame with the number (streak calendar) |
+| `assets/icons/week-fire.svg` | Week fire with the number (streak card, widget), tinted orange or grey |
+| `assets/icons/day-done.svg`, `day-done-today.svg`, `day-ring.svg`, `day-missed.svg` | Day circles in the streak card and widget |
 | `assets/icons/streak-fire.svg` | Fire on the streak banner |
 | `assets/icons/flame-small.svg`, `notification-flame.svg` | Small flame, white flame for the notification |
 | `assets/icons/medal.svg` | Gold medal |

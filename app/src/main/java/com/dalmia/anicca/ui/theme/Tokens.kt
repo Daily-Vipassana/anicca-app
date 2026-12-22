@@ -207,7 +207,9 @@ object AppSize {
     val CalendarFlameHeight = 88.dp
     val WeekFlameWidth = 14.dp
     val WeekFlameHeight = 18.dp
-    val DayBubbleSlot = 30.dp
+    val DayCircle = 38.dp
+    val WeekFireWidth = 44.dp
+    val WeekFireHeight = 50.dp
     val TodayRing = 2.dp
     val CalendarRow = 42.dp
     val CalendarFlameColumn = 28.dp

@@ -285,38 +285,14 @@ class StreakTest {
     ) = DaySat(LocalDate.parse("2026-12-14"), kind, minutes * 60, sittings)
 
     @Test
-    fun `a past day with no sitting is a small dot on Home`() {
-        assertThat(homeBubbleSize(day(DayKind.PAST))).isEqualTo(6)
-    }
-
-    @Test
-    fun `a future day is a small dot on Home`() {
-        assertThat(homeBubbleSize(day(DayKind.FUTURE))).isEqualTo(6)
-    }
-
-    @Test
-    fun `today before sitting is a 24 size ring on Home`() {
-        assertThat(homeBubbleSize(day(DayKind.TODAY))).isEqualTo(24)
-    }
-
-    @Test
-    fun `a sat day on Home grows with minutes from 12 to 30`() {
-        assertThat(homeBubbleSize(day(DayKind.PAST, minutes = 1))).isEqualTo(12)
-        assertThat(homeBubbleSize(day(DayKind.PAST, minutes = 62))).isEqualTo(21)
-        assertThat(homeBubbleSize(day(DayKind.TODAY, minutes = 121))).isEqualTo(30)
-    }
-
-    @Test
     fun `bubbles stop growing after two hours`() {
-        assertThat(homeBubbleSize(day(DayKind.PAST, minutes = 300))).isEqualTo(30)
         assertThat(calendarBubbleSize(day(DayKind.PAST, minutes = 300))).isEqualTo(28)
     }
 
     @Test
-    fun `a sitting of under a minute still shows the smallest bubble`() {
+    fun `a sitting of under a minute still shows the smallest calendar bubble`() {
         val short = DaySat(LocalDate.parse("2026-12-14"), DayKind.PAST, secondsSat = 20, sittings = 1)
 
-        assertThat(homeBubbleSize(short)).isEqualTo(12)
         assertThat(calendarBubbleSize(short)).isEqualTo(10)
     }
 

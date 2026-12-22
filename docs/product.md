@@ -54,6 +54,9 @@ Many old students stop practising after their 10-day course. This app makes dail
 - No goals and no "x of y" wording anywhere.
 - Streak calendar: 12 weeks, view only.
 
+### Home screen widget
+- Weekly streak and this week's days, 4 × 1, follows the app theme. Tap opens the app.
+
 ### Add a sitting by hand
 - Fields: date, start time, duration. Save is at the top right.
 
@@ -87,7 +90,6 @@ Many old students stop practising after their 10-day course. This app makes dail
 - Backup and restore
 - Course and seva history (10-day, 20-day, …)
 - Hindi and other languages
-- Home-screen widget (streak + minutes per day)
 - Daily streaks
 - Yearly recap
 
