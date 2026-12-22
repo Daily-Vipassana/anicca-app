@@ -60,11 +60,12 @@ done
 # calling an empty list unset.
 
 # 4. No audio or video in the repo (recordings are VRI copyright and never committed).
-#    Only exception: our own generated singing bowls, app/src/main/res/raw/bowl_*.ogg.
+#    Only exception: our own generated singing bowls, app/src/main/res/raw/bowl_*.ogg and iosApp/Sounds/bowl_*.caf.
 for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
   [[ "$f" =~ ^app/src/main/res/raw/bowl_[a-z0-9_]+\.ogg$ ]] && continue
-  if [[ "$f" =~ \.(mp3|m4a|wav|aac|ogg|flac|opus|mp4|mov|webm)$ ]]; then
-    err "$f: audio/video must not be committed (only our own bowl_*.ogg sounds are allowed)."
+  [[ "$f" =~ ^iosApp/Sounds/bowl_[a-z0-9_]+\.caf$ ]] && continue
+  if [[ "$f" =~ \.(mp3|m4a|wav|aac|ogg|caf|flac|opus|mp4|mov|webm)$ ]]; then
+    err "$f: audio/video must not be committed (only our own bowl_*.ogg and bowl_*.caf sounds are allowed)."
   fi
 done
 

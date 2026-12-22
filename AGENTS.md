@@ -41,7 +41,7 @@ More in `docs/architecture.md`.
 ## 4. Audio (important)
 
 - The app has **no recordings**. Goenka-ji's recordings are VRI copyright and their terms don't allow copying or sharing them, so they stay out of the app unless VRI gives written permission.
-- The only sounds are our own generated bowls in `app/src/main/res/raw/` (made by `design/tools/sounds/`).
+- The only sounds are our own generated bowls in `app/src/main/res/raw/` and their iPhone copies in `iosApp/Sounds/` (both made by `design/tools/sounds/`).
 - **Never commit recordings** to this repo.
 
 ## 5. Commands
@@ -87,7 +87,7 @@ More in `docs/architecture.md`.
 | `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:
-- Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg`. Recordings are never committed.
+- Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg` and `iosApp/Sounds/bowl_*.caf`. Recordings are never committed.
 - Any file over 2 MB, except PNGs under `design/**/png/`.
 
 Only Aman adds override labels.
