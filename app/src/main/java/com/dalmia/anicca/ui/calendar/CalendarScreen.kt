@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -36,6 +37,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import com.dalmia.anicca.R
 import com.dalmia.anicca.ui.common.WeekFire
 import com.dalmia.anicca.ui.theme.AppColors
@@ -144,14 +146,18 @@ private fun WeekRow(
     ) {
         Text(
             week.month.orEmpty(),
-            style = AppType.Caption.copy(fontWeight = FontWeight.Bold),
+            style = MonthStyle,
             color = AppColors.Ink,
+            // "Nov 2025" with a large phone font is wider than the column: it gets smaller, never a second line.
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = MonthMinSize, maxFontSize = MonthStyle.fontSize),
             modifier = Modifier.width(AppSize.CalendarMonthColumn),
         )
         week.days.forEachIndexed { dayIndex, style ->
             val day = DayOfWeek.of(dayIndex + 1).getDisplayName(TextStyle.FULL, locale)
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                Day(style, day, Modifier.testTag(CalendarTags.day(weekIndex, dayIndex)))
+                // Blank: a day of the other month, where a week splits at the 1st.
+                if (style != null) Day(style, day, Modifier.testTag(CalendarTags.day(weekIndex, dayIndex)))
             }
         }
     }
@@ -200,3 +206,6 @@ private fun Day(
         }
     }
 }
+
+private val MonthStyle = AppType.Caption.copy(fontWeight = FontWeight.Bold)
+private val MonthMinSize = 8.sp

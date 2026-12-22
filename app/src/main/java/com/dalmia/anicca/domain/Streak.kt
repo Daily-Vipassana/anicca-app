@@ -3,6 +3,7 @@ package com.dalmia.anicca.domain
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
@@ -33,15 +34,31 @@ data class DaySat(
 data class CalendarWeek(
     val start: LocalDate,
     val days: List<DaySat>,
-    /** The bottom row of the calendar. */
-    val oldest: Boolean = false,
-) {
-    /**
-     * The day whose month the calendar names on this row: the 1st of a month when this week holds one,
-     * and the Monday on the oldest row, so the months below the last 1st are named too.
-     */
-    val monthNamed: LocalDate?
-        get() = days.firstOrNull { it.date.dayOfMonth == 1 }?.date ?: start.takeIf { oldest }
+)
+
+/**
+ * One row on screen: a week, or the part of a week in one month. [days] runs Monday to Sunday,
+ * with null for a day of the other month. [namesMonth] when the row holds its month's 1st, or is the oldest row.
+ */
+data class CalendarRow(
+    val month: YearMonth,
+    val days: List<DaySat?>,
+    val namesMonth: Boolean,
+)
+
+/** A week that holds a 1st, not on Monday, splits in two: the new month's row on top, the old month's under it. */
+fun calendarRows(weeks: List<CalendarWeek>): List<CalendarRow> {
+    val rows =
+        weeks.flatMap { week ->
+            week.days.map { YearMonth.from(it.date) }.distinct().reversed().map { month ->
+                CalendarRow(
+                    month = month,
+                    days = week.days.map { day -> day.takeIf { YearMonth.from(it.date) == month } },
+                    namesMonth = week.days.any { it.date == month.atDay(1) },
+                )
+            }
+        }
+    return rows.mapIndexed { index, row -> if (index == rows.lastIndex) row.copy(namesMonth = true) else row }
 }
 
 /** Number of weeks in a row with a sitting, ending this week (or last week while this one is empty). */
@@ -111,7 +128,7 @@ fun streakCalendar(
     val byDay = sittings.byDay(zone)
     return (0 until weeks).map { back ->
         val start = thisWeek.minusWeeks(back.toLong())
-        CalendarWeek(start, weekDays(start, today, byDay, zone), oldest = back == weeks - 1)
+        CalendarWeek(start, weekDays(start, today, byDay, zone))
     }
 }
 

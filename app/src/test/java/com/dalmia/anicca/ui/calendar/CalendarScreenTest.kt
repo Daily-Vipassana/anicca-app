@@ -2,12 +2,11 @@ package com.dalmia.anicca.ui.calendar
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasAnyDescendant
-import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -93,11 +92,12 @@ class CalendarScreenTest {
     }
 
     @Test
-    fun `shows twelve weeks`() {
+    fun `shows twelve weeks, with one more row for each month that starts mid-week`() {
         show(sittings)
 
-        (0 until 12).forEach { compose.onNodeWithTag(CalendarTags.week(it)).assertExists() }
-        compose.onNodeWithTag(CalendarTags.week(12)).assertDoesNotExist()
+        // 21 September to 20 December: 1 October, 1 November and 1 December start mid-week, so 15 rows.
+        (0 until 15).forEach { compose.onNodeWithTag(CalendarTags.week(it)).assertExists() }
+        compose.onNodeWithTag(CalendarTags.week(15)).assertDoesNotExist()
     }
 
     @Test
@@ -142,15 +142,22 @@ class CalendarScreenTest {
 
     @Test
     fun `scrolling down reaches a session from more than twelve weeks ago`() {
-        show(sittings + sitting("2026-03-03T19:00", 30))
+        // Wednesday 4 March 2026 is 41 weeks before this week, and the only Wednesday evening.
+        show(sittings + sitting("2026-03-04T19:00", 30))
 
-        // Tuesday 3 March 2026 is 41 weeks before this week.
-        compose.onNodeWithTag(CalendarTags.LIST).performScrollToNode(hasTestTag(CalendarTags.week(41)))
-        compose
-            .onNodeWithTag(
-                CalendarTags.day(41, 1),
-            ).assertIsDisplayed()
-            .assertContentDescriptionEquals("Tuesday, evening")
+        compose.onNodeWithTag(CalendarTags.LIST).performScrollToNode(hasContentDescription("Wednesday, evening"))
+        compose.onNodeWithContentDescription("Wednesday, evening").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the week holding the 1st shows December from Tuesday and November on Monday only`() {
+        show(sittings)
+
+        // Row 2 is December from Tuesday 1, row 3 is November with Monday 30 only.
+        compose.onNodeWithTag(CalendarTags.day(2, 0)).assertDoesNotExist()
+        compose.onNodeWithTag(CalendarTags.day(2, 1)).assertExists()
+        compose.onNodeWithTag(CalendarTags.day(3, 0)).assertExists()
+        compose.onNodeWithTag(CalendarTags.day(3, 1)).assertDoesNotExist()
     }
 
     @Test

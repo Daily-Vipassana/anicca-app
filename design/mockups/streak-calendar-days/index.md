@@ -25,6 +25,13 @@ Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are prev
 | B · A month heading above its weeks | [png](png/02-MonthBLight.png) | [png](png/02-MonthBDark.png) |
 | C · The Monday's date on every row | [png](png/02-MonthCLight.png) | [png](png/02-MonthCDark.png) |
 
+## 3 · A week split where a month starts
+
+[Open flow](03-split-weeks.html). Approved by Aman on 2026-12-22
+
+- [Light](png/03-SplitLight.png)
+- [Dark](png/03-SplitDark.png)
+
 ## Rules
 
 - The top uses the same orange fire as the home streak card, with "week streak" under it. The number is only in the fire (Aman, 2026-12-22).
@@ -32,4 +39,5 @@ Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are prev
 - Every day with a session is drawn at one size.
 - A session started before 12 noon is a morning session. From 12 noon on, it is an evening session.
 - The month is named on the left of the row that holds its 1st ("Dec"), and on the oldest row. A month from an earlier year also gets the year ("Nov 2025").
+- A week that holds a 1st, not on a Monday, is two rows: the new month from the 1st on top, then the old month up to its last day. The other days of each row are blank.
 - Scrolling down goes back week by week to the week of the first session. With less history, it still shows 12 weeks.

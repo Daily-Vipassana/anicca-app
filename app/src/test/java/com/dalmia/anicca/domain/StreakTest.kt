@@ -6,6 +6,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.YearMonth
 import java.time.ZoneId
 
 class StreakTest {
@@ -267,25 +268,47 @@ class StreakTest {
     }
 
     @Test
-    fun `a week holding the 1st of a month names it, other weeks do not`() {
-        val weeks = streakCalendar(emptyList(), friday, zone)
-
+    fun `a week holding a 1st splits into the new month on top and the old month under it`() {
         // The week of Monday 30 November holds Tuesday 1 December.
-        assertThat(weeks[2].monthNamed).isEqualTo(LocalDate.parse("2026-12-01"))
-        assertThat(weeks[1].monthNamed).isNull()
+        val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 3))
+
+        val (december, november) = rows[2] to rows[3]
+        assertThat(december.month).isEqualTo(YearMonth.of(2026, 12))
+        assertThat(december.days.map { it?.date?.dayOfMonth }).containsExactly(null, 1, 2, 3, 4, 5, 6).inOrder()
+        assertThat(december.namesMonth).isTrue()
+        assertThat(november.month).isEqualTo(YearMonth.of(2026, 11))
+        assertThat(november.days.map { it?.date?.dayOfMonth })
+            .containsExactly(30, null, null, null, null, null, null)
+            .inOrder()
     }
 
     @Test
-    fun `the oldest week names its month even without a 1st`() {
-        // Over 4 weeks the oldest starts on Monday 23 November and holds no 1st.
-        val oldest = streakCalendar(emptyList(), friday, zone, weeks = 4).last()
+    fun `a week without a 1st stays one row and names no month`() {
+        val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 2))
 
-        assertThat(oldest.monthNamed).isEqualTo(LocalDate.parse("2026-11-23"))
+        assertThat(rows).hasSize(2)
+        assertThat(rows[0].namesMonth).isFalse()
+        assertThat(rows[0].days.none { it == null }).isTrue()
     }
 
     @Test
-    fun `the calendar can show a different number of weeks`() {
-        assertThat(streakCalendar(emptyList(), friday, zone, weeks = 4)).hasSize(4)
+    fun `a month starting on a Monday does not split its week`() {
+        // Monday 1 June 2026.
+        val june = streakCalendar(emptyList(), at("2026-06-03T09:00"), zone, weeks = 1)
+
+        val rows = calendarRows(june)
+
+        assertThat(rows).hasSize(1)
+        assertThat(rows[0].namesMonth).isTrue()
+    }
+
+    @Test
+    fun `the oldest row names its month even without a 1st`() {
+        // Over 2 weeks the oldest starts on Monday 7 December and holds no 1st.
+        val rows = calendarRows(streakCalendar(emptyList(), friday, zone, weeks = 2))
+
+        assertThat(rows.last().namesMonth).isTrue()
+        assertThat(rows.last().month).isEqualTo(YearMonth.of(2026, 12))
     }
 
     // --- Morning and evening ---

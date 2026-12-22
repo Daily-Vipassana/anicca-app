@@ -4,21 +4,25 @@ import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.DayKind
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.TimeOfDay
+import com.dalmia.anicca.domain.calendarRows
 import com.dalmia.anicca.domain.streakCalendar
 import com.dalmia.anicca.domain.weeklyStreak
 import java.time.Instant
-import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /** How a calendar day is drawn: a circle for when it was sat, else a small dot. */
 enum class DotStyle { MORNING, EVENING, BOTH, EMPTY, FUTURE }
 
-/** One week, Monday to Sunday, and the month named on it ("Dec", or "Dec 2025" for an earlier year). */
+/**
+ * One row, Monday to Sunday, with null for a day of the other month where a week splits,
+ * and the month named on it ("Dec", or "Dec 2025" for an earlier year).
+ */
 @Immutable
 data class CalendarWeekRow(
     val month: String?,
-    val days: List<DotStyle>,
+    val days: List<DotStyle?>,
 )
 
 @Immutable
@@ -37,10 +41,11 @@ fun calendarState(
     CalendarState(
         streakWeeks = weeklyStreak(sittings, now, zone),
         weeks =
-            streakCalendar(sittings, now, zone).map { week ->
+            calendarRows(streakCalendar(sittings, now, zone)).map { row ->
                 CalendarWeekRow(
-                    week.monthNamed?.let { monthName(it, now.atZone(zone).year) },
-                    week.days.map { day ->
+                    if (row.namesMonth) monthName(row.month, now.atZone(zone).year) else null,
+                    row.days.map { day ->
+                        if (day == null) return@map null
                         val morning = TimeOfDay.MORNING in day.times
                         val evening = TimeOfDay.EVENING in day.times
                         when {
@@ -59,6 +64,6 @@ private val ThisYear = DateTimeFormatter.ofPattern("MMM")
 private val EarlierYear = DateTimeFormatter.ofPattern("MMM yyyy")
 
 private fun monthName(
-    first: LocalDate,
+    month: YearMonth,
     thisYear: Int,
-): String = (if (first.year == thisYear) ThisYear else EarlierYear).format(first)
+): String = (if (month.year == thisYear) ThisYear else EarlierYear).format(month)
