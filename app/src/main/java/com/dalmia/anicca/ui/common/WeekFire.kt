@@ -4,11 +4,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -43,7 +43,8 @@ fun WeekFire(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val scale = if (large) 2 else 1
-        Box(Modifier.size(AppSize.WeekFireWidth * scale, AppSize.WeekFireHeight * scale)) {
+        val height = AppSize.WeekFireHeight * scale
+        Box(Modifier.size(AppSize.WeekFireWidth * scale, height)) {
             Image(
                 painterResource(R.drawable.ic_week_fire),
                 contentDescription = null,
@@ -56,7 +57,7 @@ fun WeekFire(
                 style = style.copy(fontSize = style.fontSize * scale),
                 color = Color(0xFF21211F), // same in both themes: dark number on the orange fire
                 maxLines = 1,
-                modifier = Modifier.align(NumberPosition),
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = height * NUMBER_TOP),
             )
         }
         if (!large) {
@@ -69,5 +70,5 @@ fun WeekFire(
     }
 }
 
-/** The number sits in the round lower body of the fire, below the centre of the drawing. */
-private val NumberPosition = BiasAlignment(horizontalBias = 0f, verticalBias = 0.35f)
+/** The number starts just under halfway down the fire, in its round lower part: the same as the widget (20 of 41). */
+private const val NUMBER_TOP = 0.49f

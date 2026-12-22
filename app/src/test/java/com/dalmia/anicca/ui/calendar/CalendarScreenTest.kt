@@ -78,7 +78,9 @@ class CalendarScreenTest {
     fun `shows the streak and the day letters`() {
         show(sittings)
 
-        compose.onNodeWithText("3 week streak").assertIsDisplayed()
+        // The 3 is in the fire; the words under it are read out with the number.
+        compose.onNodeWithContentDescription("3 week streak").assertIsDisplayed()
+        compose.onNodeWithText("3 week streak").assertDoesNotExist()
         compose.onNodeWithText("M").assertIsDisplayed()
         compose.onAllNodesWithText("T").assertCountEquals(2)
         compose.onAllNodesWithText("S").assertCountEquals(2)
@@ -117,7 +119,7 @@ class CalendarScreenTest {
     fun `with no sittings the streak is zero and no day is marked`() {
         show(emptyList())
 
-        compose.onNodeWithText("0 week streak").assertIsDisplayed()
+        compose.onNodeWithContentDescription("0 week streak").assertIsDisplayed()
         compose.onAllNodesWithContentDescription("morning", substring = true).assertCountEquals(0)
         compose.onAllNodesWithContentDescription("evening", substring = true).assertCountEquals(0)
     }

@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -85,7 +86,14 @@ fun CalendarScreen(
         ) {
             WeekFire(state.streakWeeks, large = true)
             Spacer(Modifier.height(AppSpace.MD))
-            Text(stringResource(R.string.home_streak, state.streakWeeks), style = AppType.Stat, color = AppColors.Ink)
+            // The number is in the fire, so the words under it leave it out. Screen readers still hear "2 week streak".
+            val spoken = stringResource(R.string.home_streak, state.streakWeeks)
+            Text(
+                stringResource(R.string.calendar_streak),
+                style = AppType.Stat,
+                color = AppColors.Ink,
+                modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
+            )
         }
         Spacer(Modifier.height(AppSpace.XL))
         Row(Modifier.fillMaxWidth().padding(bottom = AppSpace.SM)) {

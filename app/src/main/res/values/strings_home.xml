@@ -44,6 +44,7 @@
     <string name="home_tip_next">Next</string>
     <string name="home_tip_done">Done</string>
     <string name="calendar_back">Back</string>
+    <string name="calendar_streak">week streak</string>
     <string name="calendar_day_morning">%1$s, morning</string>
     <string name="calendar_day_evening">%1$s, evening</string>
     <string name="calendar_day_both">%1$s, morning and evening</string>
