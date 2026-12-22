@@ -38,7 +38,7 @@ Many old students stop practising after their 10-day course. This app makes dail
 - One sitting screen with:
   - a sky picture (dawn or dusk by time of day)
   - "Morning Sitting", "Afternoon Sitting" (from noon), "Evening Sitting" (from 4 PM) or "Night Sitting" (8 PM to 4 AM)
-  - an orange streak banner under the sky ("10 week streak", "1 year streak") on the first sitting of a week that reaches a 4, 10 or 25 week streak, or a whole number of years
+  - an orange streak banner under the sky ("10 week streak") on the first sitting of each week
   - Time
   - the achievements it earned (e.g. "Longest sitting this month")
 - Buttons: Share and Done.

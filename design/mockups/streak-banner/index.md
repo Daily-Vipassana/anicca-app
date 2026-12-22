@@ -18,11 +18,11 @@ Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are prev
 
 ## Rules
 
-- A sitting gets the banner when it is the first sitting of its Monday-to-Sunday week, and the weekly streak at that week reaches 4, 10 or 25 weeks, or any multiple of 52.
+- Sitting screen and Home card: the first sitting of each Monday-to-Sunday week gets the banner, with the weekly streak at that week. No special treatment for any number of weeks (Aman, 2026-12-22; the mockups show 10 weeks and 1 year, which now reads "52 week streak").
 - "First" means the earliest by start time. If it is deleted, the next one that week gets the banner. A sitting added by hand earlier in the week takes it.
 - The streak is counted only from sittings up to that week, so later sittings never change an old banner.
-- Text: "4 week streak", "10 week streak", "25 week streak", then "1 year streak", "2 year streak" and so on.
+- Text: always "N week streak", also past a year: "52 week streak", "104 week streak".
 - Orange banner, the white fire icon, white bold text.
 - Sitting screen: full width, directly under the sky. The Streak number next to Time is gone.
 - Home card: a small banner with 4 px corners, above Achievements. The streak card at the top of Home does not change.
-- Share image: a full-width strip along the bottom edge, below the achievements, on every sitting, not only milestones: "6 week streak", "1 year streak". It replaces the "🔥 N week streak" line. No sitting's image turns gold any more. (Aman, 2026-12-22: the share image shows the streak the same way on every sitting.)
+- Share image: a full-width strip along the bottom edge, below the achievements, on every sitting: "6 week streak". It replaces the "🔥 N week streak" line. No sitting's image turns gold any more. (Aman, 2026-12-22: the share image shows the streak the same way on every sitting.)

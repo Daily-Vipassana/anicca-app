@@ -12,7 +12,7 @@ One image, no Story/Post choice. Android's share menu does the rest.
 - Colours follow the same four times of day. One special look: deep green for a gold "Longest" medal.
 - Morning is golden yellow, not orange, so the orange streak banner stands out from it (Aman, 2026-12-22).
 - Time: "1h", "45m", "1h 15m" (no zero parts). Seconds show only under a minute: "34s".
-- No bottom line. The weekly streak is the orange banner along the bottom edge ("6 week streak", "1 year streak"), on every image. See `design/mockups/streak-banner/`.
+- No bottom line. The weekly streak is the orange banner along the bottom edge ("6 week streak"), on every image. See `design/mockups/streak-banner/`.
 - Small sun/moon circle top left, small diya + "Anicca" top right. White text, darker at the bottom so it always reads.
 - 4:5 image (1080 × 1350).
 - No "sit" wording anywhere on the image.

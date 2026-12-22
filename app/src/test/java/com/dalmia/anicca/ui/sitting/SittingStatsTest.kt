@@ -27,14 +27,14 @@ class SittingStatsTest {
     val compose = createComposeRule()
 
     @Test
-    fun `a 2 year streak banner and a long time each stay on one line`() {
+    fun `a 104 week streak banner and a long time each stay on one line`() {
         val today = LocalDateTime.parse("2026-12-18T06:00").atZone(ZoneOffset.UTC)
         val weekly =
             (0L until 104L).map { Sitting("w$it", today.minusWeeks(it).toInstant(), 4500, SittingSource.MANUAL) }
         val state = sittingState(weekly.first(), weekly, today.toInstant(), ZoneOffset.UTC)
         compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onShare = {}, onDone = {}) } }
 
-        assertThat(layoutOf("2 year streak").lineCount).isEqualTo(1)
+        assertThat(layoutOf("104 week streak").lineCount).isEqualTo(1)
         assertOneFullLine("1h 15m")
     }
 

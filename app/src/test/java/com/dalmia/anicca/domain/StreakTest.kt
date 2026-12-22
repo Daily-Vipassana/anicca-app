@@ -345,22 +345,22 @@ class StreakTest {
     ): Int? = streakBannersBySitting(sittings, zone)[id]
 
     @Test
-    fun `the first sitting of the 4th 10th 25th 52nd and 104th week in a row gets a banner`() {
+    fun `the first sitting of every week in a row gets a banner with the streak so far`() {
         val sittings = weeksInARow(104)
 
-        assertThat(streakBannersBySitting(sittings, zone).values.sorted()).containsExactly(4, 10, 25, 52, 104).inOrder()
+        assertThat(streakBannersBySitting(sittings, zone).values.sorted()).isEqualTo((1..104).toList())
     }
 
     @Test
-    fun `the 5th week in a row gets no banner`() {
+    fun `each week's banner counts the weeks so far`() {
         val sittings = weeksInARow(5)
 
-        assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isNull()
+        assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isEqualTo(5)
         assertThat(bannerWeeks(sittings, "2026-12-07T06:00")).isEqualTo(4)
     }
 
     @Test
-    fun `the second sitting of a milestone week gets no banner`() {
+    fun `the second sitting of a week gets no banner`() {
         val sittings = weeksInARow(4) + sat("2026-12-16T06:00")
 
         assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isEqualTo(4)
@@ -368,7 +368,7 @@ class StreakTest {
     }
 
     @Test
-    fun `when the first sitting of a milestone week is deleted the next one gets the banner`() {
+    fun `when the first sitting of a week is deleted the next one gets the banner`() {
         val sittings = weeksInARow(4).filterNot { it.id == "2026-12-14T06:00" } + sat("2026-12-16T06:00")
 
         assertThat(bannerWeeks(sittings, "2026-12-16T06:00")).isEqualTo(4)
@@ -395,7 +395,7 @@ class StreakTest {
         // Three weeks, a week with nothing, then one more: a 1 week streak, not 4.
         val sittings = weeksInARow(5).filterNot { it.id == "2026-12-07T06:00" }
 
-        assertThat(streakBannersBySitting(sittings, zone)).isEmpty()
+        assertThat(bannerWeeks(sittings, "2026-12-14T06:00")).isEqualTo(1)
     }
 
     @Test
@@ -412,11 +412,11 @@ class StreakTest {
     }
 
     @Test
-    fun `banner text is in weeks below a year and in years after`() {
+    fun `banner text is always in weeks, also past a year`() {
         assertThat(streakBannerText(4)).isEqualTo("4 week streak")
         assertThat(streakBannerText(10)).isEqualTo("10 week streak")
         assertThat(streakBannerText(25)).isEqualTo("25 week streak")
-        assertThat(streakBannerText(52)).isEqualTo("1 year streak")
-        assertThat(streakBannerText(104)).isEqualTo("2 year streak")
+        assertThat(streakBannerText(52)).isEqualTo("52 week streak")
+        assertThat(streakBannerText(104)).isEqualTo("104 week streak")
     }
 }

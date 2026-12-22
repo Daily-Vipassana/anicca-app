@@ -187,7 +187,7 @@ class ShareImageTest {
     }
 
     @Test
-    fun `every milestone 4 10 25 52 and 104 gets the banner`() {
+    fun `the banner reads the streak in weeks at 4 10 25 52 and 104`() {
         val banners =
             listOf(4, 10, 25, 52, 104).map { weeks ->
                 val today = sitting("today", "2026-12-15T06:00")
@@ -195,7 +195,7 @@ class ShareImageTest {
             }
 
         assertThat(banners)
-            .containsExactly("4 week streak", "10 week streak", "25 week streak", "1 year streak", "2 year streak")
+            .containsExactly("4 week streak", "10 week streak", "25 week streak", "52 week streak", "104 week streak")
             .inOrder()
     }
 
@@ -326,12 +326,12 @@ class ShareImageTest {
     }
 
     @Test
-    fun `the second session of the 52nd week reads 1 year`() {
+    fun `the second session of the 52nd week reads 52 weeks`() {
         val first = sitting("first", "2026-12-14T06:00")
         val second = sitting("second", "2026-12-15T06:00")
 
         val image = shareImage(second, earlierWeeks(51) + first + second, zone)
 
-        assertThat(image.streakBanner).isEqualTo("1 year streak")
+        assertThat(image.streakBanner).isEqualTo("52 week streak")
     }
 }

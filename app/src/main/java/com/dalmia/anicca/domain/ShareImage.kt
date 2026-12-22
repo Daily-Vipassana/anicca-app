@@ -16,7 +16,7 @@ data class ShareImage(
     val headline: String,
     val time: String,
     val achievements: List<Achievement>,
-    /** The weekly streak at this sitting, e.g. "6 week streak" or "1 year streak". Null with no streak. */
+    /** The weekly streak at this sitting, e.g. "6 week streak". Null with no streak. */
     val streakBanner: String?,
 )
 

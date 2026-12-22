@@ -56,9 +56,9 @@ fun weeklyStreak(
 }
 
 /**
- * The streak banner: the first sitting of a week (earliest by start, then by id) gets one when the
- * weekly streak at that week reaches 4, 10 or 25 weeks, or any whole number of years (52 weeks).
- * Returns the week count by sitting id; sittings with no banner are left out. Later sittings never change it.
+ * The streak banner: the first sitting of each week (earliest by start, then by id) gets one, with the
+ * weekly streak at that week. Returns the week count by sitting id; other sittings are left out.
+ * Later sittings never change it.
  */
 fun streakBannersBySitting(
     sittings: List<Sitting>,
@@ -72,17 +72,13 @@ fun streakBannersBySitting(
         if (week == lastWeek) return@forEach
         streak = if (lastWeek == week.minusWeeks(1)) streak + 1 else 1
         lastWeek = week
-        if (streak in BANNER_WEEKS || streak % WEEKS_IN_YEAR == 0) banners[sitting.id] = streak
+        banners[sitting.id] = streak
     }
     return banners
 }
 
-/** "10 week streak", or "1 year streak" for 52 weeks, "2 year streak" for 104. */
-fun streakBannerText(weeks: Int): String =
-    if (weeks % WEEKS_IN_YEAR == 0) "${weeks / WEEKS_IN_YEAR} year streak" else "$weeks week streak"
-
-private val BANNER_WEEKS = setOf(4, 10, 25)
-private const val WEEKS_IN_YEAR = 52
+/** "10 week streak". Always in weeks, also past a year ("52 week streak"). */
+fun streakBannerText(weeks: Int): String = "$weeks week streak"
 
 /** This week, Monday to Sunday. */
 fun daysThisWeek(

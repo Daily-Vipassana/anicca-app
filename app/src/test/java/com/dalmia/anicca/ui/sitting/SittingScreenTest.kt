@@ -112,21 +112,21 @@ class SittingScreenTest {
     }
 
     @Test
-    fun `the first sitting of a 52nd week in a row shows a 1 year streak`() {
+    fun `the first sitting of a 52nd week in a row shows 52 week streak, not years`() {
         show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)) + weeksBefore(51))
 
-        compose.onNodeWithText("1 year streak").assertIsDisplayed()
+        compose.onNodeWithText("52 week streak").assertIsDisplayed()
     }
 
     @Test
-    fun `a sitting that is not a milestone shows no banner`() {
+    fun `the first sitting of any week shows its streak, not only milestones`() {
         show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)) + weeksBefore(5))
 
-        compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
+        compose.onNodeWithText("6 week streak").assertIsDisplayed()
     }
 
     @Test
-    fun `the second sitting of a milestone week shows no banner`() {
+    fun `the second sitting of a week shows no banner`() {
         val first = sitting("first", "2026-12-15T06:00", 1800)
         show("today", listOf(first, sitting("today", "2026-12-18T06:02", 1800)) + weeksBefore(9))
 

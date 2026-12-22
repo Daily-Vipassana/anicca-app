@@ -114,10 +114,10 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Rule:** any sitting in a week keeps the streak. There are no goals.
 
 **Streak banner**
-- Orange (`accent`), the white fire icon (`assets/icons/streak-fire.svg`) and white bold text: "4 week streak", "10 week streak", "25 week streak", then "1 year streak", "2 year streak" and so on.
+- Orange (`accent`), the white fire icon (`assets/icons/streak-fire.svg`) and white bold text: "N week streak", always in weeks ("52 week streak", not years).
 - **Sitting screen:** full width, directly under the sky. **Home card:** a small 4 px banner inside the card, above Achievements. **Share image:** a full-width strip along the bottom edge.
-- **When, sitting screen and Home card:** only on the first sitting of a week (earliest first) when the weekly streak at that week reaches 4, 10 or 25 weeks, or any multiple of 52. Counted only from sittings up to that week, so later sittings never change it.
-- **When, share image:** on every sitting, with the weekly streak at that sitting ("6 week streak"; "1 year streak" at each multiple of 52).
+- **When, sitting screen and Home card:** on the first sitting of each week (earliest first), with the weekly streak at that week. Counted only from sittings up to that week, so later sittings never change it.
+- **When, share image:** on every sitting, with the weekly streak at that sitting.
 - **Mockups:** `design/mockups/streak-banner/`.
 
 **Sitting card**

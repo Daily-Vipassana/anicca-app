@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
@@ -161,7 +162,8 @@ class HomeScreenTest {
     fun `one day sat reads as one day`() {
         show(listOf(sitting("2026-12-18T06:00", 30)))
 
-        compose.onNodeWithText("1 week streak").assertIsDisplayed()
+        // The sitting's own card has a "1 week streak" strip too.
+        compose.onNodeWithTag(HomeTags.STREAK_CARD).assertIsDisplayed().assertTextContains("1 week streak")
         compose.onNodeWithText("1 day this week").assertIsDisplayed()
     }
 
@@ -594,7 +596,7 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `only the first sitting of a milestone week gets the banner`() {
+    fun `only the first sitting of a week gets the banner`() {
         val earlier =
             (1L..9L).map {
                 sitting(
@@ -613,11 +615,11 @@ class HomeScreenTest {
 
     @Test
     fun `a card with a streak banner shows it above Achievements`() {
-        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakBanner = "1 year streak")
+        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakBanner = "52 week streak")
 
         val banner = compose.onNodeWithTag(STREAK_BANNER_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
         val label = compose.onNodeWithText("Achievements").getUnclippedBoundsInRoot()
-        compose.onNodeWithText("1 year streak").assertIsDisplayed()
+        compose.onNodeWithText("52 week streak").assertIsDisplayed()
         assertThat(label.top).isAtLeast(banner.bottom)
     }
 
