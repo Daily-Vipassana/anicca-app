@@ -209,14 +209,15 @@ internal fun BarChart(
         }
 
         if (trend) {
-            val points = values.mapIndexed { i, v -> Offset(center(i), y(v ?: 0L)) }
-            drawPath(polyline(points), AppColors.Accent, style = solidLine())
-            listOf(0, values.lastIndex).forEach { i ->
-                drawCircle(palette.surface, gap + AppSize.Hairline.toPx(), points[i])
-                drawCircle(AppColors.Accent, gap, points[i])
+            // A missing value (a month with no average) is left out, so the line joins the months either side.
+            val points = values.mapIndexedNotNull { i, v -> v?.let { i to Offset(center(i), y(it)) } }
+            drawPath(polyline(points.map { it.second }), AppColors.Accent, style = solidLine())
+            listOf(points.first(), points.last()).forEachIndexed { end, (i, point) ->
+                drawCircle(palette.surface, gap + AppSize.Hairline.toPx(), point)
+                drawCircle(AppColors.Accent, gap, point)
                 val text = measurer.measure(progressTime(values[i] ?: 0L, locale), BoldMeta)
-                val left = if (i == 0) 0f else size.width - text.size.width
-                drawLabel(text, Offset(left, points[i].y - 2 * gap - text.size.height), palette)
+                val left = if (end == 0) 0f else size.width - text.size.width
+                drawLabel(text, Offset(left, point.y - 2 * gap - text.size.height), palette)
             }
         }
     }

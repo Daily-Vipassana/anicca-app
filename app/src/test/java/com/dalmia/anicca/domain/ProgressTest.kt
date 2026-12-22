@@ -444,7 +444,7 @@ class ProgressTest {
 
         val lengths = averageLengthPerMonth(sessions, months, zone)
 
-        assertThat(lengths).containsExactly(minutes(45), 0L, minutes(20)).inOrder()
+        assertThat(lengths).containsExactly(minutes(45), null, minutes(20)).inOrder()
     }
 
     // Time per practice

@@ -172,14 +172,14 @@ fun monthsSinceFirst(
     return (0..ChronoUnit.MONTHS.between(first, YearMonth.from(today))).map { first.plusMonths(it) }
 }
 
-/** Average session length in each of [months], 0 for a month with no sessions. */
+/** Average session length in each of [months]; null for a month with no sessions, which has no average. */
 fun averageLengthPerMonth(
     sittings: List<Sitting>,
     months: List<YearMonth>,
     zone: ZoneId,
-): List<Long> {
+): List<Long?> {
     val byMonth = sittings.groupBy { YearMonth.from(it.localDate(zone)) }
-    return months.map { month -> totals(byMonth[month].orEmpty(), zone).averageSeconds }
+    return months.map { month -> byMonth[month]?.let { totals(it, zone).averageSeconds } }
 }
 
 /**

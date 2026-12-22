@@ -104,7 +104,7 @@ internal fun AllTimeCards(
         TotalsCard(all, before = null)
         if (sittings.isNotEmpty()) StreakCard(streak, onClick = onStreak)
         if (showsChart(hours)) TrendCard(R.string.progress_hours_per_month, hours, years)
-        if (showsChart(lengths)) TrendCard(R.string.progress_average_length, lengths, years)
+        if (showsChart(lengths.map { it ?: 0L })) TrendCard(R.string.progress_average_length, lengths, years)
     }
 }
 
@@ -272,15 +272,17 @@ private fun RecentCard(
 @Composable
 private fun TrendCard(
     @StringRes title: Int,
-    values: List<Long>,
+    values: List<Long?>,
     years: List<String?>,
 ) {
     // The chart and its percentage end at the latest month with time: on the 1st, before the first session,
     // an empty month would otherwise show as a 100% drop.
-    val end = values.indexOfLast { it > 0 } + 1
+    val end = values.indexOfLast { (it ?: 0L) > 0 } + 1
     val shown = values.take(end)
+    val first = shown.first() ?: 0L
+    val last = shown.last() ?: 0L
     // Compared in whole minutes, as the values at the ends of the line are written.
-    ChartCard(title, change = percentChange(shown.first() / SECONDS_PER_MINUTE, shown.last() / SECONDS_PER_MINUTE)) {
+    ChartCard(title, change = percentChange(first / SECONDS_PER_MINUTE, last / SECONDS_PER_MINUTE)) {
         BarChart(shown, years.take(end), trend = true)
     }
 }

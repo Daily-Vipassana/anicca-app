@@ -62,8 +62,8 @@ name: 17 - Progress - All time
 - assertVisible: "Average"
 - assertNotVisible: "Previous"
 - assertNotVisible: "Next"
-- assertNotVisible: "Up"
-- assertNotVisible: "Down"
+# The totals card has no arrows on All time, but the Hours per month chart below it does once there are
+# two months of sessions, so arrows are not checked here (ProgressScreenTest covers the totals card).
 - assertVisible: "[0-9]+ week streak"
 - takeScreenshot: 17-all-time-top
 
