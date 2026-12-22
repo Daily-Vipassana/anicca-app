@@ -76,6 +76,7 @@ Each flow records a video.
 The flows work on an account that already has sittings and has already seen the tips:
 - They check the streak as a pattern ("at least 1 week"), not a fixed number.
 - They find the card they added by its when-line, and delete it at the end, so the account ends as it started.
+  A flow that fails half way leaves its card behind. Delete it by hand: a card with the same when-line makes later flows fail.
 - Maestro runs a folder's flows in any order, so each flow signs in on its own when it needs to.
 
 ## Phone checklist (manual, after merge)
