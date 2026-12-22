@@ -55,6 +55,35 @@ fun weeklyStreak(
     return streak
 }
 
+/**
+ * The streak banner: the first sitting of a week (earliest by start, then by id) gets one when the
+ * weekly streak at that week reaches 4, 10 or 25 weeks, or any whole number of years (52 weeks).
+ * Returns the week count by sitting id; sittings with no banner are left out. Later sittings never change it.
+ */
+fun streakBannersBySitting(
+    sittings: List<Sitting>,
+    zone: ZoneId,
+): Map<String, Int> {
+    val banners = mutableMapOf<String, Int>()
+    var lastWeek: LocalDate? = null
+    var streak = 0
+    sittings.sortedWith(compareBy({ it.startedAt }, { it.id })).forEach { sitting ->
+        val week = weekStartOf(sitting.localDate(zone))
+        if (week == lastWeek) return@forEach
+        streak = if (lastWeek == week.minusWeeks(1)) streak + 1 else 1
+        lastWeek = week
+        if (streak in BANNER_WEEKS || streak % WEEKS_IN_YEAR == 0) banners[sitting.id] = streak
+    }
+    return banners
+}
+
+/** "10 week streak", or "1 year streak" for 52 weeks, "2 year streak" for 104. */
+fun streakBannerText(weeks: Int): String =
+    if (weeks % WEEKS_IN_YEAR == 0) "${weeks / WEEKS_IN_YEAR} year streak" else "$weeks week streak"
+
+private val BANNER_WEEKS = setOf(4, 10, 25)
+private const val WEEKS_IN_YEAR = 52
+
 /** This week, Monday to Sunday. */
 fun daysThisWeek(
     sittings: List<Sitting>,

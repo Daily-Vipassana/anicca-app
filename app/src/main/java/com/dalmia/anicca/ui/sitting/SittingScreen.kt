@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -34,7 +35,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -48,6 +48,7 @@ import com.dalmia.anicca.domain.formatSittingDuration
 import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.achievements.Badge
 import com.dalmia.anicca.ui.achievements.label
+import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -70,7 +71,7 @@ fun TimeOfDay.skyImage(): Int =
         TimeOfDay.EVENING -> R.drawable.img_sky_dusk
     }
 
-/** One sitting: the sky, its title, time and streak, the achievements it earned, then Share and Done. */
+/** One sitting: the sky, any streak banner, its title and time, the achievements it earned, then Share and Done. */
 @Composable
 fun SittingScreen(
     state: SittingState,
@@ -96,6 +97,14 @@ fun SittingScreen(
                 RoundButton(R.drawable.ic_back, stringResource(R.string.sitting_back), onBack)
             }
         }
+        state.streakBanner?.let {
+            StreakBanner(
+                it,
+                AppType.Body,
+                PaddingValues(horizontal = AppSpace.LG, vertical = AppSpace.SM),
+                Modifier.fillMaxWidth(),
+            )
+        }
         Column(
             Modifier
                 .weight(1f)
@@ -109,14 +118,7 @@ fun SittingScreen(
                 Spacer(Modifier.height(AppSpace.XS))
                 Text(state.title, style = AppType.ScreenTitle, color = AppColors.Ink)
                 Spacer(Modifier.height(AppSpace.XL))
-                Row(Modifier.fillMaxWidth()) {
-                    Stat(stringResource(R.string.sitting_time), state.time, Modifier.weight(1f))
-                    Stat(
-                        stringResource(R.string.sitting_streak),
-                        pluralStringResource(R.plurals.sitting_streak_weeks, state.streakWeeks, state.streakWeeks),
-                        Modifier.weight(1f),
-                    )
-                }
+                Stat(stringResource(R.string.sitting_time), state.time)
                 if (state.parts.isNotEmpty()) {
                     Spacer(Modifier.height(AppSpace.XL))
                     PartSplit(state.parts)

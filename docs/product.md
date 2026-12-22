@@ -38,15 +38,16 @@ Many old students stop practising after their 10-day course. This app makes dail
 - One sitting screen with:
   - a sky picture (dawn or dusk by time of day)
   - "Morning Sitting", "Afternoon Sitting" (from noon), "Evening Sitting" (from 4 PM) or "Night Sitting" (8 PM to 4 AM)
-  - Time and Streak
-  - an optional gold achievement card (e.g. "Longest sitting this month")
+  - an orange streak banner under the sky ("10 week streak", "1 year streak") on the first sitting of a week that reaches a 4, 10 or 25 week streak, or a whole number of years
+  - Time
+  - the achievements it earned (e.g. "Longest sitting this month")
 - Buttons: Share and Done.
 
 ### Home
 - App name top-left, + (add a sitting by hand) and profile avatar top-right.
 - Weekly streak card with a flame icon, "N week streak", and this week's day bubbles.
 - Paused sitting card with Resume / Delete.
-- Sitting cards: when, title, time, sky strip, optional medal, and a Share row that opens the share image for that sitting.
+- Sitting cards: when, title, time, the same streak banner (smaller), sky strip, optional medal, and a Share row that opens the share image for that sitting.
 
 ### Streak
 - **Strava rule:** at least one sitting in a calendar week keeps the streak alive.

@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +25,7 @@ import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.ShareImage
 import com.dalmia.anicca.domain.ShareTheme
 import com.dalmia.anicca.ui.achievements.BadgeRow
+import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -76,15 +78,6 @@ private fun ShareTheme.colors(): ShareColors =
             )
         }
 
-        ShareTheme.GOLD -> {
-            ShareColors(
-                AppColors.ShareGoldTop,
-                AppColors.ShareGoldMiddle,
-                AppColors.ShareGoldBottom,
-                AppColors.ShareGoldCircle,
-            )
-        }
-
         ShareTheme.DEEP -> {
             ShareColors(
                 AppColors.ShareDeepTop,
@@ -98,6 +91,7 @@ private fun ShareTheme.colors(): ShareColors =
 /**
  * The share image (4:5): a gradient that darkens toward the bottom, a sun/moon circle top left,
  * the diya and "Anicca" top right, and the headline, time, one line and any achievements at the bottom in white.
+ * A streak milestone has an orange banner along the bottom edge in place of the line.
  * Drawn on screen and, scaled up, into the shared PNG.
  */
 @Composable
@@ -110,29 +104,38 @@ fun ShareCard(
         modifier
             .size(AppSize.ShareImageWidth, AppSize.ShareImageHeight)
             .clip(AppShape.Base)
-            .background(Brush.verticalGradient(listOf(colors.top, colors.middle, colors.bottom)))
-            .padding(AppSpace.XXL),
+            .background(Brush.verticalGradient(listOf(colors.top, colors.middle, colors.bottom))),
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(AppSize.ShareCircle).clip(AppShape.Pill).background(colors.circle))
+        Column(Modifier.weight(1f).padding(AppSpace.XXL)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(AppSize.ShareCircle).clip(AppShape.Pill).background(colors.circle))
+                Spacer(Modifier.weight(1f))
+                Image(
+                    painterResource(R.drawable.ic_logo_diya),
+                    contentDescription = null,
+                    modifier = Modifier.size(AppSize.ShareLogoWidth, AppSize.ShareLogoHeight),
+                )
+                Spacer(Modifier.width(AppSpace.XS))
+                Text(stringResource(R.string.share_brand), style = AppType.ShareBrand, color = AppColors.DarkText)
+            }
             Spacer(Modifier.weight(1f))
-            Image(
-                painterResource(R.drawable.ic_logo_diya),
-                contentDescription = null,
-                modifier = Modifier.size(AppSize.ShareLogoWidth, AppSize.ShareLogoHeight),
-            )
-            Spacer(Modifier.width(AppSpace.XS))
-            Text(stringResource(R.string.share_brand), style = AppType.ShareBrand, color = AppColors.DarkText)
-        }
-        Spacer(Modifier.weight(1f))
-        Text(image.headline, style = AppType.ShareHeadline, color = AppColors.DarkText)
-        Spacer(Modifier.height(AppSpace.SM))
-        Text(image.time, style = AppType.ShareTime, color = AppColors.DarkText)
-        Spacer(Modifier.height(AppSpace.LG))
-        Text(image.line, style = AppType.ShareLine, color = AppColors.DarkText)
-        if (image.achievements.isNotEmpty()) {
+            Text(image.headline, style = AppType.ShareHeadline, color = AppColors.DarkText)
             Spacer(Modifier.height(AppSpace.SM))
-            BadgeRow(image.achievements, AppSize.BadgeShare, onShareImage = true)
+            Text(image.time, style = AppType.ShareTime, color = AppColors.DarkText)
+            Spacer(Modifier.height(AppSpace.LG))
+            image.line?.let { Text(it, style = AppType.ShareLine, color = AppColors.DarkText) }
+            if (image.achievements.isNotEmpty()) {
+                Spacer(Modifier.height(AppSpace.SM))
+                BadgeRow(image.achievements, AppSize.BadgeShare, onShareImage = true)
+            }
+        }
+        image.streakBanner?.let {
+            StreakBanner(
+                it,
+                AppType.Title,
+                PaddingValues(horizontal = AppSpace.XXL, vertical = AppSpace.MD),
+                Modifier.fillMaxWidth(),
+            )
         }
     }
 }

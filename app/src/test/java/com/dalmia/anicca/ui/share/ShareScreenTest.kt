@@ -32,6 +32,7 @@ import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.achievements.AchievementTags
+import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -93,8 +94,12 @@ class ShareScreenTest {
     }
 
     /** Shows the card itself with [achievements], so the test does not depend on the achievement rules. */
-    private fun showCard(achievements: List<Achievement>) {
-        val image = ShareImage(ShareTheme.DAWN, "Morning Vipassana", "1h 5m", "🔥 6 week streak", achievements)
+    private fun showCard(
+        achievements: List<Achievement>,
+        streakBanner: String? = null,
+    ) {
+        val line = if (streakBanner == null) "🔥 6 week streak" else null
+        val image = ShareImage(ShareTheme.DAWN, "Morning Vipassana", "1h 5m", line, achievements, streakBanner)
         compose.setContent { AniccaTheme { ShareCard(image, Modifier.testTag(ShareTags.CARD)) } }
     }
 
@@ -139,6 +144,28 @@ class ShareScreenTest {
 
         compose.onNodeWithText("Achievements").assertDoesNotExist()
         compose.onAllNodesWithTag(AchievementTags.BADGE).assertCountEquals(0)
+    }
+
+    @Test
+    fun `a milestone image has the streak banner along its bottom edge and no streak line`() {
+        showCard(listOf(Achievement(AchievementKind.LONGEST_MONTH)), streakBanner = "10 week streak")
+
+        val card = compose.onNodeWithTag(ShareTags.CARD).getUnclippedBoundsInRoot()
+        val banner = compose.onNodeWithTag(STREAK_BANNER_TAG).assertIsDisplayed().getUnclippedBoundsInRoot()
+        compose.onNodeWithText("10 week streak").assertIsDisplayed()
+        compose.onNodeWithText("🔥 6 week streak").assertDoesNotExist()
+        insideCard(compose.onNodeWithText("Longest sitting this month"))
+        assertThat(banner.bottom).isEqualTo(card.bottom)
+        assertThat(banner.left).isEqualTo(card.left)
+        assertThat(banner.right).isEqualTo(card.right)
+    }
+
+    @Test
+    fun `an image that is not a milestone keeps the streak line and has no banner`() {
+        showCard(emptyList())
+
+        compose.onNodeWithText("🔥 6 week streak").assertIsDisplayed()
+        compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
     }
 
     @Test

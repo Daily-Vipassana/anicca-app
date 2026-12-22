@@ -16,6 +16,8 @@ import com.dalmia.anicca.domain.formatSittingDuration
 import com.dalmia.anicca.domain.homeBubbleSize
 import com.dalmia.anicca.domain.sittingTitle
 import com.dalmia.anicca.domain.sittingWhen
+import com.dalmia.anicca.domain.streakBannerText
+import com.dalmia.anicca.domain.streakBannersBySitting
 import com.dalmia.anicca.domain.timeOfDay
 import com.dalmia.anicca.domain.weeklyStreak
 import java.time.Instant
@@ -51,6 +53,8 @@ data class SittingCardState(
     val parts: List<Pair<Section, String>> = emptyList(),
     /** Every badge this sitting earned, in the order shown. */
     val achievements: List<Achievement> = emptyList(),
+    /** "10 week streak" on the first sitting of a milestone week, else null. */
+    val streakBanner: String? = null,
 )
 
 @Immutable
@@ -76,6 +80,7 @@ fun homeState(
 ): HomeState {
     val week = daysThisWeek(sittings, now, zone)
     val achievements = achievementsBySitting(sittings, zone)
+    val banners = streakBannersBySitting(sittings, zone)
     return HomeState(
         initial = user?.initial().orEmpty(),
         photoUrl = user?.photoUrl,
@@ -114,6 +119,7 @@ fun homeState(
                             if (seconds > 0) section to formatSittingDuration(seconds) else null
                         },
                     achievements = achievements[it.id].orEmpty(),
+                    streakBanner = banners[it.id]?.let(::streakBannerText),
                 )
             },
     )

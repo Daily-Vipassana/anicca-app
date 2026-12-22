@@ -28,6 +28,7 @@ import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.achievements.AchievementTags
+import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -64,10 +65,6 @@ class SittingScreenTest {
         partSeconds = partSeconds,
     )
 
-    /** One sitting a week for the five weeks before this one. */
-    private val earlierWeeks =
-        (1L..5L).map { sitting("w$it", LocalDateTime.parse("2026-12-08T06:00").minusWeeks(it - 1).toString(), 600) }
-
     private fun show(
         id: String,
         sittings: List<Sitting>,
@@ -82,15 +79,15 @@ class SittingScreenTest {
     }
 
     @Test
-    fun `a morning sitting shows its title, when, time and streak`() {
+    fun `a morning sitting shows its title, when and time, and no Streak number`() {
         show("today", listOf(sitting("today", "2026-12-18T06:02", 30 * 60 + 52)))
 
         compose.onNodeWithText("Today at 6:02 AM").assertIsDisplayed()
         compose.onNodeWithText("Morning Sitting").assertIsDisplayed()
         compose.onNodeWithText("Time").assertIsDisplayed()
         compose.onNodeWithText("30m 52s").assertIsDisplayed()
-        compose.onNodeWithText("Streak").assertIsDisplayed()
-        compose.onNodeWithText("1 week").assertIsDisplayed()
+        compose.onNodeWithText("Streak").assertDoesNotExist()
+        compose.onNodeWithText("1 week").assertDoesNotExist()
     }
 
     @Test
@@ -102,11 +99,38 @@ class SittingScreenTest {
         compose.onNodeWithText("1h").assertIsDisplayed()
     }
 
-    @Test
-    fun `the streak counts weeks across all sittings`() {
-        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)) + earlierWeeks)
+    /** One sitting a week for the [weeks] weeks before this one. */
+    private fun weeksBefore(weeks: Long) =
+        (1L..weeks).map { sitting("w$it", LocalDateTime.parse("2026-12-08T06:00").minusWeeks(it - 1).toString(), 600) }
 
-        compose.onNodeWithText("6 weeks").assertIsDisplayed()
+    @Test
+    fun `the first sitting of a 10th week in a row shows the streak banner`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)) + weeksBefore(9))
+
+        compose.onNodeWithTag(STREAK_BANNER_TAG).assertIsDisplayed()
+        compose.onNodeWithText("10 week streak").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the first sitting of a 52nd week in a row shows a 1 year streak`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)) + weeksBefore(51))
+
+        compose.onNodeWithText("1 year streak").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a sitting that is not a milestone shows no banner`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)) + weeksBefore(5))
+
+        compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the second sitting of a milestone week shows no banner`() {
+        val first = sitting("first", "2026-12-15T06:00", 1800)
+        show("today", listOf(first, sitting("today", "2026-12-18T06:02", 1800)) + weeksBefore(9))
+
+        compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
     }
 
     /** Shows the screen itself with [achievements], so the test does not depend on the achievement rules. */
@@ -120,7 +144,7 @@ class SittingScreenTest {
                         "Morning Sitting",
                         TimeOfDay.MORNING,
                         "1h 5m",
-                        6,
+                        null,
                         achievements,
                         parts,
                     ),

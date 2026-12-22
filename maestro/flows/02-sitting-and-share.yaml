@@ -39,8 +39,8 @@ name: 02 - Sitting screen and share
     visible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
     timeout: 5000
 - assertVisible: "Time"
-- assertVisible: "Streak"
-- assertVisible: "1 week"
+# No Streak number next to Time (design/mockups/streak-banner)
+- assertNotVisible: "Streak"
 - assertVisible: "Done"
 - takeScreenshot: 02-sitting
 # Share
