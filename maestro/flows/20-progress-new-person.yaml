@@ -1,0 +1,68 @@
+# Mockup row 5 · New person (design/mockups/progress/05-new-person.html), second screen: after the first session, on Week
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# The account's own sessions decide what Week shows, so the flow reads the Sessions number on Week,
+# adds a session by hand, and checks the number went up by one.
+# The first screen (no sessions yet) needs an empty account: it shows only right after 14-delete-your-account.yaml.
+appId: com.dalmia.anicca.debug
+name: 20 - Progress - New person
+---
+- launchApp:
+    clearState: true
+- startRecording: 20-progress-new-person
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
+- tapOn: "Skip"
+
+# Week before: remember the number under Sessions
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible:
+      selected: true
+      containsChild: "Week"
+    timeout: 5000
+- copyTextFrom:
+    text: "[0-9,]+"
+    below: "Sessions"
+- evalScript: ${output.before = parseInt(maestro.copiedText.replace(/,/g, ''))}
+- takeScreenshot: 20-week-before
+
+# A session today, added by hand with the form's defaults
+- tapOn: "Home"
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+
+# Week after: one more session, and the week's cards show
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- tapOn: "Week"
+- extendedWaitUntil:
+    visible: "Time each day"
+    timeout: 5000
+- copyTextFrom:
+    text: "[0-9,]+"
+    below: "Sessions"
+- assertTrue: ${parseInt(maestro.copiedText.replace(/,/g, '')) == output.before + 1}
+- takeScreenshot: 20-week-after
+- scrollUntilVisible:
+    element: "Morning and evening"
+    direction: DOWN
+- stopRecording

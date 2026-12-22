@@ -36,6 +36,7 @@ import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
+import com.dalmia.anicca.ui.common.StreakCardState
 import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat

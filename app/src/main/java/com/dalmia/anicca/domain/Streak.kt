@@ -144,7 +144,7 @@ private fun grow(
 /** The local day [this] sitting started on. */
 fun Sitting.localDate(zone: ZoneId): LocalDate = startedAt.atZone(zone).toLocalDate()
 
-private fun List<Sitting>.byDay(zone: ZoneId): Map<LocalDate, List<Sitting>> = groupBy { it.localDate(zone) }
+internal fun List<Sitting>.byDay(zone: ZoneId): Map<LocalDate, List<Sitting>> = groupBy { it.localDate(zone) }
 
 private fun weekDays(
     start: LocalDate,

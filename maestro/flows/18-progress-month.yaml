@@ -1,0 +1,101 @@
+# Mockup row 3 · Month (design/mockups/progress/03-month.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds two sessions by hand first, today and on the 1st of last month, so there is a month before this one
+# to go back to and two months for Hours per month, even on a new account.
+# Time per practice is not checked: it shows only for sessions timed in the app.
+appId: com.dalmia.anicca.debug
+name: 18 - Progress - Month
+---
+- launchApp:
+    clearState: true
+- startRecording: 18-progress-month
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
+- tapOn: "Skip"
+
+# A session today, added by hand with the form's defaults
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# A session on the 1st of last month
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Date"
+- tapOn: "Change to previous month"
+- tapOn: "[A-Za-z]+, [A-Za-z]+ 1, [0-9]+"
+- tapOn: "Done"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+
+# Progress opens on All time
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- assertVisible:
+    selected: true
+    containsChild: "All time"
+
+# Month: only the back arrow, the totals, then the calendar shaded from Less to More
+- tapOn: "Month"
+- extendedWaitUntil:
+    visible: "Time each day"
+    timeout: 5000
+- assertVisible:
+    selected: true
+    containsChild: "Month"
+- assertVisible: "Previous"
+- assertNotVisible: "Next"
+- assertVisible: "Total time"
+- assertVisible: "Sessions"
+- assertVisible: "Days"
+- assertVisible: "Average"
+- takeScreenshot: 18-month-top
+- scrollUntilVisible:
+    element: "More"
+    direction: DOWN
+- assertVisible: "Less"
+- scrollUntilVisible:
+    element: "Hours per month"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Morning and evening"
+    direction: DOWN
+- takeScreenshot: 18-month-mid
+- scrollUntilVisible:
+    element: "Session length"
+    direction: DOWN
+- takeScreenshot: 18-month-end
+
+# Back one month: the forward arrow appears
+- scrollUntilVisible:
+    element: "Previous"
+    direction: UP
+- tapOn: "Previous"
+- extendedWaitUntil:
+    visible: "Next"
+    timeout: 5000
+- assertVisible: "Total time"
+- assertVisible: "Time each day"
+- takeScreenshot: 18-month-past
+- stopRecording

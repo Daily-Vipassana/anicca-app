@@ -1,0 +1,103 @@
+# Mockup row 4 · Year (design/mockups/progress/04-year.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Adds two sessions by hand first, today and on the 1st of this month last year, so there is a year before
+# this one to go back to and two years for Hours per year, even on a new account.
+appId: com.dalmia.anicca.debug
+name: 19 - Progress - Year
+---
+- launchApp:
+    clearState: true
+- startRecording: 19-progress-year
+- tapOn: "Continue with Google"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
+- tapOn: "Skip"
+
+# A session today, added by hand with the form's defaults
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# A session on the 1st of this month last year: 12 months back
+- tapOn: "Add a sitting by hand"
+- extendedWaitUntil:
+    visible: "Start time"
+    timeout: 5000
+- tapOn: "Date"
+- repeat:
+    times: 12
+    commands:
+      - tapOn: "Change to previous month"
+- tapOn: "[A-Za-z]+, [A-Za-z]+ 1, [0-9]+"
+- tapOn: "Done"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Share"
+    timeout: 10000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+
+# Progress opens on All time
+- tapOn: "Progress"
+- extendedWaitUntil:
+    visible: "Total time"
+    timeout: 10000
+- assertVisible:
+    selected: true
+    containsChild: "All time"
+
+# Year: this year's number between the arrows, only the back arrow, then the totals
+- tapOn: "Year"
+- extendedWaitUntil:
+    visible: "Hours per year"
+    timeout: 5000
+- assertVisible:
+    selected: true
+    containsChild: "Year"
+- assertVisible: "[0-9]{4}"
+- assertVisible: "Previous"
+- assertNotVisible: "Next"
+- assertVisible: "Total time"
+- assertVisible: "Sessions"
+- assertVisible: "Days"
+- assertVisible: "Average"
+- takeScreenshot: 19-year-top
+# This year's running total against last year's, then a square for every day
+- scrollUntilVisible:
+    element: "Total time over the year"
+    direction: DOWN
+- assertVisible: "This year"
+- assertVisible: "Last year"
+- scrollUntilVisible:
+    element: "More"
+    direction: DOWN
+- assertVisible: "Time each day"
+- assertVisible: "Less"
+- takeScreenshot: 19-year-end
+
+# Back one year: the forward arrow appears
+- scrollUntilVisible:
+    element: "Previous"
+    direction: UP
+- tapOn: "Previous"
+- extendedWaitUntil:
+    visible: "Next"
+    timeout: 5000
+- assertVisible: "Total time"
+- scrollUntilVisible:
+    element: "Total time over the year"
+    direction: DOWN
+- takeScreenshot: 19-year-past
+- stopRecording

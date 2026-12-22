@@ -3,7 +3,6 @@ package com.dalmia.anicca.ui.home
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,21 +50,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.achievements.BadgeRow
 import com.dalmia.anicca.ui.common.StreakBanner
-import com.dalmia.anicca.ui.common.StreakFlame
+import com.dalmia.anicca.ui.common.StreakCard
+import com.dalmia.anicca.ui.common.StreakCardTags
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.nav.BottomBar
 import com.dalmia.anicca.ui.nav.Tab
@@ -81,7 +79,7 @@ import com.dalmia.anicca.ui.theme.themedDrawable
 
 /** Test tags, also handy for Maestro. */
 object HomeTags {
-    const val STREAK_CARD = "streak-card"
+    const val STREAK_CARD = StreakCardTags.CARD
     const val ADD = "add"
     const val AVATAR = "avatar"
     const val DELETE_CONFIRM = "delete-confirm"
@@ -92,7 +90,7 @@ object HomeTags {
 
     fun card(id: String) = "card-$id"
 
-    fun day(index: Int) = "day-$index"
+    fun day(index: Int) = StreakCardTags.day(index)
 }
 
 @Composable
@@ -216,78 +214,6 @@ private fun TopBar(
         }
     }
 }
-
-@Composable
-private fun StreakCard(
-    state: StreakCardState,
-    onClick: () -> Unit,
-) {
-    val openLabel = stringResource(R.string.home_open_calendar)
-    val letters = stringArrayResource(R.array.home_day_letters)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(AppShape.Base)
-            .background(AppColors.Surface)
-            .testTag(HomeTags.STREAK_CARD)
-            .clickable(role = Role.Button, onClickLabel = openLabel, onClick = onClick)
-            .padding(AppSpace.LG),
-        verticalArrangement = Arrangement.spacedBy(AppSpace.LG),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            StreakFlame(state.weeks)
-            Spacer(Modifier.width(AppSpace.MD))
-            Text(
-                stringResource(R.string.home_streak, state.weeks),
-                style = AppType.Title,
-                color = AppColors.Ink,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                painterResource(R.drawable.ic_chevron_right),
-                contentDescription = null,
-                tint = AppColors.Ink,
-                modifier = Modifier.size(AppSize.ChevronSmall),
-            )
-        }
-        val palette = LocalPalette.current
-        Row(Modifier.fillMaxWidth()) {
-            state.days.forEachIndexed { index, day ->
-                Column(
-                    Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Box(Modifier.size(AppSize.DayBubbleSlot), contentAlignment = Alignment.Center) {
-                        Box(Modifier.testTag(HomeTags.day(index)).size(day.size.dp).bubble(day.style, palette))
-                    }
-                    Spacer(Modifier.height(AppSpace.XS))
-                    Text(
-                        letters[index],
-                        style =
-                            AppType.Caption.copy(
-                                fontWeight = if (day.isToday) FontWeight.Bold else FontWeight.Normal,
-                            ),
-                        color = AppColors.Ink,
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** [palette] is read in the composable that calls this, since a modifier cannot read the theme itself. */
-private fun Modifier.bubble(
-    style: BubbleStyle,
-    palette: Palette,
-): Modifier =
-    clip(AppShape.Pill).then(
-        when (style) {
-            BubbleStyle.SAT -> Modifier.background(AppColors.Accent)
-            BubbleStyle.TODAY_RING -> Modifier.border(AppSize.TodayRing, AppColors.Accent, AppShape.Pill)
-            BubbleStyle.EMPTY -> Modifier.background(palette.hairline)
-            BubbleStyle.FUTURE -> Modifier.background(palette.futureDay)
-        },
-    )
 
 @Composable
 private fun PausedCard(

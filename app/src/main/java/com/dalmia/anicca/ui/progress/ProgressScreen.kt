@@ -1,171 +1,515 @@
 package com.dalmia.anicca.ui.progress
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import com.dalmia.anicca.R
-import com.dalmia.anicca.ui.nav.BottomBar
-import com.dalmia.anicca.ui.nav.Tab
+import com.dalmia.anicca.domain.Period
+import com.dalmia.anicca.domain.Section
+import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.Totals
+import com.dalmia.anicca.domain.averageBeforeLast
+import com.dalmia.anicca.domain.averageLengthPerMonth
+import com.dalmia.anicca.domain.between
+import com.dalmia.anicca.domain.dailyAverageSeconds
+import com.dalmia.anicca.domain.firstSessionDate
+import com.dalmia.anicca.domain.lengthBuckets
+import com.dalmia.anicca.domain.monthsSinceFirst
+import com.dalmia.anicca.domain.morningEvening
+import com.dalmia.anicca.domain.partTotals
+import com.dalmia.anicca.domain.percentChange
+import com.dalmia.anicca.domain.periodLabel
+import com.dalmia.anicca.domain.runningTotalByMonth
+import com.dalmia.anicca.domain.secondsPerDay
+import com.dalmia.anicca.domain.secondsPerMonth
+import com.dalmia.anicca.domain.secondsPerPeriod
+import com.dalmia.anicca.domain.showsChart
+import com.dalmia.anicca.domain.totals
+import com.dalmia.anicca.ui.common.PartSplit
+import com.dalmia.anicca.ui.common.StreakCard
+import com.dalmia.anicca.ui.common.streakCardState
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import java.time.Instant
+import java.time.LocalDate
+import java.time.Month
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
+import kotlin.math.abs
+import java.time.format.TextStyle as DateStyle
 
-/** What the Progress screen shows, already formatted. */
-data class ProgressState(
-    val weekTime: String,
-    val weekSittings: String,
-    val weekDays: String,
-    /** Bar heights as a share of the chart, oldest first; the last bar is this week. */
-    val bars: List<Float>,
-    /** Short month names under the chart, e.g. "Sep", "Oct". */
-    val months: List<String>,
-    val allTime: String,
-    val allSittings: String,
-    val average: String,
-)
+/** Test tags for the arrow and percentage next to each number on the totals card. */
+internal object ProgressTags {
+    const val CHANGE_TOTAL = "change-total"
+    const val CHANGE_SESSIONS = "change-sessions"
+    const val CHANGE_DAYS = "change-days"
+    const val CHANGE_AVERAGE = "change-average"
+}
 
-/** Progress: this week, the last 12 weeks as bars, and all time. Null state while loading. */
+/** All time: the totals, the streak card, then hours per month and average session length since the first session. */
 @Composable
-fun ProgressScreen(
-    state: ProgressState?,
-    onHome: () -> Unit,
-    onSit: () -> Unit,
+internal fun AllTimeCards(
+    sittings: List<Sitting>,
+    now: Instant,
+    zone: ZoneId,
+    onStreak: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.fillMaxSize().background(AppColors.Background)) {
-        Box(Modifier.fillMaxWidth().background(AppColors.Surface).statusBarsPadding()) {
-            Text(
-                stringResource(R.string.progress_title),
-                style = AppType.Title,
-                color = AppColors.Ink,
-                modifier = Modifier.padding(horizontal = AppSpace.LG, vertical = AppSpace.MD),
-            )
+    val today = now.atZone(zone).toLocalDate()
+    val all = remember(sittings) { totals(sittings, zone) }
+    val streak = remember(sittings, now) { streakCardState(sittings, now, zone) }
+    val months = remember(sittings, today) { monthsSinceFirst(sittings, today, zone) }
+    val hours = remember(sittings, months) { secondsPerMonth(sittings, months, zone) }
+    val lengths = remember(sittings, months) { averageLengthPerMonth(sittings, months, zone) }
+    val years = months.mapIndexed { i, month -> "${month.year}".takeIf { i == 0 || month.monthValue == 1 } }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
+        TotalsCard(all, before = null)
+        if (sittings.isNotEmpty()) StreakCard(streak, onClick = onStreak)
+        if (showsChart(hours)) TrendCard(R.string.progress_hours_per_month, hours, years)
+        if (showsChart(lengths)) TrendCard(R.string.progress_average_length, lengths, years)
+    }
+}
+
+/**
+ * Week, Month or Year: the period row, the totals against the whole period before, then the period's cards.
+ * [back] is how many periods before the current one are shown.
+ */
+@Composable
+internal fun PeriodCards(
+    period: Period,
+    sittings: List<Sitting>,
+    today: LocalDate,
+    zone: ZoneId,
+    back: Int,
+    onBack: () -> Unit,
+    onNext: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val current = period.startOf(today)
+    val start = period.shift(current, -back)
+    val first = remember(sittings) { firstSessionDate(sittings, zone) }
+    val now = remember(sittings, period, start) { totals(sittings.between(start, period.endOf(start), zone), zone) }
+    val before =
+        remember(sittings, period, start) {
+            val previous = period.shift(start, -1)
+            totals(sittings.between(previous, period.endOf(previous), zone), zone)
         }
-        Column(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(AppSpace.SM),
-            verticalArrangement = Arrangement.spacedBy(AppSpace.SM),
-        ) {
-            if (state != null) {
-                StatsCard(
-                    title = stringResource(R.string.progress_this_week),
-                    stats =
-                        listOf(
-                            stringResource(R.string.progress_time) to state.weekTime,
-                            stringResource(R.string.progress_sittings) to state.weekSittings,
-                            stringResource(R.string.progress_days) to state.weekDays,
-                        ),
-                )
-                ChartCard(bars = state.bars, months = state.months)
-                StatsCard(
-                    title = stringResource(R.string.progress_all_time),
-                    stats =
-                        listOf(
-                            stringResource(R.string.progress_time) to state.allTime,
-                            stringResource(R.string.progress_sittings) to state.allSittings,
-                            stringResource(R.string.progress_average) to state.average,
-                        ),
-                )
+    val locale = LocalLocale.current.platformLocale
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
+        PeriodRow(
+            label = periodLabel(period, start, today, locale),
+            onBack = onBack.takeIf { first != null && start > period.startOf(first) },
+            onNext = onNext.takeIf { start < current },
+        )
+        TotalsCard(now, before)
+        if (sittings.isNotEmpty()) {
+            when (period) {
+                Period.WEEK -> WeekCards(sittings, start, today, zone)
+                Period.MONTH -> MonthCards(sittings, start, today, zone)
+                Period.YEAR -> YearCards(sittings, start, today, zone)
             }
         }
-        BottomBar(Tab.PROGRESS, onHome = onHome, onSit = onSit, onProgress = {})
     }
 }
 
 @Composable
-private fun Card(content: @Composable () -> Unit) {
-    Column(
+private fun WeekCards(
+    sittings: List<Sitting>,
+    start: LocalDate,
+    today: LocalDate,
+    zone: ZoneId,
+) {
+    val end = Period.WEEK.endOf(start)
+    val days = remember(sittings, start, today) { secondsPerDay(sittings, start, end, today, zone) }
+    val dayAverage = remember(sittings, start) { dailyAverageSeconds(sittings, start, zone) }
+    val halves = remember(sittings, start, today) { morningEvening(sittings, start, end, today, zone) }
+    val parts = remember(sittings, start) { partTotals(sittings.between(start, end, zone)) }
+    val todayIndex =
+        ChronoUnit.DAYS
+            .between(start, today)
+            .toInt()
+            .takeIf { it < DAYS_PER_WEEK }
+    val letters = stringArrayResource(R.array.home_day_letters).toList()
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
+        ChartCard(R.string.progress_time_each_day) {
+            BarChart(
+                days,
+                letters,
+                accent = todayIndex,
+                boldBelow = todayIndex,
+                labelBars = true,
+                average = dayAverage,
+            )
+        }
+        RecentCard(Period.WEEK, R.string.progress_hours_per_week, sittings, start, zone)
+        ChartCard(R.string.progress_morning_evening) { WeekHalves(halves, todayIndex, letters) }
+        PracticeCard(parts)
+    }
+}
+
+@Composable
+private fun MonthCards(
+    sittings: List<Sitting>,
+    start: LocalDate,
+    today: LocalDate,
+    zone: ZoneId,
+) {
+    val end = Period.MONTH.endOf(start)
+    val days = remember(sittings, start, today) { secondsPerDay(sittings, start, end, today, zone) }
+    val halves = remember(sittings, start, today) { morningEvening(sittings, start, end, today, zone) }
+    val inMonth = remember(sittings, start) { sittings.between(start, end, zone) }
+    val lengths = lengthBuckets(inMonth)
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
+        ChartCard(R.string.progress_time_each_day) {
+            MonthCalendar(start, days, today)
+            HeatLegend()
+        }
+        RecentCard(Period.MONTH, R.string.progress_hours_per_month, sittings, start, zone)
+        ChartCard(R.string.progress_morning_evening) { MonthHalves(halves) }
+        PracticeCard(partTotals(inMonth))
+        if (lengths.isNotEmpty()) ChartCard(R.string.progress_session_length) { SessionLengths(lengths) }
+    }
+}
+
+@Composable
+private fun YearCards(
+    sittings: List<Sitting>,
+    start: LocalDate,
+    today: LocalDate,
+    zone: ZoneId,
+) {
+    val year = start.year
+    val firstYear = remember(sittings) { firstSessionDate(sittings, zone)?.year } ?: year
+    val years = remember(sittings, start) { secondsPerPeriod(sittings, Period.YEAR, start, year - firstYear + 1, zone) }
+    val lastMonth = if (year == today.year) today.monthValue else MONTHS
+    val thisYear = remember(sittings, year, lastMonth) { runningTotalByMonth(sittings, year, lastMonth, zone) }
+    // Left out in the first year of practice: there is nothing to compare with.
+    val lastYear =
+        remember(sittings, year) {
+            runningTotalByMonth(sittings, year - 1, MONTHS, zone).takeIf {
+                it.last() >
+                    0
+            }
+        }
+    val days =
+        remember(sittings, start, today) { secondsPerDay(sittings, start, Period.YEAR.endOf(start), today, zone) }
+    val locale = LocalLocale.current.platformLocale
+    val letters = Month.entries.map { it.getDisplayName(DateStyle.NARROW, locale) }
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpace.MD)) {
+        if (showsChart(years)) {
+            ChartCard(R.string.progress_hours_per_year) {
+                BarChart(years, years.indices.map { "${firstYear + it}" }, labelBars = true)
+            }
+        }
+        ChartCard(R.string.progress_year_total) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpace.LG)) {
+                // A past year is named by its number: "2025" against "2024".
+                val current = year == today.year
+                KeyItem(if (current) stringResource(R.string.progress_this_year) else "$year", dashed = false)
+                if (lastYear != null) {
+                    KeyItem(if (current) stringResource(R.string.progress_last_year) else "${year - 1}", dashed = true)
+                }
+            }
+            Spacer(Modifier.height(AppSpace.LG))
+            RunningTotalChart(thisYear, lastYear, letters)
+        }
+        ChartCard(R.string.progress_time_each_day) {
+            YearGrid(start, days, letters)
+            HeatLegend()
+        }
+    }
+}
+
+/** Hours per week or month: the 12 periods up to the one shown, with their average as a dashed line and a tag. */
+@Composable
+private fun RecentCard(
+    period: Period,
+    @StringRes title: Int,
+    sittings: List<Sitting>,
+    start: LocalDate,
+    zone: ZoneId,
+) {
+    val values = remember(sittings, period, start) { secondsPerPeriod(sittings, period, start, RECENT, zone) }
+    if (!showsChart(values)) return
+    val average = remember(sittings, period, start) { averageBeforeLast(sittings, period, start, RECENT, zone) }
+    val starts = (RECENT - 1 downTo 0).map { period.shift(start, -it) }
+    val locale = LocalLocale.current.platformLocale
+    val labels =
+        starts.mapIndexed { i, date ->
+            val show = if (period == Period.WEEK) i == 0 || date.month != starts[i - 1].month else i in MONTH_LABELS
+            date.month.getDisplayName(DateStyle.SHORT, locale).takeIf { show }
+        }
+    ChartCard(title) { BarChart(values, labels, average = average.takeIf { it > 0 }) }
+}
+
+/** One bar per month with an orange line through their tops; the percentage from the first month to the latest. */
+@Composable
+private fun TrendCard(
+    @StringRes title: Int,
+    values: List<Long>,
+    years: List<String?>,
+) {
+    // The chart and its percentage end at the latest month with time: on the 1st, before the first session,
+    // an empty month would otherwise show as a 100% drop.
+    val end = values.indexOfLast { it > 0 } + 1
+    val shown = values.take(end)
+    ChartCard(title, change = percentChange(shown.first(), shown.last())) {
+        BarChart(shown, years.take(end), trend = true)
+    }
+}
+
+@Composable
+private fun PracticeCard(parts: Map<Section, Long>) {
+    if (parts.isEmpty()) return
+    val locale = LocalLocale.current.platformLocale
+    ChartCard(R.string.progress_time_per_practice) { PartSplit(parts.toList(), time = { progressTime(it, locale) }) }
+}
+
+@Composable
+private fun KeyItem(
+    label: String,
+    dashed: Boolean,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpace.SM)) {
+        Canvas(Modifier.size(AppSpace.LG, AppSpace.XS)) {
+            drawLine(
+                if (dashed) AppColors.InkSoft else AppColors.Accent,
+                Offset(0f, size.height / 2),
+                Offset(size.width, size.height / 2),
+                size.height,
+                cap = if (dashed) StrokeCap.Butt else StrokeCap.Round,
+                pathEffect =
+                    if (dashed) {
+                        PathEffect.dashPathEffect(
+                            floatArrayOf(size.width / 3, size.width / 3),
+                        )
+                    } else {
+                        null
+                    },
+            )
+        }
+        Text(label, style = SmallBold, color = AppColors.Ink)
+    }
+}
+
+/** The ‹ period › row. A null action hides its arrow but keeps its room, so the name stays centred. */
+@Composable
+private fun PeriodRow(
+    label: String,
+    onBack: (() -> Unit)?,
+    onNext: (() -> Unit)?,
+) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        PeriodArrow(R.drawable.ic_back, R.string.progress_previous, onBack, Alignment.CenterStart)
+        Text(label, Modifier.weight(1f), style = PeriodLabel, color = AppColors.Ink, textAlign = TextAlign.Center)
+        PeriodArrow(R.drawable.ic_chevron_right, R.string.progress_next, onNext, Alignment.CenterEnd)
+    }
+}
+
+@Composable
+private fun PeriodArrow(
+    @DrawableRes icon: Int,
+    @StringRes description: Int,
+    onClick: (() -> Unit)?,
+    alignment: Alignment,
+) {
+    Box(
         Modifier
-            .fillMaxWidth()
-            .background(AppColors.Surface, AppShape.Base)
-            .padding(AppSpace.LG),
+            .size(AppSize.TouchMin)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
+        contentAlignment = alignment,
     ) {
+        if (onClick != null) {
+            Box(
+                Modifier.size(AppSpace.XXL).border(AppSize.Hairline, AppColors.Hairline, AppShape.Base),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painterResource(icon),
+                    contentDescription = stringResource(description),
+                    modifier = Modifier.size(AppSize.ChevronSmall),
+                    tint = AppColors.Ink,
+                )
+            }
+        }
+    }
+}
+
+/** Total time, then Sessions, Days and Average. With [before], each number shows its change from it. */
+@Composable
+private fun TotalsCard(
+    now: Totals,
+    before: Totals?,
+) {
+    val locale = LocalLocale.current.platformLocale
+    Card {
+        Text(stringResource(R.string.progress_total_time), style = SmallBold, color = AppColors.Ink)
+        Row(
+            Modifier.padding(top = AppSpace.SM),
+            horizontalArrangement = Arrangement.spacedBy(AppSpace.MD),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(progressTime(now.seconds, locale), style = AppType.StatHero, color = AppColors.Ink, maxLines = 1)
+            Change(
+                before?.let { percentChange(it.seconds, now.seconds) },
+                Modifier.testTag(ProgressTags.CHANGE_TOTAL),
+                big = true,
+            )
+        }
+        HorizontalDivider(Modifier.padding(vertical = AppSpace.LG), AppSize.Hairline, AppColors.Hairline)
+        Row {
+            Stat(
+                R.string.progress_sessions,
+                count(now.sessions, locale),
+                before?.let { percentChange(it.sessions.toLong(), now.sessions.toLong()) },
+                ProgressTags.CHANGE_SESSIONS,
+                Modifier.weight(1f),
+            )
+            Stat(
+                R.string.progress_days,
+                count(now.days, locale),
+                before?.let { percentChange(it.days.toLong(), now.days.toLong()) },
+                ProgressTags.CHANGE_DAYS,
+                Modifier.weight(1f),
+            )
+        }
+        Spacer(Modifier.height(AppSpace.LG))
+        Stat(
+            R.string.progress_average,
+            progressTime(now.averageSeconds, locale),
+            // With no sessions in this period there is no average to compare.
+            before?.takeIf { now.sessions > 0 }?.let { percentChange(it.averageSeconds, now.averageSeconds) },
+            ProgressTags.CHANGE_AVERAGE,
+        )
+    }
+}
+
+@Composable
+private fun Stat(
+    @StringRes label: Int,
+    value: String,
+    percent: Int?,
+    tag: String,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier) {
+        Text(stringResource(label), style = AppType.Caption, color = AppColors.Ink)
+        Row(
+            Modifier.padding(top = AppSpace.XS),
+            horizontalArrangement = Arrangement.spacedBy(AppSpace.SM),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(value, style = StatValue, color = AppColors.Ink)
+            Change(percent, Modifier.testTag(tag))
+        }
+    }
+}
+
+/** A green up or red down arrow in a circle, then the percentage. Nothing when [percent] is null. */
+@Composable
+private fun Change(
+    percent: Int?,
+    modifier: Modifier = Modifier,
+    big: Boolean = false,
+) {
+    if (percent == null) return
+    val up = percent > 0
+    Row(
+        modifier.semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(AppSpace.XS),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painterResource(R.drawable.ic_arrow_up),
+            contentDescription = stringResource(if (up) R.string.progress_up else R.string.progress_down),
+            modifier =
+                Modifier
+                    .size(if (big) AppSize.ChevronSmall else AppSpace.LG)
+                    .clip(AppShape.Pill)
+                    .background(if (up) AppColors.Done else AppColors.Destructive)
+                    .rotate(if (up) 0f else HALF_TURN),
+            tint = AppColors.Surface,
+        )
+        Text(
+            stringResource(R.string.progress_percent, abs(percent)),
+            style = if (big) PeriodLabel else SmallBold,
+            color = AppColors.Ink,
+        )
+    }
+}
+
+/** A white card with a title, and the percentage on the right when [change] is given. */
+@Composable
+private fun ChartCard(
+    @StringRes title: Int,
+    change: Int? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Card {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(title), Modifier.weight(1f), style = AppType.Title, color = AppColors.Ink)
+            Change(change, big = true)
+        }
+        Spacer(Modifier.height(AppSpace.LG))
         content()
     }
 }
 
 @Composable
-private fun StatsCard(
-    title: String,
-    stats: List<Pair<String, String>>,
-) {
-    Card {
-        Text(title, style = AppType.Title, color = AppColors.Ink)
-        Spacer(Modifier.height(AppSpace.MD))
-        Row(Modifier.fillMaxWidth()) {
-            stats.forEach { (label, value) ->
-                Column(Modifier.weight(1f)) {
-                    Text(label, style = AppType.Caption, color = AppColors.Ink)
-                    Text(value, style = AppType.Stat.copy(fontWeight = FontWeight.Normal), color = AppColors.Ink)
-                }
-            }
-        }
-    }
+private fun Card(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(AppColors.Surface, AppShape.Base)
+            .padding(AppSpace.LG),
+        content = content,
+    )
 }
 
-@Composable
-private fun ChartCard(
-    bars: List<Float>,
-    months: List<String>,
-) {
-    Card {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-            Text(
-                stringResource(R.string.progress_last_12_weeks),
-                style = AppType.Title,
-                color = AppColors.Ink,
-                modifier = Modifier.weight(1f),
-            )
-            Text(stringResource(R.string.progress_hours_a_week), style = AppType.Caption, color = AppColors.Ink)
-        }
-        Spacer(Modifier.height(AppSpace.LG))
-        Row(
-            Modifier.fillMaxWidth().height(AppSize.ChartHeight),
-            horizontalArrangement = Arrangement.spacedBy(AppSize.ChartBarGap),
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            bars.forEachIndexed { index, height ->
-                val current = index == bars.lastIndex
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxHeight(height.coerceIn(0f, 1f))
-                        .background(if (current) AppColors.BarCurrent else AppColors.BarPast)
-                        .testTag(if (current) TAG_BAR_CURRENT else TAG_BAR_PAST),
-                )
-            }
-        }
-        HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
-        Spacer(Modifier.height(AppSpace.XS))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            months.forEach { Text(it, style = AppType.Caption, color = AppColors.Ink) }
-        }
-    }
-}
+internal val PeriodLabel = AppType.Label.copy(fontWeight = FontWeight.SemiBold)
+private val StatValue = AppType.Stat.copy(fontWeight = FontWeight.Normal)
 
-internal const val TAG_BAR_PAST = "bar_past"
-internal const val TAG_BAR_CURRENT = "bar_current"
+/** Hours per week and Hours per month show this many periods. */
+private const val RECENT = 12
+
+/** Hours per month names its first, middle and last month. */
+private val MONTH_LABELS = setOf(0, 5, 11)
+
+private const val HALF_TURN = 180f
