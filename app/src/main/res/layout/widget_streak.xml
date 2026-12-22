@@ -3,6 +3,7 @@
 <!-- Colours and pictures are set in StreakWidget, so they follow Profile → Theme. -->
 <!-- Each day is an ImageView and a TextView, not one TextView with a drawable on top: a widget cannot tint that drawable. -->
 <!-- The day pictures get their screen reader text from StreakWidget. -->
+<!-- Each day picture fills its column and shrinks to fit, so a narrow widget does not cut off the circles. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widget_root"
@@ -36,21 +37,22 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
-        android:paddingTop="8dp"
+        android:paddingTop="4dp"
         android:paddingEnd="18dp"
-        android:paddingBottom="8dp">
+        android:paddingBottom="4dp">
 
         <LinearLayout
             android:id="@+id/widget_streak"
-            android:layout_width="52dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
             android:gravity="center_horizontal"
+            android:minWidth="52dp"
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="44dp"
-                android:layout_height="50dp"
+                android:layout_width="36dp"
+                android:layout_height="41dp"
                 android:importantForAccessibility="noHideDescendants">
 
                 <ImageView
@@ -65,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="25dp"
+                    android:layout_marginTop="20dp"
                     android:fontFamily="@font/inter"
                     android:includeFontPadding="false"
                     android:textColor="#21211F"
@@ -77,6 +79,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter"
+                android:includeFontPadding="false"
+                android:maxLines="1"
                 android:importantForAccessibility="no"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -91,7 +95,7 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="38dp"
+                android:layout_width="match_parent"
                 android:layout_height="38dp">
 
                 <ImageView
@@ -127,7 +131,7 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="38dp"
+                android:layout_width="match_parent"
                 android:layout_height="38dp">
 
                 <ImageView
@@ -163,7 +167,7 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="38dp"
+                android:layout_width="match_parent"
                 android:layout_height="38dp">
 
                 <ImageView
@@ -199,7 +203,7 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="38dp"
+                android:layout_width="match_parent"
                 android:layout_height="38dp">
 
                 <ImageView
@@ -235,7 +239,7 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="38dp"
+                android:layout_width="match_parent"
                 android:layout_height="38dp">
 
                 <ImageView
@@ -271,7 +275,7 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="38dp"
+                android:layout_width="match_parent"
                 android:layout_height="38dp">
 
                 <ImageView
@@ -307,7 +311,7 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="38dp"
+                android:layout_width="match_parent"
                 android:layout_height="38dp">
 
                 <ImageView

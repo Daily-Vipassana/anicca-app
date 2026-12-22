@@ -75,8 +75,8 @@ class StreakWidget : AppWidgetProvider() {
         private const val READ_TIMEOUT_MS = 8_000L
         internal val RETRY_AFTER: Duration = Duration.ofMinutes(15)
         private const val BIG_NUMBER = 100
-        private const val FIRE_NUMBER_SP = 19f
-        private const val FIRE_NUMBER_SMALL_SP = 14f
+        private const val FIRE_NUMBER_SP = 16f
+        private const val FIRE_NUMBER_SMALL_SP = 12f
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val REFRESH_ACTIONS =
