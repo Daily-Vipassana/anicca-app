@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -102,7 +103,8 @@ internal fun heat(
  * Bars for [values] on one baseline, scaled to the tallest. A null value draws nothing (a day after today).
  * [accent] is orange, the rest pale. [below] are the labels under the bars; where two would touch, the left one
  * is left out. [labelBars] writes each bar's time on top. [average] draws a dashed line and a dark tag on the
- * right. [trend] joins the bar tops with an orange line and writes the first and last values at its ends.
+ * right, unless it is under a minute. [trend] joins the bar tops with an orange line and writes the first and last
+ * values at its ends.
  */
 @Composable
 internal fun BarChart(
@@ -124,7 +126,8 @@ internal fun BarChart(
         val gap = AppSpace.XS.toPx()
         val line = measurer.measure("0", BarLabel).size.height
         val bottom = size.height - line - gap
-        val tag = average?.let { measurer.measure(progressTime(it, locale), BoldMeta) }
+        // An average under a minute would read "0m", so it gets no line and no tag.
+        val tag = barLabel(average, locale)?.let { measurer.measure(it, BoldMeta) }
         val tagWord = measurer.measure(averageWord, AppType.Tab)
         val tagWidth = tag?.let { maxOf(it.size.width, tagWord.size.width) + 2 * AppSpace.SM.toPx() } ?: 0f
         val tagHeight = tag?.let { it.size.height + gap } ?: 0f
@@ -137,7 +140,7 @@ internal fun BarChart(
                 else -> 0f
             }
         val top = maxOf(barsTop, if (tag != null) tagWord.size.height + tagHeight / 2 else 0f)
-        val max = maxOf(values.maxOf { it ?: 0L }, average ?: 0L).coerceAtLeast(1L)
+        val max = maxOf(values.maxOf { it ?: 0L }, average?.takeIf { tag != null } ?: 0L).coerceAtLeast(1L)
         val barGap = minOf(AppSize.ChartBarGap.toPx(), right / values.size / BAR_GAP_SHARE)
         val barWidth = (right - barGap * (values.size - 1)) / values.size
 
@@ -186,20 +189,22 @@ internal fun BarChart(
         }
 
         // Bar labels go on top of the dashed line, with a white edge, so the line never crosses one out.
-        // A label that would touch the one before it moves up one row.
+        // Where labels would touch, some move up one row.
         if (labelBars) {
+            val lift = line + gap
             val labels =
                 values.mapIndexed { i, v ->
                     val label = barLabel(v, locale) ?: return@mapIndexed null
                     val text = measurer.measure(label, BarLabel)
+                    val left = fit(center(i) - text.size.width / 2f, text)
                     // barLabel is null for a missing value, so v is set here.
-                    Triple(v ?: 0L, text, fit(center(i) - text.size.width / 2f, text))
+                    val top = y(v ?: 0L) - gap - text.size.height
+                    text to Rect(left, top, left + text.size.width, top + text.size.height)
                 }
-            val raised = raisedLabels(labels.map { it?.let { (_, text, left) -> left..left + text.size.width } }, gap)
+            val raised = raisedLabels(labels.map { it?.second }, lift, gap)
             labels.forEachIndexed { i, label ->
-                val (v, text, left) = label ?: return@forEachIndexed
-                val labelTop = y(v) - gap - text.size.height - if (raised[i]) line + gap else 0f
-                drawLabel(text, Offset(left, labelTop), palette)
+                val (text, box) = label ?: return@forEachIndexed
+                drawLabel(text, if (raised[i]) box.topLeft - Offset(0f, lift) else box.topLeft, palette)
             }
         }
 
@@ -593,30 +598,61 @@ private fun DrawScope.drawLabel(
     drawText(text, palette.ink, topLeft, drawStyle = Fill)
 }
 
-/** The time written over a bar, or null under a minute: it would read "0m". */
+/** The time written over a bar or on the average tag, or null under a minute: it would read "0m". */
 internal fun barLabel(
     seconds: Long?,
     locale: Locale,
 ): String? = seconds?.takeIf { it >= SECONDS_PER_MINUTE }?.let { progressTime(it, locale) }
 
 /**
- * Which labels above the bars move up one row. Each entry is the label's left-to-right span, or null for a bar
- * with no label. A label that would come within [gap] of the label before it moves up, unless that one already
- * moved up, so labels alternate rows where they are crowded.
+ * Which labels above the bars move up one row ([lift]), so that no label touches the one before it. Each entry is
+ * the label's box at its normal height, or null for a bar with no label. Two labels touch when they overlap up and
+ * down and come within [gap] of each other sideways. Of every way to place the labels, this takes the one with the
+ * fewest touching, then the fewest moved up.
  */
 internal fun raisedLabels(
-    spans: List<ClosedFloatingPointRange<Float>?>,
+    boxes: List<Rect?>,
+    lift: Float,
     gap: Float,
 ): List<Boolean> {
-    var lastRight = Float.NEGATIVE_INFINITY
-    var lastRaised = false
-    return spans.map { span ->
-        if (span == null) return@map false
-        val raise = span.start < lastRight + gap && !lastRaised
-        lastRight = span.endInclusive
-        lastRaised = raise
-        raise
+    val shown = boxes.filterNotNull()
+
+    fun at(
+        box: Rect,
+        up: Boolean,
+    ) = if (up) box.translate(0f, -lift) else box
+
+    // Up and down, labels may sit flush: each line of text already has room above and below its numbers.
+    fun touch(
+        a: Rect,
+        b: Rect,
+    ) = Rect(a.left - gap, a.top, a.right + gap, a.bottom).overlaps(b)
+
+    // One touching pair costs more than moving every label up.
+    fun cost(
+        up: Boolean,
+        touching: Boolean,
+    ) = (if (up) 1 else 0) + if (touching) shown.size + 1 else 0
+
+    // For the latest label down (false) and up (true): the cheapest rows so far that end that way, and their cost.
+    var best = listOf(false, true).associateWith { up -> listOf(up) to cost(up, touching = false) }
+    for ((before, box) in shown.zipWithNext()) {
+        best =
+            listOf(false, true).associateWith { up ->
+                best
+                    .map { (was, sofar) ->
+                        val touching = touch(at(box, up), at(before, was))
+                        sofar.first + up to sofar.second + cost(up, touching)
+                    }.minBy { it.second }
+            }
     }
+    // On a tie, down wins: it comes first.
+    val rows =
+        best.values
+            .minBy { it.second }
+            .first
+            .iterator()
+    return boxes.map { it != null && rows.next() }
 }
 
 /**

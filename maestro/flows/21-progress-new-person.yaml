@@ -4,17 +4,20 @@
 # adds a session by hand, and checks the number went up by one.
 # The first screen (no sessions yet) needs an empty account: it shows only right after 14-delete-your-account.yaml.
 appId: com.dalmia.anicca.debug
-name: 20 - Progress - New person
+name: 21 - Progress - New person
 ---
 - launchApp:
     clearState: true
-- startRecording: 20-progress-new-person
+- startRecording: 21-progress-new-person
 - tapOn: "Continue with Google"
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 15000
-# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
-- tapOn: "Skip"
+# The three tips on the bottom bar show the first time on an account: skip them if they show
+# (15-nav-tips.yaml walks through them). The account remembers them, so they may not show.
+- tapOn:
+    text: "Skip"
+    optional: true
 
 # Week before: remember the number under Sessions
 - tapOn: "Progress"
@@ -31,7 +34,7 @@ name: 20 - Progress - New person
     text: "[0-9,]+"
     below: "Sessions"
 - evalScript: ${output.before = parseInt(maestro.copiedText.replace(/,/g, ''))}
-- takeScreenshot: 20-week-before
+- takeScreenshot: 21-week-before
 
 # A session today, added by hand with the form's defaults
 - tapOn: "Home"
@@ -61,7 +64,7 @@ name: 20 - Progress - New person
     text: "[0-9,]+"
     below: "Sessions"
 - assertTrue: ${parseInt(maestro.copiedText.replace(/,/g, '')) == output.before + 1}
-- takeScreenshot: 20-week-after
+- takeScreenshot: 21-week-after
 - scrollUntilVisible:
     element: "Morning and evening"
     direction: DOWN

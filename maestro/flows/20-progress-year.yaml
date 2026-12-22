@@ -1,20 +1,22 @@
-# Mockup row 2 · Week (design/mockups/progress/02-week.html)
+# Mockup row 4 · Year (design/mockups/progress/04-year.html)
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
-# Adds two sessions by hand first, today and on the 1st of last month, so there is a week before this one
-# to go back to and two weeks for Hours per week, even on a new account.
-# Time per practice is not checked: it shows only for sessions timed in the app.
+# Adds two sessions by hand first, today and on the 1st of this month last year, so there is a year before
+# this one to go back to and two years for Hours per year, even on a new account.
 appId: com.dalmia.anicca.debug
-name: 17 - Progress - Week
+name: 20 - Progress - Year
 ---
 - launchApp:
     clearState: true
-- startRecording: 17-progress-week
+- startRecording: 20-progress-year
 - tapOn: "Continue with Google"
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 15000
-# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
-- tapOn: "Skip"
+# The three tips on the bottom bar show the first time on an account: skip them if they show
+# (15-nav-tips.yaml walks through them). The account remembers them, so they may not show.
+- tapOn:
+    text: "Skip"
+    optional: true
 
 # A session today, added by hand with the form's defaults
 - tapOn: "Add a sitting by hand"
@@ -29,13 +31,16 @@ name: 17 - Progress - Week
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 10000
-# A session on the 1st of last month
+# A session on the 1st of this month last year: 12 months back
 - tapOn: "Add a sitting by hand"
 - extendedWaitUntil:
     visible: "Start time"
     timeout: 5000
 - tapOn: "Date"
-- tapOn: "Change to previous month"
+- repeat:
+    times: 12
+    commands:
+      - tapOn: "Change to previous month"
 - tapOn: "[A-Za-z]+, [A-Za-z]+ 1, [0-9]+"
 - tapOn: "Done"
 - tapOn: "Save"
@@ -56,31 +61,36 @@ name: 17 - Progress - Week
     selected: true
     containsChild: "All time"
 
-# Week: this week's name between the arrows, only the back arrow, then the totals
-- tapOn: "Week"
+# Year: this year's number between the arrows, only the back arrow, then the totals
+- tapOn: "Year"
 - extendedWaitUntil:
-    visible: "Time each day"
+    visible: "Hours per year"
     timeout: 5000
 - assertVisible:
     selected: true
-    containsChild: "Week"
-- assertVisible: "[A-Za-z]+ [0-9]+ - ([A-Za-z]+ )?[0-9]+"
+    containsChild: "Year"
+- assertVisible: "[0-9]{4}"
 - assertVisible: "Previous"
 - assertNotVisible: "Next"
 - assertVisible: "Total time"
 - assertVisible: "Sessions"
 - assertVisible: "Days"
 - assertVisible: "Average"
-- takeScreenshot: 17-week-top
+- takeScreenshot: 20-year-top
+# This year's running total against last year's, then a square for every day
 - scrollUntilVisible:
-    element: "Hours per week"
+    element: "Total time over the year"
     direction: DOWN
+- assertVisible: "This year"
+- assertVisible: "Last year"
 - scrollUntilVisible:
-    element: "Morning and evening"
+    element: "More"
     direction: DOWN
-- takeScreenshot: 17-week-end
+- assertVisible: "Time each day"
+- assertVisible: "Less"
+- takeScreenshot: 20-year-end
 
-# Back one week: the forward arrow appears
+# Back one year: the forward arrow appears
 - scrollUntilVisible:
     element: "Previous"
     direction: UP
@@ -89,6 +99,8 @@ name: 17 - Progress - Week
     visible: "Next"
     timeout: 5000
 - assertVisible: "Total time"
-- assertVisible: "Time each day"
-- takeScreenshot: 17-week-past
+- scrollUntilVisible:
+    element: "Total time over the year"
+    direction: DOWN
+- takeScreenshot: 20-year-past
 - stopRecording

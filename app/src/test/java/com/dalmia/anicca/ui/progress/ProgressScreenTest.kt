@@ -1,6 +1,12 @@
 package com.dalmia.anicca.ui.progress
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -20,6 +26,7 @@ import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.domain.dailyAverageSeconds
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.testing.FakeSittingRepository
@@ -32,6 +39,7 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.Locale
@@ -131,7 +139,7 @@ class ProgressScreenTest {
         compose.onNodeWithText("907%").performScrollTo().assertIsDisplayed()
         // Sessions averaged 30m in June 2025 and 1h 15m in December 2026.
         compose.onNodeWithText("Average session length").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("152%").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("150%").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -171,21 +179,31 @@ class ProgressScreenTest {
         assertChange(ProgressTags.CHANGE_TOTAL, "403%", "Up")
         assertChange(ProgressTags.CHANGE_SESSIONS, "300%", "Up")
         assertChange(ProgressTags.CHANGE_DAYS, "200%", "Up")
-        assertChange(ProgressTags.CHANGE_AVERAGE, "26%", "Up")
+        // Averages are compared as written: 1h 15m against 1h.
+        assertChange(ProgressTags.CHANGE_AVERAGE, "25%", "Up")
     }
 
     @Test
     fun `Year compares this year with the whole of last year`() {
-        show(practice)
+        // 2025: 30m in June and 1h on Dec 20. 2026 so far: 1h 30m. The whole of 2025 matches it, so Total time has
+        // no arrow; 2025 only up to Dec 14 (30m) would show one.
+        show(
+            listOf(
+                session("june", "2025-06-01T06:00", minutes = 30),
+                session("late", "2025-12-20T06:00", minutes = 60),
+                session("now", "2026-12-10T06:00", minutes = 90),
+            ),
+        )
 
         tap("Year")
 
         compose.onNodeWithText("2026").assertIsDisplayed()
-        compose.onNodeWithText("6h 2m").assertIsDisplayed()
-        assertChange(ProgressTags.CHANGE_TOTAL, "1107%", "Up")
-        assertChange(ProgressTags.CHANGE_SESSIONS, "400%", "Up")
-        assertChange(ProgressTags.CHANGE_DAYS, "300%", "Up")
-        assertChange(ProgressTags.CHANGE_AVERAGE, "141%", "Up")
+        // Total time and Average.
+        compose.onAllNodesWithText("1h 30m").assertCountEquals(2)
+        compose.onNodeWithTag(ProgressTags.CHANGE_TOTAL).assertDoesNotExist()
+        assertChange(ProgressTags.CHANGE_SESSIONS, "50%", "Down")
+        assertChange(ProgressTags.CHANGE_DAYS, "50%", "Down")
+        assertChange(ProgressTags.CHANGE_AVERAGE, "100%", "Up")
         compose.onNodeWithText("Hours per year").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Total time over the year").performScrollTo().assertIsDisplayed()
     }
@@ -199,6 +217,27 @@ class ProgressScreenTest {
         // Total time and Average.
         compose.onAllNodesWithText("1h").assertCountEquals(2)
         assertNoChanges()
+    }
+
+    @Test
+    fun `an average that reads the same in both weeks has no arrow`() {
+        // Last week: 60, 60 and 61 minutes, an average of 1h and 20 seconds. This week: 60 and 60, an average of 1h.
+        show(
+            listOf(
+                session("m", "2026-12-07T06:00", minutes = 60),
+                session("t", "2026-12-08T06:00", minutes = 60),
+                session("w", "2026-12-09T06:00", minutes = 61),
+                session("a", "2026-12-14T06:00", minutes = 60),
+                session("b", "2026-12-14T10:30", minutes = 60),
+            ),
+        )
+
+        tap("Week")
+
+        compose.onNodeWithText("1h").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(ProgressTags.CHANGE_AVERAGE).assertDoesNotExist()
+        // Total time really did drop, from 3h 1m to 2h.
+        assertChange(ProgressTags.CHANGE_TOTAL, "34%", "Down")
     }
 
     // --- Moving between periods ---
@@ -269,6 +308,22 @@ class ProgressScreenTest {
     }
 
     @Test
+    fun `a past year is compared with the year before it, both named by their years`() {
+        show(practice + session("g", "2024-03-01T06:00", minutes = 45))
+        tap("Year")
+
+        compose.onNodeWithContentDescription("Previous").performClick()
+
+        compose.onNodeWithText("Total time over the year").performScrollTo().assertIsDisplayed()
+        // "2025" is the period name and this year's key, "2024" only last year's key. The years under the Hours per
+        // year bars are drawn, not text nodes, so they are not counted.
+        compose.onAllNodesWithText("2025").assertCountEquals(2)
+        compose.onAllNodesWithText("2024").assertCountEquals(1)
+        compose.onNodeWithText("This year").assertDoesNotExist()
+        compose.onNodeWithText("Last year").assertDoesNotExist()
+    }
+
+    @Test
     fun `a week across two months names both months`() {
         show(practice)
         tap("Week")
@@ -287,7 +342,9 @@ class ProgressScreenTest {
         compose.onNodeWithContentDescription("Previous").performClick()
 
         compose.onNodeWithText("November").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Next").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Next").performClick()
+        compose.onNodeWithText("December").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Next").assertDoesNotExist()
     }
 
     @Test
@@ -454,36 +511,68 @@ class ProgressScreenTest {
 
     @Test
     fun `day numbers stay readable on every shade in both themes`() {
-        val none = NightPalette.hairlineFaint
-        // No time: the theme's own text colour.
-        assertThat(dayNumberColor(none, none, NightPalette.ink)).isEqualTo(NightPalette.ink)
-        assertThat(dayNumberColor(null, none, NightPalette.ink)).isEqualTo(NightPalette.ink)
-        // Light shades: dark numbers even in the dark theme.
-        listOf(AppColors.Heat1, AppColors.Heat2, AppColors.Heat3).forEach {
-            assertThat(dayNumberColor(it, none, NightPalette.ink)).isEqualTo(LightPalette.ink)
+        listOf(LightPalette, NightPalette).forEach { theme ->
+            val none = theme.hairlineFaint
+            // No time: the theme's own text colour.
+            assertThat(dayNumberColor(none, none, theme.ink)).isEqualTo(theme.ink)
+            assertThat(dayNumberColor(null, none, theme.ink)).isEqualTo(theme.ink)
+            // Light shades: dark numbers, in the dark theme too.
+            listOf(AppColors.Heat1, AppColors.Heat2, AppColors.Heat3).forEach {
+                assertThat(dayNumberColor(it, none, theme.ink)).isEqualTo(LightPalette.ink)
+            }
+            // The darkest shade: white.
+            assertThat(dayNumberColor(AppColors.Heat4, none, theme.ink)).isEqualTo(AppColors.OnAccent)
         }
-        // The darkest shade: white.
-        assertThat(dayNumberColor(AppColors.Heat4, none, NightPalette.ink)).isEqualTo(AppColors.OnAccent)
     }
 
     @Test
     fun `a bar under a minute gets no label, not 0m`() {
+        // Also the average tag: 36 seconds a day (30m over 49 days) draws no line and no tag.
+        assertThat(barLabel(36, Locale.US)).isNull()
         assertThat(barLabel(20, Locale.US)).isNull()
         assertThat(barLabel(null, Locale.US)).isNull()
         assertThat(barLabel(60, Locale.US)).isEqualTo("1m")
         assertThat(barLabel(3 * 3_600 + 11 * 60, Locale.US)).isEqualTo("3h 11m")
     }
 
+    /** A label 40 wide and 15 tall at [left], [top]; one row up is 19 (15 of text and a gap of 4). */
+    private fun label(
+        left: Float,
+        top: Float,
+    ) = Rect(left, top, left + 40f, top + 15f)
+
+    private fun raised(vararg boxes: Rect?) = raisedLabels(boxes.toList(), lift = 19f, gap = 4f)
+
     @Test
-    fun `crowded labels above the bars alternate rows`() {
-        val raised = raisedLabels(listOf(0f..40f, 35f..75f, 70f..110f, null, 150f..190f), gap = 4f)
+    fun `crowded labels at one height alternate rows`() {
+        val raised = raised(label(20f, 40f), label(54f, 40f), label(88f, 40f), null, label(190f, 40f))
 
         assertThat(raised).containsExactly(false, true, false, false, false).inOrder()
     }
 
     @Test
-    fun `labels above the bars with room between them stay on one row`() {
-        assertThat(raisedLabels(listOf(0f..30f, 40f..70f), gap = 4f)).containsExactly(false, false).inOrder()
+    fun `a shorter neighbour's label that clears the one before it stays down`() {
+        // Mon 1h 50m and Tue 1h 20m with a 2h bar the tallest: Tue's label is 20 lower, just under Mon's.
+        // One row up, it would sit on Mon's.
+        val raised = raised(label(20f, 30f), label(54f, 50f))
+
+        assertThat(raised).containsExactly(false, false).inOrder()
+    }
+
+    @Test
+    fun `a taller label after two at one height still finds a free row`() {
+        // Mon and Tue 1h 30m, Wed 1h 50m: Wed's label is 14 higher, less than a row. With Tue's label up, Wed's
+        // would touch it in either row, so Mon's and Wed's go up and Tue's stays down.
+        val raised = raised(label(20f, 40f), label(54f, 40f), label(88f, 26f))
+
+        assertThat(raised).containsExactly(true, false, true).inOrder()
+    }
+
+    @Test
+    fun `labels far apart stay down`() {
+        val raised = raised(label(20f, 40f), label(100f, 40f), label(180f, 10f))
+
+        assertThat(raised).containsExactly(false, false, false).inOrder()
     }
 
     @Test

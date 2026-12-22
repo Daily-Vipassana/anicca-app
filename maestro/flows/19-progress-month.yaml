@@ -4,17 +4,20 @@
 # to go back to and two months for Hours per month, even on a new account.
 # Time per practice is not checked: it shows only for sessions timed in the app.
 appId: com.dalmia.anicca.debug
-name: 18 - Progress - Month
+name: 19 - Progress - Month
 ---
 - launchApp:
     clearState: true
-- startRecording: 18-progress-month
+- startRecording: 19-progress-month
 - tapOn: "Continue with Google"
 - extendedWaitUntil:
     visible: "Progress"
     timeout: 15000
-# The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
-- tapOn: "Skip"
+# The three tips on the bottom bar show the first time on an account: skip them if they show
+# (15-nav-tips.yaml walks through them). The account remembers them, so they may not show.
+- tapOn:
+    text: "Skip"
+    optional: true
 
 # A session today, added by hand with the form's defaults
 - tapOn: "Add a sitting by hand"
@@ -70,7 +73,7 @@ name: 18 - Progress - Month
 - assertVisible: "Sessions"
 - assertVisible: "Days"
 - assertVisible: "Average"
-- takeScreenshot: 18-month-top
+- takeScreenshot: 19-month-top
 - scrollUntilVisible:
     element: "More"
     direction: DOWN
@@ -81,11 +84,11 @@ name: 18 - Progress - Month
 - scrollUntilVisible:
     element: "Morning and evening"
     direction: DOWN
-- takeScreenshot: 18-month-mid
+- takeScreenshot: 19-month-mid
 - scrollUntilVisible:
     element: "Session length"
     direction: DOWN
-- takeScreenshot: 18-month-end
+- takeScreenshot: 19-month-end
 
 # Back one month: the forward arrow appears
 - scrollUntilVisible:
@@ -97,5 +100,5 @@ name: 18 - Progress - Month
     timeout: 5000
 - assertVisible: "Total time"
 - assertVisible: "Time each day"
-- takeScreenshot: 18-month-past
+- takeScreenshot: 19-month-past
 - stopRecording

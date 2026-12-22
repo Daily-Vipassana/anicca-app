@@ -50,11 +50,16 @@ One file per row on the mockup canvas:
 | `04-end-early.yaml` | End before 10 min → sheet → Continue / Save / Delete |
 | `05-pause-resume.yaml` | Pause → leave → Resume from Home |
 | `06-add-by-hand.yaml` | + → date/time/duration → card appears |
-| `07-streak-progress.yaml` | Streak card → calendar → Progress |
+| `07-streak-and-progress-home.yaml`, `07-streak-and-progress-progress.yaml` | Streak card → calendar → Progress |
 | `08-profile-reminders.yaml` | Profile → reminder on/off → change time → three dots → logout → Cancel, then Confirm |
 | `11-edit-a-sitting.yaml` | Card ⋯ → Edit → change duration → Save → same card updated |
 | `12-delete-a-sitting.yaml` | Card ⋯ → Delete → Cancel keeps it → Delete removes it |
 | `14-delete-your-account.yaml` | Profile → three dots → Delete account → Cancel keeps it → Delete → welcome. Really deletes the emulator's account |
+| `17-progress-all-time.yaml` | Add two sessions by hand → Progress → All time totals → streak card → calendar → back → monthly charts |
+| `18-progress-week.yaml` | Add two sessions by hand → Progress → Week → back one week |
+| `19-progress-month.yaml` | Add two sessions by hand → Progress → Month → calendar → back one month |
+| `20-progress-year.yaml` | Add two sessions by hand → Progress → Year → day squares → back one year |
+| `21-progress-new-person.yaml` | Progress → Week → add a session by hand → one more under Sessions |
 
 Each flow records a video. CI uploads the videos to the PR.
 

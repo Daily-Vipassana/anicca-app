@@ -73,8 +73,6 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
-import com.dalmia.anicca.ui.theme.LocalPalette
-import com.dalmia.anicca.ui.theme.Palette
 import com.dalmia.anicca.ui.theme.themedDrawable
 
 /** Test tags, also handy for Maestro. */

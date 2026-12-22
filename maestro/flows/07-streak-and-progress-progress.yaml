@@ -1,6 +1,6 @@
 # Mockup row 7 · Streak and progress (design/mockups/v1/07-streak-and-progress.html), last screen: Home → Progress
 # Signs in first: the emulator needs a Google account added in Settings (see 01-sign-in.yaml).
-# Progress now opens on All time (design/mockups/progress/01-all-time.html); 16 to 20 cover each tab.
+# Progress now opens on All time (design/mockups/progress/01-all-time.html); 17 to 20 cover each tab, and 21 covers a new person.
 appId: com.dalmia.anicca.debug
 name: 07 - Streak and progress - Progress
 ---

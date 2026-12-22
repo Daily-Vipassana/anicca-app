@@ -16,7 +16,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
    - One 4 px corner radius for every rectangle.
    - Anything round (switches, dots, avatars, big buttons) is fully round.
 2. **One accent:** orange `#FC5200`.
-   - Use it only for the next thing to tap and for "your progress": the Sit button, primary buttons, the current section, the streak flame, this week's bar, switches that are on.
+   - Use it only for the next thing to tap and for "your progress": the Sit button, primary buttons, the current section, the streak flame, the latest bar on Progress charts, switches that are on.
    - Never use orange for decoration.
 3. **Black for sitting:** the Sit and player screens are pure black with white text. This keeps them calm in a dark room and saves battery on OLED.
    - **Dark theme:** every light screen also has a dark grey version (`color.night` in `tokens.json`). The Sit and player screens stay black in both themes, and so does the share image.
@@ -116,7 +116,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
   - a row of 7 day bubbles. A bubble's size grows with the minutes sat that day (12–30 px). Today is a 24 px orange ring until you sit. Future days are a small `#ECEBE7` dot.
 - Tapping it opens the streak calendar.
 - With no streak, the flame is grey (`streak-flame-empty.svg`).
-- **When:** top of Home, always.
+- **When:** top of Home, always, and on Progress All time once there is a session.
 - **Rule:** any sitting in a week keeps the streak. There are no goals.
 
 **Streak banner**
@@ -227,7 +227,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
   - Names: "Dec 21 - 27", "Nov 30 - Dec 6" for a week across two months, "Dec 28 - Jan 3" across two years, "December", "2026". A month in an earlier year adds the year: "December 2025".
   - › is hidden on the current period. ‹ is hidden on the period of the first session.
 - **Totals card** (every tab): "Total time" in large type, then Sessions, Days and Average, two to a row.
-  - Week, Month and Year: an arrow and a percentage next to each number, compared with the whole period before. Up is a green arrow (`status.done`), down is a red arrow (`status.destructive`).
+  - Week, Month and Year: an arrow and a percentage next to each number, compared with the whole period before. Arrows: a white arrow in a green circle (`status.done`) for up, a white arrow in a red circle (`status.destructive`) for down.
   - No arrow when the period before had no sessions, or when the number is the same. All time has no arrows.
 - **All time:**
   - The streak card from Home. Its arrow opens the streak calendar.
@@ -250,8 +250,9 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - **Everywhere:**
   - Hours per week, month and year show only when at least 2 weeks, months or years have sessions.
   - Nothing is drawn for days after today.
-  - Time per practice counts only sessions timed in the app. It is hidden when a period has none.
+  - Time per practice counts only sessions timed in the app. A part under a minute is left out. The card is hidden when a period has none.
   - Times are written as "2h 40m", "37m", "181h".
+  - A bar's time label is left out under a minute.
 - **Mockups:** `design/mockups/progress/`.
 
 ## 4. Assets

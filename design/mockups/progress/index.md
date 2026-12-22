@@ -91,6 +91,7 @@ Hand-written HTML (no canvas). Open any `.html` file in a browser. PNGs are prev
 - Nothing is drawn for days after today.
 - Time per practice counts only sessions that saved their parts (timed in the app). A part under a minute is left out. The card is hidden when a period has none.
 - Times are written as "2h 40m", "37m", "181h".
+- A bar's time is left out under a minute.
 - No "sit", "sat" or "sitting" in this screen's text.
 
 **Later**

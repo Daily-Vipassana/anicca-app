@@ -265,7 +265,7 @@ private fun RecentCard(
             val show = if (period == Period.WEEK) i == 0 || date.month != starts[i - 1].month else i in MONTH_LABELS
             date.month.getDisplayName(DateStyle.SHORT, locale).takeIf { show }
         }
-    ChartCard(title) { BarChart(values, labels, average = average.takeIf { it > 0 }) }
+    ChartCard(title) { BarChart(values, labels, average = average) }
 }
 
 /** One bar per month with an orange line through their tops; the percentage from the first month to the latest. */
@@ -279,15 +279,14 @@ private fun TrendCard(
     // an empty month would otherwise show as a 100% drop.
     val end = values.indexOfLast { it > 0 } + 1
     val shown = values.take(end)
-    ChartCard(title, change = percentChange(shown.first(), shown.last())) {
+    // Compared in whole minutes, as the values at the ends of the line are written.
+    ChartCard(title, change = percentChange(shown.first() / SECONDS_PER_MINUTE, shown.last() / SECONDS_PER_MINUTE)) {
         BarChart(shown, years.take(end), trend = true)
     }
 }
 
 @Composable
-private fun PracticeCard(all: Map<Section, Long>) {
-    // Times are whole minutes here, so a part under a minute would read "0m": leave it out like an empty one.
-    val parts = all.filterValues { it >= SECONDS_PER_MINUTE }
+private fun PracticeCard(parts: Map<Section, Long>) {
     if (parts.isEmpty()) return
     val locale = LocalLocale.current.platformLocale
     ChartCard(R.string.progress_time_per_practice) { PartSplit(parts.toList(), time = { progressTime(it, locale) }) }
@@ -372,8 +371,9 @@ private fun TotalsCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(progressTime(now.seconds, locale), style = AppType.StatHero, color = AppColors.Ink, maxLines = 1)
+            // Times are compared in whole minutes, as written, so "1h" against "1h" shows no change.
             Change(
-                before?.let { percentChange(it.seconds, now.seconds) },
+                before?.let { percentChange(it.seconds / SECONDS_PER_MINUTE, now.seconds / SECONDS_PER_MINUTE) },
                 Modifier.testTag(ProgressTags.CHANGE_TOTAL),
                 big = true,
             )
@@ -400,7 +400,9 @@ private fun TotalsCard(
             R.string.progress_average,
             progressTime(now.averageSeconds, locale),
             // With no sessions in this period there is no average to compare.
-            before?.takeIf { now.sessions > 0 }?.let { percentChange(it.averageSeconds, now.averageSeconds) },
+            before?.takeIf { now.sessions > 0 }?.let {
+                percentChange(it.averageSeconds / SECONDS_PER_MINUTE, now.averageSeconds / SECONDS_PER_MINUTE)
+            },
             ProgressTags.CHANGE_AVERAGE,
         )
     }

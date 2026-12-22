@@ -491,6 +491,20 @@ class ProgressTest {
         assertThat(partTotals(listOf(session(at(2026, 12, 21), minutes(30))))).isEmpty()
     }
 
+    @Test
+    fun `a part under a minute is left out of time per practice`() {
+        val cutShort =
+            session(
+                at(2026, 12, 21),
+                minutes(11),
+                mapOf(Section.ANAPANA to 59L, Section.VIPASSANA to minutes(10), Section.METTA to 60L),
+            )
+
+        val parts = partTotals(listOf(cutShort))
+
+        assertThat(parts).containsExactly(Section.VIPASSANA, minutes(10), Section.METTA, 60L).inOrder()
+    }
+
     // Session length
 
     @Test

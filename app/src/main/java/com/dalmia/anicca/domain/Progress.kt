@@ -184,12 +184,13 @@ fun averageLengthPerMonth(
 
 /**
  * Seconds in Anapana, Vipassana and Metta, in that order. Only sessions that saved their parts count
- * (sessions added by hand do not). Parts with no time are left out; empty when nothing saved parts.
+ * (sessions added by hand do not). Parts under a minute are left out, as times are written in whole minutes and
+ * they would read "0m". Empty when nothing is left.
  */
 fun partTotals(sittings: List<Sitting>): Map<Section, Long> =
     Section.entries
         .associateWith { part -> sittings.sumOf { it.partSeconds?.get(part) ?: 0L } }
-        .filterValues { it > 0 }
+        .filterValues { it >= SECONDS_PER_MINUTE }
 
 /** Session lengths, each from [fromSeconds] (included) up to the next one's start. */
 enum class LengthBucket(
