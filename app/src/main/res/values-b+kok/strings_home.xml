@@ -9,10 +9,7 @@
         <item quantity="other">सप्तक</item>
     </plurals>
     <string name="home_open_calendar">कॅलेंडर उगडात</string>
-    <string name="home_paused">थांबयल्लें ध्यान</string>
-    <string name="home_paused_time">%1$s ध्यान</string>
     <string name="home_delete">काडून उडयात</string>
-    <string name="home_resume">परत सुरू करात</string>
     <string name="home_empty_title">तुमचो अभ्यास सुरू करात</string>
     <string name="home_empty_hint">एक वर तुमच्याखातीर</string>
     <string name="home_empty_start">तुमचें पयलें ध्यान सुरू करात</string>

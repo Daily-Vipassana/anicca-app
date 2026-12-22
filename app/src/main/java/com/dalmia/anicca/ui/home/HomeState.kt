@@ -3,7 +3,6 @@ package com.dalmia.anicca.ui.home
 import android.content.res.Resources
 import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.Achievement
-import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
@@ -48,8 +47,6 @@ data class HomeState(
     /** The Google photo, or null to show only the letter. */
     val photoUrl: String?,
     val streak: StreakWeek,
-    /** "6:40", or null when nothing is paused. */
-    val pausedTimeSat: String?,
     /** Newest first. */
     val cards: List<SittingCardState>,
 )
@@ -57,7 +54,6 @@ data class HomeState(
 /** Turns saved data into what Home shows. All rules come from `domain`. */
 fun homeState(
     sittings: List<Sitting>,
-    paused: PausedSitting?,
     user: User?,
     now: Instant,
     zone: TimeZone,
@@ -70,7 +66,6 @@ fun homeState(
         initial = user?.initial().orEmpty(),
         photoUrl = user?.photoUrl,
         streak = streakWeek(sittings, now, zone),
-        pausedTimeSat = paused?.let { formatSectionClock(it.timeSatSeconds) },
         cards =
             sittings.sortedByDescending { it.startedAt }.map {
                 SittingCardState(

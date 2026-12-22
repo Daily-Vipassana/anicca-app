@@ -12,10 +12,7 @@
         <item quantity="other">Weeks</item>
     </plurals>
     <string name="home_open_calendar">Open the streak calendar</string>
-    <string name="home_paused">Paused sitting</string>
-    <string name="home_paused_time">%1$s sat</string>
     <string name="home_delete">Delete</string>
-    <string name="home_resume">Resume</string>
     <string name="home_empty_title">Begin your practice</string>
     <string name="home_empty_hint">One hour for yourself</string>
     <string name="home_empty_start">Start your first sitting</string>

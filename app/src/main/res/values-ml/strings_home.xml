@@ -9,10 +9,7 @@
         <item quantity="other">ആഴ്ചകൾ</item>
     </plurals>
     <string name="home_open_calendar">തുടർച്ചയുടെ കലണ്ടർ തുറക്കുക</string>
-    <string name="home_paused">നിർത്തിവെച്ച ധ്യാനം</string>
-    <string name="home_paused_time">%1$s ധ്യാനം</string>
     <string name="home_delete">ഇല്ലാതാക്കുക</string>
-    <string name="home_resume">തുടരുക</string>
     <string name="home_empty_title">നിങ്ങളുടെ പരിശീലനം ആരംഭിക്കൂ</string>
     <string name="home_empty_hint">നിങ്ങൾക്കായി ഒരു മണിക്കൂർ</string>
     <string name="home_empty_start">ആദ്യ ധ്യാനം ആരംഭിക്കൂ</string>

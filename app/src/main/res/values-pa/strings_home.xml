@@ -9,10 +9,7 @@
         <item quantity="other">ਹਫ਼ਤੇ</item>
     </plurals>
     <string name="home_open_calendar">ਲੜੀ ਦਾ ਕੈਲੰਡਰ ਖੋਲ੍ਹੋ</string>
-    <string name="home_paused">ਰੋਕੀ ਹੋਈ ਸਾਧਨਾ</string>
-    <string name="home_paused_time">%1$s ਸਾਧਨਾ ਹੋਈ</string>
     <string name="home_delete">ਮਿਟਾਓ</string>
-    <string name="home_resume">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="home_empty_title">ਆਪਣਾ ਅਭਿਆਸ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="home_empty_hint">ਆਪਣੇ ਲਈ ਇੱਕ ਘੰਟਾ</string>
     <string name="home_empty_start">ਆਪਣੀ ਪਹਿਲੀ ਸਾਧਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>

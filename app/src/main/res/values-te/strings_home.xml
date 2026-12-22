@@ -9,10 +9,7 @@
         <item quantity="other">వారాలు</item>
     </plurals>
     <string name="home_open_calendar">వరుస క్యాలెండర్‌ను తెరవండి</string>
-    <string name="home_paused">ఆపివేసిన ధ్యానం</string>
-    <string name="home_paused_time">%1$s ధ్యానం</string>
     <string name="home_delete">తొలగించు</string>
-    <string name="home_resume">కొనసాగించు</string>
     <string name="home_empty_title">మీ సాధనను ప్రారంభించండి</string>
     <string name="home_empty_hint">మీ కోసం ఒక గంట</string>
     <string name="home_empty_start">మీ మొదటి ధ్యానాన్ని ప్రారంభించండి</string>

@@ -8,10 +8,7 @@
         <item quantity="other">হপ্তা</item>
     </plurals>
     <string name="home_open_calendar">মখা তানবগী কেলেন্দর হাংদোকলু</string>
-    <string name="home_paused">লেপ্লবা ধ্যান</string>
-    <string name="home_paused_time">%1$s ধ্যান তৌরে</string>
     <string name="home_delete">মুত্থৎলু</string>
-    <string name="home_resume">অমুক হৌরু</string>
     <string name="home_empty_title">নহাক্কী অভ্যাস হৌরু</string>
     <string name="home_empty_hint">নশাগীদমক পুং অমা</string>
     <string name="home_empty_start">নহাক্কী অহানবা ধ্যান হৌরু</string>

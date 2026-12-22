@@ -8,7 +8,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.reminders.NotificationAskOnce
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
@@ -20,7 +19,6 @@ import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
-import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class AndroidAccountStepsTest {
@@ -30,22 +28,12 @@ class AndroidAccountStepsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun `wiping the phone removes the paused sitting, settings, saved answers and cached pictures`() =
+    fun `wiping the phone removes the settings, saved answers and cached pictures`() =
         runTest {
             val settings =
                 PreferenceDataStoreFactory.create(
                     scope = backgroundScope,
                 ) { File(folder.root, "s.preferences_pb") }
-            val paused = DataStorePausedSittingRepository(settings)
-            paused.save(
-                PausedSitting(
-                    startedAt = Instant.parse("2026-12-14T06:00:00Z"),
-                    startWithAnapana = true,
-                    timeSatSeconds = 60,
-                    sectionIndex = 0,
-                    sectionElapsedSeconds = 60,
-                ),
-            )
             settings.edit { it[booleanPreferencesKey("anything")] = true }
             val asked = context.getSharedPreferences(NotificationAskOnce.PREFS, Context.MODE_PRIVATE)
             asked.edit().putBoolean("asked", true).commit()
@@ -53,7 +41,6 @@ class AndroidAccountStepsTest {
 
             wipePhone(context, settings)
 
-            assertThat(paused.paused().first()).isNull()
             assertThat(settings.data.first().asMap()).isEmpty()
             assertThat(asked.all).isEmpty()
             assertThat(File(context.cacheDir, "photo.jpg").exists()).isFalse()

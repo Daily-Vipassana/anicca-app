@@ -23,18 +23,6 @@ data class Sitting(
     val partSeconds: Map<Section, Long>? = null,
 )
 
-/** A timed sitting paused and left; at most one exists. */
-data class PausedSitting(
-    val startedAt: Instant,
-    val startWithAnapana: Boolean,
-    /** Time actually sat so far. */
-    val timeSatSeconds: Long,
-    /** Which section of the plan it was in, and how far into it. */
-    val sectionIndex: Int,
-    val sectionElapsedSeconds: Long,
-    val skippedSections: Set<Section> = emptySet(),
-)
-
 /** The signed-in person. */
 data class User(
     val id: String,

@@ -9,10 +9,7 @@
         <item quantity="other">هفتا</item>
     </plurals>
     <string name="home_open_calendar">سلسلي جو ڪئلينڊر کوليو</string>
-    <string name="home_paused">رڪيل مراقبو</string>
-    <string name="home_paused_time">%1$s مراقبو</string>
     <string name="home_delete">ڊليٽ ڪريو</string>
-    <string name="home_resume">جاري رکو</string>
     <string name="home_empty_title">پنهنجي مشق شروع ڪريو</string>
     <string name="home_empty_hint">هڪ ڪلاڪ پنهنجي لاءِ</string>
     <string name="home_empty_start">پنهنجو پهريون مراقبو شروع ڪريو</string>

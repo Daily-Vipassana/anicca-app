@@ -47,7 +47,7 @@ internal fun hasInternet(context: Context): Boolean {
         ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
 }
 
-/** Removes everything this app keeps on the phone: paused sitting, settings, cached pictures, notifications. */
+/** Removes everything this app keeps on the phone: settings, cached pictures, notifications. */
 internal suspend fun wipePhone(
     context: Context,
     settings: DataStore<Preferences>,

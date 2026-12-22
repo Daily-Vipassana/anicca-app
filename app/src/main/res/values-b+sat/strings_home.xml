@@ -10,10 +10,7 @@
         <item quantity="other">ᱦᱟᱯᱛᱟ</item>
     </plurals>
     <string name="home_open_calendar">ᱞᱟᱜᱟᱛᱟᱨ ᱠᱮᱞᱮᱱᱰᱟᱨ ᱠᱷᱩᱞᱟᱹᱭ ᱢᱮ</string>
-    <string name="home_paused">ᱛᱤᱝᱜᱩ ᱫᱷᱭᱟᱱ</string>
-    <string name="home_paused_time">%1$s ᱫᱷᱭᱟᱱ</string>
     <string name="home_delete">ᱢᱮᱴᱟᱣ</string>
-    <string name="home_resume">ᱫᱚᱦᱲᱟ ᱮᱛᱦᱚᱵ</string>
     <string name="home_empty_title">ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱᱟ ᱮᱛᱦᱚᱵ ᱢᱮ</string>
     <string name="home_empty_hint">ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱜᱷᱚᱬᱴᱟ</string>
     <string name="home_empty_start">ᱟᱢᱟᱜ ᱯᱩᱭᱞᱩ ᱫᱷᱭᱟᱱ ᱮᱛᱦᱚᱵ ᱢᱮ</string>

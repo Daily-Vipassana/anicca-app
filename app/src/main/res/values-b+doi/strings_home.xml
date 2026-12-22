@@ -9,10 +9,7 @@
         <item quantity="other">हफ्ते</item>
     </plurals>
     <string name="home_open_calendar">कैलेंडर खोल्लो</string>
-    <string name="home_paused">रुके दा ध्यान</string>
-    <string name="home_paused_time">%1$s ध्यान</string>
     <string name="home_delete">मटाओ</string>
-    <string name="home_resume">फ्ही शुरू करो</string>
     <string name="home_empty_title">अपना अभ्यास शुरू करो</string>
     <string name="home_empty_hint">इक घंटा अपने आस्तै</string>
     <string name="home_empty_start">अपना पैहला ध्यान शुरू करो</string>

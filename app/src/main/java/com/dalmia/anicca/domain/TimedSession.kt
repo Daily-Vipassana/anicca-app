@@ -1,7 +1,5 @@
 package com.dalmia.anicca.domain
 
-import kotlin.time.Instant
-
 /**
  * A silent timed sitting, as a pure state machine.
  *
@@ -52,7 +50,6 @@ data class TimedSession(
                     totalMs += partMs[section] ?: if (section == current.section) sectionRunMs else 0L
                     section to totalMs / MS_PER_SECOND - before
                 }
-            // A session rebuilt from a paused one has lost its earlier parts: save none rather than wrong ones.
             return parts.takeIf { totalMs == timeSatMs }
         }
 
@@ -139,27 +136,6 @@ data class TimedSession(
             nowMs: Long,
         ) = TimedSession(plan = plan, runningSinceMs = nowMs)
 
-        /** Rebuilds a paused session from what was saved. */
-        fun fromPaused(paused: PausedSitting) =
-            TimedSession(
-                plan = SittingPlan(paused.startWithAnapana),
-                sectionIndex = paused.sectionIndex,
-                sectionRunMs = paused.sectionElapsedSeconds * MS_PER_SECOND,
-                timeSatMs = paused.timeSatSeconds * MS_PER_SECOND,
-                skipped = paused.skippedSections,
-            )
-
         private const val MS_PER_SECOND = 1_000L
     }
 }
-
-/** What to save when a session is paused and left. */
-fun TimedSession.toPaused(startedAt: Instant) =
-    PausedSitting(
-        startedAt = startedAt,
-        startWithAnapana = plan.startWithAnapana,
-        timeSatSeconds = timeSatSeconds,
-        sectionIndex = sectionIndex,
-        sectionElapsedSeconds = sectionElapsedSeconds,
-        skippedSections = skipped,
-    )

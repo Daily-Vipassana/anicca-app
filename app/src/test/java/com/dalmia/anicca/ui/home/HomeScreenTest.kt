@@ -26,7 +26,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.AchievementKind
-import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
@@ -98,11 +97,9 @@ class HomeScreenTest {
 
     private fun show(
         sittings: List<Sitting> = emptyList(),
-        paused: PausedSitting? = null,
         user: User = FakeAuthRepository.USER,
     ) {
         container.sittings.all.value = sittings
-        container.pausedSitting.current.value = paused
         container.auth.current.value = user
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides container) {
@@ -392,42 +389,6 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `a paused sitting shows its time with Resume and Delete`() {
-        show(listOf(sitting("2026-12-17T19:30", 60)), paused = paused())
-
-        compose.onNodeWithText("Paused sitting").assertIsDisplayed()
-        compose.onNodeWithText("6:40 sat").assertIsDisplayed()
-        compose.onNodeWithText("Resume").assertIsDisplayed()
-        compose.onNodeWithText("Delete").assertIsDisplayed()
-    }
-
-    @Test
-    fun `Resume carries on the paused sitting in the player`() {
-        show(paused = paused())
-
-        compose.onNodeWithText("Resume").performClick()
-
-        assertThat(container.player.calls).containsExactly("resumeKept")
-        assertThat(navigator.visited).containsExactly("player")
-    }
-
-    @Test
-    fun `Delete throws the paused sitting away`() {
-        show(paused = paused())
-
-        compose.onNodeWithText("Delete").performClick()
-
-        assertThat(container.player.calls).containsExactly("discard")
-    }
-
-    @Test
-    fun `without a paused sitting there is no paused card`() {
-        show(mockupWeek)
-
-        compose.onNodeWithText("Paused sitting").assertDoesNotExist()
-    }
-
-    @Test
     fun `plus opens the add form`() {
         show()
 
@@ -657,10 +618,10 @@ class HomeScreenTest {
                 achievements = achievements,
                 streakBanner = streakBanner,
             )
-        val state = HomeState("A", null, StreakWeek(6, emptyList(), emptyList()), null, listOf(card))
+        val state = HomeState("A", null, StreakWeek(6, emptyList(), emptyList()), listOf(card))
         compose.setContent {
             AniccaTheme {
-                HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})
+                HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})
             }
         }
     }
@@ -756,7 +717,7 @@ class HomeScreenTest {
 
         val res = RuntimeEnvironment.getApplication().resources
         val cards =
-            homeState(sittings, null, null, clock.now(), zone, res).cards.associate {
+            homeState(sittings, null, clock.now(), zone, res).cards.associate {
                 it.id to
                     it.streakBanner
             }
@@ -787,13 +748,4 @@ class HomeScreenTest {
 
         compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
     }
-
-    private fun paused() =
-        PausedSitting(
-            startedAt = LocalDateTime.parse("2026-12-18T06:00").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
-            startWithAnapana = true,
-            timeSatSeconds = 400,
-            sectionIndex = 0,
-            sectionElapsedSeconds = 400,
-        )
 }

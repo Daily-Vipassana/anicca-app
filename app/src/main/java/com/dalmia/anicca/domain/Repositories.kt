@@ -21,15 +21,6 @@ interface SittingRepository {
     suspend fun deleteAll()
 }
 
-/** The one paused sitting, if any. */
-interface PausedSittingRepository {
-    fun paused(): Flow<PausedSitting?>
-
-    suspend fun save(paused: PausedSitting)
-
-    suspend fun clear()
-}
-
 /** How a sign-in ended. Cancelled = the person closed Google's sheet themselves. */
 enum class SignInResult { SignedIn, Cancelled, Failed }
 

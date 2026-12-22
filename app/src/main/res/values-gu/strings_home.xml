@@ -9,10 +9,7 @@
         <item quantity="other">અઠવાડિયાં</item>
     </plurals>
     <string name="home_open_calendar">સિલસિલાનું કેલેન્ડર ખોલો</string>
-    <string name="home_paused">અટકાવેલી સાધના</string>
-    <string name="home_paused_time">%1$s સાધના થઈ</string>
     <string name="home_delete">કાઢી નાખો</string>
-    <string name="home_resume">ફરી શરૂ કરો</string>
     <string name="home_empty_title">તમારી સાધના શરૂ કરો</string>
     <string name="home_empty_hint">પોતાના માટે એક કલાક</string>
     <string name="home_empty_start">તમારી પહેલી સાધના શરૂ કરો</string>

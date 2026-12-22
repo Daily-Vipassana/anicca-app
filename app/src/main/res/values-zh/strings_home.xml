@@ -8,10 +8,7 @@
         <item quantity="other">周</item>
     </plurals>
     <string name="home_open_calendar">打开连续记录日历</string>
-    <string name="home_paused">已暂停的静坐</string>
-    <string name="home_paused_time">已坐 %1$s</string>
     <string name="home_delete">删除</string>
-    <string name="home_resume">继续</string>
     <string name="home_empty_title">开始你的练习</string>
     <string name="home_empty_hint">给自己一小时</string>
     <string name="home_empty_start">开始第一次静坐</string>

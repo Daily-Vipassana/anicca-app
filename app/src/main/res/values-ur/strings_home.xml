@@ -9,10 +9,7 @@
         <item quantity="other">ہفتے</item>
     </plurals>
     <string name="home_open_calendar">سلسلے کا کیلنڈر کھولیں</string>
-    <string name="home_paused">رکا ہوا مراقبہ</string>
-    <string name="home_paused_time">%1$s مراقبہ</string>
     <string name="home_delete">حذف کریں</string>
-    <string name="home_resume">جاری رکھیں</string>
     <string name="home_empty_title">اپنی مشق شروع کریں</string>
     <string name="home_empty_hint">ایک گھنٹہ اپنے لیے</string>
     <string name="home_empty_start">اپنا پہلا مراقبہ شروع کریں</string>

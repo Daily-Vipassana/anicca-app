@@ -1,14 +1,12 @@
 package com.dalmia.anicca.player
 
 import com.dalmia.anicca.domain.AppEvent
-import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAnalytics
-import com.dalmia.anicca.testing.FakePausedSittingRepository
 import com.dalmia.anicca.testing.FakeSittingRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CompletableDeferred
@@ -33,10 +31,9 @@ class SittingControllerTest {
     private val bowls = RecordingBowls()
     private val host = RecordingHost()
     private val sittings = FakeSittingRepository()
-    private val paused = FakePausedSittingRepository()
     private val scope = TestScope(StandardTestDispatcher())
     private val analytics = FakeAnalytics()
-    private val controller = SittingController(clock, sittings, paused, bowls, host, scope, analytics, newId = { "s1" })
+    private val controller = SittingController(clock, sittings, bowls, host, scope, analytics, newId = { "s1" })
 
     private fun minutes(n: Long) {
         nowMs += n * 60_000
@@ -235,7 +232,7 @@ class SittingControllerTest {
                     }
                 }
             val controller =
-                SittingController(clock, slow, paused, bowls, host, scope, analytics, newId = { "s${++ids}" })
+                SittingController(clock, slow, bowls, host, scope, analytics, newId = { "s${++ids}" })
             controller.start(SittingPlan(startWithAnapana = true))
             minutes(12)
             controller.pause()
@@ -258,7 +255,7 @@ class SittingControllerTest {
                 object : SittingRepository by sittings {
                     override suspend fun add(sitting: Sitting) = error("signed out")
                 }
-            val controller = SittingController(clock, failing, paused, bowls, host, scope, analytics)
+            val controller = SittingController(clock, failing, bowls, host, scope, analytics)
             controller.start(SittingPlan(startWithAnapana = true))
             minutes(12)
 
@@ -295,113 +292,6 @@ class SittingControllerTest {
             .containsExactly(AppEvent.SITTING_STARTED to null, AppEvent.SITTING_ENDED_DELETED to 3L)
             .inOrder()
     }
-
-    @Test
-    fun `pausing keeps the sitting on the phone`() {
-        controller.start(SittingPlan(startWithAnapana = true))
-        minutes(5)
-
-        controller.pause()
-        scope.runCurrent()
-
-        assertThat(paused.current.value).isEqualTo(
-            PausedSitting(
-                startedAt = Instant.parse("2026-12-15T00:30:00Z"),
-                startWithAnapana = true,
-                timeSatSeconds = 5 * 60,
-                sectionIndex = 0,
-                sectionElapsedSeconds = 5 * 60,
-            ),
-        )
-    }
-
-    @Test
-    fun `resuming takes the sitting off the phone`() {
-        controller.start(SittingPlan(startWithAnapana = true))
-        controller.pause()
-        scope.runCurrent()
-
-        controller.resume()
-        scope.runCurrent()
-
-        assertThat(paused.current.value).isNull()
-    }
-
-    @Test
-    fun `a sitting kept on the phone carries on where it stopped`() =
-        scope.runTest {
-            val kept =
-                PausedSitting(
-                    startedAt = Instant.parse("2026-12-14T06:00:00Z"),
-                    startWithAnapana = false,
-                    timeSatSeconds = 5 * 60,
-                    sectionIndex = 0,
-                    sectionElapsedSeconds = 5 * 60,
-                )
-            paused.save(kept)
-
-            controller.resumeKept(kept)
-            runCurrent()
-            assertThat(host.alive).isTrue()
-            assertThat(paused.current.value).isNull()
-            minutes(2)
-            controller.finish()
-
-            val saved = sittings.all.value.single()
-            assertThat(saved.timeSatSeconds).isEqualTo(7 * 60)
-            assertThat(saved.startedAt).isEqualTo(kept.startedAt)
-            assertThat(saved.startWithAnapana).isFalse()
-        }
-
-    @Test
-    fun `deleting takes a kept sitting off the phone even after a restart`() =
-        scope.runTest {
-            paused.save(
-                PausedSitting(
-                    startedAt = Instant.parse("2026-12-14T06:00:00Z"),
-                    startWithAnapana = true,
-                    timeSatSeconds = 60,
-                    sectionIndex = 0,
-                    sectionElapsedSeconds = 60,
-                ),
-            )
-
-            controller.discard()
-            runCurrent()
-
-            assertThat(paused.current.value).isNull()
-        }
-
-    @Test
-    fun `starting a new sitting replaces a kept one`() {
-        paused.current.value =
-            PausedSitting(
-                startedAt = Instant.parse("2026-12-14T06:00:00Z"),
-                startWithAnapana = true,
-                timeSatSeconds = 60,
-                sectionIndex = 0,
-                sectionElapsedSeconds = 60,
-            )
-
-        controller.start(SittingPlan(startWithAnapana = true))
-        scope.runCurrent()
-
-        assertThat(paused.current.value).isNull()
-    }
-
-    @Test
-    fun `finishing a paused sitting takes it off the phone`() =
-        scope.runTest {
-            controller.start(SittingPlan(startWithAnapana = true))
-            minutes(12)
-            controller.pause()
-            runCurrent()
-
-            controller.finish()
-            runCurrent()
-
-            assertThat(paused.current.value).isNull()
-        }
 
     private class RecordingBowls : Bowls {
         val rung = mutableListOf<String>()

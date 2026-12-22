@@ -27,7 +27,6 @@ import com.dalmia.anicca.player.SittingPlayer
 import com.dalmia.anicca.testing.FakeAnalytics
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
-import com.dalmia.anicca.testing.FakePausedSittingRepository
 import com.dalmia.anicca.testing.FakeSittingPlayer
 import com.dalmia.anicca.testing.FakeSittingRepository
 import com.dalmia.anicca.ui.theme.AniccaTheme
@@ -223,15 +222,7 @@ class PlayerScreenTest {
                 override fun now(): Instant = now
             }
         val player =
-            SittingController(
-                clock,
-                slow,
-                FakePausedSittingRepository(),
-                SilentBowls,
-                NoHost,
-                TestScope(),
-                FakeAnalytics(),
-            )
+            SittingController(clock, slow, SilentBowls, NoHost, TestScope(), FakeAnalytics())
         player.start(SittingPlan(startWithAnapana = true))
         now += (25 * 60).seconds
         player.pause()

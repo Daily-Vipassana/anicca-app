@@ -9,8 +9,6 @@ import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.NotificationState
-import com.dalmia.anicca.domain.PausedSitting
-import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SettingsSync
@@ -42,7 +40,6 @@ class FakeAppContainer(
     override val clock: ZonedClock =
         TestClock(Instant.parse("2026-12-14T06:00:00Z"), TimeZoneContext.System.get("Asia/Kolkata")),
     override val sittings: FakeSittingRepository = FakeSittingRepository(),
-    override val pausedSitting: FakePausedSittingRepository = FakePausedSittingRepository(),
     override val auth: FakeAuthRepository = FakeAuthRepository(),
     override val reminderSettings: FakeReminderSettingsRepository = FakeReminderSettingsRepository(),
     override val tips: FakeTipsRepository = FakeTipsRepository(),
@@ -153,20 +150,6 @@ class FakeSittingRepository : SittingRepository {
 
     override suspend fun deleteAll() {
         all.value = emptyList()
-    }
-}
-
-class FakePausedSittingRepository : PausedSittingRepository {
-    val current = MutableStateFlow<PausedSitting?>(null)
-
-    override fun paused(): Flow<PausedSitting?> = current
-
-    override suspend fun save(paused: PausedSitting) {
-        current.value = paused
-    }
-
-    override suspend fun clear() {
-        current.value = null
     }
 }
 
@@ -316,10 +299,6 @@ class FakeSittingPlayer : SittingPlayer {
 
     override fun resume() {
         calls += "resume"
-    }
-
-    override fun resumeKept(kept: PausedSitting) {
-        calls += "resumeKept"
     }
 
     override fun skipToNext() {

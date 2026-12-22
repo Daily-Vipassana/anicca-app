@@ -9,10 +9,7 @@
         <item quantity="other">সপ্তাহ</item>
     </plurals>
     <string name="home_open_calendar">ধারার ক্যালেন্ডার খুলুন</string>
-    <string name="home_paused">থামানো ধ্যান</string>
-    <string name="home_paused_time">%1$s ধ্যান হয়েছে</string>
     <string name="home_delete">মুছুন</string>
-    <string name="home_resume">আবার শুরু</string>
     <string name="home_empty_title">আপনার অনুশীলন শুরু করুন</string>
     <string name="home_empty_hint">নিজের জন্য এক ঘণ্টা</string>
     <string name="home_empty_start">আপনার প্রথম ধ্যান শুরু করুন</string>

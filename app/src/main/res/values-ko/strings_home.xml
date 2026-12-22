@@ -8,10 +8,7 @@
         <item quantity="other">주</item>
     </plurals>
     <string name="home_open_calendar">연속 기록 달력 열기</string>
-    <string name="home_paused">일시정지한 명상</string>
-    <string name="home_paused_time">%1$s 명상함</string>
     <string name="home_delete">삭제</string>
-    <string name="home_resume">이어서 하기</string>
     <string name="home_empty_title">수행을 시작하세요</string>
     <string name="home_empty_hint">나를 위한 한 시간</string>
     <string name="home_empty_start">첫 명상 시작하기</string>

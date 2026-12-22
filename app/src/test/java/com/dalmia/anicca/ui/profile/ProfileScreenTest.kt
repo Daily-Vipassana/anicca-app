@@ -578,7 +578,6 @@ class ProfileScreenTest {
         compose.onNodeWithText("Confirm").performClick()
         compose.waitForIdle()
 
-        assertThat(container.player.calls).containsExactly("discard")
         assertThat(container.auth.current.value).isNull()
         assertThat(navigator.visited).containsExactly("welcome")
     }

@@ -8,10 +8,7 @@
         <item quantity="other">ပတ်</item>
     </plurals>
     <string name="home_open_calendar">ဆက်တိုက်ပြက္ခဒိန် ဖွင့်ရန်</string>
-    <string name="home_paused">ခေတ္တရပ်ထားသော တရားထိုင်ချိန်</string>
-    <string name="home_paused_time">%1$s ထိုင်ပြီး</string>
     <string name="home_delete">ဖျက်ရန်</string>
-    <string name="home_resume">ဆက်လုပ်ရန်</string>
     <string name="home_empty_title">သင့်ကျင့်စဉ်ကို စတင်ပါ</string>
     <string name="home_empty_hint">ကိုယ့်အတွက် တစ်နာရီ</string>
     <string name="home_empty_start">ပထမဆုံး တရားထိုင်ရန်</string>

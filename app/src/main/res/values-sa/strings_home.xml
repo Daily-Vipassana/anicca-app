@@ -8,10 +8,7 @@
         <item quantity="other">सप्ताहाः</item>
     </plurals>
     <string name="home_open_calendar">दिनदर्शिकाम् उद्घाटयतु</string>
-    <string name="home_paused">स्थगितं ध्यानम्</string>
-    <string name="home_paused_time">%1$s ध्यानम्</string>
     <string name="home_delete">अपाकरोतु</string>
-    <string name="home_resume">पुनः आरभताम्</string>
     <string name="home_empty_title">स्वाभ्यासम् आरभताम्</string>
     <string name="home_empty_hint">स्वस्मै एका होरा</string>
     <string name="home_empty_start">प्रथमं ध्यानम् आरभताम्</string>

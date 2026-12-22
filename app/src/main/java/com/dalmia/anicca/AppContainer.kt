@@ -9,7 +9,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.dalmia.anicca.data.AndroidAccountSteps
 import com.dalmia.anicca.data.CloudSettingsSync
 import com.dalmia.anicca.data.CloudSittingRepository
-import com.dalmia.anicca.data.DataStorePausedSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
 import com.dalmia.anicca.data.DataStoreSitSettingsRepository
 import com.dalmia.anicca.data.DataStoreThemeSettingsRepository
@@ -22,7 +21,6 @@ import com.dalmia.anicca.domain.AccountSteps
 import com.dalmia.anicca.domain.Analytics
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.NotificationAccess
-import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SettingsSync
 import com.dalmia.anicca.domain.SitSettingsRepository
@@ -51,7 +49,6 @@ import kotlin.time.Instant
 interface AppContainer {
     val clock: ZonedClock
     val sittings: SittingRepository
-    val pausedSitting: PausedSittingRepository
     val auth: AuthRepository
     val reminderSettings: ReminderSettingsRepository
 
@@ -101,7 +98,6 @@ class DefaultAppContainer(
     /** Sittings live in the cloud; Firestore's own copy on the phone covers offline use. */
     private val sittingDocs = FirestoreSittingDocs(FirebaseFirestore.getInstance())
     override val sittings: SittingRepository = CloudSittingRepository(auth, sittingDocs, clock)
-    override val pausedSitting: PausedSittingRepository = DataStorePausedSittingRepository(context.settingsStore)
     override val reminderSettings: ReminderSettingsRepository =
         DataStoreReminderSettingsRepository(context.settingsStore)
     override val tips: TipsRepository = DataStoreTipsRepository(context.settingsStore)
@@ -117,7 +113,7 @@ class DefaultAppContainer(
     override val settingsSync: SettingsSync = cloudSettings
 
     init {
-        // The old database held only a paused sitting, and nothing was ever saved in it.
+        // An old version kept a database file that is no longer used.
         context.deleteDatabase("anicca.db")
         // Keeps the home screen widget in step while the app runs: saves, edits, deletes, sign-out,
         // sittings from another phone and theme changes all come through here.
@@ -131,15 +127,7 @@ class DefaultAppContainer(
     override val notifications: NotificationAccess = AndroidNotificationAccess(context, startedActivity)
     override val analytics: Analytics = FirebaseEventLog(context)
     override val player: SittingPlayer =
-        SittingController(
-            clock,
-            sittings,
-            pausedSitting,
-            SoundPoolBowls(context),
-            ServiceSittingHost(context),
-            appScope,
-            analytics,
-        )
+        SittingController(clock, sittings, SoundPoolBowls(context), ServiceSittingHost(context), appScope, analytics)
 
     override val account: AccountSteps =
         AndroidAccountSteps(context, googleAuth, sittings, cloudSettings, context.settingsStore, player)

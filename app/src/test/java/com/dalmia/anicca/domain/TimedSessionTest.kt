@@ -2,7 +2,6 @@ package com.dalmia.anicca.domain
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
-import kotlin.time.Instant
 
 class TimedSessionTest {
     private val withAnapana = SittingPlan(startWithAnapana = true)
@@ -255,50 +254,6 @@ class TimedSessionTest {
         assertThat(step.sectionChanged).isTrue()
         assertThat(step.session.current.section).isEqualTo(Section.VIPASSANA)
         assertThat(step.session.isPaused).isTrue()
-    }
-
-    @Test
-    fun `a paused sitting can be saved and rebuilt`() {
-        val startedAt = Instant.parse("2026-12-15T06:00:00Z")
-        val session =
-            TimedSession
-                .start(withAnapana, t0)
-                .skipToNext(t0 + min(1))
-                .session
-                .pause(t0 + min(3))
-                .session
-
-        val saved = session.toPaused(startedAt)
-        val rebuilt = TimedSession.fromPaused(saved)
-
-        assertThat(saved)
-            .isEqualTo(
-                PausedSitting(
-                    startedAt = startedAt,
-                    startWithAnapana = true,
-                    timeSatSeconds = 180,
-                    sectionIndex = 1,
-                    sectionElapsedSeconds = 120,
-                    skippedSections = setOf(Section.ANAPANA),
-                ),
-            )
-        // A paused sitting does not keep the time sat in each part, so a resumed one is saved without it.
-        assertThat(rebuilt).isEqualTo(session.copy(partMs = emptyMap()))
-    }
-
-    @Test
-    fun `a sitting rebuilt from a paused one saves no part times rather than wrong ones`() {
-        val paused =
-            TimedSession
-                .start(withAnapana, t0)
-                .pause(t0 + min(15))
-                .session
-        val rebuilt = TimedSession.fromPaused(paused.toPaused(Instant.parse("2026-12-15T06:00:00Z")))
-
-        val finished = rebuilt.resume(t0 + min(20)).advance(t0 + min(25)).session
-
-        assertThat(finished.timeSatSeconds).isEqualTo(20 * 60)
-        assertThat(finished.partSeconds).isNull()
     }
 
     // Time sat in each part

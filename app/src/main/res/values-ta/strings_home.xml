@@ -9,10 +9,7 @@
         <item quantity="other">வாரங்கள்</item>
     </plurals>
     <string name="home_open_calendar">தொடர் நாட்காட்டியைத் திற</string>
-    <string name="home_paused">இடைநிறுத்தப்பட்ட தியானம்</string>
-    <string name="home_paused_time">%1$s தியானம்</string>
     <string name="home_delete">நீக்கு</string>
-    <string name="home_resume">தொடர்க</string>
     <string name="home_empty_title">உங்கள் பயிற்சியைத் தொடங்குங்கள்</string>
     <string name="home_empty_hint">உங்களுக்காக ஒரு மணி நேரம்</string>
     <string name="home_empty_start">முதல் தியானத்தைத் தொடங்குங்கள்</string>

@@ -8,10 +8,7 @@
         <item quantity="other">สัปดาห์</item>
     </plurals>
     <string name="home_open_calendar">เปิดปฏิทินความต่อเนื่อง</string>
-    <string name="home_paused">การนั่งที่หยุดไว้</string>
-    <string name="home_paused_time">นั่งแล้ว %1$s</string>
     <string name="home_delete">ลบ</string>
-    <string name="home_resume">ทำต่อ</string>
     <string name="home_empty_title">เริ่มการปฏิบัติของคุณ</string>
     <string name="home_empty_hint">หนึ่งชั่วโมงเพื่อตัวคุณเอง</string>
     <string name="home_empty_start">เริ่มนั่งสมาธิครั้งแรก</string>

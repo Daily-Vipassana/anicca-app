@@ -10,10 +10,7 @@
         <item quantity="other">Semanas</item>
     </plurals>
     <string name="home_open_calendar">Abrir o calendário da sequência</string>
-    <string name="home_paused">Meditação pausada</string>
-    <string name="home_paused_time">%1$s meditados</string>
     <string name="home_delete">Excluir</string>
-    <string name="home_resume">Retomar</string>
     <string name="home_empty_title">Comece sua prática</string>
     <string name="home_empty_hint">Uma hora para você</string>
     <string name="home_empty_start">Comece sua primeira meditação</string>

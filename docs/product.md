@@ -46,7 +46,6 @@ Many old students stop practising after their 10-day course. This app makes dail
 ### Home
 - App name top-left, + (add a sitting by hand) and profile avatar top-right.
 - Weekly streak card with a flame icon, "N week streak", and this week's day bubbles.
-- Paused sitting card with Resume / Delete.
 - Sitting cards: when, title, time, the same streak banner (smaller), sky strip, optional medal, and a Share row that opens the share image for that sitting.
 
 ### Streak

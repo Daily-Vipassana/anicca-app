@@ -9,10 +9,7 @@
         <item quantity="other">ସପ୍ତାହ</item>
     </plurals>
     <string name="home_open_calendar">ଧାରା କ୍ୟାଲେଣ୍ଡର ଖୋଲନ୍ତୁ</string>
-    <string name="home_paused">ବିରତ ସାଧନା</string>
-    <string name="home_paused_time">%1$s ସାଧନା ହେଲା</string>
     <string name="home_delete">ଡିଲିଟ କରନ୍ତୁ</string>
-    <string name="home_resume">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="home_empty_title">ଆପଣଙ୍କ ଅଭ୍ୟାସ ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="home_empty_hint">ନିଜ ପାଇଁ ଏକ ଘଣ୍ଟା</string>
     <string name="home_empty_start">ଆପଣଙ୍କ ପ୍ରଥମ ସାଧନା ଆରମ୍ଭ କରନ୍ତୁ</string>

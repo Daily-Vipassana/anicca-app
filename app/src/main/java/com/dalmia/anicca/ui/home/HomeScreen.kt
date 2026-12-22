@@ -97,8 +97,6 @@ fun HomeScreen(
     onAdd: () -> Unit,
     onProfile: () -> Unit,
     onStreak: () -> Unit,
-    onResume: () -> Unit,
-    onDeletePaused: () -> Unit,
     onSit: () -> Unit,
     onProgress: () -> Unit,
     onEdit: (String) -> Unit,
@@ -114,7 +112,7 @@ fun HomeScreen(
     Box(modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().background(AppColors.Background)) {
             TopBar(initial = state.initial, photoUrl = state.photoUrl, onAdd = onAdd, onProfile = onProfile)
-            if (state.cards.isEmpty() && state.pausedTimeSat == null) {
+            if (state.cards.isEmpty()) {
                 Column(Modifier.weight(1f).fillMaxWidth().padding(AppSpace.SM)) {
                     StreakCard(state.streak, onClick = onStreak)
                     EmptyHome(onStart = onSit, modifier = Modifier.weight(1f))
@@ -126,9 +124,6 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(AppSpace.SM),
                 ) {
                     item(key = "streak") { StreakCard(state.streak, onClick = onStreak) }
-                    state.pausedTimeSat?.let { timeSat ->
-                        item(key = "paused") { PausedCard(timeSat, onResume = onResume, onDelete = onDeletePaused) }
-                    }
                     items(state.cards, key = { it.id }) { card ->
                         SittingCard(
                             card,
@@ -209,57 +204,6 @@ private fun TopBar(
             contentAlignment = Alignment.Center,
         ) {
             UserAvatar(photoUrl = photoUrl, initial = initial, size = AppSize.AvatarSmall)
-        }
-    }
-}
-
-@Composable
-private fun PausedCard(
-    timeSat: String,
-    onResume: () -> Unit,
-    onDelete: () -> Unit,
-) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(AppShape.Base)
-            .background(AppColors.Surface)
-            .padding(AppSpace.LG),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                stringResource(R.string.home_paused),
-                style = AppType.Meta.copy(fontWeight = FontWeight.Normal),
-                color = AppColors.Ink,
-            )
-            Text(
-                stringResource(R.string.home_paused_time, timeSat),
-                style = AppType.CardTitle.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
-                color = AppColors.Ink,
-            )
-        }
-        Box(
-            Modifier
-                .heightIn(min = AppSize.TouchMin)
-                .clip(AppShape.Base)
-                .clickable(role = Role.Button, onClick = onDelete)
-                .padding(horizontal = AppSpace.MD),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(R.string.home_delete), style = ButtonText, color = AppColors.DestructiveText)
-        }
-        Spacer(Modifier.width(AppSpace.XS))
-        Box(
-            Modifier
-                .heightIn(min = AppSize.TouchMin)
-                .clip(AppShape.Base)
-                .background(AppColors.Accent)
-                .clickable(role = Role.Button, onClick = onResume)
-                .padding(horizontal = AppSpace.LG),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(R.string.home_resume), style = ButtonText, color = AppColors.OnAccent)
         }
     }
 }
@@ -470,7 +414,6 @@ private fun CardStat(
     }
 }
 
-/** The time on a sitting card: the same size as the time on the paused card. */
 private val CardTime = AppType.CardTitle.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
 /** The ⋯ on a sitting card and its flat Edit / Delete menu. Edit shows only when [onEdit] is set. */

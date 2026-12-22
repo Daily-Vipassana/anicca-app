@@ -9,10 +9,7 @@
         <item quantity="other">हप्ता</item>
     </plurals>
     <string name="home_open_calendar">सारिनि कैलेन्डार खेव</string>
-    <string name="home_paused">थादनाय ध्यान</string>
-    <string name="home_paused_time">%1$s ध्यान खालामबाय</string>
     <string name="home_delete">खोमोर</string>
-    <string name="home_resume">फिन जागाय</string>
     <string name="home_empty_title">नोंथाङनि अभ्यास जागाय</string>
     <string name="home_empty_hint">गावनि थाखाय मोनसे घन्टा</string>
     <string name="home_empty_start">नोंथाङनि गिबि ध्यान जागाय</string>

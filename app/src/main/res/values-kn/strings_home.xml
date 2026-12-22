@@ -9,10 +9,7 @@
         <item quantity="other">ವಾರಗಳು</item>
     </plurals>
     <string name="home_open_calendar">ಸರಣಿಯ ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯಿರಿ</string>
-    <string name="home_paused">ವಿರಾಮಗೊಳಿಸಿದ ಧ್ಯಾನ</string>
-    <string name="home_paused_time">%1$s ಧ್ಯಾನ</string>
     <string name="home_delete">ಅಳಿಸಿ</string>
-    <string name="home_resume">ಮುಂದುವರಿಸಿ</string>
     <string name="home_empty_title">ನಿಮ್ಮ ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ</string>
     <string name="home_empty_hint">ನಿಮಗಾಗಿ ಒಂದು ಗಂಟೆ</string>
     <string name="home_empty_start">ನಿಮ್ಮ ಮೊದಲ ಧ್ಯಾನ ಆರಂಭಿಸಿ</string>

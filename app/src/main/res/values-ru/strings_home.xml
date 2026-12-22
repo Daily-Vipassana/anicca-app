@@ -11,10 +11,7 @@
         <item quantity="other">Недели</item>
     </plurals>
     <string name="home_open_calendar">Открыть календарь серии</string>
-    <string name="home_paused">Медитация на паузе</string>
-    <string name="home_paused_time">Пройдено: %1$s</string>
     <string name="home_delete">Удалить</string>
-    <string name="home_resume">Продолжить</string>
     <string name="home_empty_title">Начните практику</string>
     <string name="home_empty_hint">Один час для себя</string>
     <string name="home_empty_start">Начать первую медитацию</string>

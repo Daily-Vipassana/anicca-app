@@ -9,10 +9,7 @@
         <item quantity="other">সপ্তাহ</item>
     </plurals>
     <string name="home_open_calendar">ধাৰাৰ কেলেণ্ডাৰ খোলক</string>
-    <string name="home_paused">ৰখোৱা ধ্যান</string>
-    <string name="home_paused_time">%1$s ধ্যান কৰা হ\'ল</string>
     <string name="home_delete">মচক</string>
-    <string name="home_resume">পুনৰ আৰম্ভ</string>
     <string name="home_empty_title">আপোনাৰ অনুশীলন আৰম্ভ কৰক</string>
     <string name="home_empty_hint">নিজৰ বাবে এঘণ্টা</string>
     <string name="home_empty_start">আপোনাৰ প্ৰথম ধ্যান আৰম্ভ কৰক</string>

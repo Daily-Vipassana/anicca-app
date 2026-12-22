@@ -8,10 +8,7 @@
         <item quantity="other">सप्ताह</item>
     </plurals>
     <string name="home_open_calendar">सिलसिलाक कैलेंडर खोलू</string>
-    <string name="home_paused">रोकल ध्यान</string>
-    <string name="home_paused_time">%1$s ध्यान भेल</string>
     <string name="home_delete">मेटाउ</string>
-    <string name="home_resume">फेरसँ शुरू करू</string>
     <string name="home_empty_title">अपन अभ्यास शुरू करू</string>
     <string name="home_empty_hint">अपना लेल एक घंटा</string>
     <string name="home_empty_start">अपन पहिल ध्यान शुरू करू</string>

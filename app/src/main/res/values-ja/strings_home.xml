@@ -8,10 +8,7 @@
         <item quantity="other">週</item>
     </plurals>
     <string name="home_open_calendar">連続記録のカレンダーを開く</string>
-    <string name="home_paused">一時停止中の瞑想</string>
-    <string name="home_paused_time">%1$s 瞑想済み</string>
     <string name="home_delete">削除</string>
-    <string name="home_resume">再開</string>
     <string name="home_empty_title">実践を始めましょう</string>
     <string name="home_empty_hint">自分のための1時間</string>
     <string name="home_empty_start">初めての瞑想を始める</string>

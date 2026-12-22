@@ -9,10 +9,7 @@
         <item quantity="other">ہفتہٕ</item>
     </plurals>
     <string name="home_open_calendar">سِلسِلُک کیلنڈر کھولِو</string>
-    <string name="home_paused">رُکمُت مراقبہٕ</string>
-    <string name="home_paused_time">%1$s مراقبہٕ</string>
     <string name="home_delete">ڈیلیٹ کٔرِو</string>
-    <string name="home_resume">جٲری تھٲوِو</string>
     <string name="home_empty_title">پنٕنۍ مشق شروع کٔرِو</string>
     <string name="home_empty_hint">اَکھ گَنٹہٕ پانس خٲطرٕ</string>
     <string name="home_empty_start">پنُن گۄڈنیُک مراقبہٕ شروع کٔرِو</string>
