@@ -1,4 +1,4 @@
-# Mockup row 1 · Delete your account (design/mockups/delete-account/01-delete-your-account.html)
+# Mockup row 2 · Delete your account (design/mockups/profile-menu/02-delete-your-account.html)
 # Starts signed in: the emulator needs a Google account added in Settings first (see 01-sign-in.yaml).
 # This really deletes that account's Firebase user and sittings. Signing in again makes a new, empty account.
 appId: com.dalmia.anicca.debug
@@ -16,15 +16,15 @@ name: 14 - Delete your account
 # The three tips on the bottom bar show on a new install: skip them (15-nav-tips.yaml walks through them)
 - tapOn: "Skip"
 
-# Home → profile: Advanced options starts closed
+# Home → profile: Delete account waits behind the three dots
 - tapOn: "Your profile"
 - extendedWaitUntil:
-    visible: "Advanced options"
+    visible: "More options"
     timeout: 5000
 - assertNotVisible: "Delete account"
 
-# Open Advanced options → Delete account → the dialog
-- tapOn: "Advanced options"
+# Three dots → Delete account → the dialog
+- tapOn: "More options"
 - tapOn: "Delete account"
 - assertVisible: "Delete your account?"
 - takeScreenshot: 14-delete-dialog
@@ -34,6 +34,7 @@ name: 14 - Delete your account
 - assertNotVisible: "Delete your account?"
 
 # Delete → welcome
+- tapOn: "More options"
 - tapOn: "Delete account"
 - tapOn: "Delete"
 - extendedWaitUntil:

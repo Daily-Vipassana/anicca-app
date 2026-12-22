@@ -25,7 +25,7 @@ name: 08 - Profile, reminders and log out
 - assertVisible: "6:00 AM"
 - assertVisible: "Evening sitting"
 - assertVisible: "7:00 PM"
-- assertVisible: "Log out"
+- assertNotVisible: "Log out"
 - takeScreenshot: 08-profile
 
 # Change the morning time
@@ -42,8 +42,19 @@ name: 08 - Profile, reminders and log out
 - assertVisible: "7:00 PM"
 - takeScreenshot: 08-profile-morning-off
 
-# Log out → welcome
+# Three dots → Log out asks first; Cancel keeps you signed in
+- tapOn: "More options"
 - tapOn: "Log out"
+- assertVisible: "Do you want to log out?"
+- takeScreenshot: 08-log-out-dialog
+- tapOn: "Cancel"
+- assertNotVisible: "Do you want to log out?"
+- assertVisible: "Reminders"
+
+# Three dots → Log out → Confirm → welcome
+- tapOn: "More options"
+- tapOn: "Log out"
+- tapOn: "Confirm"
 - extendedWaitUntil:
     visible: "Continue with Google"
     timeout: 5000

@@ -9,7 +9,9 @@
     <string name="profile_log_out">Log out</string>
     <string name="profile_am">AM</string>
     <string name="profile_pm">PM</string>
-    <string name="profile_advanced">Advanced options</string>
+    <string name="profile_more">More options</string>
+    <string name="profile_log_out_title">Do you want to log out?</string>
+    <string name="profile_confirm">Confirm</string>
     <string name="profile_delete_account">Delete account</string>
     <string name="profile_delete_title">Delete your account?</string>
     <string name="profile_delete_text">Your account and all your data will be permanently deleted</string>

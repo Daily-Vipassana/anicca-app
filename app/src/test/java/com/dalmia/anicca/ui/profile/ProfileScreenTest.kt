@@ -113,7 +113,10 @@ class ProfileScreenTest {
         compose.onNodeWithText("Aman Dalmia").assertIsDisplayed()
         compose.onNodeWithText("aman@example.com").assertIsDisplayed()
         compose.onNodeWithText("Reminders").assertIsDisplayed()
-        compose.onNodeWithText("Log out").assertIsDisplayed()
+        // Log out and Delete account wait behind the three dots.
+        compose.onNodeWithContentDescription("More options").assertIsDisplayed()
+        compose.onNodeWithText("Log out").assertDoesNotExist()
+        compose.onNodeWithText("Delete account").assertDoesNotExist()
     }
 
     @Test
@@ -418,11 +421,51 @@ class ProfileScreenTest {
         assertThat(navigator.visited).containsExactly("back")
     }
 
-    @Test
-    fun `logging out signs out and opens the welcome screen`() {
+    private fun openMenu() {
         showRoute()
+        compose.onNodeWithContentDescription("More options").performClick()
+    }
 
+    private fun openLogOutDialog() {
+        openMenu()
         compose.onNodeWithText("Log out").performClick()
+    }
+
+    @Test
+    fun `the three dots show log out and delete account`() {
+        openMenu()
+
+        compose.onNodeWithText("Log out").assertIsDisplayed()
+        compose.onNodeWithText("Delete account").assertIsDisplayed()
+    }
+
+    @Test
+    fun `tapping log out asks to confirm and does not log out yet`() {
+        openLogOutDialog()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Do you want to log out?").assertIsDisplayed()
+        assertThat(container.auth.current.value).isNotNull()
+        assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `cancel on log out keeps you signed in`() {
+        openLogOutDialog()
+
+        compose.onNodeWithText("Cancel").performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithTag(ProfileTags.LOG_OUT_CONFIRM).assertDoesNotExist()
+        assertThat(container.auth.current.value).isNotNull()
+        assertThat(navigator.visited).isEmpty()
+    }
+
+    @Test
+    fun `confirming log out signs out and opens the welcome screen`() {
+        openLogOutDialog()
+
+        compose.onNodeWithText("Confirm").performClick()
         compose.waitForIdle()
 
         assertThat(container.auth.current.value).isNull()
@@ -430,8 +473,7 @@ class ProfileScreenTest {
     }
 
     private fun openDeleteDialog() {
-        showRoute()
-        compose.onNodeWithText("Advanced options").performClick()
+        openMenu()
         compose.onNodeWithText("Delete account").performClick()
     }
 
@@ -441,28 +483,13 @@ class ProfileScreenTest {
     }
 
     @Test
-    fun `advanced options starts closed`() {
-        showRoute()
-
-        compose.onNodeWithText("Advanced options").assertIsDisplayed()
-        compose.onNodeWithText("Delete account").assertDoesNotExist()
-    }
-
-    @Test
-    fun `tapping advanced options shows delete account`() {
-        showRoute()
-
-        compose.onNodeWithText("Advanced options").performClick()
-
-        compose.onNodeWithText("Delete account").assertIsDisplayed()
-    }
-
-    @Test
-    fun `tapping delete account asks to confirm`() {
+    fun `tapping delete account asks to confirm and deletes nothing yet`() {
         openDeleteDialog()
+        compose.waitForIdle()
 
         compose.onNodeWithText("Delete your account?").assertIsDisplayed()
         compose.onNodeWithText("Your account and all your data will be permanently deleted").assertIsDisplayed()
+        assertThat(container.account.ran).isEmpty()
     }
 
     @Test
