@@ -213,7 +213,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 
 **Notification**
 - Android draws the real notification. Write the content like this:
-  - small white flame on orange,
+  - small white diya (flame and base) on orange,
   - title: "Your morning sitting" / "Your evening sitting" / "Keep your 6 week streak",
   - one line of body text with no full stop.
 - **Mockups:** row 10.
@@ -272,7 +272,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 | `assets/icons/week-fire.svg` | Week fire with the number (streak card, widget), tinted orange or grey |
 | `assets/icons/day-done.svg`, `day-done-today.svg`, `day-ring.svg`, `day-missed.svg` | Day circles in the streak card and widget |
 | `assets/icons/streak-fire.svg` | Fire on the streak banner |
-| `assets/icons/notification-flame.svg` | White flame for the notification |
+| `assets/icons/notification-diya.svg` | White diya (flame and base) for the notification |
 | `assets/icons/medal.svg` | Gold medal |
 | `assets/icons/section-*.svg` | Done / skipped / current / next |
 | `assets/icons/{play,pause,skip-next,add,close,back,chevron-*,share,home,progress,more,edit,delete}.svg` | UI icons. Stroke icons use `currentColor` |
