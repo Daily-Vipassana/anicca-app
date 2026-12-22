@@ -21,6 +21,21 @@ interface SittingRepository {
     suspend fun deleteAll()
 }
 
+/** How moving the sittings between the cloud and this phone ended. */
+enum class MoveResult { Moved, NoConnection, Failed }
+
+/** Where the signed-in person's sittings are saved: in the cloud (everyone starts here) or only on this phone. */
+interface SittingStorage {
+    /** True when the sittings are saved only on this phone. */
+    fun phoneOnly(): Flow<Boolean>
+
+    /** Moves every sitting from the cloud to this phone, then deletes them from the cloud. */
+    suspend fun moveToPhone(): MoveResult
+
+    /** Uploads every sitting on this phone to the cloud, then deletes them from the phone. */
+    suspend fun moveToCloud(): MoveResult
+}
+
 /** The one paused sitting, if any. */
 interface PausedSittingRepository {
     fun paused(): Flow<PausedSitting?>

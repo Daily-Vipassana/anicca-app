@@ -21,8 +21,16 @@
     <string name="profile_delete_text">Your account and all your data will be permanently deleted</string>
     <string name="profile_cancel">Cancel</string>
     <string name="profile_delete">Delete</string>
-    <string name="profile_delete_no_connection">No connection, try again</string>
-    <string name="profile_delete_failed">Something went wrong, try again</string>
+    <string name="profile_no_connection">No connection, try again</string>
+    <string name="profile_failed">Something went wrong, try again</string>
+    <string name="profile_data_storage">Data storage</string>
+    <string name="profile_phone_only">Store all meditation sessions only on the phone</string>
+    <string name="profile_to_phone_title">Move sessions to this phone?</string>
+    <string name="profile_to_phone_text">Sessions are not backed up to your account, so they are lost if you log in to a new device or uninstall the app</string>
+    <string name="profile_move">Move</string>
+    <string name="profile_to_cloud_title">Upload sessions to your account?</string>
+    <string name="profile_to_cloud_text">Sessions are backed up to your account, so they are kept even if you log in to a new device or uninstall the app</string>
+    <string name="profile_upload">Upload</string>
 
     <!-- Reminder notifications -->
     <string name="reminder_channel">Reminders</string>

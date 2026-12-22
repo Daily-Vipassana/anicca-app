@@ -69,7 +69,8 @@ internal suspend fun wipePhone(
                 Log.w("AndroidAccountSteps", "Wiping $what failed", e)
             }
         }
-        clear("the database") { database.clearAllTables() }
+        // Only the paused sitting: this account's sittings are already deleted, and another account's stay.
+        clear("the paused sitting") { database.pausedSittingDao().clear() }
         clear("the settings") { settings.edit { it.clear() } }
         clear("the notification answer") {
             context.getSharedPreferences(NotificationAskOnce.PREFS, Context.MODE_PRIVATE).edit { clear() }

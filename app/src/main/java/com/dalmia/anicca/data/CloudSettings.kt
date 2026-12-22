@@ -54,7 +54,13 @@ data class SettingsSnapshot(
 
 /** The phone settings that follow the account. Each is read and written by its own repository. */
 private val BOOLEANS =
-    listOf("nav_tips_seen", "morning_enabled", "evening_enabled", "sit_start_with_anapana").map(::booleanPreferencesKey)
+    listOf(
+        "nav_tips_seen",
+        "morning_enabled",
+        "evening_enabled",
+        "sit_start_with_anapana",
+        "sittings_phone_only",
+    ).map(::booleanPreferencesKey)
 private val INTS = listOf("morning_minute_of_day", "evening_minute_of_day").map(::intPreferencesKey)
 private val STRINGS = listOf("theme_mode").map(::stringPreferencesKey)
 

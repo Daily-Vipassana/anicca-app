@@ -97,4 +97,51 @@ class RoomRepositoriesTest {
 
             assertThat(paused.paused().first()).isNull()
         }
+
+    private fun doc(id: String) =
+        SittingDoc(
+            id = id,
+            startedAtMs = 1_000,
+            timeSatSeconds = 3_600,
+            source = SOURCE_PLAYER,
+            startWithAnapana = true,
+            createdAtMs = 2_000,
+            updatedAtMs = 3_000,
+            anapanaSeconds = 600,
+            vipassanaSeconds = 2_700,
+            mettaSeconds = 300,
+        )
+
+    @Test
+    fun `a sitting saved on the phone comes back unchanged`() =
+        runTest {
+            val phone = RoomSittingDocs(db.sittingDao())
+            val manual = doc("m").copy(source = SOURCE_MANUAL, startWithAnapana = null, anapanaSeconds = null)
+
+            phone.put("u1", doc("a"))
+            phone.putAll("u1", listOf(manual))
+
+            assertThat(phone.one("u1", "a").first()).isEqualTo(doc("a"))
+            assertThat(phone.fetchAll("u1")).containsExactly(doc("a"), manual)
+        }
+
+    @Test
+    fun `the phone shows and deletes only the signed-in account's sittings`() =
+        runTest {
+            val phone = RoomSittingDocs(db.sittingDao())
+            phone.putAll("u1", listOf(doc("a"), doc("b")))
+            phone.put("u2", doc("c"))
+
+            phone.remove("u1", "c")
+            phone.remove("u1", "a")
+
+            assertThat(phone.all("u1").first()).containsExactly(doc("b"))
+            assertThat(phone.one("u1", "c").first()).isNull()
+            assertThat(phone.all("u2").first()).containsExactly(doc("c"))
+
+            phone.removeAll("u1")
+
+            assertThat(phone.all("u1").first()).isEmpty()
+            assertThat(phone.all("u2").first()).containsExactly(doc("c"))
+        }
 }

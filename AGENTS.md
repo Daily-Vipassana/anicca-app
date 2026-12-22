@@ -19,7 +19,7 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 - **Ending before 10 minutes:** a sheet titled "End this sitting?" with Save / Continue / Delete. Never mention the 10-minute rule in the UI.
 - **Home:** sitting cards and a weekly streak (Strava rule: any sitting in a week keeps the streak). There are no goals.
 - **Other features:** + to add a sitting by hand; Progress screen; streak calendar (view only).
-- **Account and profile:** Google sign-in; profile with photo, name, email, log out, morning/evening reminders (on/off + time), and delete account.
+- **Account and profile:** Google sign-in; profile with photo, name, email, log out, morning/evening reminders (on/off + time), a switch to keep sessions only on the phone, and delete account.
 - **Sharing:** a share image via the Android Sharesheet.
 - **Not in v1:** guided recordings, backup/restore, courses, other languages, widget, social, finder.
 
@@ -30,7 +30,7 @@ Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module
 | Package | What goes there | Rules |
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
-| `data` | Firestore (sittings, settings), Room (paused sitting), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
+| `data` | Firestore (sittings, settings), Room (paused sitting, and the sittings of people who keep them only on the phone), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings, unless the person chose to keep sittings only on the phone; the phone's copies cover no network |
 | `player` | The timed sitting: a foreground service, the bowl sounds, the notification | Keeps time with the screen off |
 | `ui` | Compose screens and view models | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |

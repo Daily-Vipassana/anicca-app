@@ -7,6 +7,7 @@ import com.dalmia.anicca.domain.AccountSteps
 import com.dalmia.anicca.domain.Analytics
 import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.AuthRepository
+import com.dalmia.anicca.domain.MoveResult
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.NotificationState
 import com.dalmia.anicca.domain.PausedSitting
@@ -19,6 +20,7 @@ import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.SittingStorage
 import com.dalmia.anicca.domain.ThemeMode
 import com.dalmia.anicca.domain.ThemeSettingsRepository
 import com.dalmia.anicca.domain.TimedSession
@@ -27,6 +29,7 @@ import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.player.PlayerStatus
 import com.dalmia.anicca.player.SittingPlayer
 import com.dalmia.anicca.ui.nav.AppNavigator
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -51,7 +54,36 @@ class FakeAppContainer(
     override val account: FakeAccountSteps = FakeAccountSteps(),
     override val themeSettings: FakeThemeSettingsRepository = FakeThemeSettingsRepository(),
     override val settingsSync: FakeSettingsSync = FakeSettingsSync(),
+    override val sittingStorage: FakeSittingStorage = FakeSittingStorage(),
 ) : AppContainer
+
+/**
+ * Answers every move with [result]. Like the real move, one that ends in [MoveResult.Moved] flips [phoneOnly] before
+ * it returns; while [hold] is set, the move then waits for it.
+ */
+class FakeSittingStorage : SittingStorage {
+    val phoneOnly = MutableStateFlow(false)
+    var result = MoveResult.Moved
+    val moves = mutableListOf<String>()
+    var hold: CompletableDeferred<Unit>? = null
+
+    override fun phoneOnly(): Flow<Boolean> = phoneOnly
+
+    override suspend fun moveToPhone(): MoveResult = move("toPhone", true)
+
+    override suspend fun moveToCloud(): MoveResult = move("toCloud", false)
+
+    private suspend fun move(
+        name: String,
+        toPhone: Boolean,
+    ): MoveResult {
+        moves += name
+        val answer = result
+        if (answer == MoveResult.Moved) phoneOnly.value = toPhone
+        hold?.await()
+        return answer
+    }
+}
 
 class FakeThemeSettingsRepository : ThemeSettingsRepository {
     val current = MutableStateFlow(ThemeMode.DEVICE)
@@ -327,9 +359,17 @@ class FakeSittingPlayer : SittingPlayer {
     }
 }
 
-/** The cloud store in memory: a map per account, like Firestore's offline copy. */
+/** A store of sittings in memory, cloud or phone: a map per account. Set [failOn] to a call's name to make it throw. */
 class FakeSittingDocs : SittingDocs {
     val byUser = MutableStateFlow<Map<String, Map<String, SittingDoc>>>(emptyMap())
+    var failOn: String? = null
+
+    /** While set, [fetchAll] reads the sittings, then waits for it, so a test can act in the middle of a move. */
+    var holdFetchAll: CompletableDeferred<Unit>? = null
+
+    private fun call(name: String) {
+        if (failOn == name) error("$name failed")
+    }
 
     override fun all(uid: String): Flow<List<SittingDoc>> = byUser.map { it[uid].orEmpty().values.toList() }
 
@@ -338,21 +378,40 @@ class FakeSittingDocs : SittingDocs {
         id: String,
     ): Flow<SittingDoc?> = byUser.map { it[uid]?.get(id) }
 
-    override fun put(
+    override suspend fun put(
         uid: String,
         doc: SittingDoc,
     ) {
         byUser.update { it + (uid to (it[uid].orEmpty() + (doc.id to doc))) }
     }
 
-    override fun remove(
+    override suspend fun remove(
         uid: String,
         id: String,
     ) {
         byUser.update { it + (uid to (it[uid].orEmpty() - id)) }
     }
 
+    override suspend fun fetchAll(uid: String): List<SittingDoc> {
+        val all =
+            byUser.value[uid]
+                .orEmpty()
+                .values
+                .toList()
+        holdFetchAll?.await()
+        return all
+    }
+
+    override suspend fun putAll(
+        uid: String,
+        docs: List<SittingDoc>,
+    ) {
+        call("putAll")
+        byUser.update { it + (uid to (it[uid].orEmpty() + docs.associateBy { doc -> doc.id })) }
+    }
+
     override suspend fun removeAll(uid: String) {
+        call("removeAll")
         byUser.update { it - uid }
     }
 }

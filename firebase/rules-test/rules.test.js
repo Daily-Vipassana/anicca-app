@@ -105,6 +105,7 @@ describe('your own settings', () => {
     evening_minute_of_day: 1200,
     sit_start_with_anapana: true,
     theme_mode: 'dark',
+    sittings_phone_only: true,
     ...overrides,
   });
 
@@ -140,6 +141,7 @@ describe('your own settings', () => {
     ['a time past midnight', { evening_minute_of_day: 1440 }],
     ['a negative time', { morning_minute_of_day: -1 }],
     ['an unknown theme', { theme_mode: 'blue' }],
+    ['a phone only choice that is not true or false', { sittings_phone_only: 'yes' }],
   ];
   for (const [what, fields] of bad) {
     it(`refuses ${what}`, async () => {

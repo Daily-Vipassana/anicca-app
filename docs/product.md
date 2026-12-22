@@ -75,6 +75,7 @@ Many old students stop practising after their 10-day course. This app makes dail
   - "Your evening sitting": "Close the day with an hour of stillness"
   - Sunday, if no sitting yet this week: "Keep your N week streak": "One sitting today keeps it going"
 - Reminders don't fire if you have already sat in that slot.
+- Data storage: one switch, "Store all meditation sessions only on the phone", off for everyone at first. Off, sessions are saved in the account in the cloud. On, they are saved only on this phone, and are lost if the person uninstalls the app or logs in on a new device. Each way asks to confirm first, then moves every session and deletes it from the old place. Both need a connection. The choice follows the account like the other settings; the sessions do not. Logging out hides the phone's sessions, and logging back in shows them again.
 - Logout and Delete account sit in the three-dots menu at the top right of Profile. Each asks to confirm first. Delete account deletes every sitting and the settings in the cloud, the account, and everything the app keeps on the phone, then shows the welcome screen. It needs a connection. Google confirms the account first.
 
 ### Share

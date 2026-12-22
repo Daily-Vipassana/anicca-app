@@ -65,6 +65,8 @@ One file per row on the mockup canvas:
 | `19-progress-month.yaml` | Add two sessions by hand → Progress → Month → calendar → back one month → delete both |
 | `20-progress-year.yaml` | Add two sessions by hand → Progress → Year → day squares → back one year → delete both |
 | `21-progress-new-person.yaml` | Progress → Week → add a session by hand → one more under Sessions → delete it |
+| `22-keep-sessions-only-on-this-phone.yaml` | Add a session by hand → Profile → Data storage switch on → Move → still on Home → back to the cloud → delete it |
+| `23-move-sessions-back-to-your-account.yaml` | Add a session by hand → move to the phone → switch off → Upload → still on Home → delete it |
 
 Each flow records a video.
 
