@@ -42,7 +42,7 @@ class ReminderNotifier(
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_notification_flame)
+                .setSmallIcon(R.drawable.ic_notification_diya)
                 .setColor(AppColors.Accent.toArgb())
                 .setContentTitle(title)
                 .setContentText(body)
