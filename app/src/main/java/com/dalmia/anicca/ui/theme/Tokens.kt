@@ -25,6 +25,7 @@ data class Palette(
     val futureDay: Color,
     val switchOffLight: Color,
     val accentText: Color,
+    val destructiveText: Color,
 )
 
 val LightPalette =
@@ -38,6 +39,7 @@ val LightPalette =
         futureDay = Color(0xFFECEBE7),
         switchOffLight = Color(0xFFC8C7C2),
         accentText = Color(0xFFC2410C),
+        destructiveText = Color(0xFFB42318),
     )
 
 val NightPalette =
@@ -51,6 +53,7 @@ val NightPalette =
         futureDay = Color(0xFF3D3C39),
         switchOffLight = Color(0xFF55544F),
         accentText = Color(0xFFFC5200),
+        destructiveText = Color(0xFFF97066),
     )
 
 /** The palette AniccaTheme picks. Wrap a part in LightPalette to keep it light in both themes. */
@@ -97,6 +100,9 @@ object AppColors {
     val SwitchOffLight: Color
         @Composable @ReadOnlyComposable
         get() = LocalPalette.current.switchOffLight
+    val DestructiveText: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalPalette.current.destructiveText
 
     val DarkBackground = Color(0xFF000000)
     val DarkText = Color(0xFFFFFFFF)

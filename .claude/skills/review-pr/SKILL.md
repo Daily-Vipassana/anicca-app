@@ -38,6 +38,7 @@ You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag
   - "6 weeks", not "6 WK"
 - Colours, sizes and spacing come from `ui.theme`. No hex values in screens.
 - High contrast; no low-contrast gray text.
+- Dark theme: each new or changed screen has a dark mockup and uses only theme colours from `ui.theme`, so it works in both themes. A colour fixed for both themes needs a reason in the PR.
 - Status shown with icons, not words (green tick for a finished section).
 - Disclaimer only on the welcome screen.
 

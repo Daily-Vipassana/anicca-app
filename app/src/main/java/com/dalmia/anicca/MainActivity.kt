@@ -10,6 +10,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.reminders.AskNotificationsAfterSignIn
@@ -17,7 +19,9 @@ import com.dalmia.anicca.reminders.ReminderOpened
 import com.dalmia.anicca.reminders.ReminderScheduler
 import com.dalmia.anicca.ui.nav.AppNavHost
 import com.dalmia.anicca.ui.theme.AniccaTheme
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,8 +33,12 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             container.reminderSettings.settings().collect { ReminderScheduler(applicationContext).schedule(it) }
         }
+        // ponytail: one blocking read of a small local file, so the first frame already has the right theme.
+        val modes = container.themeSettings.mode()
+        val startMode = runBlocking { modes.first() }
         setContent {
-            val dark = isSystemInDarkTheme()
+            val mode by modes.collectAsStateWithLifecycle(startMode)
+            val dark = mode.isDark(phoneDark = isSystemInDarkTheme())
             // The status and navigation bar icons follow the app's theme, not the phone's.
             DisposableEffect(dark) {
                 enableEdgeToEdge(

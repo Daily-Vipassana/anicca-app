@@ -323,7 +323,7 @@ private fun PausedCard(
                 .padding(horizontal = AppSpace.MD),
             contentAlignment = Alignment.Center,
         ) {
-            Text(stringResource(R.string.home_delete), style = ButtonText, color = AppColors.Destructive)
+            Text(stringResource(R.string.home_delete), style = ButtonText, color = AppColors.DestructiveText)
         }
         Spacer(Modifier.width(AppSpace.XS))
         Box(
@@ -601,7 +601,7 @@ private fun MoreMenu(
             MenuRow(
                 icon = R.drawable.ic_delete,
                 label = stringResource(R.string.home_delete),
-                color = AppColors.Destructive,
+                color = AppColors.DestructiveText,
                 onClick = {
                     open = false
                     onDelete()

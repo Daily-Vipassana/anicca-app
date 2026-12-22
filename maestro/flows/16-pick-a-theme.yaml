@@ -1,0 +1,30 @@
+# Mockup row 1 · Pick a theme on Profile (design/mockups/dark-mode/01-pick-a-theme.html)
+# Starts signed in: the emulator needs a Google account added in Settings first (see 01-sign-in.yaml).
+appId: com.dalmia.anicca.debug
+name: 16 - Pick a theme on Profile
+---
+- launchApp
+- startRecording: 16-pick-a-theme
+- tapOn: "Your profile"
+- extendedWaitUntil:
+    visible: "Theme"
+    timeout: 5000
+- assertVisible: "Light"
+- assertVisible: "Dark"
+- assertVisible: "Device"
+- takeScreenshot: 16-theme-device
+
+# Dark turns the app dark at once, and stays after a restart
+- tapOn: "Dark"
+- takeScreenshot: 16-theme-dark
+- stopApp
+- launchApp
+- tapOn: "Your profile"
+- extendedWaitUntil:
+    visible: "Theme"
+    timeout: 5000
+- takeScreenshot: 16-theme-dark-after-restart
+
+# Back to following the phone, so other flows start as before
+- tapOn: "Device"
+- stopRecording

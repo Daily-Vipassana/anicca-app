@@ -10,8 +10,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -28,6 +30,7 @@ import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.NotificationState
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
+import com.dalmia.anicca.domain.ThemeMode
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
@@ -117,6 +120,27 @@ class ProfileScreenTest {
         compose.onNodeWithContentDescription("More options").assertIsDisplayed()
         compose.onNodeWithText("Logout").assertDoesNotExist()
         compose.onNodeWithText("Delete account").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the theme shows Light, Dark and Device, with Device picked on a new install`() {
+        showRoute()
+
+        compose.onNodeWithText("Theme").assertIsDisplayed()
+        compose.onNodeWithText("Light").assertIsNotSelected()
+        compose.onNodeWithText("Dark").assertIsNotSelected()
+        compose.onNodeWithText("Device").assertIsSelected()
+    }
+
+    @Test
+    fun `tapping Dark saves it and shows it picked`() {
+        showRoute()
+
+        compose.onNodeWithText("Dark").performClick()
+
+        assertThat(container.themeSettings.current.value).isEqualTo(ThemeMode.DARK)
+        compose.onNodeWithText("Dark").assertIsSelected()
+        compose.onNodeWithText("Device").assertIsNotSelected()
     }
 
     @Test

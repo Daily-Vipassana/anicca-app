@@ -11,6 +11,7 @@ import com.dalmia.anicca.data.AppDatabase
 import com.dalmia.anicca.data.CloudSittingRepository
 import com.dalmia.anicca.data.DataStoreReminderSettingsRepository
 import com.dalmia.anicca.data.DataStoreSitSettingsRepository
+import com.dalmia.anicca.data.DataStoreThemeSettingsRepository
 import com.dalmia.anicca.data.DataStoreTipsRepository
 import com.dalmia.anicca.data.FirebaseEventLog
 import com.dalmia.anicca.data.FirestoreSittingDocs
@@ -24,6 +25,7 @@ import com.dalmia.anicca.domain.PausedSittingRepository
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.ThemeSettingsRepository
 import com.dalmia.anicca.domain.TipsRepository
 import com.dalmia.anicca.player.ServiceSittingHost
 import com.dalmia.anicca.player.SittingController
@@ -59,6 +61,9 @@ interface AppContainer {
     /** The one timed sitting, shared by the Sit and player screens and the background service. */
     val player: SittingPlayer
 
+    /** Light, dark or the same as the phone. */
+    val themeSettings: ThemeSettingsRepository
+
     /** The steps of deleting the account (see [com.dalmia.anicca.domain.deleteAccount]). */
     val account: AccountSteps
 }
@@ -83,6 +88,7 @@ class DefaultAppContainer(
         DataStoreReminderSettingsRepository(context.settingsStore)
     override val tips: TipsRepository = DataStoreTipsRepository(context.settingsStore)
     override val sitSettings: SitSettingsRepository = DataStoreSitSettingsRepository(context.settingsStore)
+    override val themeSettings: ThemeSettingsRepository = DataStoreThemeSettingsRepository(context.settingsStore)
 
     // Started, not resumed: permission answers arrive before the screen is resumed again.
     override val notifications: NotificationAccess = AndroidNotificationAccess(context, startedActivity)

@@ -57,6 +57,28 @@ interface SitSettingsRepository {
     suspend fun saveStartWithAnapana(on: Boolean)
 }
 
+/** Light, dark, or the same as the phone. */
+enum class ThemeMode {
+    LIGHT,
+    DARK,
+    DEVICE,
+    ;
+
+    fun isDark(phoneDark: Boolean): Boolean =
+        when (this) {
+            LIGHT -> false
+            DARK -> true
+            DEVICE -> phoneDark
+        }
+}
+
+/** The theme picked on Profile. A new install starts on [ThemeMode.DEVICE]. */
+interface ThemeSettingsRepository {
+    fun mode(): Flow<ThemeMode>
+
+    suspend fun save(mode: ThemeMode)
+}
+
 interface ReminderSettingsRepository {
     fun settings(): Flow<ReminderSettings>
 

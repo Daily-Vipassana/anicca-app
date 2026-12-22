@@ -43,6 +43,7 @@ import com.dalmia.anicca.domain.TimedSession
 import com.dalmia.anicca.domain.formatSectionClock
 import com.dalmia.anicca.domain.formatTimer
 import com.dalmia.anicca.player.label
+import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -63,6 +64,7 @@ fun PlayerScreen(
     actions: PlayerActions,
     modifier: Modifier = Modifier,
 ) {
+    StatusBarIcons(dark = false)
     val paused = session.isPaused
     Box(modifier.fillMaxSize().background(AppColors.DarkBackground)) {
         Column(
@@ -309,7 +311,7 @@ private fun EndSheet(actions: PlayerActions) {
                 Text(
                     stringResource(R.string.player_end_delete),
                     style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
-                    color = AppColors.Destructive,
+                    color = AppColors.DestructiveText,
                 )
             }
         }

@@ -67,7 +67,8 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 | dark.hairline | `#33322F` | `AppColors.DarkHairline` | Dividers and tracks on black |
 | dark.textDim | `#D6D5D0` | `AppColors.DarkTextDim` | Paused time only |
 | status.done | `#22A35A` | `AppColors.Done` | Green tick |
-| status.destructive | `#B42318` | `AppColors.Destructive` | Delete, error messages |
+| status.destructive | `#B42318` | `AppColors.Destructive` | Red fills with white text: Delete in a confirm dialog, the sign-in error |
+| status.destructiveText | `#B42318` (dark theme `#F97066`) | `AppColors.DestructiveText` | Red text and the bin icon |
 | medal.fill / border | `#FFF4D6` / `#E8B12C` | `AppColors.MedalFill` / `MedalBorder` | Achievement card |
 
 **Type:** Inter, bundled in `assets/fonts/` (SIL OFL). Numbers that change (timers, durations, counts) use tabular figures.
@@ -171,7 +172,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Buttons**
 - **Primary:** orange fill, white `title` text, 52–56 px high, 4 px radius, full width at the bottom of a screen or sheet.
 - **Secondary:** white or transparent, 1 px ink border, ink text. Example: Share next to Done.
-- **Destructive:** a text-only button in `#B42318`. Example: "Delete sitting".
+- **Destructive:** a text-only button in `destructiveText` (`#B42318`, `#F97066` in the dark theme). Example: "Delete sitting".
 - **Destructive confirm:** in a confirm dialog only, a `#B42318` filled button with white text, 4 px radius, next to an ink text Cancel. Example: "Delete this sitting?".
 - **Text action on white:** `#C2410C` text. Example: Save in the add form.
 - Order: primary first. In sheets, the safe choice goes in the middle.

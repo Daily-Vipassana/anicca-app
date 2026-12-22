@@ -18,6 +18,8 @@ import com.dalmia.anicca.domain.SitSettingsRepository
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.SittingRepository
+import com.dalmia.anicca.domain.ThemeMode
+import com.dalmia.anicca.domain.ThemeSettingsRepository
 import com.dalmia.anicca.domain.TimedSession
 import com.dalmia.anicca.domain.TipsRepository
 import com.dalmia.anicca.domain.User
@@ -46,7 +48,18 @@ class FakeAppContainer(
     override val notifications: FakeNotificationAccess = FakeNotificationAccess(),
     override val analytics: FakeAnalytics = FakeAnalytics(),
     override val account: FakeAccountSteps = FakeAccountSteps(),
+    override val themeSettings: FakeThemeSettingsRepository = FakeThemeSettingsRepository(),
 ) : AppContainer
+
+class FakeThemeSettingsRepository : ThemeSettingsRepository {
+    val current = MutableStateFlow(ThemeMode.DEVICE)
+
+    override fun mode(): Flow<ThemeMode> = current
+
+    override suspend fun save(mode: ThemeMode) {
+        current.value = mode
+    }
+}
 
 /** Keeps every event logged, in order, with the one detail it carries: minutes or which reminder. */
 class FakeAnalytics : Analytics {

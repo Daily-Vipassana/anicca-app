@@ -49,6 +49,7 @@ import com.dalmia.anicca.domain.formatSittingDuration
 import com.dalmia.anicca.player.label
 import com.dalmia.anicca.ui.achievements.Badge
 import com.dalmia.anicca.ui.achievements.label
+import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
@@ -84,6 +85,8 @@ fun SittingScreen(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // The sky at the top is light in both themes.
+    StatusBarIcons(dark = true)
     Column(modifier.fillMaxSize().background(AppColors.Surface)) {
         Box(Modifier.fillMaxWidth().height(AppSize.SkyHero)) {
             Image(

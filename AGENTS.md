@@ -60,7 +60,7 @@ More in `docs/architecture.md`.
 
 ## 6. Definition of done (every PR)
 
-- [ ] Mockups for any UI change are in `design/mockups/<feature>/` and Aman approved them
+- [ ] Mockups for any UI change are in `design/mockups/<feature>/`, in light and dark, and Aman approved them
 - [ ] Every changed behaviour has a test (domain rules get unit tests first)
 - [ ] Compose UI tests cover what each new or changed screen shows and does
 - [ ] A Maestro flow covers each new or changed user flow (one file per mockup flow row)
@@ -100,6 +100,11 @@ Only Aman adds override labels.
   - One orange accent `#FC5200`, ink `#21211F`, hairlines `#E0E0DE`, light background `#F2F1EE`.
   - Sit and player screens are black.
   - 4px corner radius.
+- **Dark theme:** every screen has a light and a dark version. Any new or changed screen ships both.
+  - Mockups show each new or changed screen in light and dark.
+  - Code uses only the theme colours in `ui.theme` (`AppColors.Ink`, `Surface`, …), which change with the theme. A colour that must stay the same in both themes needs a reason.
+  - A new picture with dark grey parts gets a `_night` copy (`design/tools/svg2vector.py` writes it).
+  - Aman checks the change on the emulator in both themes (Profile → Theme).
 - **Copy:**
   - Very few words.
   - No full stop on one-liners.
