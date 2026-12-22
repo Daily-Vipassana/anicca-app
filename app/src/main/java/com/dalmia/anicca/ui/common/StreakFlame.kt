@@ -19,6 +19,7 @@ import com.dalmia.anicca.R
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.themedDrawable
 
 /** The streak flame with the week count on it. Orange with a streak, grey without. */
 @Composable
@@ -33,7 +34,13 @@ fun StreakFlame(
     // The number sits in the middle of the drop, a little below the centre of the whole drawing.
     Box(modifier.size(width, height).clearAndSetSemantics {}) {
         Image(
-            painterResource(if (weeks > 0) R.drawable.ic_streak_flame else R.drawable.ic_streak_flame_empty),
+            painterResource(
+                if (weeks > 0) {
+                    themedDrawable(R.drawable.ic_streak_flame, R.drawable.ic_streak_flame_night)
+                } else {
+                    themedDrawable(R.drawable.ic_streak_flame_empty, R.drawable.ic_streak_flame_empty_night)
+                },
+            ),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
         )

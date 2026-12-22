@@ -28,6 +28,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +55,7 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.themedDrawable
 
 /** Test tags, also handy for Maestro. */
 object SittingTags {
@@ -65,10 +67,12 @@ object SittingTags {
 
 /** The sky picture for a time of day: dawn for morning, dusk for evening. */
 @DrawableRes
+@Composable
+@ReadOnlyComposable
 fun TimeOfDay.skyImage(): Int =
     when (this) {
-        TimeOfDay.MORNING -> R.drawable.img_sky_dawn
-        TimeOfDay.EVENING -> R.drawable.img_sky_dusk
+        TimeOfDay.MORNING -> themedDrawable(R.drawable.img_sky_dawn, R.drawable.img_sky_dawn_night)
+        TimeOfDay.EVENING -> themedDrawable(R.drawable.img_sky_dusk, R.drawable.img_sky_dusk_night)
     }
 
 /** One sitting: the sky, any streak banner, its title and time, the achievements it earned, then Share and Done. */
@@ -204,6 +208,8 @@ private fun Stat(
 }
 
 /** The colour of each part in the split. */
+@Composable
+@ReadOnlyComposable
 private fun Section.color(): Color =
     when (this) {
         Section.ANAPANA -> AppColors.BarPast

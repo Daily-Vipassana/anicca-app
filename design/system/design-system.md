@@ -19,6 +19,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
    - Use it only for the next thing to tap and for "your progress": the Sit button, primary buttons, the current section, the streak flame, this week's bar, switches that are on.
    - Never use orange for decoration.
 3. **Black for sitting:** the Sit and player screens are pure black with white text. This keeps them calm in a dark room and saves battery on OLED.
+   - **Dark theme:** every light screen also has a dark grey version (`color.night` in `tokens.json`). The Sit and player screens stay black in both themes, and so does the share image.
 4. **High contrast only**
    - Text on light screens is always ink `#21211F`. There is no grey secondary text.
    - On black, text is white. The one exception is `#D6D5D0` for paused time.
@@ -60,6 +61,8 @@ The full list, with Kotlin names, is in `tokens.json`. These are the main ones.
 | surface | `#FFFFFF` | `AppColors.Surface` | Cards, bars, sheets |
 | background | `#F2F1EE` | `AppColors.Background` | Light screen background |
 | hairline | `#E0E0DE` | `AppColors.Hairline` | Dividers on light |
+| night.background / surface | `#1C1C1A` / `#2A2927` | `NightPalette.background` / `surface` | Dark theme: screen and cards |
+| night.ink / hairline | `#FFFFFF` / `#3D3C39` | `NightPalette.ink` / `hairline` | Dark theme: text, dividers |
 | dark.background | `#000000` | `AppColors.DarkBackground` | Sit and player |
 | dark.hairline | `#33322F` | `AppColors.DarkHairline` | Dividers and tracks on black |
 | dark.textDim | `#D6D5D0` | `AppColors.DarkTextDim` | Paused time only |

@@ -14,7 +14,7 @@ class TokensMatchDesignSystemTest {
             .first { it.exists() }
             .readText()
 
-    /** Finds `"kotlin": "AppColors.X"` and returns the hex "value" on the same line. */
+    /** Finds `"kotlin": "AppColors.X"` (or `NightPalette.x`) and returns the hex "value" on the same line. */
     private fun hexFor(kotlinName: String): String {
         val line = tokens.lines().first { it.contains("\"kotlin\": \"$kotlinName\"") }
         return Regex("\"value\":\\s*\"(#[0-9A-Fa-f]{6})\"").find(line)!!.groupValues[1].uppercase()
@@ -23,20 +23,29 @@ class TokensMatchDesignSystemTest {
     private fun Color.hex() = "#%06X".format(toArgb() and 0xFFFFFF)
 
     @Test
-    fun `every colour matches tokens json`() {
+    fun `every colour in both themes matches tokens json`() {
         val colours =
             mapOf(
                 "AppColors.Accent" to AppColors.Accent,
-                "AppColors.AccentText" to AppColors.AccentText,
+                "AppColors.AccentText" to LightPalette.accentText,
                 "AppColors.OnAccent" to AppColors.OnAccent,
-                "AppColors.Ink" to AppColors.Ink,
-                "AppColors.InkSoft" to AppColors.InkSoft,
-                "AppColors.Surface" to AppColors.Surface,
-                "AppColors.Background" to AppColors.Background,
-                "AppColors.Hairline" to AppColors.Hairline,
-                "AppColors.HairlineFaint" to AppColors.HairlineFaint,
-                "AppColors.FutureDay" to AppColors.FutureDay,
-                "AppColors.SwitchOffLight" to AppColors.SwitchOffLight,
+                "AppColors.Ink" to LightPalette.ink,
+                "AppColors.InkSoft" to LightPalette.inkSoft,
+                "AppColors.Surface" to LightPalette.surface,
+                "AppColors.Background" to LightPalette.background,
+                "AppColors.Hairline" to LightPalette.hairline,
+                "AppColors.HairlineFaint" to LightPalette.hairlineFaint,
+                "AppColors.FutureDay" to LightPalette.futureDay,
+                "AppColors.SwitchOffLight" to LightPalette.switchOffLight,
+                "NightPalette.accentText" to NightPalette.accentText,
+                "NightPalette.ink" to NightPalette.ink,
+                "NightPalette.inkSoft" to NightPalette.inkSoft,
+                "NightPalette.surface" to NightPalette.surface,
+                "NightPalette.background" to NightPalette.background,
+                "NightPalette.hairline" to NightPalette.hairline,
+                "NightPalette.hairlineFaint" to NightPalette.hairlineFaint,
+                "NightPalette.futureDay" to NightPalette.futureDay,
+                "NightPalette.switchOffLight" to NightPalette.switchOffLight,
                 "AppColors.DarkBackground" to AppColors.DarkBackground,
                 "AppColors.DarkText" to AppColors.DarkText,
                 "AppColors.DarkTextDim" to AppColors.DarkTextDim,

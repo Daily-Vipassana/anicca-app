@@ -130,6 +130,7 @@ internal fun NavTips(
                 }
             }
             // The point under the panel, right above the button.
+            val point = AppColors.Background
             Canvas(Modifier.fillMaxWidth().height(AppSpace.MD)) {
                 val x = button.center.x
                 val half = AppSpace.MD.toPx()
@@ -140,7 +141,7 @@ internal fun NavTips(
                         lineTo(x, size.height)
                         close()
                     },
-                    AppColors.Background,
+                    point,
                 )
             }
         }

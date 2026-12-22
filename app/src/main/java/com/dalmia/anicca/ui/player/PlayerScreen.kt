@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +48,8 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.LightPalette
+import com.dalmia.anicca.ui.theme.LocalPalette
 
 /**
  * The player: TIME SAT, the sections, Skip and Pause; when paused, RESUME and FINISH; the end sheet on top.
@@ -166,7 +169,8 @@ fun PlayerScreen(
                 }
             }
         }
-        if (showEndSheet) EndSheet(actions)
+        // The player looks the same in both themes, so its end sheet stays light.
+        if (showEndSheet) CompositionLocalProvider(LocalPalette provides LightPalette) { EndSheet(actions) }
     }
 }
 

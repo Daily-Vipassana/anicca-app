@@ -33,6 +33,7 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import com.dalmia.anicca.ui.theme.themedDrawable
 
 /**
  * The first screen: logo, name, tagline, one button, and the only disclaimer in the app.
@@ -78,7 +79,7 @@ private fun WelcomeContent(
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.weight(1f))
         Image(
-            painter = painterResource(R.drawable.ic_logo_diya),
+            painter = painterResource(themedDrawable(R.drawable.ic_logo_diya, R.drawable.ic_logo_diya_night)),
             contentDescription = null,
             modifier = Modifier.size(width = AppSize.WelcomeLogoWidth, height = AppSize.WelcomeLogoHeight),
         )

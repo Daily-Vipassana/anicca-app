@@ -1,11 +1,15 @@
 package com.dalmia.anicca
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.lifecycle.lifecycleScope
 import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.reminders.AskNotificationsAfterSignIn
@@ -26,8 +30,17 @@ class MainActivity : ComponentActivity() {
             container.reminderSettings.settings().collect { ReminderScheduler(applicationContext).schedule(it) }
         }
         setContent {
+            val dark = isSystemInDarkTheme()
+            // The status and navigation bar icons follow the app's theme, not the phone's.
+            DisposableEffect(dark) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
+                    navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { dark },
+                )
+                onDispose {}
+            }
             CompositionLocalProvider(LocalAppContainer provides container) {
-                AniccaTheme {
+                AniccaTheme(dark = dark) {
                     AppNavHost()
                     AskNotificationsAfterSignIn()
                 }
@@ -49,3 +62,7 @@ class MainActivity : ComponentActivity() {
         (application as AniccaApp).container.analytics.log(AppEvent.REMINDER_OPENED, reminder = reminder)
     }
 }
+
+// The navigation bar scrims enableEdgeToEdge() uses by default (androidx.activity).
+private val LIGHT_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
+private val DARK_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
