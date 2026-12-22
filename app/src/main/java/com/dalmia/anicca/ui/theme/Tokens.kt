@@ -55,8 +55,8 @@ object AppColors {
 
     // The share image: a top → middle → bottom gradient and the sun/moon circle, per look.
     val ShareDawnTop = Color(0xFFC9952F)
-    val ShareDawnMiddle = Color(0xFFC9922E)
-    val ShareDawnBottom = Color(0xFF4E3410)
+    val ShareDawnMiddle = Color(0xFF8F5F14)
+    val ShareDawnBottom = Color(0xFF3A270B)
     val ShareDawnCircle = Color(0xFFFFF3CF)
     val ShareDayTop = Color(0xFF5FA8C9)
     val ShareDayMiddle = Color(0xFF2F6F93)
