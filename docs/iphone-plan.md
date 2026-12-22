@@ -16,7 +16,7 @@ One Kotlin code base builds both apps. The screens, rules and saved data are wri
 Decided without asking, because each has one clear answer:
 
 - **iPhone only, not iPad.** iPads can still run the iPhone app.
-- **Month and day names are always English.** The app is English only. Today the Progress screen uses the phone's language for month names, so a phone set to French shows "décembre". After this change it shows "December".
+- **Every language keeps its own month and day names.** The app has 33 languages. Month names, day names and numbers show in the language the person picked, on both phones.
 - **First release is TestFlight** (Apple's test app), not the App Store.
 - **The widget on iPhone is the medium size** (4 × 2). iPhone has no 4 × 1 widget. The mockup comes before the code.
 - **Reminders use the rules from "one phone at a time".** A session saved on another phone does not stop this phone's reminder until the app is opened.
@@ -51,7 +51,7 @@ Each one is its own pull request. Android must look and behave exactly the same 
 
 ### The move
 
-**3. Dates and times work on both phones.** The app's date code only exists on Android today. It moves to a date library that works on both. This touches 35 files but changes nothing anyone can see, except the English month names noted above. The existing tests prove it.
+**3. Dates and times work on both phones.** The app's date code only exists on Android today. It moves to a date library that works on both. This touches 35 files but changes nothing anyone can see. The existing tests prove it. Month and day names in each language stay with Android's own formatting for now; change 5 gives that formatting an iPhone version.
 
 **4. Text, icons and the font work on both phones.** The 195 pieces of text, 56 pictures and the Inter font move to a place both apps read from. Nothing anyone can see changes.
 
