@@ -9,14 +9,14 @@ import java.io.File
  * and its copy in each language folder. English typed into Kotlin would show in every language.
  * Dates, times and numbers follow the phone's language, so `Locale.ENGLISH` and `Locale.US` are not used.
  *
- * `domain/Language.kt` holds each language's own name, so it is left out.
+ * `domain/Language.kt` (in shared/) holds each language's own name, so it is left out.
  */
 class HardcodedTextTest {
     @Test
     fun `no English text is typed into the code`() {
         val files =
-            File("src/main/java")
-                .walkTopDown()
+            listOf("src/main/java", "../shared/src/commonMain", "../shared/src/androidMain", "../shared/src/iosMain")
+                .flatMap { File(it).walkTopDown() }
                 .filter { it.extension == "kt" && !it.path.endsWith(ALLOWED_FILE) }
                 .toList()
         assertWithMessage("source files found").that(files).isNotEmpty()

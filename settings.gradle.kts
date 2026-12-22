@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "anicca"
 include(":app")
+include(":shared")

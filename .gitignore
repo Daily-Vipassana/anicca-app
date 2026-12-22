@@ -1,5 +1,7 @@
 # Gradle / Android
 .gradle/
+# Kotlin compiler files (Kotlin Multiplatform, in shared/)
+.kotlin/
 build/
 /local.properties
 /captures/

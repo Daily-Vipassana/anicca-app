@@ -79,6 +79,11 @@ android {
         }
     }
 
+    sourceSets {
+        // Fakes of the shared rules and storage, also used by shared/'s own tests.
+        getByName("test").kotlin.srcDir("../shared/src/fakes/kotlin")
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -102,15 +107,22 @@ kotlin {
 }
 
 // Coverage gate: logic packages (domain + data) must stay at or above 80% line coverage.
+// Most of domain and data is in shared/, so its tests and coverage are counted here too.
 // UI is covered by Compose UI tests and end-to-end flows instead.
 kover {
+    currentProject {
+        // The debug tests here plus shared/'s tests, in one gate: ./gradlew :app:koverVerifyLogic.
+        createVariant("logic") {
+            add("debug")
+        }
+    }
     reports {
         filters {
             includes {
                 packages("com.dalmia.anicca.domain", "com.dalmia.anicca.data")
             }
         }
-        variant("debug") {
+        variant("logic") {
             verify {
                 rule("Logic line coverage") {
                     minBound(80)
@@ -121,6 +133,8 @@ kover {
 }
 
 dependencies {
+    implementation(project(":shared"))
+    kover(project(":shared"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     // The in-app language: AppCompatDelegate.setApplicationLocales, kept on Android 12 and older too.

@@ -1,6 +1,5 @@
 package com.dalmia.anicca.data
 
-import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
@@ -14,6 +13,7 @@ import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.MetadataChanges
 import com.google.firebase.firestore.SetOptions
+import com.google.firebase.serialization.setData
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -174,7 +174,7 @@ class FirestoreSettingsDocs(
             val listener =
                 doc(uid).addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
                     if (error != null) {
-                        Log.w("FirestoreSettingsDocs", "Listening to settings failed", error)
+                        logWarning("FirestoreSettingsDocs", "Listening to settings failed", error)
                     } else if (snapshot != null) {
                         val fields = if (snapshot.exists()) snapshot.data.orEmpty() else null
                         trySend(SettingsSnapshot(fields, fromServer = !snapshot.metadata.isFromCache))
@@ -187,7 +187,7 @@ class FirestoreSettingsDocs(
         uid: String,
         fields: Map<String, Any>,
     ) {
-        doc(uid).set(fields, SetOptions.merge())
+        doc(uid).setData(fields, SetOptions.merge())
     }
 
     override suspend fun remove(uid: String) {

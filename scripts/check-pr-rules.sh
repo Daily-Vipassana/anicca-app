@@ -36,14 +36,19 @@ any() { # any <regex> : is there a touched path matching regex?
 
 echo "Checking ${#TOUCHED[@]} changed paths against $BASE"
 
+# Product code: app/src/main/ and shared/src/<platform>Main/. Tests: app/src/test/ and androidTest/,
+# shared/src/<platform>Test/ (for example androidHostTest) and the fakes in shared/src/fakes/.
+MAIN='^(app/src/main|shared/src/[A-Za-z]+Main)/'
+TESTS='^(app/src/(test|androidTest)|shared/src/([A-Za-z]+Test|fakes))/'
+
 # 1. Product code changes need test changes.
-if any '^app/src/main/' && ! any '^app/src/(test|androidTest)/'; then
-  has_label no-tests-needed || err "app/src/main changed but no tests changed. Add tests (or Aman adds label no-tests-needed)."
+if any "$MAIN" && ! any "$TESTS"; then
+  has_label no-tests-needed || err "App or shared code changed but no tests changed. Add tests (or Aman adds label no-tests-needed)."
 fi
 
 # 2. UI changes need a UI test or an end-to-end flow.
-if any '^app/src/main/.*/ui/'; then
-  if ! any '^maestro/flows/' && ! any '^app/src/test/.*/ui/'; then
+if any '^(app/src/main|shared/src/[A-Za-z]+Main)/.*/ui/'; then
+  if ! any '^maestro/flows/' && ! any '^(app/src/test|shared/src/[A-Za-z]+Test)/.*/ui/'; then
     err "UI changed but no Maestro flow or UI test changed."
   fi
 fi

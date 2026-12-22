@@ -1,10 +1,10 @@
 package com.dalmia.anicca.data
 
-import android.util.Log
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Source
+import com.google.firebase.serialization.setData
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -50,7 +50,7 @@ class FirestoreSittingDocs(
         uid: String,
         doc: SittingDoc,
     ) {
-        sittings(uid).document(doc.id).set(doc.toMap())
+        sittings(uid).document(doc.id).setData(doc.toMap())
     }
 
     override fun remove(
@@ -86,7 +86,7 @@ private const val REMOVE_ALL_TIMEOUT_MS = 20_000L
  * of crashing the app. Firestore retries network problems by itself.
  */
 private fun logError(error: Exception) {
-    Log.w("FirestoreSittingDocs", "Listening to sittings failed", error)
+    logWarning("FirestoreSittingDocs", "Listening to sittings failed", error)
 }
 
 /** A part's seconds are written only when known, so old and hand-added sittings have no part fields. */

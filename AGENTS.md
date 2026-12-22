@@ -26,13 +26,16 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 ## 3. Architecture
 
-Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module. Package `com.dalmia.anicca`.
+Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Package `com.dalmia.anicca`. Two modules:
+
+- `shared`: Kotlin Multiplatform code for both the Android and the iPhone app. `domain`, the timed sitting rules in `player`, and the Firestore and DataStore code in `data`, in `shared/src/commonMain/`. Their tests are in `shared/src/androidHostTest/`.
+- `app`: the Android app. `ui`, the Android parts of `data` (Google sign-in, analytics, account deletion steps), the player service and bowl sounds, reminders and the widget.
 
 | Package | What goes there | Rules |
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
 | `data` | Firestore (sittings, settings), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
-| `player` | The timed sitting: a foreground service, the bowl sounds, the notification | Keeps time with the screen off |
+| `player` | The timed sitting: its rules (`shared`), plus a foreground service, the bowl sounds and the notification (`app`) | Keeps time with the screen off |
 | `ui` | Compose screens and view models | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
 
@@ -51,9 +54,10 @@ More in `docs/architecture.md`.
 | `scripts/verify.sh` | Runs every fast check below in CI order. **Run before every PR.** |
 | `./gradlew spotlessApply` / `spotlessCheck` | Format / check (ktlint). Compose rules run inside `lintDebug` |
 | `./gradlew lintDebug` | Android lint, warnings are errors |
-| `./gradlew testDebugUnitTest` | Unit, Robolectric and Compose UI tests |
-| `./gradlew koverVerifyDebug` | Coverage gate: ≥80% lines on `domain` + `data` |
-| `./gradlew koverHtmlReportDebug` | Coverage report (`app/build/reports/kover/`) |
+| `./gradlew testDebugUnitTest :shared:testAndroidHostTest` | Unit, Robolectric and Compose UI tests (`app`), and the tests of the shared code (`shared`) |
+| `./gradlew :shared:compileKotlinIosSimulatorArm64` | Checks the shared code builds for iPhone (needs a Mac) |
+| `./gradlew :app:koverVerifyLogic` | Coverage gate: ≥80% lines on `domain` + `data` |
+| `./gradlew :app:koverHtmlReportLogic` | Coverage report (`app/build/reports/kover/htmlLogic/`) |
 | `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
 | `maestro test --exclude-tags=deletes-account maestro/flows` | End-to-end flows on a running emulator, except 14, which deletes the signed-in account |
 | `scripts/check-pr-rules.sh` | Diff rules (see §8) |
@@ -83,8 +87,8 @@ More in `docs/architecture.md`.
 
 | If you change | You must also change | Override label |
 |---|---|---|
-| `app/src/main/**` | tests in `app/src/test/**` | `no-tests-needed` |
-| `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
+| `app/src/main/**` or `shared/src/*Main/**` | tests in `app/src/test/**` or `shared/src/*Test/**` | `no-tests-needed` |
+| `app/src/main/**/ui/**` or `shared/src/*Main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:
 - Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg` and `iosApp/Sounds/bowl_*.caf`. Recordings are never committed.
@@ -158,9 +162,13 @@ Only Aman adds override labels.
 ## 13. Map
 
 ```
+shared/                  code for both the Android and the iPhone app (Kotlin Multiplatform)
+  src/commonMain/kotlin/… domain/ data/ player/ (rules and storage)
+  src/androidHostTest/…  their unit tests
+  src/fakes/…            fakes used by the tests of both modules
 app/                     Android app
-  src/main/java/…        domain/ data/ player/ ui/ ui/theme/
-  src/test/java/…        unit, Robolectric, Compose UI tests
+  src/main/java/…        ui/ ui/theme/, Android-only data/ player/ reminders/ widget/
+  src/test/java/…        Robolectric and Compose UI tests
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row
