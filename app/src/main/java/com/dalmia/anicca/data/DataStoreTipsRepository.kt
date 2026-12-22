@@ -18,7 +18,7 @@ class DataStoreTipsRepository(
         store.edit { it[SEEN] = true }
     }
 
-    internal companion object {
+    private companion object {
         val SEEN = booleanPreferencesKey("nav_tips_seen")
     }
 }

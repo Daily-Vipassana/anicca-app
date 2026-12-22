@@ -35,6 +35,3 @@ design/tools/node_modules/
 node_modules/
 firebase-debug.log
 firestore-debug.log
-
-# Kotlin build cache
-.kotlin/

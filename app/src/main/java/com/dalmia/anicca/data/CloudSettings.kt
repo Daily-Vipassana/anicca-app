@@ -4,7 +4,10 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.dalmia.anicca.domain.AuthRepository
 import com.dalmia.anicca.domain.SettingsSync
 import com.google.firebase.firestore.DocumentReference
@@ -51,15 +54,9 @@ data class SettingsSnapshot(
 
 /** The phone settings that follow the account. Each is read and written by its own repository. */
 private val BOOLEANS =
-    listOf(
-        DataStoreTipsRepository.SEEN,
-        DataStoreReminderSettingsRepository.MORNING.enabled,
-        DataStoreReminderSettingsRepository.EVENING.enabled,
-        DataStoreSitSettingsRepository.ANAPANA,
-    )
-private val INTS =
-    listOf(DataStoreReminderSettingsRepository.MORNING.minuteOfDay, DataStoreReminderSettingsRepository.EVENING.minuteOfDay)
-private val STRINGS = listOf(DataStoreThemeSettingsRepository.MODE, DataStoreThemeSettingsRepository.LANGUAGE)
+    listOf("nav_tips_seen", "morning_enabled", "evening_enabled", "sit_start_with_anapana").map(::booleanPreferencesKey)
+private val INTS = listOf("morning_minute_of_day", "evening_minute_of_day").map(::intPreferencesKey)
+private val STRINGS = listOf("theme_mode", "language").map(::stringPreferencesKey)
 
 /** The synced settings saved on the phone. A setting never changed is left out. */
 internal fun Preferences.syncedFields(): Map<String, Any> =

@@ -32,7 +32,7 @@ class DataStoreReminderSettingsRepository(
         }
     }
 
-    internal class Keys(
+    private class Keys(
         prefix: String,
     ) {
         val enabled = booleanPreferencesKey("${prefix}_enabled")
@@ -65,7 +65,7 @@ class DataStoreReminderSettingsRepository(
         this[keys.minuteOfDay] = reminder.time.hour * MINUTES_PER_HOUR + reminder.time.minute
     }
 
-    internal companion object {
+    private companion object {
         val MORNING = Keys("morning")
         val EVENING = Keys("evening")
         const val MINUTES_PER_HOUR = 60
