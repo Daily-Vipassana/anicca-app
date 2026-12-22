@@ -27,7 +27,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-      id-token: write
     outputs:
       line: ${{ steps.line.outputs.line }}
       number: ${{ steps.pr.outputs.number }}
@@ -64,19 +63,16 @@ jobs:
         # of the publish job fails the run so the fallback is noticed.
         continue-on-error: true
         id: entry
-        uses: anthropics/claude-code-action@v1
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # Without this the action swaps the run's identity for a GitHub App
-          # token, which fails here. This step only reads pr.md and writes
-          # entry.txt, so the token every run already has is enough.
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          claude_args: '--allowed-tools "Read,Write"'
-          prompt: |
-            Read .github/changelog-rules.md, then read pr.md. It describes one
-            pull request that just merged into the Anicca app. Following the
-            rules, write either the one sentence or exactly SKIP to entry.txt,
-            and nothing else.
+        # Claude Code itself, not anthropics/claude-code-action: the action
+        # refuses runs started by a push. Read and Write are its only tools.
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          # The prompt goes before --allowedTools, which would take it as a tool.
+          npx -y @anthropic-ai/claude-code -p \
+            "Read .github/changelog-rules.md, then read pr.md. It describes one pull request that just merged into the Anicca app. Following the rules, write either the one sentence or exactly SKIP to entry.txt, and nothing else." \
+            --allowedTools "Read,Write"
+          [ -s entry.txt ]
 
       - name: Pick the line
         id: line
