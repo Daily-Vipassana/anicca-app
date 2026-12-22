@@ -58,7 +58,10 @@ private val BOOLEANS =
         DataStoreSitSettingsRepository.ANAPANA,
     )
 private val INTS =
-    listOf(DataStoreReminderSettingsRepository.MORNING.minuteOfDay, DataStoreReminderSettingsRepository.EVENING.minuteOfDay)
+    listOf(
+        DataStoreReminderSettingsRepository.MORNING.minuteOfDay,
+        DataStoreReminderSettingsRepository.EVENING.minuteOfDay,
+    )
 private val STRINGS = listOf(DataStoreThemeSettingsRepository.MODE, DataStoreThemeSettingsRepository.LANGUAGE)
 
 /** The synced settings saved on the phone. A setting never changed is left out. */
