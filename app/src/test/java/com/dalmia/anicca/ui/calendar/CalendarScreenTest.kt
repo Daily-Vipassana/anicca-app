@@ -1,9 +1,13 @@
 package com.dalmia.anicca.ui.calendar
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -11,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
@@ -87,11 +92,12 @@ class CalendarScreenTest {
     }
 
     @Test
-    fun `shows twelve weeks`() {
+    fun `shows twelve weeks, with one more row for each month that starts mid-week`() {
         show(sittings)
 
-        (0 until 12).forEach { compose.onNodeWithTag(CalendarTags.week(it)).assertExists() }
-        compose.onNodeWithTag(CalendarTags.week(12)).assertDoesNotExist()
+        // 21 September to 20 December: 1 October, 1 November and 1 December start mid-week, so 15 rows.
+        (0 until 15).forEach { compose.onNodeWithTag(CalendarTags.week(it)).assertExists() }
+        compose.onNodeWithTag(CalendarTags.week(15)).assertDoesNotExist()
     }
 
     @Test
@@ -122,6 +128,36 @@ class CalendarScreenTest {
         compose.onNodeWithContentDescription("0 week streak").assertIsDisplayed()
         compose.onAllNodesWithContentDescription("morning", substring = true).assertCountEquals(0)
         compose.onAllNodesWithContentDescription("evening", substring = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun `the month is named on the week holding its 1st, with the year for an earlier year`() {
+        show(sittings + sitting("2025-11-04T06:00", 30))
+
+        // Tuesday 1 December is in the third row.
+        compose.onNodeWithTag(CalendarTags.week(2)).assert(hasAnyDescendant(hasText("Dec")))
+        compose.onNodeWithTag(CalendarTags.LIST).performScrollToNode(hasText("Nov 2025"))
+        compose.onNodeWithText("Nov 2025").assertIsDisplayed()
+    }
+
+    @Test
+    fun `scrolling down reaches a session from more than twelve weeks ago`() {
+        // Wednesday 4 March 2026 is 41 weeks before this week, and the only Wednesday evening.
+        show(sittings + sitting("2026-03-04T19:00", 30))
+
+        compose.onNodeWithTag(CalendarTags.LIST).performScrollToNode(hasContentDescription("Wednesday, evening"))
+        compose.onNodeWithContentDescription("Wednesday, evening").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the week holding the 1st shows December from Tuesday and November on Monday only`() {
+        show(sittings)
+
+        // Row 2 is December from Tuesday 1, row 3 is November with Monday 30 only.
+        compose.onNodeWithTag(CalendarTags.day(2, 0)).assertDoesNotExist()
+        compose.onNodeWithTag(CalendarTags.day(2, 1)).assertExists()
+        compose.onNodeWithTag(CalendarTags.day(3, 0)).assertExists()
+        compose.onNodeWithTag(CalendarTags.day(3, 1)).assertDoesNotExist()
     }
 
     @Test

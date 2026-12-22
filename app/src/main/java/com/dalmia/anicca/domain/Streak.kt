@@ -3,7 +3,9 @@ package com.dalmia.anicca.domain
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 
 /*
@@ -33,6 +35,31 @@ data class CalendarWeek(
     val start: LocalDate,
     val days: List<DaySat>,
 )
+
+/**
+ * One row on screen: a week, or the part of a week in one month. [days] runs Monday to Sunday,
+ * with null for a day of the other month. [namesMonth] when the row holds its month's 1st, or is the oldest row.
+ */
+data class CalendarRow(
+    val month: YearMonth,
+    val days: List<DaySat?>,
+    val namesMonth: Boolean,
+)
+
+/** A week that holds a 1st, not on Monday, splits in two: the new month's row on top, the old month's under it. */
+fun calendarRows(weeks: List<CalendarWeek>): List<CalendarRow> {
+    val rows =
+        weeks.flatMap { week ->
+            week.days.map { YearMonth.from(it.date) }.distinct().reversed().map { month ->
+                CalendarRow(
+                    month = month,
+                    days = week.days.map { day -> day.takeIf { YearMonth.from(it.date) == month } },
+                    namesMonth = week.days.any { it.date == month.atDay(1) },
+                )
+            }
+        }
+    return rows.mapIndexed { index, row -> if (index == rows.lastIndex) row.copy(namesMonth = true) else row }
+}
 
 /** Number of weeks in a row with a sitting, ending this week (or last week while this one is empty). */
 fun weeklyStreak(
@@ -86,12 +113,15 @@ fun daysThisWeek(
     return weekDays(weekStartOf(today), today, sittings.byDay(zone), zone)
 }
 
-/** The streak calendar: [weeks] weeks, this week first. */
+/**
+ * The streak calendar, this week first: back to the week of the first sitting,
+ * and never fewer than [CALENDAR_WEEKS] weeks.
+ */
 fun streakCalendar(
     sittings: List<Sitting>,
     now: Instant,
     zone: ZoneId,
-    weeks: Int = CALENDAR_WEEKS,
+    weeks: Int = calendarWeeks(sittings, now, zone),
 ): List<CalendarWeek> {
     val today = now.atZone(zone).toLocalDate()
     val thisWeek = weekStartOf(today)
@@ -103,6 +133,16 @@ fun streakCalendar(
 }
 
 const val CALENDAR_WEEKS = 12
+
+private fun calendarWeeks(
+    sittings: List<Sitting>,
+    now: Instant,
+    zone: ZoneId,
+): Int {
+    val first = sittings.minOfOrNull { it.localDate(zone) } ?: return CALENDAR_WEEKS
+    val back = ChronoUnit.WEEKS.between(weekStartOf(first), weekStartOf(now.atZone(zone).toLocalDate()))
+    return maxOf(CALENDAR_WEEKS, back.toInt() + 1)
+}
 
 private const val DAYS_IN_WEEK = 7L
 

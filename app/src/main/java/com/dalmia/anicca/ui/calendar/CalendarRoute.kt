@@ -12,7 +12,7 @@ import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 
-/** The streak calendar: 12 weeks, view only. */
+/** The streak calendar: every week back to the first session, view only. */
 @Composable
 fun CalendarRoute(
     navigator: AppNavigator,

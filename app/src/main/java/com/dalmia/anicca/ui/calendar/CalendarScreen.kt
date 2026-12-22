@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,8 +15,10 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -32,7 +35,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import com.dalmia.anicca.R
 import com.dalmia.anicca.ui.common.WeekFire
 import com.dalmia.anicca.ui.theme.AppColors
@@ -45,6 +50,8 @@ import java.time.format.TextStyle
 
 /** Test tags. */
 object CalendarTags {
+    const val LIST = "calendar-list"
+
     fun week(index: Int) = "week-$index"
 
     fun day(
@@ -59,15 +66,30 @@ fun CalendarScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val letters = stringArrayResource(R.array.home_day_letters)
-    Column(
+    // Rows are drawn only as they scroll into view: the calendar can go back years.
+    LazyColumn(
         modifier
             .fillMaxSize()
             .background(AppColors.Surface)
             .statusBarsPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(start = AppSpace.LG, end = AppSpace.LG, top = AppSpace.MD, bottom = AppSpace.XL),
+            .testTag(CalendarTags.LIST),
+        contentPadding = PaddingValues(start = AppSpace.LG, end = AppSpace.LG, top = AppSpace.MD, bottom = AppSpace.XL),
     ) {
+        item { Header(state, onBack) }
+        itemsIndexed(state.weeks) { weekIndex, week ->
+            WeekRow(weekIndex, week)
+            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.HairlineFaint)
+        }
+    }
+}
+
+@Composable
+private fun Header(
+    state: CalendarState,
+    onBack: () -> Unit,
+) {
+    val letters = stringArrayResource(R.array.home_day_letters)
+    Column {
         val backLabel = stringResource(R.string.calendar_back)
         Box(
             Modifier
@@ -97,6 +119,7 @@ fun CalendarScreen(
         }
         Spacer(Modifier.height(AppSpace.XL))
         Row(Modifier.fillMaxWidth().padding(bottom = AppSpace.SM)) {
+            Spacer(Modifier.width(AppSize.CalendarMonthColumn))
             letters.forEach { letter ->
                 Text(
                     letter,
@@ -108,27 +131,33 @@ fun CalendarScreen(
             }
         }
         HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
-        state.weeks.forEachIndexed { weekIndex, week ->
-            WeekRow(weekIndex, week)
-            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.HairlineFaint)
-        }
     }
 }
 
 @Composable
 private fun WeekRow(
     weekIndex: Int,
-    days: List<DotStyle>,
+    week: CalendarWeekRow,
 ) {
     val locale = LocalLocale.current.platformLocale
     Row(
         Modifier.fillMaxWidth().height(AppSize.CalendarRow).testTag(CalendarTags.week(weekIndex)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        days.forEachIndexed { dayIndex, style ->
+        Text(
+            week.month.orEmpty(),
+            style = MonthStyle,
+            color = AppColors.Ink,
+            // "Nov 2025" with a large phone font is wider than the column: it gets smaller, never a second line.
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = MonthMinSize, maxFontSize = MonthStyle.fontSize),
+            modifier = Modifier.width(AppSize.CalendarMonthColumn),
+        )
+        week.days.forEachIndexed { dayIndex, style ->
             val day = DayOfWeek.of(dayIndex + 1).getDisplayName(TextStyle.FULL, locale)
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                Day(style, day, Modifier.testTag(CalendarTags.day(weekIndex, dayIndex)))
+                // Blank: a day of the other month, where a week splits at the 1st.
+                if (style != null) Day(style, day, Modifier.testTag(CalendarTags.day(weekIndex, dayIndex)))
             }
         }
     }
@@ -177,3 +206,6 @@ private fun Day(
         }
     }
 }
+
+private val MonthStyle = AppType.Caption.copy(fontWeight = FontWeight.Bold)
+private val MonthMinSize = 8.sp
