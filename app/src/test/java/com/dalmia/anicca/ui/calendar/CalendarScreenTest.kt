@@ -61,11 +61,15 @@ class CalendarScreenTest {
         compose.waitForIdle()
     }
 
-    /** This week and the two before it sat, then a gap, then one more week. */
+    /**
+     * This week and the two before it sat, then a gap, then one more week.
+     * This Thursday has a morning and an evening, last Tuesday only an evening, the other Tuesdays only a morning.
+     */
     private val sittings =
         listOf(
             sitting("2026-12-17T06:00", 121),
-            sitting("2026-12-08T06:00", 60),
+            sitting("2026-12-17T19:00", 10),
+            sitting("2026-12-08T19:00", 60),
             sitting("2026-12-01T06:00", 60),
             sitting("2026-11-17T06:00", 60),
         )
@@ -89,30 +93,33 @@ class CalendarScreenTest {
     }
 
     @Test
-    fun `each week with a sitting gets a flame`() {
+    fun `each day is read out as morning, evening, or morning and evening`() {
         show(sittings)
 
-        compose.onAllNodesWithContentDescription("Streak kept").assertCountEquals(4)
+        compose.onNodeWithContentDescription("Thursday, morning and evening").assertExists()
+        compose.onNodeWithContentDescription("Tuesday, evening").assertExists()
+        compose.onAllNodesWithContentDescription("Tuesday, morning").assertCountEquals(2)
     }
 
     @Test
-    fun `a day's dot grows with minutes sat`() {
+    fun `every day with a session is the same size, whatever the minutes`() {
         show(sittings)
 
-        // This week, Thursday: over two hours.
-        compose.onNodeWithTag(CalendarTags.day(0, 3)).assertWidthIsEqualTo(28.dp)
-        // Last week, Tuesday: one hour.
-        compose.onNodeWithTag(CalendarTags.day(1, 1)).assertWidthIsEqualTo(19.dp)
-        // A day with no sitting.
+        // This week, Thursday: over two hours, morning and evening.
+        compose.onNodeWithTag(CalendarTags.day(0, 3)).assertWidthIsEqualTo(26.dp)
+        // Last week, Tuesday: one hour in the evening.
+        compose.onNodeWithTag(CalendarTags.day(1, 1)).assertWidthIsEqualTo(26.dp)
+        // A day with no session.
         compose.onNodeWithTag(CalendarTags.day(1, 0)).assertWidthIsEqualTo(4.dp)
     }
 
     @Test
-    fun `with no sittings the streak is zero and no week has a flame`() {
+    fun `with no sittings the streak is zero and no day is marked`() {
         show(emptyList())
 
         compose.onNodeWithText("0 week streak").assertIsDisplayed()
-        compose.onAllNodesWithContentDescription("Streak kept").assertCountEquals(0)
+        compose.onAllNodesWithContentDescription("morning", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithContentDescription("evening", substring = true).assertCountEquals(0)
     }
 
     @Test

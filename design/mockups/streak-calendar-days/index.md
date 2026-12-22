@@ -1,0 +1,23 @@
+Approved by Aman on 2026-12-22: Option A
+
+# Mockups: Streak calendar with morning and evening sessions
+
+Hand-written HTML (no canvas). Open the `.html` file in a browser. PNGs are previews of the same screens.
+
+## 1 · Pick a look for morning and evening
+
+[Open flow](01-day-looks.html)
+
+| Option | Light | Dark |
+|---|---|---|
+| A · Morning orange, evening black (white in dark), both half and half | [png](png/01-OptionALight.png) | [png](png/01-OptionADark.png) |
+| B · Top half for morning, bottom half for evening, full for both | [png](png/01-OptionBLight.png) | [png](png/01-OptionBDark.png) |
+| C · Sun for morning, moon for evening, both icons for both | [png](png/01-OptionCLight.png) | [png](png/01-OptionCDark.png) |
+| D · Two small dots: left for morning, right for evening | [png](png/01-OptionDLight.png) | [png](png/01-OptionDDark.png) |
+
+## Rules
+
+- The top uses the same orange fire as the home streak card, with "3 week streak" under it.
+- No small flame at the end of each week row.
+- Every day with a session is drawn at one size.
+- A session started before 12 noon is a morning session. From 12 noon on, it is an evening session.

@@ -151,11 +151,11 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
   - Home card and share image: the round part only, the same size as the other badges
 - **Mockups:** `design/mockups/home-card-medals/`.
 
-**Day bubble calendar**
-- 12 weeks × 7 days of bubbles sized by minutes.
-- A week with at least one sitting gets a small flame at the end of the row. A week of all zeros breaks the streak.
+**Streak calendar**
+- The week fire from the streak card at twice the size, then "3 week streak".
+- 12 weeks × 7 days. A day with a session is one circle of one size: orange for morning (before 12 noon), ink for evening, left half orange and right half ink for both. Other days are a small dot.
 - View only.
-- **Mockups:** 07, F7Calendar.
+- **Mockups:** 07, F7Calendar, `design/mockups/streak-calendar-days/`.
 
 **Sit screen (switch rows)**
 - Black screen, title "Sit · English only".
@@ -266,11 +266,10 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 | File | What |
 |---|---|
 | `assets/icons/logo-diya.svg` | App mark: flame and diya base |
-| `assets/icons/streak-flame.svg`, `streak-flame-empty.svg` | Streak flame with the number (streak calendar) |
 | `assets/icons/week-fire.svg` | Week fire with the number (streak card, widget), tinted orange or grey |
 | `assets/icons/day-done.svg`, `day-done-today.svg`, `day-ring.svg`, `day-missed.svg` | Day circles in the streak card and widget |
 | `assets/icons/streak-fire.svg` | Fire on the streak banner |
-| `assets/icons/flame-small.svg`, `notification-flame.svg` | Small flame, white flame for the notification |
+| `assets/icons/notification-flame.svg` | White flame for the notification |
 | `assets/icons/medal.svg` | Gold medal |
 | `assets/icons/section-*.svg` | Done / skipped / current / next |
 | `assets/icons/{play,pause,skip-next,add,close,back,chevron-*,share,home,progress,more,edit,delete}.svg` | UI icons. Stroke icons use `currentColor` |
@@ -278,7 +277,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 | `assets/illustrations/sky-strip-{dawn,dusk}.svg` | 374 × 96 card strip |
 | `assets/fonts/` | Inter variable font (SIL OFL, licence included) |
 
-In the app, import SVGs as Android vector drawables (Android Studio: New → Vector Asset → Local file) and keep the same names in snake_case. For example, `streak-flame.svg` becomes `ic_streak_flame`.
+In the app, import SVGs as Android vector drawables (Android Studio: New → Vector Asset → Local file) and keep the same names in snake_case. For example, `logo-diya.svg` becomes `ic_logo_diya`.
 
 ## 5. Copy rules (checklist)
 

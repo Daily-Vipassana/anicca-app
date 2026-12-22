@@ -181,12 +181,11 @@ class StreakTest {
     }
 
     @Test
-    fun `time sat adds up across sittings on the same day`() {
+    fun `sittings on the same day are counted together`() {
         val sittings = listOf(sat("2026-12-15T06:00", minutes = 60), sat("2026-12-15T19:00", minutes = 30))
 
         val tuesday = daysThisWeek(sittings, friday, zone)[1]
 
-        assertThat(tuesday.secondsSat).isEqualTo(90 * 60)
         assertThat(tuesday.sittings).isEqualTo(2)
         assertThat(tuesday.sat).isTrue()
     }
@@ -196,7 +195,6 @@ class StreakTest {
         val monday = daysThisWeek(emptyList(), friday, zone)[0]
 
         assertThat(monday.sat).isFalse()
-        assertThat(monday.secondsSat).isEqualTo(0)
     }
 
     @Test
@@ -232,24 +230,13 @@ class StreakTest {
     }
 
     @Test
-    fun `a week with a sitting kept the streak and an empty week did not`() {
-        val sittings = listOf(sat("2026-12-09T06:00"))
-
-        val weeks = streakCalendar(sittings, friday, zone)
-
-        assertThat(weeks[0].keptStreak).isFalse()
-        assertThat(weeks[1].keptStreak).isTrue()
-        assertThat(weeks[2].keptStreak).isFalse()
-    }
-
-    @Test
     fun `the calendar puts each sitting on its local day`() {
         val sittings = listOf(sat("2026-12-10T19:00", minutes = 45))
 
         val thursday = streakCalendar(sittings, friday, zone)[1].days[3]
 
         assertThat(thursday.date).isEqualTo(LocalDate.parse("2026-12-10"))
-        assertThat(thursday.secondsSat).isEqualTo(45 * 60)
+        assertThat(thursday.sittings).isEqualTo(1)
         assertThat(thursday.kind).isEqualTo(DayKind.PAST)
     }
 
@@ -268,7 +255,7 @@ class StreakTest {
 
         val weeks = streakCalendar(sittings, friday, zone)
 
-        assertThat(weeks.none { it.keptStreak }).isTrue()
+        assertThat(weeks.none { week -> week.days.any { it.sat } }).isTrue()
     }
 
     @Test
@@ -276,37 +263,30 @@ class StreakTest {
         assertThat(streakCalendar(emptyList(), friday, zone, weeks = 4)).hasSize(4)
     }
 
-    // --- Bubble sizes ---
+    // --- Morning and evening ---
 
-    private fun day(
-        kind: DayKind,
-        minutes: Long = 0,
-        sittings: Int = if (minutes > 0) 1 else 0,
-    ) = DaySat(LocalDate.parse("2026-12-14"), kind, minutes * 60, sittings)
+    /** Last week's Thursday, 10 December, with sittings starting at [times]. */
+    private fun thursdayWith(vararg times: String) =
+        streakCalendar(times.map { sat("2026-12-10T$it") }, friday, zone)[1].days[3].times
 
     @Test
-    fun `bubbles stop growing after two hours`() {
-        assertThat(calendarBubbleSize(day(DayKind.PAST, minutes = 300))).isEqualTo(28)
+    fun `a sitting before noon makes the day a morning`() {
+        assertThat(thursdayWith("11:59")).containsExactly(TimeOfDay.MORNING)
     }
 
     @Test
-    fun `a sitting of under a minute still shows the smallest calendar bubble`() {
-        val short = DaySat(LocalDate.parse("2026-12-14"), DayKind.PAST, secondsSat = 20, sittings = 1)
-
-        assertThat(calendarBubbleSize(short)).isEqualTo(10)
+    fun `a sitting at noon makes the day an evening`() {
+        assertThat(thursdayWith("12:00")).containsExactly(TimeOfDay.EVENING)
     }
 
     @Test
-    fun `a calendar day grows with minutes from 10 to 28`() {
-        assertThat(calendarBubbleSize(day(DayKind.PAST, minutes = 60))).isEqualTo(19)
-        assertThat(calendarBubbleSize(day(DayKind.PAST, minutes = 120))).isEqualTo(28)
+    fun `sittings before and after noon make the day both`() {
+        assertThat(thursdayWith("06:00", "06:30", "19:00")).containsExactly(TimeOfDay.MORNING, TimeOfDay.EVENING)
     }
 
     @Test
-    fun `an empty calendar day is a tiny dot`() {
-        assertThat(calendarBubbleSize(day(DayKind.PAST))).isEqualTo(4)
-        assertThat(calendarBubbleSize(day(DayKind.TODAY))).isEqualTo(4)
-        assertThat(calendarBubbleSize(day(DayKind.FUTURE))).isEqualTo(4)
+    fun `a day with no sitting is neither morning nor evening`() {
+        assertThat(thursdayWith()).isEmpty()
     }
 
     // --- Streak banner ---

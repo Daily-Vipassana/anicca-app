@@ -25,39 +25,47 @@ import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppType
 import com.dalmia.anicca.ui.theme.LocalPalette
 
-/** The fire with the week count in it and "Weeks" under it. Orange with a streak, grey without. */
+/**
+ * The fire with the week count in it and "Weeks" under it. Orange with a streak, grey without.
+ * [large] is the streak calendar's: twice the size, no "Weeks", and silent, since the heading under it says the same.
+ */
 @Composable
 fun WeekFire(
     weeks: Int,
     modifier: Modifier = Modifier,
+    large: Boolean = false,
 ) {
     val spoken = stringResource(R.string.home_streak, weeks)
     val fireColour = if (weeks > 0) AppColors.Accent else LocalPalette.current.switchOffLight
     // Read out as one label, "6 week streak", so "Week" here never clashes with the Week tab on Progress.
     Column(
-        modifier.clearAndSetSemantics { contentDescription = spoken },
+        modifier.clearAndSetSemantics { if (!large) contentDescription = spoken },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(AppSize.WeekFireWidth, AppSize.WeekFireHeight)) {
+        val scale = if (large) 2 else 1
+        Box(Modifier.size(AppSize.WeekFireWidth * scale, AppSize.WeekFireHeight * scale)) {
             Image(
                 painterResource(R.drawable.ic_week_fire),
                 contentDescription = null,
                 colorFilter = ColorFilter.tint(fireColour),
                 modifier = Modifier.fillMaxSize(),
             )
+            val style = if (weeks >= 100) AppType.Meta.copy(fontWeight = FontWeight.Bold) else AppType.CardTitle
             Text(
                 weeks.toString(),
-                style = if (weeks >= 100) AppType.Meta.copy(fontWeight = FontWeight.Bold) else AppType.CardTitle,
+                style = style.copy(fontSize = style.fontSize * scale),
                 color = Color(0xFF21211F), // same in both themes: dark number on the orange fire
                 maxLines = 1,
                 modifier = Modifier.align(NumberPosition),
             )
         }
-        Text(
-            pluralStringResource(R.plurals.home_streak_weeks, weeks),
-            style = AppType.Caption.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold),
-            color = if (weeks > 0) AppColors.AccentText else AppColors.Ink,
-        )
+        if (!large) {
+            Text(
+                pluralStringResource(R.plurals.home_streak_weeks, weeks),
+                style = AppType.Caption.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                color = if (weeks > 0) AppColors.AccentText else AppColors.Ink,
+            )
+        }
     }
 }
 
