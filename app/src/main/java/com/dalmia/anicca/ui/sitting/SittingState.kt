@@ -1,5 +1,6 @@
 package com.dalmia.anicca.ui.sitting
 
+import android.content.res.Resources
 import androidx.compose.runtime.Immutable
 import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.Section
@@ -7,11 +8,13 @@ import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.achievementsBySitting
 import com.dalmia.anicca.domain.formatSittingDuration
-import com.dalmia.anicca.domain.sittingTitle
-import com.dalmia.anicca.domain.sittingWhen
-import com.dalmia.anicca.domain.streakBannerText
+import com.dalmia.anicca.domain.partOfDay
 import com.dalmia.anicca.domain.streakBannersBySitting
 import com.dalmia.anicca.domain.timeOfDay
+import com.dalmia.anicca.ui.common.durationUnits
+import com.dalmia.anicca.ui.common.sittingWhen
+import com.dalmia.anicca.ui.common.streakBanner
+import com.dalmia.anicca.ui.common.title
 import java.time.Instant
 import java.time.ZoneId
 
@@ -36,13 +39,14 @@ fun sittingState(
     all: List<Sitting>,
     now: Instant,
     zone: ZoneId,
+    res: Resources,
 ): SittingState =
     SittingState(
-        whenLine = sittingWhen(sitting.startedAt, now, zone),
-        title = sittingTitle(sitting.startedAt, zone),
+        whenLine = sittingWhen(res, sitting.startedAt, now, zone),
+        title = partOfDay(sitting.startedAt, zone).title(res),
         sky = timeOfDay(sitting.startedAt, zone),
-        time = formatSittingDuration(sitting.timeSatSeconds),
-        streakBanner = streakBannersBySitting(all, zone)[sitting.id]?.let(::streakBannerText),
+        time = formatSittingDuration(sitting.timeSatSeconds, durationUnits(res)),
+        streakBanner = streakBannersBySitting(all, zone)[sitting.id]?.let { streakBanner(res, it) },
         achievements = achievementsBySitting(all, zone)[sitting.id].orEmpty(),
         parts =
             Section.entries.mapNotNull { section ->

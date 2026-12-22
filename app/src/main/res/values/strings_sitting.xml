@@ -13,4 +13,12 @@
     <string name="share_brand">Anicca</string>
     <string name="share_message">Keeping up my daily Vipassana practice with Anicca, a free app for old students\n%1$s</string>
     <string name="website_url" translatable="false">https://dailyvipassana.org</string>
+    <string name="sitting_title_morning">Morning Sitting</string>
+    <string name="sitting_title_afternoon">Afternoon Sitting</string>
+    <string name="sitting_title_evening">Evening Sitting</string>
+    <string name="sitting_title_night">Night Sitting</string>
+    <string name="share_headline_morning">Morning Vipassana</string>
+    <string name="share_headline_afternoon">Afternoon Vipassana</string>
+    <string name="share_headline_evening">Evening Vipassana</string>
+    <string name="share_headline_night">Night Vipassana</string>
 </resources>

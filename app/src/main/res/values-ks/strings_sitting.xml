@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">پَتھ</string>
+    <string name="sitting_share">شیئر کٔرِو</string>
+    <string name="sitting_done">مکمل</string>
+    <string name="sitting_time">وَقت</string>
+    <string name="share_title">شیئر کٔرِو</string>
+    <string name="share_close">بنٛد کٔرِو</string>
+    <string name="share_share">شیئر کٔرِو</string>
+    <string name="share_save">تصویر محفوظ کٔرِو</string>
+    <string name="share_saved">گیلری منٛز محفوظ گۄو</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca سٟتۍ چھُس پنٕنۍ روزانہ وپاسنا مشق جٲری تھاوان، پرانیٚن طالبِ علمن خٲطرٕ اَکھ مفت ایپ\n%1$s</string>
+    <string name="sitting_title_morning">صُبحُک مراقبہٕ</string>
+    <string name="sitting_title_afternoon">دوپہرُک مراقبہٕ</string>
+    <string name="sitting_title_evening">شامُک مراقبہٕ</string>
+    <string name="sitting_title_night">راتُک مراقبہٕ</string>
+    <string name="share_headline_morning">صُبحُک وپاسنا</string>
+    <string name="share_headline_afternoon">دوپہرُک وپاسنا</string>
+    <string name="share_headline_evening">شامُک وپاسنا</string>
+    <string name="share_headline_night">راتُک وپاسنا</string>
+</resources>

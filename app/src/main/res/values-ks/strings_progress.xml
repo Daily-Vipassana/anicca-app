@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">ترقی</string>
+    <string name="progress_tab_all_time">اَز تام</string>
+    <string name="progress_tab_week">ہفتہ</string>
+    <string name="progress_tab_month">رٮ۪تھ</string>
+    <string name="progress_tab_year">ؤری</string>
+    <string name="progress_previous">پَتِم</string>
+    <string name="progress_next">اَگلہٕ</string>
+    <string name="progress_total_time">کُل وَقت</string>
+    <string name="progress_sessions">مراقبہٕ</string>
+    <string name="progress_days">دۄہ</string>
+    <string name="progress_average">اوسط</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">اِضافہٕ</string>
+    <string name="progress_down">کمی</string>
+    <string name="progress_hours_per_week">فی ہفتہ گَنٹہٕ</string>
+    <string name="progress_hours_per_month">فی رٮ۪تھ گَنٹہٕ</string>
+    <string name="progress_hours_per_year">فی ؤری گَنٹہٕ</string>
+    <string name="progress_average_length">مراقبُک اوسط مُدَت</string>
+    <string name="progress_time_each_day">پرٛتھ دۄہ وَقت</string>
+    <string name="progress_morning_evening">صُبح تہٕ شام</string>
+    <string name="progress_time_per_practice">پرٛتھ مشقِ ہُنٛد وَقت</string>
+    <string name="progress_session_length">مراقبُک مُدَت</string>
+    <string name="progress_year_total">ؤری بَرُک کُل وَقت</string>
+    <string name="progress_this_year">یُہ ؤری</string>
+    <string name="progress_last_year">پَتِم ؤری</string>
+    <string name="progress_less">کَم</string>
+    <string name="progress_more">زیادٕ</string>
+    <string name="progress_under_30m">30 مِنَٹن کھوتہٕ کَم</string>
+    <string name="progress_30m_to_45m">30 پیٹھہٕ 45 مِنَٹ</string>
+    <string name="progress_45m_to_1h">45 مِنَٹ پیٹھہٕ 1 گَنٹہٕ</string>
+    <string name="progress_1h_to_2h">1 پیٹھہٕ 2 گَنٹہٕ</string>
+    <string name="progress_2h_or_more">2 گَنٹہٕ یا زیادٕ</string>
+</resources>

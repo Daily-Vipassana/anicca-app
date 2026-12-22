@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">नोंथाङनि विपश्यना अभ्यासखौ थांनाय दोन</string>
+    <string name="welcome_continue">Google जों सिगांथिं</string>
+    <string name="welcome_signing_in">साइन इन जाबोदों</string>
+    <string name="welcome_failed">साइन इन जाया, फिन नाजा</string>
+    <string name="welcome_disclaimer">बेयो मोनसे आफिसियल नङै एप, Dhamma.org एबा Vipassana Research Institute जों सोमोन्दो गैया</string>
+</resources>

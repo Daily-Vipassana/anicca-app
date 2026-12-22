@@ -45,6 +45,7 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.time.Clock
 import java.time.LocalDateTime
@@ -748,7 +749,12 @@ class HomeScreenTest {
         val sittings =
             earlier + sitting("2026-12-14T06:00", 30, id = "first") + sitting("2026-12-17T06:00", 30, id = "second")
 
-        val cards = homeState(sittings, null, null, clock.instant(), zone).cards.associate { it.id to it.streakBanner }
+        val res = RuntimeEnvironment.getApplication().resources
+        val cards =
+            homeState(sittings, null, null, clock.instant(), zone, res).cards.associate {
+                it.id to
+                    it.streakBanner
+            }
 
         assertThat(cards["first"]).isEqualTo("10 week streak")
         assertThat(cards["second"]).isNull()

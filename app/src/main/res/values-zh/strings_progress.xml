@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">进展</string>
+    <string name="progress_tab_all_time">全部</string>
+    <string name="progress_tab_week">周</string>
+    <string name="progress_tab_month">月</string>
+    <string name="progress_tab_year">年</string>
+    <string name="progress_previous">上一个</string>
+    <string name="progress_next">下一个</string>
+    <string name="progress_total_time">总时长</string>
+    <string name="progress_sessions">次数</string>
+    <string name="progress_days">天数</string>
+    <string name="progress_average">平均</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">上升</string>
+    <string name="progress_down">下降</string>
+    <string name="progress_hours_per_week">每周小时数</string>
+    <string name="progress_hours_per_month">每月小时数</string>
+    <string name="progress_hours_per_year">每年小时数</string>
+    <string name="progress_average_length">平均每次时长</string>
+    <string name="progress_time_each_day">每天时长</string>
+    <string name="progress_morning_evening">早上和晚上</string>
+    <string name="progress_time_per_practice">各项练习时长</string>
+    <string name="progress_session_length">每次时长</string>
+    <string name="progress_year_total">全年总时长</string>
+    <string name="progress_this_year">今年</string>
+    <string name="progress_last_year">去年</string>
+    <string name="progress_less">少</string>
+    <string name="progress_more">多</string>
+    <string name="progress_under_30m">30分钟以下</string>
+    <string name="progress_30m_to_45m">30至45分钟</string>
+    <string name="progress_45m_to_1h">45分钟至1小时</string>
+    <string name="progress_1h_to_2h">1至2小时</string>
+    <string name="progress_2h_or_more">2小时及以上</string>
+</resources>

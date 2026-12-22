@@ -20,13 +20,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.dalmia.anicca.R
 import com.dalmia.anicca.domain.ShareImage
 import com.dalmia.anicca.domain.ShareTheme
+import com.dalmia.anicca.domain.formatShareTime
 import com.dalmia.anicca.ui.achievements.BadgeRow
 import com.dalmia.anicca.ui.common.StreakBanner
+import com.dalmia.anicca.ui.common.durationUnits
+import com.dalmia.anicca.ui.common.headline
+import com.dalmia.anicca.ui.common.streakBanner
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -103,6 +108,7 @@ fun ShareCard(
     modifier: Modifier = Modifier,
 ) {
     // The share image looks the same in both themes.
+    val res = LocalResources.current
     CompositionLocalProvider(LocalPalette provides LightPalette) {
         val colors = image.theme.colors()
         Column(
@@ -124,17 +130,21 @@ fun ShareCard(
                     Text(stringResource(R.string.share_brand), style = AppType.ShareBrand, color = AppColors.DarkText)
                 }
                 Spacer(Modifier.weight(1f))
-                Text(image.headline, style = AppType.ShareHeadline, color = AppColors.DarkText)
+                Text(image.part.headline(res), style = AppType.ShareHeadline, color = AppColors.DarkText)
                 Spacer(Modifier.height(AppSpace.SM))
-                Text(image.time, style = AppType.ShareTime, color = AppColors.DarkText)
+                Text(
+                    formatShareTime(image.timeSatSeconds, durationUnits(res)),
+                    style = AppType.ShareTime,
+                    color = AppColors.DarkText,
+                )
                 if (image.achievements.isNotEmpty()) {
                     Spacer(Modifier.height(AppSpace.LG))
                     BadgeRow(image.achievements, AppSize.BadgeShare, onShareImage = true)
                 }
             }
-            image.streakBanner?.let {
+            image.streakWeeks?.let {
                 StreakBanner(
-                    it,
+                    streakBanner(res, it),
                     AppType.Title,
                     PaddingValues(horizontal = AppSpace.XXL, vertical = AppSpace.MD),
                     Modifier.fillMaxWidth(),

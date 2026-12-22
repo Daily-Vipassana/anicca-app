@@ -29,6 +29,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -52,7 +53,6 @@ import com.dalmia.anicca.domain.monthsSinceFirst
 import com.dalmia.anicca.domain.morningEvening
 import com.dalmia.anicca.domain.partTotals
 import com.dalmia.anicca.domain.percentChange
-import com.dalmia.anicca.domain.periodLabel
 import com.dalmia.anicca.domain.runningTotalByMonth
 import com.dalmia.anicca.domain.secondsPerDay
 import com.dalmia.anicca.domain.secondsPerPeriod
@@ -61,6 +61,8 @@ import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.domain.totals
 import com.dalmia.anicca.ui.common.PartSplit
 import com.dalmia.anicca.ui.common.StreakCard
+import com.dalmia.anicca.ui.common.durationUnits
+import com.dalmia.anicca.ui.common.periodLabel
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -293,8 +295,8 @@ private fun TrendCard(
 @Composable
 private fun PracticeCard(parts: Map<Section, Long>) {
     if (parts.isEmpty()) return
-    val locale = LocalLocale.current.platformLocale
-    ChartCard(R.string.progress_time_per_practice) { PartSplit(parts.toList(), time = { progressTime(it, locale) }) }
+    val units = durationUnits(LocalResources.current)
+    ChartCard(R.string.progress_time_per_practice) { PartSplit(parts.toList(), time = { progressTime(it, units) }) }
 }
 
 @Composable
@@ -368,6 +370,7 @@ private fun TotalsCard(
     before: Totals?,
 ) {
     val locale = LocalLocale.current.platformLocale
+    val units = durationUnits(LocalResources.current)
     Card {
         Text(stringResource(R.string.progress_total_time), style = SmallBold, color = AppColors.Ink)
         Row(
@@ -375,7 +378,7 @@ private fun TotalsCard(
             horizontalArrangement = Arrangement.spacedBy(AppSpace.MD),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(progressTime(now.seconds, locale), style = AppType.StatHero, color = AppColors.Ink, maxLines = 1)
+            Text(progressTime(now.seconds, units), style = AppType.StatHero, color = AppColors.Ink, maxLines = 1)
             // Times are compared in whole minutes, as written, so "1h" against "1h" shows no change.
             Change(
                 before?.let { percentChange(it.seconds / SECONDS_PER_MINUTE, now.seconds / SECONDS_PER_MINUTE) },
@@ -403,7 +406,7 @@ private fun TotalsCard(
         Spacer(Modifier.height(AppSpace.LG))
         Stat(
             R.string.progress_average,
-            progressTime(now.averageSeconds, locale),
+            progressTime(now.averageSeconds, units),
             // With no sessions in this period there is no average to compare.
             before?.takeIf { now.sessions > 0 }?.let {
                 percentChange(it.averageSeconds / SECONDS_PER_MINUTE, now.averageSeconds / SECONDS_PER_MINUTE)

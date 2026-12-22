@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">উভতি যাওক</string>
+    <string name="sitting_share">শ্বেয়াৰ</string>
+    <string name="sitting_done">সম্পূৰ্ণ</string>
+    <string name="sitting_time">সময়</string>
+    <string name="share_title">শ্বেয়াৰ</string>
+    <string name="share_close">বন্ধ কৰক</string>
+    <string name="share_share">শ্বেয়াৰ</string>
+    <string name="share_save">ছবি সাঁচি থওক</string>
+    <string name="share_saved">গেলেৰীত সাঁচি থোৱা হ\'ল</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca-ৰ সৈতে মোৰ দৈনিক বিপশ্যনা অনুশীলন চলাই আছোঁ, পুৰণি সাধকৰ বাবে এটা বিনামূলীয়া এপ\n%1$s</string>
+    <string name="sitting_title_morning">পুৱাৰ ধ্যান</string>
+    <string name="sitting_title_afternoon">দুপৰীয়াৰ ধ্যান</string>
+    <string name="sitting_title_evening">সন্ধিয়াৰ ধ্যান</string>
+    <string name="sitting_title_night">ৰাতিৰ ধ্যান</string>
+    <string name="share_headline_morning">পুৱাৰ বিপশ্যনা</string>
+    <string name="share_headline_afternoon">দুপৰীয়াৰ বিপশ্যনা</string>
+    <string name="share_headline_evening">সন্ধিয়াৰ বিপশ্যনা</string>
+    <string name="share_headline_night">ৰাতিৰ বিপশ্যনা</string>
+</resources>

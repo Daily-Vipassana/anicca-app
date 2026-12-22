@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">Прогресс</string>
+    <string name="progress_tab_all_time">Всё время</string>
+    <string name="progress_tab_week">Неделя</string>
+    <string name="progress_tab_month">Месяц</string>
+    <string name="progress_tab_year">Год</string>
+    <string name="progress_previous">Назад</string>
+    <string name="progress_next">Вперёд</string>
+    <string name="progress_total_time">Общее время</string>
+    <string name="progress_sessions">Сеансы</string>
+    <string name="progress_days">Дни</string>
+    <string name="progress_average">В среднем</string>
+    <string name="progress_percent">%1$d %%</string>
+    <string name="progress_up">Рост</string>
+    <string name="progress_down">Спад</string>
+    <string name="progress_hours_per_week">Часов в неделю</string>
+    <string name="progress_hours_per_month">Часов в месяц</string>
+    <string name="progress_hours_per_year">Часов в год</string>
+    <string name="progress_average_length">Средняя длительность сеанса</string>
+    <string name="progress_time_each_day">Время по дням</string>
+    <string name="progress_morning_evening">Утром и вечером</string>
+    <string name="progress_time_per_practice">Время по практикам</string>
+    <string name="progress_session_length">Длительность сеанса</string>
+    <string name="progress_year_total">Общее время за год</string>
+    <string name="progress_this_year">Этот год</string>
+    <string name="progress_last_year">Прошлый год</string>
+    <string name="progress_less">Меньше</string>
+    <string name="progress_more">Больше</string>
+    <string name="progress_under_30m">Меньше 30 мин</string>
+    <string name="progress_30m_to_45m">От 30 до 45 мин</string>
+    <string name="progress_45m_to_1h">От 45 мин до 1 ч</string>
+    <string name="progress_1h_to_2h">От 1 до 2 ч</string>
+    <string name="progress_2h_or_more">2 ч и больше</string>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">ڪاميابيون</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d ڪاميابي</item>
+        <item quantity="other">%1$d ڪاميابيون</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">هن مهيني جو سڀ کان ڊگهو مراقبو</string>
+    <string name="achievement_longest_year">هن سال جو سڀ کان ڊگهو مراقبو</string>
+    <string name="achievement_longest_ever">هيستائين جو سڀ کان ڊگهو مراقبو</string>
+    <string name="achievement_longest_anapana_month">هن مهيني جو سڀ کان ڊگهو آناپانا</string>
+    <string name="achievement_longest_anapana_year">هن سال جو سڀ کان ڊگهو آناپانا</string>
+    <string name="achievement_longest_anapana_ever">هيستائين جو سڀ کان ڊگهو آناپانا</string>
+    <string name="achievement_longest_vipassana_month">هن مهيني جي سڀ کان ڊگهي وپاسنا</string>
+    <string name="achievement_longest_vipassana_year">هن سال جي سڀ کان ڊگهي وپاسنا</string>
+    <string name="achievement_longest_vipassana_ever">هيستائين جي سڀ کان ڊگهي وپاسنا</string>
+    <string name="achievement_longest_metta_month">هن مهيني جو سڀ کان ڊگهو ميتا</string>
+    <string name="achievement_longest_metta_year">هن سال جو سڀ کان ڊگهو ميتا</string>
+    <string name="achievement_longest_metta_ever">هيستائين جو سڀ کان ڊگهو ميتا</string>
+    <string name="achievement_second_longest_month">هن مهيني جو ٻيو نمبر ڊگهو مراقبو</string>
+    <string name="achievement_third_longest_month">هن مهيني جو ٽيون نمبر ڊگهو مراقبو</string>
+    <string name="achievement_first_sitting">پهريون مراقبو</string>
+    <string name="achievement_first_hour">پهريون ڪلاڪ</string>
+    <string name="achievement_first_two_hours">پهريان 2 ڪلاڪ</string>
+    <string name="achievement_first_no_skips">ڪجهه ڇڏڻ کان سواءِ پهريون مراقبو</string>
+    <string name="achievement_morning_and_evening">صبح ۽ شام</string>
+    <string name="achievement_twice_daily_week">هڪ هفتو روزانو ٻه دفعا</string>
+    <string name="achievement_every_day_week">هن هفتي هر ڏينهن</string>
+    <string name="achievement_most_days_month">هڪ مهيني ۾ سڀ کان وڌيڪ ڏينهن</string>
+    <string name="achievement_most_sittings_month">هڪ مهيني ۾ سڀ کان وڌيڪ مراقبا</string>
+    <string name="achievement_hours_10">10 ڪلاڪ مراقبو</string>
+    <string name="achievement_hours_50">50 ڪلاڪ مراقبو</string>
+    <string name="achievement_hours_100">100 ڪلاڪ مراقبو</string>
+    <string name="achievement_hours_500">500 ڪلاڪ مراقبو</string>
+    <string name="achievement_hours_1000">1,000 ڪلاڪ مراقبو</string>
+    <string name="achievement_sittings_100">100 مراقبا</string>
+    <string name="achievement_sittings_365">365 مراقبا</string>
+    <string name="achievement_sittings_1000">1,000 مراقبا</string>
+    <string name="achievement_metta_hours_10">10 ڪلاڪ ميتا</string>
+    <string name="achievement_metta_hours_100">100 ڪلاڪ ميتا</string>
+    <string name="achievement_back_after_break">وقفي کان پوءِ واپسي</string>
+    <string name="achievement_months_1">1 مهيني جي مشق</string>
+    <string name="achievement_months_3">3 مهينن جي مشق</string>
+    <string name="achievement_months_6">6 مهينن جي مشق</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d سال جي مشق</item>
+        <item quantity="other">%1$d سالن جي مشق</item>
+    </plurals>
+</resources>

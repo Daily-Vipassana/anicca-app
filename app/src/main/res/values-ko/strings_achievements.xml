@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">달성</string>
+    <plurals name="achievements_count">
+        <item quantity="other">달성 %1$d개</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">이번 달 가장 긴 명상</string>
+    <string name="achievement_longest_year">올해 가장 긴 명상</string>
+    <string name="achievement_longest_ever">역대 가장 긴 명상</string>
+    <string name="achievement_longest_anapana_month">이번 달 가장 긴 아나빠나</string>
+    <string name="achievement_longest_anapana_year">올해 가장 긴 아나빠나</string>
+    <string name="achievement_longest_anapana_ever">역대 가장 긴 아나빠나</string>
+    <string name="achievement_longest_vipassana_month">이번 달 가장 긴 위빠사나</string>
+    <string name="achievement_longest_vipassana_year">올해 가장 긴 위빠사나</string>
+    <string name="achievement_longest_vipassana_ever">역대 가장 긴 위빠사나</string>
+    <string name="achievement_longest_metta_month">이번 달 가장 긴 멧따</string>
+    <string name="achievement_longest_metta_year">올해 가장 긴 멧따</string>
+    <string name="achievement_longest_metta_ever">역대 가장 긴 멧따</string>
+    <string name="achievement_second_longest_month">이번 달 두 번째로 긴 명상</string>
+    <string name="achievement_third_longest_month">이번 달 세 번째로 긴 명상</string>
+    <string name="achievement_first_sitting">첫 명상</string>
+    <string name="achievement_first_hour">첫 1시간</string>
+    <string name="achievement_first_two_hours">첫 2시간</string>
+    <string name="achievement_first_no_skips">건너뛰기 없는 첫 명상</string>
+    <string name="achievement_morning_and_evening">아침과 저녁</string>
+    <string name="achievement_twice_daily_week">일주일 동안 하루 두 번</string>
+    <string name="achievement_every_day_week">이번 주 매일</string>
+    <string name="achievement_most_days_month">한 달 최다 일수</string>
+    <string name="achievement_most_sittings_month">한 달 최다 횟수</string>
+    <string name="achievement_hours_10">명상 10시간</string>
+    <string name="achievement_hours_50">명상 50시간</string>
+    <string name="achievement_hours_100">명상 100시간</string>
+    <string name="achievement_hours_500">명상 500시간</string>
+    <string name="achievement_hours_1000">명상 1,000시간</string>
+    <string name="achievement_sittings_100">명상 100회</string>
+    <string name="achievement_sittings_365">명상 365회</string>
+    <string name="achievement_sittings_1000">명상 1,000회</string>
+    <string name="achievement_metta_hours_10">멧따 10시간</string>
+    <string name="achievement_metta_hours_100">멧따 100시간</string>
+    <string name="achievement_back_after_break">쉬었다가 다시 시작</string>
+    <string name="achievement_months_1">수행 1개월</string>
+    <string name="achievement_months_3">수행 3개월</string>
+    <string name="achievement_months_6">수행 6개월</string>
+    <plurals name="achievement_years">
+        <item quantity="other">수행 %1$d년</item>
+    </plurals>
+</resources>

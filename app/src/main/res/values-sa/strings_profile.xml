@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">पृष्ठतः</string>
+    <string name="profile_reminders">स्मारकाणि</string>
+    <string name="profile_theme">वर्णविन्यासः</string>
+    <string name="profile_theme_light">प्रकाशः</string>
+    <string name="profile_theme_dark">अन्धकारः</string>
+    <string name="profile_theme_device">उपकरणानुसारम्</string>
+    <string name="profile_language">भाषा</string>
+    <string name="profile_change_language">भाषां परिवर्तयतु</string>
+    <string name="profile_morning">प्रातःकालीनं ध्यानम्</string>
+    <string name="profile_evening">सायंकालीनं ध्यानम्</string>
+    <string name="profile_change_time">समयं परिवर्तयतु</string>
+    <string name="profile_save">रक्षतु</string>
+    <string name="profile_contribute">योगदानं करोतु</string>
+    <string name="profile_log_out">निर्गमनम्</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">अधिकविकल्पाः</string>
+    <string name="profile_log_out_title">किं भवान् निर्गन्तुम् इच्छति?</string>
+    <string name="profile_confirm">निश्चिनोतु</string>
+    <string name="profile_delete_account">खातम् अपाकरोतु</string>
+    <string name="profile_delete_title">स्वखातम् अपाकरोतु?</string>
+    <string name="profile_delete_text">भवतः खातं सर्वः दत्तांशः च स्थायिरूपेण अपाक्रियेते</string>
+    <string name="profile_cancel">निरस्यतु</string>
+    <string name="profile_delete">अपाकरोतु</string>
+    <string name="profile_delete_no_connection">सम्पर्कः नास्ति, पुनः प्रयततु</string>
+    <string name="profile_delete_failed">किञ्चित् दोषः जातः, पुनः प्रयततु</string>
+    <string name="reminder_channel">स्मारकाणि</string>
+    <string name="reminder_morning_title">भवतः प्रातःकालीनं ध्यानम्</string>
+    <string name="reminder_morning_body">दिनारम्भात् पूर्वं स्वस्मै एका होरा</string>
+    <string name="reminder_evening_title">भवतः सायंकालीनं ध्यानम्</string>
+    <string name="reminder_evening_body">एकया होरया शान्त्या दिनं समापयतु</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">निरन्तरं %1$d सप्ताहाः, एवमेव अनुवर्तताम्</item>
+    </plurals>
+    <string name="reminder_streak_body">अद्य एकं ध्यानम् एतत् अनुवर्तयति</string>
+</resources>

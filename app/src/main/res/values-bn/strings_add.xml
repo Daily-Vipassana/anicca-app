@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ধ্যান যোগ করুন</string>
+    <string name="edit_title">ধ্যান সম্পাদনা</string>
+    <string name="add_save">সংরক্ষণ</string>
+    <string name="add_close">বন্ধ</string>
+    <string name="add_date">তারিখ</string>
+    <string name="add_start_time">শুরুর সময়</string>
+    <string name="add_duration">সময়কাল</string>
+    <string name="add_done">হয়েছে</string>
+    <string name="add_hours">ঘণ্টা</string>
+    <string name="add_minutes">মিনিট</string>
+    <string name="add_fewer_hours">ঘণ্টা কমান</string>
+    <string name="add_more_hours">ঘণ্টা বাড়ান</string>
+    <string name="add_fewer_minutes">মিনিট কমান</string>
+    <string name="add_more_minutes">মিনিট বাড়ান</string>
+</resources>

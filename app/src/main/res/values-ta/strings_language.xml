@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">உங்கள் மொழியைத் தேர்வுசெய்யவும்</string>
+    <string name="language_continue">தொடரவும்</string>
+    <string name="language_search">தேடு</string>
+    <string name="language_none">மொழி எதுவும் இல்லை</string>
+    <string name="language_clear_search">தேடலை அழி</string>
+</resources>

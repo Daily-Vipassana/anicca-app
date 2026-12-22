@@ -85,6 +85,7 @@ class CloudSettingsSyncTest {
             sit.saveStartWithAnapana(false)
             reminders.save(ReminderSettings(morning = Reminder(enabled = true, time = LocalTime.of(5, 45))))
             DataStoreThemeSettingsRepository(store).save(ThemeMode.DARK)
+            DataStoreThemeSettingsRepository(store).saveLanguage("hi")
 
             assertThat(docs.puts.reduce { all, next -> all + next })
                 .containsAtLeast(
@@ -98,6 +99,8 @@ class CloudSettingsSyncTest {
                     345,
                     "theme_mode",
                     "dark",
+                    "language",
+                    "hi",
                 )
         }
 

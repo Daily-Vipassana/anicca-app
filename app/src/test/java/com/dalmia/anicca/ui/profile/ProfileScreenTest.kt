@@ -16,11 +16,15 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.core.app.ActivityOptionsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -155,6 +159,55 @@ class ProfileScreenTest {
         assertThat(container.themeSettings.current.value).isEqualTo(ThemeMode.DARK)
         compose.onNodeWithText("Dark").assertIsSelected()
         compose.onNodeWithText("Device").assertIsNotSelected()
+    }
+
+    @Test
+    fun `theme and language come before the reminders`() {
+        showRoute()
+
+        val theme = compose.onNodeWithText("Theme").getUnclippedBoundsInRoot().top
+        val language = compose.onNodeWithText("Language").getUnclippedBoundsInRoot().top
+        val reminders = compose.onNodeWithText("Reminders").getUnclippedBoundsInRoot().top
+        assertThat(theme).isLessThan(language)
+        assertThat(language).isLessThan(reminders)
+    }
+
+    @Test
+    fun `the language box shows the saved language in its own name`() {
+        container.themeSettings.pickedLanguage.value = "hi"
+        showRoute()
+
+        compose.onNodeWithContentDescription("Change language").assertTextEquals("हिन्दी")
+    }
+
+    @Test
+    fun `with no language saved, the language box shows the one the app is in`() {
+        showRoute()
+
+        compose.onNodeWithContentDescription("Change language").assertTextEquals("English")
+    }
+
+    @Test
+    fun `tapping the language box opens the language sheet`() {
+        showRoute()
+
+        compose.onNodeWithContentDescription("Change language").performClick()
+
+        compose.onNodeWithText("Search").assertIsDisplayed()
+        compose.onNodeWithText("Assamese", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `picking a language saves it and closes the sheet`() {
+        showRoute()
+        compose.onNodeWithContentDescription("Change language").performClick()
+
+        compose.onNode(hasSetTextAction()).performTextInput("hin")
+        compose.onNodeWithText("हिन्दी").performClick()
+        compose.waitForIdle()
+
+        assertThat(container.themeSettings.pickedLanguage.value).isEqualTo("hi")
+        compose.onNodeWithText("Search").assertDoesNotExist()
     }
 
     @Test

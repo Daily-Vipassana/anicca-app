@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Sitting
@@ -44,13 +45,15 @@ fun SittingRoute(
     var petalsStarted by rememberSaveable { mutableStateOf(false) }
     var showPetals by remember { mutableStateOf(petals && !petalsStarted) }
     LaunchedEffect(Unit) { petalsStarted = true }
+    val res = LocalResources.current
     Box(modifier.fillMaxSize()) {
         SittingScreen(
             state =
                 remember(
                     sitting,
                     loaded,
-                ) { sittingState(sitting, loaded, container.clock.instant(), container.clock.zone) },
+                    res,
+                ) { sittingState(sitting, loaded, container.clock.instant(), container.clock.zone, res) },
             // The back arrow leaves the sitting the same way Done does, as in the mockups.
             onBack = navigator::home,
             onShare = { navigator.share(id) },

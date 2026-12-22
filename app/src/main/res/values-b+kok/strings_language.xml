@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">तुमची भास वेंचात</string>
+    <string name="language_continue">फुडें वचात</string>
+    <string name="language_search">सोदात</string>
+    <string name="language_none">भास मेळ्ळी ना</string>
+    <string name="language_clear_search">सोद पुसात</string>
+</resources>

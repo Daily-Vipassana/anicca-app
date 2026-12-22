@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">मागे</string>
+    <string name="profile_reminders">स्मरणपत्रे</string>
+    <string name="profile_theme">थीम</string>
+    <string name="profile_theme_light">फिकट</string>
+    <string name="profile_theme_dark">गडद</string>
+    <string name="profile_theme_device">डिव्हाइसप्रमाणे</string>
+    <string name="profile_language">भाषा</string>
+    <string name="profile_change_language">भाषा बदला</string>
+    <string name="profile_morning">सकाळचे ध्यान</string>
+    <string name="profile_evening">संध्याकाळचे ध्यान</string>
+    <string name="profile_change_time">वेळ बदला</string>
+    <string name="profile_save">जतन करा</string>
+    <string name="profile_contribute">योगदान द्या</string>
+    <string name="profile_log_out">लॉग आउट</string>
+    <string name="profile_am">AM</string>
+    <string name="profile_pm">PM</string>
+    <string name="profile_more">अधिक पर्याय</string>
+    <string name="profile_log_out_title">तुम्हाला लॉग आउट करायचे आहे का?</string>
+    <string name="profile_confirm">निश्चित करा</string>
+    <string name="profile_delete_account">खाते हटवा</string>
+    <string name="profile_delete_title">तुमचे खाते हटवायचे?</string>
+    <string name="profile_delete_text">तुमचे खाते आणि सर्व माहिती कायमची हटवली जाईल</string>
+    <string name="profile_cancel">रद्द करा</string>
+    <string name="profile_delete">हटवा</string>
+    <string name="profile_delete_no_connection">इंटरनेट नाही, पुन्हा प्रयत्न करा</string>
+    <string name="profile_delete_failed">काहीतरी चुकले, पुन्हा प्रयत्न करा</string>
+    <string name="reminder_channel">स्मरणपत्रे</string>
+    <string name="reminder_morning_title">तुमचे सकाळचे ध्यान</string>
+    <string name="reminder_morning_body">दिवस सुरू होण्यापूर्वी एक तास स्वतःसाठी</string>
+    <string name="reminder_evening_title">तुमचे संध्याकाळचे ध्यान</string>
+    <string name="reminder_evening_body">एक तास शांततेत दिवस संपवा</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">सलग %1$d आठवडा, असेच सुरू ठेवा</item>
+        <item quantity="other">सलग %1$d आठवडे, असेच सुरू ठेवा</item>
+    </plurals>
+    <string name="reminder_streak_body">आज एकदा ध्यान केल्याने हे सुरू राहील</string>
+</resources>

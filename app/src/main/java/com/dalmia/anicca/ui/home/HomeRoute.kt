@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.ui.common.rememberNow
@@ -38,7 +39,7 @@ fun HomeRoute(
         return
     }
     HomeScreen(
-        state = homeState(loaded, paused, user, now, clock.zone),
+        state = homeState(loaded, paused, user, now, clock.zone, LocalResources.current),
         onAdd = navigator::add,
         onProfile = navigator::profile,
         onStreak = navigator::calendar,

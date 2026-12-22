@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.ui.nav.AppNavigator
@@ -27,7 +28,13 @@ fun CalendarRoute(
         return
     }
     CalendarScreen(
-        state = calendarState(loaded, container.clock.instant(), container.clock.zone),
+        state =
+            calendarState(
+                loaded,
+                container.clock.instant(),
+                container.clock.zone,
+                LocalLocale.current.platformLocale,
+            ),
         onBack = navigator::back,
         modifier = modifier,
     )

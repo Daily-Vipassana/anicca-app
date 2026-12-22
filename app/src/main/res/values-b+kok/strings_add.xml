@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">ध्यान जोडात</string>
+    <string name="edit_title">ध्यान बदलात</string>
+    <string name="add_save">सांबाळात</string>
+    <string name="add_close">बंद करात</string>
+    <string name="add_date">तारीख</string>
+    <string name="add_start_time">सुरवातेचो वेळ</string>
+    <string name="add_duration">आवधी</string>
+    <string name="add_done">जालें</string>
+    <string name="add_hours">वर</string>
+    <string name="add_minutes">मिनटां</string>
+    <string name="add_fewer_hours">उणे वर</string>
+    <string name="add_more_hours">चड वर</string>
+    <string name="add_fewer_minutes">उणीं मिनटां</string>
+    <string name="add_more_minutes">चड मिनटां</string>
+</resources>

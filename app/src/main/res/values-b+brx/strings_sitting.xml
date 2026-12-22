@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">उनथिं</string>
+    <string name="sitting_share">शेयर</string>
+    <string name="sitting_done">जाबाय</string>
+    <string name="sitting_time">समाव</string>
+    <string name="share_title">शेयर</string>
+    <string name="share_close">बन्द खालाम</string>
+    <string name="share_share">शेयर</string>
+    <string name="share_save">सावगारि थिना दोन</string>
+    <string name="share_saved">गेलारिआव थिना दोनबाय</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca जों आंनि सानफ्रोमबोनि विपश्यना अभ्यास सालाय लांदों, गोजाम साधकनि थाखाय मोनसे बेसेनगैयै एप\n%1$s</string>
+    <string name="sitting_title_morning">फुङानि ध्यान</string>
+    <string name="sitting_title_afternoon">सान गेजेरनि ध्यान</string>
+    <string name="sitting_title_evening">बेलासिनि ध्यान</string>
+    <string name="sitting_title_night">हरनि ध्यान</string>
+    <string name="share_headline_morning">फुङानि विपश्यना</string>
+    <string name="share_headline_afternoon">सान गेजेरनि विपश्यना</string>
+    <string name="share_headline_evening">बेलासिनि विपश्यना</string>
+    <string name="share_headline_night">हरनि विपश्यना</string>
+</resources>

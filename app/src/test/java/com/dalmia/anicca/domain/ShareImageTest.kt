@@ -7,6 +7,9 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 class ShareImageTest {
+    /** English units, as in strings.xml. */
+    private val units = DurationUnits({ "${it}h" }, { "${it}m" }, { "${it}s" })
+
     private val zone = ZoneId.of("Asia/Kolkata")
 
     private fun sitting(
@@ -90,11 +93,11 @@ class ShareImageTest {
         val headlines =
             listOf("06:00", "12:00", "18:00", "22:00").map {
                 val s = sitting("a", "2026-12-15T$it")
-                shareImage(s, listOf(s), zone).headline
+                shareImage(s, listOf(s), zone).part
             }
 
         assertThat(headlines)
-            .containsExactly("Morning Vipassana", "Afternoon Vipassana", "Evening Vipassana", "Night Vipassana")
+            .containsExactly(PartOfDay.MORNING, PartOfDay.AFTERNOON, PartOfDay.EVENING, PartOfDay.NIGHT)
             .inOrder()
     }
 
@@ -102,41 +105,41 @@ class ShareImageTest {
 
     @Test
     fun `a whole hour shows only hours`() {
-        assertThat(formatShareTime(3600)).isEqualTo("1h")
+        assertThat(formatShareTime(3600, units)).isEqualTo("1h")
     }
 
     @Test
     fun `under an hour shows only minutes`() {
-        assertThat(formatShareTime(2700)).isEqualTo("45m")
+        assertThat(formatShareTime(2700, units)).isEqualTo("45m")
     }
 
     @Test
     fun `hours and minutes show both`() {
-        assertThat(formatShareTime(4500)).isEqualTo("1h 15m")
+        assertThat(formatShareTime(4500, units)).isEqualTo("1h 15m")
     }
 
     @Test
     fun `single digit minutes have no leading zero`() {
-        assertThat(formatShareTime(7500)).isEqualTo("2h 5m")
+        assertThat(formatShareTime(7500, units)).isEqualTo("2h 5m")
     }
 
     @Test
     fun `seconds are left out`() {
-        assertThat(formatShareTime(30 * 60 + 52)).isEqualTo("30m")
+        assertThat(formatShareTime(30 * 60 + 52, units)).isEqualTo("30m")
     }
 
     @Test
     fun `under a minute shows the seconds`() {
-        assertThat(formatShareTime(34)).isEqualTo("34s")
-        assertThat(formatShareTime(59)).isEqualTo("59s")
-        assertThat(formatShareTime(60)).isEqualTo("1m")
+        assertThat(formatShareTime(34, units)).isEqualTo("34s")
+        assertThat(formatShareTime(59, units)).isEqualTo("59s")
+        assertThat(formatShareTime(60, units)).isEqualTo("1m")
     }
 
     @Test
     fun `the image shows the time sat`() {
         val s = sitting("a", "2026-12-15T06:00", minutes = 75)
 
-        assertThat(shareImage(s, listOf(s), zone).time).isEqualTo("1h 15m")
+        assertThat(shareImage(s, listOf(s), zone).timeSatSeconds).isEqualTo(75 * 60L)
     }
 
     // Streak banner and theme
@@ -147,7 +150,7 @@ class ShareImageTest {
 
         val image = shareImage(first, listOf(first), zone)
 
-        assertThat(image.streakBanner).isEqualTo("1 week streak")
+        assertThat(image.streakWeeks).isEqualTo(1)
         assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
         assertThat(image.achievements).containsExactly(
             Achievement(AchievementKind.FIRST_SITTING),
@@ -162,7 +165,7 @@ class ShareImageTest {
 
         val image = shareImage(today, all, zone)
 
-        assertThat(image.streakBanner).isEqualTo("6 week streak")
+        assertThat(image.streakWeeks).isEqualTo(6)
     }
 
     @Test
@@ -172,7 +175,7 @@ class ShareImageTest {
 
         val image = shareImage(tuesday, listOf(monday, tuesday), zone)
 
-        assertThat(image.streakBanner).isEqualTo("1 week streak")
+        assertThat(image.streakWeeks).isEqualTo(1)
     }
 
     @Test
@@ -182,7 +185,7 @@ class ShareImageTest {
 
         val image = shareImage(today, all, zone)
 
-        assertThat(image.streakBanner).isEqualTo("10 week streak")
+        assertThat(image.streakWeeks).isEqualTo(10)
         assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
     }
 
@@ -191,11 +194,11 @@ class ShareImageTest {
         val banners =
             listOf(4, 10, 25, 52, 104).map { weeks ->
                 val today = sitting("today", "2026-12-15T06:00")
-                shareImage(today, earlierWeeks(weeks - 1) + today, zone).streakBanner
+                shareImage(today, earlierWeeks(weeks - 1) + today, zone).streakWeeks
             }
 
         assertThat(banners)
-            .containsExactly("4 week streak", "10 week streak", "25 week streak", "52 week streak", "104 week streak")
+            .containsExactly(4, 10, 25, 52, 104)
             .inOrder()
     }
 
@@ -205,7 +208,7 @@ class ShareImageTest {
 
         val image = shareImage(today, earlierWeeks(4) + today, zone)
 
-        assertThat(image.streakBanner).isEqualTo("5 week streak")
+        assertThat(image.streakWeeks).isEqualTo(5)
         assertThat(image.theme).isEqualTo(ShareTheme.DAWN)
     }
 
@@ -217,7 +220,7 @@ class ShareImageTest {
 
         val image = shareImage(second, all, zone)
 
-        assertThat(image.streakBanner).isEqualTo("10 week streak")
+        assertThat(image.streakWeeks).isEqualTo(10)
     }
 
     @Test
@@ -228,7 +231,7 @@ class ShareImageTest {
 
         val image = shareImage(old, all, zone)
 
-        assertThat(image.streakBanner).isEqualTo("10 week streak")
+        assertThat(image.streakWeeks).isEqualTo(10)
     }
 
     @Test
@@ -240,7 +243,7 @@ class ShareImageTest {
 
         assertThat(image.achievements).contains(Achievement(AchievementKind.LONGEST_MONTH))
         assertThat(image.theme).isEqualTo(ShareTheme.DEEP)
-        assertThat(image.headline).isEqualTo("Evening Vipassana")
+        assertThat(image.part).isEqualTo(PartOfDay.EVENING)
     }
 
     @Test
@@ -251,7 +254,7 @@ class ShareImageTest {
         val image = shareImage(today, all, zone)
 
         assertThat(image.achievements).contains(Achievement(AchievementKind.LONGEST_MONTH))
-        assertThat(image.streakBanner).isEqualTo("10 week streak")
+        assertThat(image.streakWeeks).isEqualTo(10)
         assertThat(image.theme).isEqualTo(ShareTheme.DEEP)
     }
 
@@ -262,7 +265,7 @@ class ShareImageTest {
 
         val image = shareImage(today, all, zone)
 
-        assertThat(image.streakBanner).isEqualTo("6 week streak")
+        assertThat(image.streakWeeks).isEqualTo(6)
         assertThat(image.theme).isEqualTo(ShareTheme.DEEP)
     }
 
@@ -321,7 +324,7 @@ class ShareImageTest {
 
         val image = shareImage(today, listOf(earlier), zone)
 
-        assertThat(image.streakBanner).isEqualTo("1 week streak")
+        assertThat(image.streakWeeks).isEqualTo(1)
         assertThat(image.theme).isEqualTo(ShareTheme.NIGHT)
     }
 
@@ -332,6 +335,6 @@ class ShareImageTest {
 
         val image = shareImage(second, earlierWeeks(51) + first + second, zone)
 
-        assertThat(image.streakBanner).isEqualTo("52 week streak")
+        assertThat(image.streakWeeks).isEqualTo(52)
     }
 }

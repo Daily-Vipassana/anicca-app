@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">پیش رفت</string>
+    <string name="progress_tab_all_time">اب تک</string>
+    <string name="progress_tab_week">ہفتہ</string>
+    <string name="progress_tab_month">مہینہ</string>
+    <string name="progress_tab_year">سال</string>
+    <string name="progress_previous">پچھلا</string>
+    <string name="progress_next">اگلا</string>
+    <string name="progress_total_time">کل وقت</string>
+    <string name="progress_sessions">مراقبے</string>
+    <string name="progress_days">دن</string>
+    <string name="progress_average">اوسط</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">اضافہ</string>
+    <string name="progress_down">کمی</string>
+    <string name="progress_hours_per_week">فی ہفتہ گھنٹے</string>
+    <string name="progress_hours_per_month">فی مہینہ گھنٹے</string>
+    <string name="progress_hours_per_year">فی سال گھنٹے</string>
+    <string name="progress_average_length">مراقبے کا اوسط دورانیہ</string>
+    <string name="progress_time_each_day">ہر دن کا وقت</string>
+    <string name="progress_morning_evening">صبح اور شام</string>
+    <string name="progress_time_per_practice">ہر مشق کا وقت</string>
+    <string name="progress_session_length">مراقبے کا دورانیہ</string>
+    <string name="progress_year_total">سال بھر کا کل وقت</string>
+    <string name="progress_this_year">اس سال</string>
+    <string name="progress_last_year">پچھلے سال</string>
+    <string name="progress_less">کم</string>
+    <string name="progress_more">زیادہ</string>
+    <string name="progress_under_30m">30 منٹ سے کم</string>
+    <string name="progress_30m_to_45m">30 سے 45 منٹ</string>
+    <string name="progress_45m_to_1h">45 منٹ سے 1 گھنٹہ</string>
+    <string name="progress_1h_to_2h">1 سے 2 گھنٹے</string>
+    <string name="progress_2h_or_more">2 گھنٹے یا زیادہ</string>
+</resources>

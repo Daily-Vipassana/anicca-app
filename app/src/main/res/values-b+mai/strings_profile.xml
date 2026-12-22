@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">पाछाँ</string>
+    <string name="profile_reminders">रिमाइंडर</string>
+    <string name="profile_theme">थीम</string>
+    <string name="profile_theme_light">हल्लुक</string>
+    <string name="profile_theme_dark">गाढ़</string>
+    <string name="profile_theme_device">डिवाइस</string>
+    <string name="profile_language">भाषा</string>
+    <string name="profile_change_language">भाषा बदलू</string>
+    <string name="profile_morning">भोरक ध्यान</string>
+    <string name="profile_evening">साँझक ध्यान</string>
+    <string name="profile_change_time">समय बदलू</string>
+    <string name="profile_save">सहेजू</string>
+    <string name="profile_contribute">योगदान करू</string>
+    <string name="profile_log_out">लॉग आउट</string>
+    <string name="profile_am">पूर्वाह्न</string>
+    <string name="profile_pm">अपराह्न</string>
+    <string name="profile_more">आर विकल्प</string>
+    <string name="profile_log_out_title">की अहाँ लॉग आउट करए चाहैत छी?</string>
+    <string name="profile_confirm">पुष्टि करू</string>
+    <string name="profile_delete_account">खाता मेटाउ</string>
+    <string name="profile_delete_title">अपन खाता मेटाबी?</string>
+    <string name="profile_delete_text">अहाँक खाता आ सब डेटा सदाक लेल मेटा देल जाएत</string>
+    <string name="profile_cancel">रद्द करू</string>
+    <string name="profile_delete">मेटाउ</string>
+    <string name="profile_delete_no_connection">कनेक्शन नहि अछि, फेर प्रयास करू</string>
+    <string name="profile_delete_failed">किछु गड़बड़ भेल, फेर प्रयास करू</string>
+    <string name="reminder_channel">रिमाइंडर</string>
+    <string name="reminder_morning_title">अहाँक भोरक ध्यान</string>
+    <string name="reminder_morning_body">दिन शुरू होएबासँ पहिने अपना लेल एक घंटा</string>
+    <string name="reminder_evening_title">अहाँक साँझक ध्यान</string>
+    <string name="reminder_evening_body">एक घंटाक स्थिरतासँ दिन समाप्त करू</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">अपन %1$d सप्ताहक सिलसिला बनौने राखू</item>
+    </plurals>
+    <string name="reminder_streak_body">आइ एक ध्यानसँ सिलसिला चलैत रहत</string>
+</resources>

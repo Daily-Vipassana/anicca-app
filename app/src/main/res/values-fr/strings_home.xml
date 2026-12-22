@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">Ajouter une méditation à la main</string>
+    <string name="home_profile">Votre profil</string>
+    <string name="home_streak">Série de semaines : %1$d</string>
+    <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Semaine</item>
+        <item quantity="many">Semaines</item>
+        <item quantity="other">Semaines</item>
+    </plurals>
+    <string name="home_open_calendar">Ouvrir le calendrier de la série</string>
+    <string name="home_paused">Méditation en pause</string>
+    <string name="home_paused_time">%1$s de méditation</string>
+    <string name="home_delete">Supprimer</string>
+    <string name="home_resume">Reprendre</string>
+    <string name="home_empty_title">Commencez votre pratique</string>
+    <string name="home_empty_hint">Une heure pour vous</string>
+    <string name="home_empty_start">Commencer votre première méditation</string>
+    <string-array name="home_day_letters">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string name="home_more">Plus d\'options pour cette méditation</string>
+    <string name="home_edit">Modifier</string>
+    <string name="home_when_tracked">%1$s · Suivie dans l\'app</string>
+    <string name="home_when_manual">%1$s · Ajoutée à la main</string>
+    <string name="home_open_sitting">Ouvrir la séance</string>
+    <string name="home_duration">Durée</string>
+    <string name="home_delete_title">Supprimer cette méditation ?</string>
+    <string name="home_delete_text">Action irréversible</string>
+    <string name="home_cancel">Annuler</string>
+    <string name="home_tip_home">Toutes vos séances de méditation</string>
+    <string name="home_tip_sit">Commencer une nouvelle séance</string>
+    <string name="home_tip_progress">Suivez vos progrès dans le temps</string>
+    <string name="home_tip_skip">Passer</string>
+    <string name="home_tip_next">Suivant</string>
+    <string name="home_tip_done">OK</string>
+    <string name="calendar_back">Retour</string>
+    <string name="calendar_streak">semaines de série</string>
+    <string name="calendar_day_morning">%1$s, matin</string>
+    <string name="calendar_day_evening">%1$s, soir</string>
+    <string name="calendar_day_both">%1$s, matin et soir</string>
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d semaine de série</item>
+        <item quantity="many">%1$d de semaines de série</item>
+        <item quantity="other">%1$d semaines de série</item>
+    </plurals>
+</resources>

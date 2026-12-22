@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">Atrás</string>
+    <string name="profile_reminders">Recordatorios</string>
+    <string name="profile_theme">Tema</string>
+    <string name="profile_theme_light">Claro</string>
+    <string name="profile_theme_dark">Oscuro</string>
+    <string name="profile_theme_device">Dispositivo</string>
+    <string name="profile_language">Idioma</string>
+    <string name="profile_change_language">Cambiar idioma</string>
+    <string name="profile_morning">Meditación de la mañana</string>
+    <string name="profile_evening">Meditación de la noche</string>
+    <string name="profile_change_time">Cambiar la hora</string>
+    <string name="profile_save">Guardar</string>
+    <string name="profile_contribute">Colaborar</string>
+    <string name="profile_log_out">Cerrar sesión</string>
+    <string name="profile_am">a. m.</string>
+    <string name="profile_pm">p. m.</string>
+    <string name="profile_more">Más opciones</string>
+    <string name="profile_log_out_title">¿Quieres cerrar sesión?</string>
+    <string name="profile_confirm">Confirmar</string>
+    <string name="profile_delete_account">Eliminar cuenta</string>
+    <string name="profile_delete_title">¿Eliminar tu cuenta?</string>
+    <string name="profile_delete_text">Tu cuenta y todos tus datos se eliminarán para siempre</string>
+    <string name="profile_cancel">Cancelar</string>
+    <string name="profile_delete">Eliminar</string>
+    <string name="profile_delete_no_connection">Sin conexión, inténtalo de nuevo</string>
+    <string name="profile_delete_failed">Algo salió mal, inténtalo de nuevo</string>
+    <string name="reminder_channel">Recordatorios</string>
+    <string name="reminder_morning_title">Tu meditación de la mañana</string>
+    <string name="reminder_morning_body">Una hora para ti, antes de que empiece el día</string>
+    <string name="reminder_evening_title">Tu meditación de la noche</string>
+    <string name="reminder_evening_body">Cierra el día con una hora de quietud</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">Mantén tu racha de %1$d semana</item>
+        <item quantity="many">Mantén tu racha de %1$d de semanas</item>
+        <item quantity="other">Mantén tu racha de %1$d semanas</item>
+    </plurals>
+    <string name="reminder_streak_body">Una meditación hoy la mantiene</string>
+</resources>

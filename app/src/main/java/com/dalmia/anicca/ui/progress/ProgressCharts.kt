@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -49,9 +50,12 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import com.dalmia.anicca.R
+import com.dalmia.anicca.domain.DurationUnits
 import com.dalmia.anicca.domain.LengthBucket
 import com.dalmia.anicca.domain.Period
 import com.dalmia.anicca.domain.TimeOfDay
+import com.dalmia.anicca.domain.formatShareTime
+import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -65,19 +69,13 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-/** "2h 40m", "37m", "1,250h": like formatShareTime, with hours grouped for [locale] and "0m" under a minute. */
+/** "2h 40m", "37m", "1,250h": like formatShareTime, but whole minutes only, so "0m" under a minute. */
 internal fun progressTime(
     seconds: Long,
-    locale: Locale,
+    units: DurationUnits,
 ): String {
     val minutes = seconds / SECONDS_PER_MINUTE
-    val hours = minutes / MINUTES_PER_HOUR
-    val rest = minutes % MINUTES_PER_HOUR
-    return when {
-        hours == 0L -> "${minutes}m"
-        rest == 0L -> "${count(hours, locale)}h"
-        else -> "${count(hours, locale)}h ${rest}m"
-    }
+    return if (minutes == 0L) units.minutes(0) else formatShareTime(minutes * SECONDS_PER_MINUTE, units)
 }
 
 /** A whole number grouped for [locale]: "2,140". */
@@ -118,7 +116,7 @@ internal fun BarChart(
     trend: Boolean = false,
 ) {
     val measurer = rememberTextMeasurer()
-    val locale = LocalLocale.current.platformLocale
+    val units = durationUnits(LocalResources.current)
     val averageWord = stringResource(R.string.progress_average)
     // Drawing cannot read the theme, so its colours are read here once.
     val palette = LocalPalette.current
@@ -127,7 +125,7 @@ internal fun BarChart(
         val line = measurer.measure("0", BarLabel).size.height
         val bottom = size.height - line - gap
         // An average under a minute would read "0m", so it gets no line and no tag.
-        val tag = barLabel(average, locale)?.let { measurer.measure(it, BoldMeta) }
+        val tag = barLabel(average, units)?.let { measurer.measure(it, BoldMeta) }
         val tagWord = measurer.measure(averageWord, AppType.Tab)
         val tagWidth = tag?.let { maxOf(it.size.width, tagWord.size.width) + 2 * AppSpace.SM.toPx() } ?: 0f
         val tagHeight = tag?.let { it.size.height + gap } ?: 0f
@@ -194,7 +192,7 @@ internal fun BarChart(
             val lift = line + gap
             val labels =
                 values.mapIndexed { i, v ->
-                    val label = barLabel(v, locale) ?: return@mapIndexed null
+                    val label = barLabel(v, units) ?: return@mapIndexed null
                     val text = measurer.measure(label, BarLabel)
                     val left = fit(center(i) - text.size.width / 2f, text)
                     // barLabel is null for a missing value, so v is set here.
@@ -215,7 +213,7 @@ internal fun BarChart(
             listOf(points.first(), points.last()).forEachIndexed { end, (i, point) ->
                 drawCircle(palette.surface, gap + AppSize.Hairline.toPx(), point)
                 drawCircle(AppColors.Accent, gap, point)
-                val text = measurer.measure(progressTime(values[i] ?: 0L, locale), BoldMeta)
+                val text = measurer.measure(progressTime(values[i] ?: 0L, units), BoldMeta)
                 val left = if (end == 0) 0f else size.width - text.size.width
                 drawLabel(text, Offset(left, point.y - 2 * gap - text.size.height), palette)
             }
@@ -236,12 +234,12 @@ internal fun RunningTotalChart(
 ) {
     val palette = LocalPalette.current
     val measurer = rememberTextMeasurer()
-    val locale = LocalLocale.current.platformLocale
+    val units = durationUnits(LocalResources.current)
     Canvas(modifier.fillMaxWidth().height(AppSize.ChartHeight)) {
         val gap = AppSpace.XS.toPx()
         val bottom = size.height - measurer.measure(letters[0], AppType.Caption).size.height - gap
-        val thisEnd = measurer.measure(progressTime(thisYear.last(), locale), BoldMeta)
-        val lastEnd = lastYear?.let { measurer.measure(progressTime(it.last(), locale), AppType.Meta) }
+        val thisEnd = measurer.measure(progressTime(thisYear.last(), units), BoldMeta)
+        val lastEnd = lastYear?.let { measurer.measure(progressTime(it.last(), units), AppType.Meta) }
         val right = size.width - maxOf(thisEnd.size.width, lastEnd?.size?.width ?: 0) - AppSpace.SM.toPx()
         val top = thisEnd.size.height / 2f
         val max = maxOf(thisYear.last(), lastYear?.last() ?: 0L).coerceAtLeast(1L)
@@ -255,7 +253,7 @@ internal fun RunningTotalChart(
         val step = gridStep(max)
         generateSequence(step) { it + step }.takeWhile { it < max }.forEach { hours ->
             drawLine(palette.hairlineFaint, Offset(0f, y(hours)), Offset(right, y(hours)), AppSize.Hairline.toPx())
-            val text = measurer.measure(progressTime(hours, locale), AppType.Caption)
+            val text = measurer.measure(progressTime(hours, units), AppType.Caption)
             drawText(text, palette.ink, Offset(0f, y(hours) - text.size.height))
         }
         drawRect(palette.hairline, Offset(0f, bottom), Size(right, AppSize.Hairline.toPx()))
@@ -602,8 +600,8 @@ private fun DrawScope.drawLabel(
 /** The time written over a bar or on the average tag, or null under a minute: it would read "0m". */
 internal fun barLabel(
     seconds: Long?,
-    locale: Locale,
-): String? = seconds?.takeIf { it >= SECONDS_PER_MINUTE }?.let { progressTime(it, locale) }
+    units: DurationUnits,
+): String? = seconds?.takeIf { it >= SECONDS_PER_MINUTE }?.let { progressTime(it, units) }
 
 /**
  * Which labels above the bars move up one row ([lift]), so that no label touches the one before it. Each entry is
@@ -710,7 +708,6 @@ private val BoldMeta = AppType.Meta.copy(fontWeight = FontWeight.Bold)
 internal const val DAYS_PER_WEEK = 7
 internal const val MONTHS = 12
 private const val SECONDS_PER_MINUTE = 60L
-private const val MINUTES_PER_HOUR = 60L
 private const val SECONDS_PER_HOUR = 3_600L
 private const val HEAT_1_UNDER_MINUTES = 45
 private const val HEAT_2_UNDER_MINUTES = 75

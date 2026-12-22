@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">Elige tu idioma</string>
+    <string name="language_continue">Continuar</string>
+    <string name="language_search">Buscar</string>
+    <string name="language_none">No se encontró ningún idioma</string>
+    <string name="language_clear_search">Borrar búsqueda</string>
+</resources>

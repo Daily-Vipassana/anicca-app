@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">Назад</string>
+    <string name="sitting_share">Поделиться</string>
+    <string name="sitting_done">Готово</string>
+    <string name="sitting_time">Время</string>
+    <string name="share_title">Поделиться</string>
+    <string name="share_close">Закрыть</string>
+    <string name="share_share">Поделиться</string>
+    <string name="share_save">Сохранить картинку</string>
+    <string name="share_saved">Сохранено в галерее</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Поддерживаю ежедневную практику Випассаны с Anicca, бесплатным приложением для старых студентов\n%1$s</string>
+    <string name="sitting_title_morning">Утренняя медитация</string>
+    <string name="sitting_title_afternoon">Дневная медитация</string>
+    <string name="sitting_title_evening">Вечерняя медитация</string>
+    <string name="sitting_title_night">Ночная медитация</string>
+    <string name="share_headline_morning">Утренняя Випассана</string>
+    <string name="share_headline_afternoon">Дневная Випассана</string>
+    <string name="share_headline_evening">Вечерняя Випассана</string>
+    <string name="share_headline_night">Ночная Випассана</string>
+</resources>

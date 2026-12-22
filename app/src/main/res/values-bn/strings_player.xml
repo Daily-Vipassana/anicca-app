@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">আনাপান</string>
+    <string name="section_vipassana">বিপশ্যনা</string>
+    <string name="section_metta">মৈত্রী</string>
+    <string name="sit_title">ধ্যান</string>
+    <string name="sit_close">বন্ধ</string>
+    <string name="sit_start_with_anapana">আনাপান দিয়ে শুরু</string>
+    <string name="sit_total">মোট</string>
+    <string name="sit_start">শুরু</string>
+    <string name="sit_minutes">%1$d মিনিট</string>
+    <string name="player_saving">সংরক্ষণ হচ্ছে</string>
+    <string name="player_paused">থামানো</string>
+    <string name="player_minimise">ছোট করুন</string>
+    <string name="player_skip_to">%1$s-এ যান</string>
+    <string name="player_pause">থামান</string>
+    <string name="player_resume">আবার শুরু</string>
+    <string name="player_resume_caps">আবার শুরু</string>
+    <string name="player_finish_caps">শেষ</string>
+    <string name="player_done">হয়েছে</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">এই ধ্যান শেষ করবেন?</string>
+    <string name="player_end_save">ধ্যান সংরক্ষণ</string>
+    <string name="player_end_continue">ধ্যান চালিয়ে যান</string>
+    <string name="player_end_delete">ধ্যান মুছুন</string>
+    <string name="player_notification_channel">ধ্যান</string>
+    <string name="player_notification_title">ধ্যান</string>
+    <string name="player_notification_section">ধ্যান · %1$s</string>
+</resources>

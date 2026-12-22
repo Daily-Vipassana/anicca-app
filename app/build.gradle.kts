@@ -68,6 +68,18 @@ android {
         resValues = true
     }
 
+    // Lists the app's languages for the phone's per-app language setting. Default strings are English.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    // The language is picked inside the app, so every install from Play needs every language, not just the phone's.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -117,6 +129,8 @@ ksp {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
+    // The in-app language: AppCompatDelegate.setApplicationLocales, kept on Android 12 and older too.
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

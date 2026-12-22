@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">नोंथाङनि हप्तानि सारि आरो बे हप्तानि सानफोर</string>
+    <string name="widget_day_done">%1$s, जाबाय</string>
+    <string name="widget_day_not_done">%1$s, जायाखै</string>
+</resources>

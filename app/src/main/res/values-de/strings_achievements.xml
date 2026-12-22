@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">Erfolge</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d Erfolg</item>
+        <item quantity="other">%1$d Erfolge</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">Längste Meditation des Monats</string>
+    <string name="achievement_longest_year">Längste Meditation des Jahres</string>
+    <string name="achievement_longest_ever">Längste Meditation aller Zeiten</string>
+    <string name="achievement_longest_anapana_month">Längstes Anapana des Monats</string>
+    <string name="achievement_longest_anapana_year">Längstes Anapana des Jahres</string>
+    <string name="achievement_longest_anapana_ever">Längstes Anapana aller Zeiten</string>
+    <string name="achievement_longest_vipassana_month">Längstes Vipassana des Monats</string>
+    <string name="achievement_longest_vipassana_year">Längstes Vipassana des Jahres</string>
+    <string name="achievement_longest_vipassana_ever">Längstes Vipassana aller Zeiten</string>
+    <string name="achievement_longest_metta_month">Längstes Metta des Monats</string>
+    <string name="achievement_longest_metta_year">Längstes Metta des Jahres</string>
+    <string name="achievement_longest_metta_ever">Längstes Metta aller Zeiten</string>
+    <string name="achievement_second_longest_month">Zweitlängste Meditation des Monats</string>
+    <string name="achievement_third_longest_month">Drittlängste Meditation des Monats</string>
+    <string name="achievement_first_sitting">Erste Meditation</string>
+    <string name="achievement_first_hour">Erste Stunde</string>
+    <string name="achievement_first_two_hours">Erste 2 Stunden</string>
+    <string name="achievement_first_no_skips">Erste Meditation ohne Überspringen</string>
+    <string name="achievement_morning_and_evening">Morgens und abends</string>
+    <string name="achievement_twice_daily_week">Eine Woche lang zweimal täglich</string>
+    <string name="achievement_every_day_week">Jeden Tag diese Woche</string>
+    <string name="achievement_most_days_month">Die meisten Tage in einem Monat</string>
+    <string name="achievement_most_sittings_month">Die meisten Meditationen in einem Monat</string>
+    <string name="achievement_hours_10">10 Stunden meditiert</string>
+    <string name="achievement_hours_50">50 Stunden meditiert</string>
+    <string name="achievement_hours_100">100 Stunden meditiert</string>
+    <string name="achievement_hours_500">500 Stunden meditiert</string>
+    <string name="achievement_hours_1000">1.000 Stunden meditiert</string>
+    <string name="achievement_sittings_100">100 Meditationen</string>
+    <string name="achievement_sittings_365">365 Meditationen</string>
+    <string name="achievement_sittings_1000">1.000 Meditationen</string>
+    <string name="achievement_metta_hours_10">10 Stunden Metta</string>
+    <string name="achievement_metta_hours_100">100 Stunden Metta</string>
+    <string name="achievement_back_after_break">Zurück nach einer Pause</string>
+    <string name="achievement_months_1">1 Monat Praxis</string>
+    <string name="achievement_months_3">3 Monate Praxis</string>
+    <string name="achievement_months_6">6 Monate Praxis</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d Jahr Praxis</item>
+        <item quantity="other">%1$d Jahre Praxis</item>
+    </plurals>
+</resources>

@@ -4,4 +4,13 @@
     <string name="tab_home">Home</string>
     <string name="tab_sit">Sit</string>
     <string name="tab_progress">Progress</string>
+    <!-- Lengths of time: "1h 15m", "30m 52s". -->
+    <string name="duration_hours">%1$sh</string>
+    <string name="duration_minutes">%1$dm</string>
+    <string name="duration_seconds">%1$ds</string>
+    <!-- The day a session started, on its card and when adding one by hand. -->
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+    <!-- "Today at 6:02 AM" -->
+    <string name="day_at_time">%1$s at %2$s</string>
 </resources>

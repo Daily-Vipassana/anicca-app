@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">ความสำเร็จ</string>
+    <plurals name="achievements_count">
+        <item quantity="other">ความสำเร็จ %1$d รายการ</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">นั่งนานที่สุดเดือนนี้</string>
+    <string name="achievement_longest_year">นั่งนานที่สุดปีนี้</string>
+    <string name="achievement_longest_ever">นั่งนานที่สุดตลอดกาล</string>
+    <string name="achievement_longest_anapana_month">อานาปานะนานที่สุดเดือนนี้</string>
+    <string name="achievement_longest_anapana_year">อานาปานะนานที่สุดปีนี้</string>
+    <string name="achievement_longest_anapana_ever">อานาปานะนานที่สุดตลอดกาล</string>
+    <string name="achievement_longest_vipassana_month">วิปัสสนานานที่สุดเดือนนี้</string>
+    <string name="achievement_longest_vipassana_year">วิปัสสนานานที่สุดปีนี้</string>
+    <string name="achievement_longest_vipassana_ever">วิปัสสนานานที่สุดตลอดกาล</string>
+    <string name="achievement_longest_metta_month">เมตตานานที่สุดเดือนนี้</string>
+    <string name="achievement_longest_metta_year">เมตตานานที่สุดปีนี้</string>
+    <string name="achievement_longest_metta_ever">เมตตานานที่สุดตลอดกาล</string>
+    <string name="achievement_second_longest_month">นั่งนานเป็นอันดับ 2 เดือนนี้</string>
+    <string name="achievement_third_longest_month">นั่งนานเป็นอันดับ 3 เดือนนี้</string>
+    <string name="achievement_first_sitting">นั่งสมาธิครั้งแรก</string>
+    <string name="achievement_first_hour">ชั่วโมงแรก</string>
+    <string name="achievement_first_two_hours">2 ชั่วโมงแรก</string>
+    <string name="achievement_first_no_skips">นั่งครั้งแรกโดยไม่ข้าม</string>
+    <string name="achievement_morning_and_evening">เช้าและเย็น</string>
+    <string name="achievement_twice_daily_week">วันละ 2 ครั้งตลอดสัปดาห์</string>
+    <string name="achievement_every_day_week">ทุกวันในสัปดาห์นี้</string>
+    <string name="achievement_most_days_month">จำนวนวันมากที่สุดในหนึ่งเดือน</string>
+    <string name="achievement_most_sittings_month">นั่งมากครั้งที่สุดในหนึ่งเดือน</string>
+    <string name="achievement_hours_10">นั่งสมาธิ 10 ชั่วโมง</string>
+    <string name="achievement_hours_50">นั่งสมาธิ 50 ชั่วโมง</string>
+    <string name="achievement_hours_100">นั่งสมาธิ 100 ชั่วโมง</string>
+    <string name="achievement_hours_500">นั่งสมาธิ 500 ชั่วโมง</string>
+    <string name="achievement_hours_1000">นั่งสมาธิ 1,000 ชั่วโมง</string>
+    <string name="achievement_sittings_100">นั่งสมาธิ 100 ครั้ง</string>
+    <string name="achievement_sittings_365">นั่งสมาธิ 365 ครั้ง</string>
+    <string name="achievement_sittings_1000">นั่งสมาธิ 1,000 ครั้ง</string>
+    <string name="achievement_metta_hours_10">เมตตา 10 ชั่วโมง</string>
+    <string name="achievement_metta_hours_100">เมตตา 100 ชั่วโมง</string>
+    <string name="achievement_back_after_break">กลับมาหลังหยุดพัก</string>
+    <string name="achievement_months_1">ปฏิบัติ 1 เดือน</string>
+    <string name="achievement_months_3">ปฏิบัติ 3 เดือน</string>
+    <string name="achievement_months_6">ปฏิบัติ 6 เดือน</string>
+    <plurals name="achievement_years">
+        <item quantity="other">ปฏิบัติ %1$d ปี</item>
+    </plurals>
+</resources>

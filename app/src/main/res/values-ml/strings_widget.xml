@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">നിങ്ങളുടെ ആഴ്ചതോറുമുള്ള തുടർച്ചയും ഈ ആഴ്ചയിലെ ദിവസങ്ങളും</string>
+    <string name="widget_day_done">%1$s, പൂർത്തിയായി</string>
+    <string name="widget_day_not_done">%1$s, പൂർത്തിയായില്ല</string>
+</resources>

@@ -55,4 +55,19 @@ class DataStoreThemeSettingsRepositoryTest {
 
             assertThat(DataStoreThemeSettingsRepository(store).mode().first()).isEqualTo(ThemeMode.DEVICE)
         }
+
+    @Test
+    fun `a new install has no language picked`() =
+        scope.runTest {
+            assertThat(DataStoreThemeSettingsRepository(store).language().first()).isNull()
+        }
+
+    @Test
+    fun `the picked language is saved as its code under the name the cloud rules allow`() =
+        scope.runTest {
+            DataStoreThemeSettingsRepository(store).saveLanguage("hi")
+
+            assertThat(DataStoreThemeSettingsRepository(store).language().first()).isEqualTo("hi")
+            assertThat(store.data.first()[stringPreferencesKey("language")]).isEqualTo("hi")
+        }
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">स्वभाषां चिनोतु</string>
+    <string name="language_continue">अग्रे गच्छतु</string>
+    <string name="language_search">अन्विष्यतु</string>
+    <string name="language_none">भाषा न प्राप्ता</string>
+    <string name="language_clear_search">अन्वेषणं मार्जयतु</string>
+</resources>

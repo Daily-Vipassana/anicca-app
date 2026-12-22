@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Главная</string>
+    <string name="tab_sit">Медитация</string>
+    <string name="tab_progress">Прогресс</string>
+    <string name="duration_hours">%1$s ч</string>
+    <string name="duration_minutes">%1$d мин</string>
+    <string name="duration_seconds">%1$d с</string>
+    <string name="day_today">Сегодня</string>
+    <string name="day_yesterday">Вчера</string>
+    <string name="day_at_time">%1$s в %2$s</string>
+</resources>

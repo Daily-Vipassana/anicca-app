@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_title">เพิ่มการนั่งสมาธิ</string>
+    <string name="edit_title">แก้ไขการนั่งสมาธิ</string>
+    <string name="add_save">บันทึก</string>
+    <string name="add_close">ปิด</string>
+    <string name="add_date">วันที่</string>
+    <string name="add_start_time">เวลาเริ่ม</string>
+    <string name="add_duration">ระยะเวลา</string>
+    <string name="add_done">เสร็จ</string>
+    <string name="add_hours">ชั่วโมง</string>
+    <string name="add_minutes">นาที</string>
+    <string name="add_fewer_hours">ลดชั่วโมง</string>
+    <string name="add_more_hours">เพิ่มชั่วโมง</string>
+    <string name="add_fewer_minutes">ลดนาที</string>
+    <string name="add_more_minutes">เพิ่มนาที</string>
+</resources>

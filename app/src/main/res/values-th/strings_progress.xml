@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">ความก้าวหน้า</string>
+    <string name="progress_tab_all_time">ทั้งหมด</string>
+    <string name="progress_tab_week">สัปดาห์</string>
+    <string name="progress_tab_month">เดือน</string>
+    <string name="progress_tab_year">ปี</string>
+    <string name="progress_previous">ก่อนหน้า</string>
+    <string name="progress_next">ถัดไป</string>
+    <string name="progress_total_time">เวลารวม</string>
+    <string name="progress_sessions">จำนวนครั้ง</string>
+    <string name="progress_days">วัน</string>
+    <string name="progress_average">เฉลี่ย</string>
+    <string name="progress_percent">%1$d%%</string>
+    <string name="progress_up">เพิ่มขึ้น</string>
+    <string name="progress_down">ลดลง</string>
+    <string name="progress_hours_per_week">ชั่วโมงต่อสัปดาห์</string>
+    <string name="progress_hours_per_month">ชั่วโมงต่อเดือน</string>
+    <string name="progress_hours_per_year">ชั่วโมงต่อปี</string>
+    <string name="progress_average_length">ความยาวเฉลี่ยต่อครั้ง</string>
+    <string name="progress_time_each_day">เวลาแต่ละวัน</string>
+    <string name="progress_morning_evening">เช้าและเย็น</string>
+    <string name="progress_time_per_practice">เวลาต่อการปฏิบัติ</string>
+    <string name="progress_session_length">ความยาวแต่ละครั้ง</string>
+    <string name="progress_year_total">เวลารวมตลอดปี</string>
+    <string name="progress_this_year">ปีนี้</string>
+    <string name="progress_last_year">ปีที่แล้ว</string>
+    <string name="progress_less">น้อย</string>
+    <string name="progress_more">มาก</string>
+    <string name="progress_under_30m">ต่ำกว่า 30 นาที</string>
+    <string name="progress_30m_to_45m">30 ถึง 45 นาที</string>
+    <string name="progress_45m_to_1h">45 นาทีถึง 1 ชม.</string>
+    <string name="progress_1h_to_2h">1 ถึง 2 ชม.</string>
+    <string name="progress_2h_or_more">2 ชม. ขึ้นไป</string>
+</resources>

@@ -3,6 +3,9 @@ package com.dalmia.anicca.ui.nav
 /** Every screen's address. One screen package per route under `ui/`. */
 object Routes {
     const val WELCOME = "welcome"
+
+    /** Choosing the app's language, for someone signed in who has none saved. */
+    const val LANGUAGE = "language"
     const val HOME = "home"
     const val SIT = "sit"
     const val PLAYER = "player"

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">Добавить медитацию вручную</string>
+    <string name="home_profile">Ваш профиль</string>
+    <string name="home_streak">Серия недель: %1$d</string>
+    <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Неделя</item>
+        <item quantity="few">Недели</item>
+        <item quantity="many">Недель</item>
+        <item quantity="other">Недели</item>
+    </plurals>
+    <string name="home_open_calendar">Открыть календарь серии</string>
+    <string name="home_paused">Медитация на паузе</string>
+    <string name="home_paused_time">Пройдено: %1$s</string>
+    <string name="home_delete">Удалить</string>
+    <string name="home_resume">Продолжить</string>
+    <string name="home_empty_title">Начните практику</string>
+    <string name="home_empty_hint">Один час для себя</string>
+    <string name="home_empty_start">Начать первую медитацию</string>
+    <string-array name="home_day_letters">
+        <item>П</item>
+        <item>В</item>
+        <item>С</item>
+        <item>Ч</item>
+        <item>П</item>
+        <item>С</item>
+        <item>В</item>
+    </string-array>
+    <string name="home_more">Ещё для этой медитации</string>
+    <string name="home_edit">Изменить</string>
+    <string name="home_when_tracked">%1$s · Записано в приложении</string>
+    <string name="home_when_manual">%1$s · Добавлено вручную</string>
+    <string name="home_open_sitting">Открыть сеанс</string>
+    <string name="home_duration">Длительность</string>
+    <string name="home_delete_title">Удалить эту медитацию?</string>
+    <string name="home_delete_text">Это действие нельзя отменить</string>
+    <string name="home_cancel">Отмена</string>
+    <string name="home_tip_home">Все ваши сеансы медитации</string>
+    <string name="home_tip_sit">Начать новый сеанс</string>
+    <string name="home_tip_progress">Ваш прогресс со временем</string>
+    <string name="home_tip_skip">Пропустить</string>
+    <string name="home_tip_next">Далее</string>
+    <string name="home_tip_done">Готово</string>
+    <string name="calendar_back">Назад</string>
+    <string name="calendar_streak">недель подряд</string>
+    <string name="calendar_day_morning">%1$s, утро</string>
+    <string name="calendar_day_evening">%1$s, вечер</string>
+    <string name="calendar_day_both">%1$s, утро и вечер</string>
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d неделя подряд</item>
+        <item quantity="few">%1$d недели подряд</item>
+        <item quantity="many">%1$d недель подряд</item>
+        <item quantity="other">%1$d недели подряд</item>
+    </plurals>
+</resources>

@@ -30,6 +30,7 @@ import com.dalmia.anicca.domain.isToday
 import com.dalmia.anicca.domain.nextMidnight
 import com.dalmia.anicca.domain.showsDate
 import com.dalmia.anicca.domain.streakWeek
+import com.dalmia.anicca.localized
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.NightPalette
@@ -46,7 +47,6 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.TextStyle
-import java.util.Locale
 
 /**
  * The home screen widget: the weekly streak and this week's days.
@@ -148,7 +148,7 @@ class StreakWidget : AppWidgetProvider() {
             if (ids.isEmpty()) return
             // Read fresh, so a new time zone is picked up.
             val zone = ZoneId.systemDefault()
-            manager.updateAppWidget(ids, views(context, streakWeek(sittings, now, zone), mode))
+            manager.updateAppWidget(ids, views(context.localized(), streakWeek(sittings, now, zone), mode))
             scheduleRefresh(context, nextMidnight(now, zone))
         }
 
@@ -189,7 +189,8 @@ class StreakWidget : AppWidgetProvider() {
                 views.setTextViewText(DATE_IDS[index], if (day.showsDate) state.dates[index].toString() else "")
                 views.color(themes, DATE_IDS[index], "setTextColor") { it.ink }
 
-                val dayName = DayOfWeek.of(index + 1).getDisplayName(TextStyle.FULL, Locale.getDefault())
+                val dayName =
+                    DayOfWeek.of(index + 1).getDisplayName(TextStyle.FULL, context.resources.configuration.locales[0])
                 views.setContentDescription(
                     dayId,
                     context.getString(

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievements_title">ᱥᱟᱯᱷᱚᱞᱛᱟ</string>
+    <plurals name="achievements_count">
+        <item quantity="one">%1$d ᱥᱟᱯᱷᱚᱞᱛᱟ</item>
+        <item quantity="two">%1$d ᱥᱟᱯᱷᱚᱞᱛᱟ</item>
+        <item quantity="other">%1$d ᱥᱟᱯᱷᱚᱞᱛᱟ</item>
+    </plurals>
+    <string name="achievements_more">+%1$d</string>
+    <string name="achievement_longest_month">ᱱᱚᱶᱟ ᱪᱟᱸᱫᱚ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_longest_year">ᱱᱚᱶᱟ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_longest_ever">ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_longest_anapana_month">ᱱᱚᱶᱟ ᱪᱟᱸᱫᱚ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱟᱱᱟᱯᱟᱱᱟ</string>
+    <string name="achievement_longest_anapana_year">ᱱᱚᱶᱟ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱟᱱᱟᱯᱟᱱᱟ</string>
+    <string name="achievement_longest_anapana_ever">ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱟᱱᱟᱯᱟᱱᱟ</string>
+    <string name="achievement_longest_vipassana_month">ᱱᱚᱶᱟ ᱪᱟᱸᱫᱚ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+    <string name="achievement_longest_vipassana_year">ᱱᱚᱶᱟ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+    <string name="achievement_longest_vipassana_ever">ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+    <string name="achievement_longest_metta_month">ᱱᱚᱶᱟ ᱪᱟᱸᱫᱚ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱢᱮᱛᱛᱟ</string>
+    <string name="achievement_longest_metta_year">ᱱᱚᱶᱟ ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱢᱮᱛᱛᱟ</string>
+    <string name="achievement_longest_metta_ever">ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱡᱤᱞᱤᱧ ᱢᱮᱛᱛᱟ</string>
+    <string name="achievement_second_longest_month">ᱱᱚᱶᱟ ᱪᱟᱸᱫᱚ ᱨᱮᱭᱟᱜ ᱫᱚᱥᱟᱨ ᱡᱤᱞᱤᱧ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_third_longest_month">ᱱᱚᱶᱟ ᱪᱟᱸᱫᱚ ᱨᱮᱭᱟᱜ ᱛᱮᱥᱟᱨ ᱡᱤᱞᱤᱧ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_first_sitting">ᱯᱩᱭᱞᱩ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_first_hour">ᱯᱩᱭᱞᱩ ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="achievement_first_two_hours">ᱯᱩᱭᱞᱩ 2 ᱜᱷᱚᱬᱴᱟ</string>
+    <string name="achievement_first_no_skips">ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱝ ᱟᱲᱟᱜ ᱯᱩᱭᱞᱩ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_morning_and_evening">ᱥᱮᱛᱟᱜ ᱟᱨ ᱟᱭᱩᱵ</string>
+    <string name="achievement_twice_daily_week">ᱢᱤᱫ ᱦᱟᱯᱛᱟ ᱡᱷᱚᱛᱚ ᱫᱤᱱ ᱵᱟᱨ ᱫᱷᱟᱣ</string>
+    <string name="achievement_every_day_week">ᱱᱚᱶᱟ ᱦᱟᱯᱛᱟ ᱡᱷᱚᱛᱚ ᱫᱤᱱ</string>
+    <string name="achievement_most_days_month">ᱢᱤᱫ ᱪᱟᱸᱫᱚ ᱨᱮ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱟᱹᱰᱤ ᱫᱤᱱ</string>
+    <string name="achievement_most_sittings_month">ᱢᱤᱫ ᱪᱟᱸᱫᱚ ᱨᱮ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱟᱹᱰᱤ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_hours_10">10 ᱜᱷᱚᱬᱴᱟ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_hours_50">50 ᱜᱷᱚᱬᱴᱟ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_hours_100">100 ᱜᱷᱚᱬᱴᱟ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_hours_500">500 ᱜᱷᱚᱬᱴᱟ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_hours_1000">1,000 ᱜᱷᱚᱬᱴᱟ ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_sittings_100">100 ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_sittings_365">365 ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_sittings_1000">1,000 ᱫᱷᱭᱟᱱ</string>
+    <string name="achievement_metta_hours_10">10 ᱜᱷᱚᱬᱴᱟ ᱢᱮᱛᱛᱟ</string>
+    <string name="achievement_metta_hours_100">100 ᱜᱷᱚᱬᱴᱟ ᱢᱮᱛᱛᱟ</string>
+    <string name="achievement_back_after_break">ᱵᱤᱨᱟᱢ ᱛᱟᱭᱚᱢ ᱨᱩᱣᱟᱹᱲ</string>
+    <string name="achievement_months_1">1 ᱪᱟᱸᱫᱚ ᱥᱟᱫᱷᱚᱱᱟ</string>
+    <string name="achievement_months_3">3 ᱪᱟᱸᱫᱚ ᱥᱟᱫᱷᱚᱱᱟ</string>
+    <string name="achievement_months_6">6 ᱪᱟᱸᱫᱚ ᱥᱟᱫᱷᱚᱱᱟ</string>
+    <plurals name="achievement_years">
+        <item quantity="one">%1$d ᱥᱮᱨᱢᱟ ᱥᱟᱫᱷᱚᱱᱟ</item>
+        <item quantity="two">%1$d ᱥᱮᱨᱢᱟ ᱥᱟᱫᱷᱚᱱᱟ</item>
+        <item quantity="other">%1$d ᱥᱮᱨᱢᱟ ᱥᱟᱫᱷᱚᱱᱟ</item>
+    </plurals>
+</resources>

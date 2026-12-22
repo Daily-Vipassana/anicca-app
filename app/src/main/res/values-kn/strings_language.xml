@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="language_continue">ಮುಂದುವರಿಸಿ</string>
+    <string name="language_search">ಹುಡುಕಿ</string>
+    <string name="language_none">ಯಾವುದೇ ಭಾಷೆ ಸಿಗಲಿಲ್ಲ</string>
+    <string name="language_clear_search">ಹುಡುಕಾಟ ಅಳಿಸಿ</string>
+</resources>
