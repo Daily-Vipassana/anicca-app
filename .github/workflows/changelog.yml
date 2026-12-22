@@ -10,52 +10,55 @@ name: changelog
 # write to Daily-Vipassana/anicca-website. The website's main only takes pull
 # requests, and only an admin is allowed past that.
 
-# pull_request_target, not pull_request, so a merged pull request from someone
-# else's copy of the repo gets its line too: on pull_request GitHub hands the
-# run no secrets. pull_request_target runs this file as it is on main, which
-# nobody outside can change. That is only safe because these jobs check out
-# main and never run the pull request's code.
+# Runs on the commit a merge puts on main, then looks up the pull request it
+# came from. Not pull_request_target: GitHub does not run that on a public
+# repo unless an Actions policy allows it.
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 jobs:
   # Claude reads text anyone can write in a pull request, so it runs in a job
   # of its own that never sees WEBSITE_TOKEN. Only the sentence leaves it.
   write:
-    # closed also fires when a pull request is closed without merging. The
-    # repository check keeps someone's copy of this repo from running it.
-    if: github.event.pull_request.merged && github.repository == 'Daily-Vipassana/anicca-app'
+    # Keeps someone's copy of this repo from running it.
+    if: github.repository == 'Daily-Vipassana/anicca-app'
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
       id-token: write
     outputs:
       line: ${{ steps.line.outputs.line }}
+      number: ${{ steps.pr.outputs.number }}
+      url: ${{ steps.pr.outputs.url }}
       claude_failed: ${{ steps.entry.outcome == 'failure' }}
 
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
-          # The merged commit is needed by name below, so shallow will not do.
+          # The pushed commit is needed by name below, so shallow will not do.
           fetch-depth: 0
 
-      - name: Collect what the pull request did
+      - name: Find the pull request
+        id: pr
         env:
-          # Through the environment, not ${{ }} in the script: the title and
-          # description are written by whoever opened the pull request.
-          TITLE: ${{ github.event.pull_request.title }}
-          BODY: ${{ github.event.pull_request.body }}
-          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0] // empty' > pr.json
+          [ -s pr.json ] || { echo "No pull request for $GITHUB_SHA. No line."; exit 0; }
+          echo "number=$(jq -r .number pr.json)" >> "$GITHUB_OUTPUT"
+          echo "url=$(jq -r .html_url pr.json)" >> "$GITHUB_OUTPUT"
+          # The title and description are written by whoever opened the pull
+          # request, so they only ever go into files, never into the shell.
+          jq -r .title pr.json | head -1 > title.txt
           {
-            printf 'Title: %s\n\nDescription:\n%s\n\nFiles changed:\n' "$TITLE" "$BODY"
-            git show --stat --format= "$SHA" || true
+            jq -r '"Title: \(.title)\n\nDescription:\n\(.body // "")\n\nFiles changed:"' pr.json
+            git show --stat --format= "$GITHUB_SHA" || true
           } > pr.md
 
       - name: Write the line
+        if: steps.pr.outputs.number != ''
         # Kept going so a failure here loses the wording, never the line: the
         # step below falls back to the pull request title, and the last step
         # of the publish job fails the run so the fallback is noticed.
@@ -77,12 +80,11 @@ jobs:
 
       - name: Pick the line
         id: line
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
+        if: steps.pr.outputs.number != ''
         run: |
           # One line only, without a list dash or a full stop at the end.
           LINE=$(head -1 entry.txt 2>/dev/null | sed -E 's/^[-*] *//; s/ *$//; s/\.$//')
-          [ -n "$LINE" ] || LINE=$(printf '%s' "$TITLE" | head -1 | sed -E 's/ *\(#[0-9]+\) *$//')
+          [ -n "$LINE" ] || LINE=$(head -1 title.txt | sed -E 's/ *\(#[0-9]+\) *$//')
           # SKIP is a word Claude writes on purpose, not an empty file, so a
           # failure above still falls back to the title.
           if [ "$LINE" = "SKIP" ]; then
@@ -112,8 +114,8 @@ jobs:
       - name: Add the line to the website
         env:
           LINE: ${{ needs.write.outputs.line }}
-          NUMBER: ${{ github.event.pull_request.number }}
-          URL: ${{ github.event.pull_request.html_url }}
+          NUMBER: ${{ needs.write.outputs.number }}
+          URL: ${{ needs.write.outputs.url }}
           WEBSITE_TOKEN: ${{ secrets.WEBSITE_TOKEN }}
         run: |
           cd website
