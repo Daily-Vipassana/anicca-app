@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -84,27 +85,22 @@ private fun TabItem(
     Column(
         modifier
             .sizeIn(minWidth = AppSize.TouchMin * 2, minHeight = AppSize.TouchMin)
-            .clickable(role = Role.Tab, onClick = onClick),
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // The open screen's tab is orange, the other stays ink.
+        val colour = if (selected) AppColors.AccentText else AppColors.Ink
         Icon(
             painterResource(icon),
             contentDescription = null,
-            tint = AppColors.Ink,
+            tint = colour,
             modifier = Modifier.size(AppSize.Icon),
         )
         Spacer(Modifier.height(AppSpace.XS))
         Text(
             label,
-            style =
-                if (selected) {
-                    AppType.Tab.copy(
-                        fontWeight = FontWeight.Bold,
-                    )
-                } else {
-                    AppType.Tab.copy(fontWeight = FontWeight.Normal)
-                },
-            color = AppColors.Ink,
+            style = AppType.Tab.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal),
+            color = colour,
         )
     }
 }
