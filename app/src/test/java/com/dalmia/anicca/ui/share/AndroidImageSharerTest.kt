@@ -5,6 +5,9 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
@@ -17,11 +20,11 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class AndroidImageSharerTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
-    private val image: Bitmap = Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888)
+    private val image: ImageBitmap = Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888).asImageBitmap()
 
     @Test
     fun `the share image is written to the shared cache folder`() {
-        val file = writeShareFile(app, image)
+        val file = writeShareFile(app, image.asAndroidBitmap())
 
         assertThat(file.parentFile).isEqualTo(File(app.cacheDir, "shared"))
         assertThat(file.length()).isGreaterThan(0L)

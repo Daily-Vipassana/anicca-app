@@ -1,13 +1,14 @@
 package com.dalmia.anicca.ui.common
 
-import android.content.res.Configuration
-import android.content.res.Resources
+import androidx.compose.ui.text.intl.Locale
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.domain.Languages
 import com.dalmia.anicca.domain.PartOfDay
 import com.dalmia.anicca.domain.Period
 import com.dalmia.anicca.domain.SittingDay
 import com.dalmia.anicca.domain.formatSittingDuration
+import com.dalmia.anicca.testing.appStringsIn
+import com.dalmia.anicca.ui.common.AppStrings
 import com.google.common.truth.Truth.assertThat
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
@@ -20,19 +21,13 @@ import kotlinx.datetime.YearMonth
 import kotlinx.datetime.toInstant
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RuntimeEnvironment
-import java.util.Locale
 import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class LocalFormatsTest {
-    private val en: Resources get() = RuntimeEnvironment.getApplication().resources
+    private val en: AppStrings get() = appStringsIn("en")
 
-    private fun resourcesIn(tag: String): Resources {
-        val app = RuntimeEnvironment.getApplication()
-        val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag)) }
-        return app.createConfigurationContext(config).resources
-    }
+    private fun resourcesIn(tag: String): AppStrings = appStringsIn(tag)
 
     @Test
     fun `in Urdu a time in Latin letters is marked to read left to right`() {
@@ -57,7 +52,7 @@ class LocalFormatsTest {
             cardDay(res, SittingDay.Date(LocalDate(2025, 3, 4), withYear = true))
             manualDay(res, SittingDay.Date(LocalDate(2026, 3, 4), withYear = false))
             manualDay(res, SittingDay.Date(LocalDate(2025, 3, 4), withYear = true))
-            Period.entries.forEach { periodLabel(it, LocalDate(2025, 11, 30), today, res.locale()) }
+            Period.entries.forEach { periodLabel(it, LocalDate(2025, 11, 30), today, res.locale) }
         }
     }
 
@@ -125,7 +120,7 @@ class LocalFormatsTest {
 
         val date = cardDay(hi, SittingDay.Date(LocalDate.parse("2026-12-03"), withYear = false))
         val weekday = cardDay(hi, SittingDay.Weekday(DayOfWeek.THURSDAY))
-        val month = calendarMonth(hi.locale(), YearMonth(2025, 12), thisYear = 2026)
+        val month = calendarMonth(hi.locale, YearMonth(2025, 12), thisYear = 2026)
 
         assertThat(date).contains("दिसंबर")
         listOf(date, weekday, month).forEach { assertThat(it).doesNotContainMatch("[A-Za-z]") }
@@ -139,7 +134,7 @@ class LocalFormatsTest {
     private fun label(
         period: Period,
         start: String,
-        locale: Locale = Locale.ENGLISH,
+        locale: Locale = Locale("en"),
     ) = periodLabel(period, LocalDate.parse(start), today, locale)
 
     @Test
@@ -167,7 +162,7 @@ class LocalFormatsTest {
 
     @Test
     fun `in Hindi, a week and a month follow the Hindi order, with no English letters`() {
-        val hi = Locale.forLanguageTag("hi")
+        val hi = Locale("hi")
 
         val week = label(Period.WEEK, "2026-12-21", hi)
         val month = label(Period.MONTH, "2025-12-01", hi)

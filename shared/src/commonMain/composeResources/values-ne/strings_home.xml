@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">आफैँ ध्यान थप्नुहोस्</string>
+    <string name="home_profile">तपाईंको प्रोफाइल</string>
+    <string name="home_streak">लगातार %1$d हप्ता</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">हप्ता</item>
+        <item quantity="other">हप्ता</item>
+    </plurals>
+    <string name="home_open_calendar">क्यालेन्डर खोल्नुहोस्</string>
+    <string name="home_delete">मेटाउनुहोस्</string>
+    <string name="home_empty_title">आफ्नो अभ्यास सुरु गर्नुहोस्</string>
+    <string name="home_empty_hint">आफ्नै लागि एक घण्टा</string>
+    <string name="home_empty_start">पहिलो ध्यान सुरु गर्नुहोस्</string>
+    <string-array name="home_day_letters">
+        <item>सो</item>
+        <item>म</item>
+        <item>बु</item>
+        <item>बि</item>
+        <item>शु</item>
+        <item>श</item>
+        <item>आ</item>
+    </string-array>
+    <string name="home_more">यो ध्यानका थप विकल्प</string>
+    <string name="home_edit">सम्पादन</string>
+    <string name="home_when_tracked">%1$s · एपमा रेकर्ड</string>
+    <string name="home_when_manual">%1$s · आफैँ थपिएको</string>
+    <string name="home_open_sitting">ध्यान खोल्नुहोस्</string>
+    <string name="home_duration">अवधि</string>
+    <string name="home_delete_title">यो ध्यान मेटाउने?</string>
+    <string name="home_delete_text">यो फिर्ता ल्याउन सकिँदैन</string>
+    <string name="home_cancel">रद्द गर्नुहोस्</string>
+    <string name="home_tip_home">तपाईंका सबै ध्यान</string>
+    <string name="home_tip_sit">नयाँ ध्यान सुरु गर्नुहोस्</string>
+    <string name="home_tip_progress">समयसँगै आफ्नो प्रगति हेर्नुहोस्</string>
+    <string name="home_tip_skip">छोड्नुहोस्</string>
+    <string name="home_tip_next">अर्को</string>
+    <string name="home_tip_done">भयो</string>
+    <string name="calendar_back">पछाडि</string>
+    <string name="calendar_streak">लगातार हप्ता</string>
+    <string name="calendar_day_morning">%1$s, बिहान</string>
+    <string name="calendar_day_evening">%1$s, साँझ</string>
+    <string name="calendar_day_both">%1$s, बिहान र साँझ</string>
+    <plurals name="streak_banner">
+        <item quantity="one">लगातार %1$d हप्ता</item>
+        <item quantity="other">लगातार %1$d हप्ता</item>
+    </plurals>
+</resources>

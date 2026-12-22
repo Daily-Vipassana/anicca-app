@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">Retour</string>
+    <string name="profile_reminders">Rappels</string>
+    <string name="profile_theme">Thème</string>
+    <string name="profile_theme_light">Clair</string>
+    <string name="profile_theme_dark">Sombre</string>
+    <string name="profile_theme_device">Appareil</string>
+    <string name="profile_language">Langue</string>
+    <string name="profile_change_language">Changer de langue</string>
+    <string name="profile_morning">Méditation du matin</string>
+    <string name="profile_evening">Méditation du soir</string>
+    <string name="profile_change_time">Changer l'heure</string>
+    <string name="profile_contribute">Contribuer</string>
+    <string name="profile_log_out">Se déconnecter</string>
+    <string name="profile_more">Plus d'options</string>
+    <string name="profile_log_out_title">Voulez-vous vous déconnecter ?</string>
+    <string name="profile_confirm">Confirmer</string>
+    <string name="profile_delete_account">Supprimer le compte</string>
+    <string name="profile_delete_title">Supprimer votre compte ?</string>
+    <string name="profile_delete_text">Votre compte et toutes vos données seront définitivement supprimés</string>
+    <string name="profile_cancel">Annuler</string>
+    <string name="profile_delete">Supprimer</string>
+    <string name="profile_delete_no_connection">Pas de connexion, réessayez</string>
+    <string name="profile_delete_failed">Un problème est survenu, réessayez</string>
+</resources>

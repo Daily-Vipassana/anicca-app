@@ -1,28 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="profile_back">Назад</string>
-    <string name="profile_reminders">Напоминания</string>
-    <string name="profile_theme">Тема</string>
-    <string name="profile_theme_light">Светлая</string>
-    <string name="profile_theme_dark">Тёмная</string>
-    <string name="profile_theme_device">Как на устройстве</string>
-    <string name="profile_language">Язык</string>
-    <string name="profile_change_language">Изменить язык</string>
-    <string name="profile_morning">Утренняя медитация</string>
-    <string name="profile_evening">Вечерняя медитация</string>
-    <string name="profile_change_time">Изменить время</string>
-    <string name="profile_contribute">Помочь проекту</string>
-    <string name="profile_log_out">Выйти</string>
-    <string name="profile_more">Другие действия</string>
-    <string name="profile_log_out_title">Выйти из аккаунта?</string>
-    <string name="profile_confirm">Подтвердить</string>
-    <string name="profile_delete_account">Удалить аккаунт</string>
-    <string name="profile_delete_title">Удалить ваш аккаунт?</string>
-    <string name="profile_delete_text">Ваш аккаунт и все данные будут удалены навсегда</string>
-    <string name="profile_cancel">Отмена</string>
-    <string name="profile_delete">Удалить</string>
-    <string name="profile_delete_no_connection">Нет соединения, попробуйте ещё раз</string>
-    <string name="profile_delete_failed">Что-то пошло не так, попробуйте ещё раз</string>
     <string name="reminder_channel">Напоминания</string>
     <string name="reminder_morning_title">Ваша утренняя медитация</string>
     <string name="reminder_morning_body">Один час для себя, пока не начался день</string>

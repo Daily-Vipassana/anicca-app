@@ -1,8 +1,8 @@
 package com.dalmia.anicca.ui.share
 
-import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
@@ -240,14 +240,14 @@ class ShareScreenTest {
 }
 
 private class FakeImageSharer : ImageSharer {
-    val shared = mutableListOf<Bitmap>()
-    val saved = mutableListOf<Bitmap>()
+    val shared = mutableListOf<ImageBitmap>()
+    val saved = mutableListOf<ImageBitmap>()
 
-    override suspend fun share(image: Bitmap) {
+    override suspend fun share(image: ImageBitmap) {
         shared += image
     }
 
-    override suspend fun save(image: Bitmap): Boolean {
+    override suspend fun save(image: ImageBitmap): Boolean {
         saved += image
         return true
     }

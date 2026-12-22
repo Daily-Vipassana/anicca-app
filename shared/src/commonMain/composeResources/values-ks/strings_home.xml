@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">پانہٕ مراقبہٕ شٲمِل کٔرِو</string>
+    <string name="home_profile">تُہُنٛد پروفائل</string>
+    <string name="home_streak" tools:ignore="PluralsCandidate">%1$d ہفتن ہُنٛد سِلسِلہٕ</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">ہفتہ</item>
+        <item quantity="other">ہفتہٕ</item>
+    </plurals>
+    <string name="home_open_calendar">سِلسِلُک کیلنڈر کھولِو</string>
+    <string name="home_delete">ڈیلیٹ کٔرِو</string>
+    <string name="home_empty_title">پنٕنۍ مشق شروع کٔرِو</string>
+    <string name="home_empty_hint">اَکھ گَنٹہٕ پانس خٲطرٕ</string>
+    <string name="home_empty_start">پنُن گۄڈنیُک مراقبہٕ شروع کٔرِو</string>
+    <string-array name="home_day_letters">
+        <item>ژ</item>
+        <item>ب</item>
+        <item>ب</item>
+        <item>ب</item>
+        <item>ج</item>
+        <item>ب</item>
+        <item>آ</item>
+    </string-array>
+    <string name="home_more">یَتھ مراقبس متعلق مزید</string>
+    <string name="home_edit">ترمیم</string>
+    <string name="home_when_tracked">%1$s · ایپ منٛز ریکارڈ</string>
+    <string name="home_when_manual">%1$s · پانہٕ شٲمِل کوٚر</string>
+    <string name="home_open_sitting">مراقبہٕ کھولِو</string>
+    <string name="home_duration">مُدَت</string>
+    <string name="home_delete_title">یہ مراقبہٕ ڈیلیٹ کرُن؟</string>
+    <string name="home_delete_text">یہ ہیٚکو نہٕ واپس اَنِتھ</string>
+    <string name="home_cancel">منسوخ کٔرِو</string>
+    <string name="home_tip_home">تُہٕنٛدۍ سٲری مراقبہٕ</string>
+    <string name="home_tip_sit">نوٚو مراقبہٕ شروع کٔرِو</string>
+    <string name="home_tip_progress">وَقتس سٟتۍ پنٕنۍ ترقی وُچھِو</string>
+    <string name="home_tip_skip">ترٲوِو</string>
+    <string name="home_tip_next">اَگلہٕ</string>
+    <string name="home_tip_done">مکمل</string>
+    <string name="calendar_back">پَتھ</string>
+    <string name="calendar_streak">ہفتن ہُنٛد سِلسِلہٕ</string>
+    <string name="calendar_day_morning">%1$s، صُبح</string>
+    <string name="calendar_day_evening">%1$s، شام</string>
+    <string name="calendar_day_both">%1$s، صُبح تہٕ شام</string>
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d ہفتن ہُنٛد سِلسِلہٕ</item>
+        <item quantity="other">%1$d ہفتن ہُنٛد سِلسِلہٕ</item>
+    </plurals>
+</resources>

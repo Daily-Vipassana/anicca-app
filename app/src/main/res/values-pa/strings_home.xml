@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">ਹੱਥੀਂ ਸਾਧਨਾ ਜੋੜੋ</string>
-    <string name="home_profile">ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ</string>
     <string name="home_streak">%1$d ਹਫ਼ਤੇ ਦੀ ਲੜੀ</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
         <item quantity="one">ਹਫ਼ਤਾ</item>
         <item quantity="other">ਹਫ਼ਤੇ</item>
     </plurals>
-    <string name="home_open_calendar">ਲੜੀ ਦਾ ਕੈਲੰਡਰ ਖੋਲ੍ਹੋ</string>
-    <string name="home_delete">ਮਿਟਾਓ</string>
-    <string name="home_empty_title">ਆਪਣਾ ਅਭਿਆਸ ਸ਼ੁਰੂ ਕਰੋ</string>
-    <string name="home_empty_hint">ਆਪਣੇ ਲਈ ਇੱਕ ਘੰਟਾ</string>
-    <string name="home_empty_start">ਆਪਣੀ ਪਹਿਲੀ ਸਾਧਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string-array name="home_day_letters">
         <item>ਸੋ</item>
         <item>ਮੰ</item>
@@ -22,28 +14,4 @@
         <item>ਸ਼</item>
         <item>ਐ</item>
     </string-array>
-    <string name="home_more">ਇਸ ਸਾਧਨਾ ਲਈ ਹੋਰ</string>
-    <string name="home_edit">ਬਦਲੋ</string>
-    <string name="home_when_tracked">%1$s · ਐਪ ਵਿੱਚ ਦਰਜ</string>
-    <string name="home_when_manual">%1$s · ਹੱਥੀਂ ਜੋੜੀ</string>
-    <string name="home_open_sitting">ਸਾਧਨਾ ਖੋਲ੍ਹੋ</string>
-    <string name="home_duration">ਮਿਆਦ</string>
-    <string name="home_delete_title">ਕੀ ਇਹ ਸਾਧਨਾ ਮਿਟਾਉਣੀ ਹੈ?</string>
-    <string name="home_delete_text">ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ</string>
-    <string name="home_cancel">ਰੱਦ ਕਰੋ</string>
-    <string name="home_tip_home">ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਧਿਆਨ ਸਾਧਨਾਵਾਂ</string>
-    <string name="home_tip_sit">ਨਵੀਂ ਸਾਧਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
-    <string name="home_tip_progress">ਸਮੇਂ ਨਾਲ ਆਪਣੀ ਤਰੱਕੀ ਦੇਖੋ</string>
-    <string name="home_tip_skip">ਛੱਡੋ</string>
-    <string name="home_tip_next">ਅੱਗੇ</string>
-    <string name="home_tip_done">ਹੋ ਗਿਆ</string>
-    <string name="calendar_back">ਵਾਪਸ</string>
-    <string name="calendar_streak">ਹਫ਼ਤੇ ਦੀ ਲੜੀ</string>
-    <string name="calendar_day_morning">%1$s, ਸਵੇਰ</string>
-    <string name="calendar_day_evening">%1$s, ਸ਼ਾਮ</string>
-    <string name="calendar_day_both">%1$s, ਸਵੇਰ ਅਤੇ ਸ਼ਾਮ</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d ਹਫ਼ਤੇ ਦੀ ਲੜੀ</item>
-        <item quantity="other">%1$d ਹਫ਼ਤੇ ਦੀ ਲੜੀ</item>
-    </plurals>
 </resources>

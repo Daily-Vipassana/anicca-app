@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">ಧ್ಯಾನವನ್ನು ಕೈಯಾರೆ ಸೇರಿಸಿ</string>
-    <string name="home_profile">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್</string>
     <string name="home_streak">%1$d ವಾರಗಳ ಸರಣಿ</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
         <item quantity="one">ವಾರ</item>
         <item quantity="other">ವಾರಗಳು</item>
     </plurals>
-    <string name="home_open_calendar">ಸರಣಿಯ ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯಿರಿ</string>
-    <string name="home_delete">ಅಳಿಸಿ</string>
-    <string name="home_empty_title">ನಿಮ್ಮ ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ</string>
-    <string name="home_empty_hint">ನಿಮಗಾಗಿ ಒಂದು ಗಂಟೆ</string>
-    <string name="home_empty_start">ನಿಮ್ಮ ಮೊದಲ ಧ್ಯಾನ ಆರಂಭಿಸಿ</string>
     <string-array name="home_day_letters">
         <item>ಸೋ</item>
         <item>ಮಂ</item>
@@ -22,28 +14,4 @@
         <item>ಶ</item>
         <item>ಭಾ</item>
     </string-array>
-    <string name="home_more">ಈ ಧ್ಯಾನಕ್ಕೆ ಇನ್ನಷ್ಟು</string>
-    <string name="home_edit">ಸಂಪಾದಿಸಿ</string>
-    <string name="home_when_tracked">%1$s · ಆ್ಯಪ್‌ನಲ್ಲಿ ದಾಖಲಾಗಿದೆ</string>
-    <string name="home_when_manual">%1$s · ಕೈಯಾರೆ ಸೇರಿಸಲಾಗಿದೆ</string>
-    <string name="home_open_sitting">ಧ್ಯಾನ ತೆರೆಯಿರಿ</string>
-    <string name="home_duration">ಅವಧಿ</string>
-    <string name="home_delete_title">ಈ ಧ್ಯಾನವನ್ನು ಅಳಿಸಬೇಕೆ?</string>
-    <string name="home_delete_text">ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಆಗುವುದಿಲ್ಲ</string>
-    <string name="home_cancel">ರದ್ದುಮಾಡಿ</string>
-    <string name="home_tip_home">ನಿಮ್ಮ ಎಲ್ಲಾ ಧ್ಯಾನಗಳು</string>
-    <string name="home_tip_sit">ಹೊಸ ಧ್ಯಾನ ಆರಂಭಿಸಿ</string>
-    <string name="home_tip_progress">ಕಾಲಕ್ರಮೇಣ ನಿಮ್ಮ ಪ್ರಗತಿ ನೋಡಿ</string>
-    <string name="home_tip_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
-    <string name="home_tip_next">ಮುಂದೆ</string>
-    <string name="home_tip_done">ಮುಗಿದಿದೆ</string>
-    <string name="calendar_back">ಹಿಂದೆ</string>
-    <string name="calendar_streak">ವಾರಗಳ ಸರಣಿ</string>
-    <string name="calendar_day_morning">%1$s, ಬೆಳಿಗ್ಗೆ</string>
-    <string name="calendar_day_evening">%1$s, ಸಂಜೆ</string>
-    <string name="calendar_day_both">%1$s, ಬೆಳಿಗ್ಗೆ ಮತ್ತು ಸಂಜೆ</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d ವಾರದ ಸರಣಿ</item>
-        <item quantity="other">%1$d ವಾರಗಳ ಸರಣಿ</item>
-    </plurals>
 </resources>

@@ -1,14 +1,13 @@
 package com.dalmia.anicca.ui.achievements
 
-import android.content.Context
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.AchievementKind
+import com.dalmia.anicca.testing.appStringsIn
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.dalmia.anicca.ui.theme.AppSize
 import com.google.common.truth.Truth.assertThat
@@ -22,7 +21,7 @@ class BadgesTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val resources = ApplicationProvider.getApplicationContext<Context>().resources
+    private val resources = appStringsIn()
 
     @Test
     fun `every achievement has a name`() {

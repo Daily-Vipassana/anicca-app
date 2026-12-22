@@ -36,6 +36,7 @@ import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.testing.TestClock
+import com.dalmia.anicca.testing.appStringsIn
 import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.common.StreakCardTags
@@ -53,7 +54,6 @@ import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
@@ -715,7 +715,7 @@ class HomeScreenTest {
         val sittings =
             earlier + sitting("2026-12-14T06:00", 30, id = "first") + sitting("2026-12-17T06:00", 30, id = "second")
 
-        val res = RuntimeEnvironment.getApplication().resources
+        val res = appStringsIn()
         val cards =
             homeState(sittings, null, clock.now(), zone, res).cards.associate {
                 it.id to

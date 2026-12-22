@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 1. Unit | Pure rules in `domain` (time sat, streak, under-10-min, reminders, progress, medals) | JUnit 4 + Truth | `shared/src/androidHostTest/kotlin/…/domain/` | Every PR, seconds |
 | 2. Integration | DataStore and repositories (cloud store faked), player section logic | JUnit 4, and Robolectric for the Android-only parts | `shared/src/androidHostTest/kotlin/…/data/` and `…/player/`; the Android-only parts in `app/src/test/java/…/data/`, `…/player/` | Every PR |
-| 3. UI | One screen: what it shows, tap → expected state | Compose UI test (on Robolectric) | `app/src/test/java/…/ui/<screen>/` | Every PR |
+| 3. UI | One screen: what it shows, tap → expected state | Compose UI test (on Robolectric) | `app/src/test/java/…/ui/<screen>/` (the screens themselves are in `shared/src/commonMain/kotlin/…/ui/`) | Every PR |
 | 4. End to end | A full user flow on a real emulator | Maestro | `maestro/flows/<NN>-<flow>.yaml` | Locally on the emulator for now (`scripts/verify.sh --e2e`); back in CI once real flows exist |
 | 5. Manual | What emulators can't do reliably | Aman's phone | phone checklist below | After merge |
 

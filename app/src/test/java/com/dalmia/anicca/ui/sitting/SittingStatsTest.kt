@@ -8,13 +8,13 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.testing.appStringsIn
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import kotlinx.datetime.TimeZone
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.time.Duration.Companion.days
@@ -33,7 +33,7 @@ class SittingStatsTest {
         val today = Instant.parse("2026-12-18T06:00:00Z")
         val weekly =
             (0L until 104L).map { Sitting("w$it", today - (it * 7).days, 4500, SittingSource.MANUAL) }
-        val res = RuntimeEnvironment.getApplication().resources
+        val res = appStringsIn()
         val state = sittingState(weekly.first(), weekly, today, TimeZone.UTC, res)
         compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onShare = {}, onDone = {}) } }
 

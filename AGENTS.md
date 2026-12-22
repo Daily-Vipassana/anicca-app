@@ -26,17 +26,17 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 ## 3. Architecture
 
-Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Package `com.dalmia.anicca`. Two modules:
+Native Kotlin + Compose Multiplatform (Jetpack Compose on Android). AGP 9 with built-in Kotlin. Package `com.dalmia.anicca`. Two modules:
 
-- `shared`: Kotlin Multiplatform code for both the Android and the iPhone app. `domain`, the timed sitting rules in `player`, and the Firestore and DataStore code in `data`, in `shared/src/commonMain/`. Their tests are in `shared/src/androidHostTest/`.
-- `app`: the Android app. `ui`, the Android parts of `data` (Google sign-in, analytics, account deletion steps), the player service and bowl sounds, reminders and the widget.
+- `shared`: Kotlin Multiplatform code for both the Android and the iPhone app, in `shared/src/commonMain/`: the screens in `ui` with their text and pictures in `composeResources/`, `domain`, the timed sitting rules in `player`, and the Firestore and DataStore code in `data`. What each phone does its own way (dates, the share sheet, asking for notifications) is in `androidMain/` and `iosMain/`. The rules' tests are in `shared/src/androidHostTest/`; the screens' tests are in `app/src/test/`.
+- `app`: the Android app. `MainActivity`, the Android parts of `data` (Google sign-in, analytics, account deletion steps), the player service and bowl sounds, reminders and the widget, with the text they show in `app/src/main/res/`.
 
 | Package | What goes there | Rules |
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
 | `data` | Firestore (sittings, settings), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
 | `player` | The timed sitting: its rules (`shared`), plus a foreground service, the bowl sounds and the notification (`app`) | Keeps time with the screen off |
-| `ui` | Compose screens and view models | No business rules here; call `domain` |
+| `ui` | Compose screens (`shared`) | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
 
 More in `docs/architecture.md`.
@@ -124,7 +124,7 @@ Only Aman adds override labels.
 
 ## 9a. Translations
 
-- Every word a person sees goes in `res/values/strings_*.xml`, and in every `values-*` language folder, in the same PR.
+- Every word a person sees goes in `values/strings_*.xml`, and in every `values-*` language folder, in the same PR. The screens' words are in `shared/src/commonMain/composeResources/`; words only a notification or the widget shows are in `app/src/main/res/`. A word shown in both places goes in both.
 - No English text typed into Kotlin. `HardcodedTextTest` fails on it.
 - Dates, times and numbers use the phone's language. Never `Locale.ENGLISH` or `Locale.US`.
 - The PR description lists every new or changed string id. Aman exports just those with `uv run scripts/translations.py export --ids <ids>` and sends them to native speakers to check.
@@ -163,12 +163,15 @@ Only Aman adds override labels.
 
 ```
 shared/                  code for both the Android and the iPhone app (Kotlin Multiplatform)
-  src/commonMain/kotlin/… domain/ data/ player/ (rules and storage)
-  src/androidHostTest/…  their unit tests
+  src/commonMain/kotlin/… ui/ ui/theme/ (screens), domain/ data/ player/ (rules and storage)
+  src/commonMain/composeResources/  the screens' text (values*/) and pictures (drawable/)
+  src/androidMain/, src/iosMain/    what each phone does its own way; the Inter font in androidMain/res/font/
+  src/androidHostTest/…  unit tests of the rules and storage
   src/fakes/…            fakes used by the tests of both modules
 app/                     Android app
-  src/main/java/…        ui/ ui/theme/, Android-only data/ player/ reminders/ widget/
-  src/test/java/…        Robolectric and Compose UI tests
+  src/main/java/…        MainActivity, Android-only data/ player/ reminders/ widget/
+  src/main/res/          the text and pictures of notifications, the widget and the launcher icon
+  src/test/java/…        Robolectric and Compose UI tests, the screens' too
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row

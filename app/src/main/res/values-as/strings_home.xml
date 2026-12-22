@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">নিজে ধ্যান যোগ কৰক</string>
-    <string name="home_profile">আপোনাৰ প্ৰফাইল</string>
     <string name="home_streak">%1$d সপ্তাহৰ ধাৰা</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
         <item quantity="one">সপ্তাহ</item>
         <item quantity="other">সপ্তাহ</item>
     </plurals>
-    <string name="home_open_calendar">ধাৰাৰ কেলেণ্ডাৰ খোলক</string>
-    <string name="home_delete">মচক</string>
-    <string name="home_empty_title">আপোনাৰ অনুশীলন আৰম্ভ কৰক</string>
-    <string name="home_empty_hint">নিজৰ বাবে এঘণ্টা</string>
-    <string name="home_empty_start">আপোনাৰ প্ৰথম ধ্যান আৰম্ভ কৰক</string>
     <string-array name="home_day_letters">
         <item>সো</item>
         <item>ম</item>
@@ -22,28 +14,4 @@
         <item>শ</item>
         <item>দে</item>
     </string-array>
-    <string name="home_more">এই ধ্যানৰ আৰু বিকল্প</string>
-    <string name="home_edit">সম্পাদনা</string>
-    <string name="home_when_tracked">%1$s · এপত ৰেকৰ্ড কৰা</string>
-    <string name="home_when_manual">%1$s · নিজে যোগ কৰা</string>
-    <string name="home_open_sitting">ধ্যান খোলক</string>
-    <string name="home_duration">সময়সীমা</string>
-    <string name="home_delete_title">এই ধ্যান মচিব নেকি?</string>
-    <string name="home_delete_text">ইয়াক পুনৰ ঘূৰাই আনিব নোৱাৰি</string>
-    <string name="home_cancel">বাতিল</string>
-    <string name="home_tip_home">আপোনাৰ সকলো ধ্যান</string>
-    <string name="home_tip_sit">নতুন ধ্যান আৰম্ভ কৰক</string>
-    <string name="home_tip_progress">সময়ৰ লগে লগে আপোনাৰ প্ৰগতি চাওক</string>
-    <string name="home_tip_skip">এৰি দিয়ক</string>
-    <string name="home_tip_next">পৰৱৰ্তী</string>
-    <string name="home_tip_done">সম্পূৰ্ণ</string>
-    <string name="calendar_back">উভতি যাওক</string>
-    <string name="calendar_streak">সপ্তাহৰ ধাৰা</string>
-    <string name="calendar_day_morning">%1$s, পুৱা</string>
-    <string name="calendar_day_evening">%1$s, সন্ধিয়া</string>
-    <string name="calendar_day_both">%1$s, পুৱা আৰু সন্ধিয়া</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d সপ্তাহৰ ধাৰা</item>
-        <item quantity="other">%1$d সপ্তাহৰ ধাৰা</item>
-    </plurals>
 </resources>

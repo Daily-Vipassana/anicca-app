@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">Meditation von Hand hinzufügen</string>
-    <string name="home_profile">Ihr Profil</string>
     <string name="home_streak">%1$d-Wochen-Serie</string>
     <plurals name="home_streak_weeks">
         <item quantity="one">Woche</item>
         <item quantity="other">Wochen</item>
     </plurals>
-    <string name="home_open_calendar">Serienkalender öffnen</string>
-    <string name="home_delete">Löschen</string>
-    <string name="home_empty_title">Beginnen Sie Ihre Praxis</string>
-    <string name="home_empty_hint">Eine Stunde für sich</string>
-    <string name="home_empty_start">Erste Meditation starten</string>
     <string-array name="home_day_letters">
         <item>M</item>
         <item>D</item>
@@ -22,28 +14,4 @@
         <item>S</item>
         <item>S</item>
     </string-array>
-    <string name="home_more">Mehr zu dieser Meditation</string>
-    <string name="home_edit">Bearbeiten</string>
-    <string name="home_when_tracked">%1$s · In der App erfasst</string>
-    <string name="home_when_manual">%1$s · Von Hand hinzugefügt</string>
-    <string name="home_open_sitting">Meditation öffnen</string>
-    <string name="home_duration">Dauer</string>
-    <string name="home_delete_title">Diese Meditation löschen?</string>
-    <string name="home_delete_text">Dies kann nicht rückgängig gemacht werden</string>
-    <string name="home_cancel">Abbrechen</string>
-    <string name="home_tip_home">Alle Ihre Meditationen</string>
-    <string name="home_tip_sit">Neue Meditation starten</string>
-    <string name="home_tip_progress">Ihr Fortschritt im Zeitverlauf</string>
-    <string name="home_tip_skip">Überspringen</string>
-    <string name="home_tip_next">Weiter</string>
-    <string name="home_tip_done">Fertig</string>
-    <string name="calendar_back">Zurück</string>
-    <string name="calendar_streak">Wochen-Serie</string>
-    <string name="calendar_day_morning">%1$s, morgens</string>
-    <string name="calendar_day_evening">%1$s, abends</string>
-    <string name="calendar_day_both">%1$s, morgens und abends</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d-Wochen-Serie</item>
-        <item quantity="other">%1$d-Wochen-Serie</item>
-    </plurals>
 </resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">পিছনে</string>
+    <string name="profile_reminders">রিমাইন্ডার</string>
+    <string name="profile_theme">থিম</string>
+    <string name="profile_theme_light">লাইট</string>
+    <string name="profile_theme_dark">ডার্ক</string>
+    <string name="profile_theme_device">ডিভাইস</string>
+    <string name="profile_language">ভাষা</string>
+    <string name="profile_change_language">ভাষা বদলান</string>
+    <string name="profile_morning">সকালের ধ্যান</string>
+    <string name="profile_evening">সন্ধ্যার ধ্যান</string>
+    <string name="profile_change_time">সময় বদলান</string>
+    <string name="profile_contribute">অবদান রাখুন</string>
+    <string name="profile_log_out">লগ আউট</string>
+    <string name="profile_more">আরও বিকল্প</string>
+    <string name="profile_log_out_title">আপনি কি লগ আউট করতে চান?</string>
+    <string name="profile_confirm">নিশ্চিত করুন</string>
+    <string name="profile_delete_account">অ্যাকাউন্ট মুছুন</string>
+    <string name="profile_delete_title">আপনার অ্যাকাউন্ট মুছবেন?</string>
+    <string name="profile_delete_text">আপনার অ্যাকাউন্ট ও সব তথ্য চিরতরে মুছে যাবে</string>
+    <string name="profile_cancel">বাতিল</string>
+    <string name="profile_delete">মুছুন</string>
+    <string name="profile_delete_no_connection">সংযোগ নেই, আবার চেষ্টা করুন</string>
+    <string name="profile_delete_failed">কিছু ভুল হয়েছে, আবার চেষ্টা করুন</string>
+</resources>

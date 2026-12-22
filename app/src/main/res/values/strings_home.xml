@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Home and the streak calendar. -->
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">Add a sitting by hand</string>
-    <string name="home_profile">Your profile</string>
     <!-- "6 week streak": "week" stays singular in English, as in the mockups. -->
     <string name="home_streak" tools:ignore="PluralsCandidate">%1$d week streak</string>
     <!-- Under the fire in the streak card and the widget. -->
@@ -11,11 +8,6 @@
         <item quantity="one">Week</item>
         <item quantity="other">Weeks</item>
     </plurals>
-    <string name="home_open_calendar">Open the streak calendar</string>
-    <string name="home_delete">Delete</string>
-    <string name="home_empty_title">Begin your practice</string>
-    <string name="home_empty_hint">One hour for yourself</string>
-    <string name="home_empty_start">Start your first sitting</string>
     <string-array name="home_day_letters">
         <item>M</item>
         <item>T</item>
@@ -25,29 +17,4 @@
         <item>S</item>
         <item>S</item>
     </string-array>
-    <string name="home_more">More for this sitting</string>
-    <string name="home_edit">Edit</string>
-    <string name="home_when_tracked">%1$s · Tracked in-app</string>
-    <string name="home_when_manual">%1$s · Added manually</string>
-    <string name="home_open_sitting">Open session</string>
-    <string name="home_duration">Duration</string>
-    <string name="home_delete_title">Delete this sitting?</string>
-    <string name="home_delete_text">This can\'t be undone</string>
-    <string name="home_cancel">Cancel</string>
-    <string name="home_tip_home">All your meditation sessions</string>
-    <string name="home_tip_sit">Start a new session</string>
-    <string name="home_tip_progress">See your progress over time</string>
-    <string name="home_tip_skip">Skip</string>
-    <string name="home_tip_next">Next</string>
-    <string name="home_tip_done">Done</string>
-    <string name="calendar_back">Back</string>
-    <string name="calendar_streak">week streak</string>
-    <string name="calendar_day_morning">%1$s, morning</string>
-    <string name="calendar_day_evening">%1$s, evening</string>
-    <string name="calendar_day_both">%1$s, morning and evening</string>
-    <!-- On a session card and the share image. "week" stays singular in English, as in the mockups. -->
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d week streak</item>
-        <item quantity="other">%1$d week streak</item>
-    </plurals>
 </resources>

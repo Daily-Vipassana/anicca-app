@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">직접 명상 추가</string>
-    <string name="home_profile">내 프로필</string>
     <string name="home_streak">%1$d주 연속</string>
     <plurals name="home_streak_weeks">
         <item quantity="other">주</item>
     </plurals>
-    <string name="home_open_calendar">연속 기록 달력 열기</string>
-    <string name="home_delete">삭제</string>
-    <string name="home_empty_title">수행을 시작하세요</string>
-    <string name="home_empty_hint">나를 위한 한 시간</string>
-    <string name="home_empty_start">첫 명상 시작하기</string>
     <string-array name="home_day_letters">
         <item>월</item>
         <item>화</item>
@@ -21,27 +13,4 @@
         <item>토</item>
         <item>일</item>
     </string-array>
-    <string name="home_more">이 명상의 더보기</string>
-    <string name="home_edit">수정</string>
-    <string name="home_when_tracked">%1$s · 앱에서 기록</string>
-    <string name="home_when_manual">%1$s · 직접 추가</string>
-    <string name="home_open_sitting">명상 열기</string>
-    <string name="home_duration">시간</string>
-    <string name="home_delete_title">이 명상을 삭제할까요?</string>
-    <string name="home_delete_text">되돌릴 수 없습니다</string>
-    <string name="home_cancel">취소</string>
-    <string name="home_tip_home">나의 모든 명상</string>
-    <string name="home_tip_sit">새 명상 시작하기</string>
-    <string name="home_tip_progress">그동안의 기록 보기</string>
-    <string name="home_tip_skip">건너뛰기</string>
-    <string name="home_tip_next">다음</string>
-    <string name="home_tip_done">완료</string>
-    <string name="calendar_back">뒤로</string>
-    <string name="calendar_streak">주 연속</string>
-    <string name="calendar_day_morning">%1$s, 아침</string>
-    <string name="calendar_day_evening">%1$s, 저녁</string>
-    <string name="calendar_day_both">%1$s, 아침과 저녁</string>
-    <plurals name="streak_banner">
-        <item quantity="other">%1$d주 연속</item>
-    </plurals>
 </resources>

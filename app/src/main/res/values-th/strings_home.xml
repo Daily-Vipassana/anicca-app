@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">เพิ่มการนั่งสมาธิเอง</string>
-    <string name="home_profile">โปรไฟล์ของคุณ</string>
     <string name="home_streak" tools:ignore="PluralsCandidate">ต่อเนื่อง %1$d สัปดาห์</string>
     <plurals name="home_streak_weeks">
         <item quantity="other">สัปดาห์</item>
     </plurals>
-    <string name="home_open_calendar">เปิดปฏิทินความต่อเนื่อง</string>
-    <string name="home_delete">ลบ</string>
-    <string name="home_empty_title">เริ่มการปฏิบัติของคุณ</string>
-    <string name="home_empty_hint">หนึ่งชั่วโมงเพื่อตัวคุณเอง</string>
-    <string name="home_empty_start">เริ่มนั่งสมาธิครั้งแรก</string>
     <string-array name="home_day_letters">
         <item>จ</item>
         <item>อ</item>
@@ -21,27 +13,4 @@
         <item>ส</item>
         <item>อา</item>
     </string-array>
-    <string name="home_more">ตัวเลือกเพิ่มเติมสำหรับการนั่งนี้</string>
-    <string name="home_edit">แก้ไข</string>
-    <string name="home_when_tracked">%1$s · บันทึกในแอป</string>
-    <string name="home_when_manual">%1$s · เพิ่มเอง</string>
-    <string name="home_open_sitting">เปิดการนั่งสมาธิ</string>
-    <string name="home_duration">ระยะเวลา</string>
-    <string name="home_delete_title">ลบการนั่งสมาธินี้ไหม</string>
-    <string name="home_delete_text">เรียกคืนไม่ได้</string>
-    <string name="home_cancel">ยกเลิก</string>
-    <string name="home_tip_home">การนั่งสมาธิทั้งหมดของคุณ</string>
-    <string name="home_tip_sit">เริ่มนั่งสมาธิใหม่</string>
-    <string name="home_tip_progress">ดูความก้าวหน้าของคุณตามเวลา</string>
-    <string name="home_tip_skip">ข้าม</string>
-    <string name="home_tip_next">ถัดไป</string>
-    <string name="home_tip_done">เสร็จ</string>
-    <string name="calendar_back">กลับ</string>
-    <string name="calendar_streak">สัปดาห์ต่อเนื่อง</string>
-    <string name="calendar_day_morning">%1$s ช่วงเช้า</string>
-    <string name="calendar_day_evening">%1$s ช่วงเย็น</string>
-    <string name="calendar_day_both">%1$s ช่วงเช้าและเย็น</string>
-    <plurals name="streak_banner">
-        <item quantity="other">ต่อเนื่อง %1$d สัปดาห์</item>
-    </plurals>
 </resources>

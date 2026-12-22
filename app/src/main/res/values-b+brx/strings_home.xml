@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">गावनो ध्यान दाजाब</string>
-    <string name="home_profile">नोंथाङनि प्रफाइल</string>
     <string name="home_streak">%1$d हप्ता सारि</string>
     <plurals name="home_streak_weeks">
         <item quantity="one">हप्ता</item>
         <item quantity="other">हप्ता</item>
     </plurals>
-    <string name="home_open_calendar">सारिनि कैलेन्डार खेव</string>
-    <string name="home_delete">खोमोर</string>
-    <string name="home_empty_title">नोंथाङनि अभ्यास जागाय</string>
-    <string name="home_empty_hint">गावनि थाखाय मोनसे घन्टा</string>
-    <string name="home_empty_start">नोंथाङनि गिबि ध्यान जागाय</string>
     <string-array name="home_day_letters">
         <item>सो</item>
         <item>मं</item>
@@ -22,28 +14,4 @@
         <item>स</item>
         <item>र</item>
     </string-array>
-    <string name="home_more">बे ध्याननि थाखाय गोबां आयदा</string>
-    <string name="home_edit">सुजु</string>
-    <string name="home_when_tracked">%1$s · एपआव लाखिनाय</string>
-    <string name="home_when_manual">%1$s · गावनो दाजाबनाय</string>
-    <string name="home_open_sitting">ध्यान खेव</string>
-    <string name="home_duration">समाव</string>
-    <string name="home_delete_title">बे ध्यानखौ खोमोरनो?</string>
-    <string name="home_delete_text">बेखौ फिन लाबोनो हाया</string>
-    <string name="home_cancel">नेवसि</string>
-    <string name="home_tip_home">नोंथाङनि गासै ध्यान</string>
-    <string name="home_tip_sit">गोदान ध्यान जागाय</string>
-    <string name="home_tip_progress">समाव जों नोंथाङनि जौगाखांनाय नाय</string>
-    <string name="home_tip_skip">बारहो</string>
-    <string name="home_tip_next">उननि</string>
-    <string name="home_tip_done">जाबाय</string>
-    <string name="calendar_back">उनथिं</string>
-    <string name="calendar_streak">हप्ता सारि</string>
-    <string name="calendar_day_morning">%1$s, फुङा</string>
-    <string name="calendar_day_evening">%1$s, बेलासि</string>
-    <string name="calendar_day_both">%1$s, फुङा आरो बेलासि</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d हप्ता सारि</item>
-        <item quantity="other">%1$d हप्ता सारि</item>
-    </plurals>
 </resources>

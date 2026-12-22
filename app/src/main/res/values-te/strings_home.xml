@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">ధ్యానాన్ని మాన్యువల్‌గా జోడించండి</string>
-    <string name="home_profile">మీ ప్రొఫైల్</string>
     <string name="home_streak">%1$d వారాల వరుస</string>
     <plurals name="home_streak_weeks">
         <item quantity="one">వారం</item>
         <item quantity="other">వారాలు</item>
     </plurals>
-    <string name="home_open_calendar">వరుస క్యాలెండర్‌ను తెరవండి</string>
-    <string name="home_delete">తొలగించు</string>
-    <string name="home_empty_title">మీ సాధనను ప్రారంభించండి</string>
-    <string name="home_empty_hint">మీ కోసం ఒక గంట</string>
-    <string name="home_empty_start">మీ మొదటి ధ్యానాన్ని ప్రారంభించండి</string>
     <string-array name="home_day_letters">
         <item>సో</item>
         <item>మం</item>
@@ -22,28 +14,4 @@
         <item>శ</item>
         <item>ఆ</item>
     </string-array>
-    <string name="home_more">ఈ ధ్యానానికి మరిన్ని</string>
-    <string name="home_edit">సవరించు</string>
-    <string name="home_when_tracked">%1$s · యాప్‌లో నమోదైంది</string>
-    <string name="home_when_manual">%1$s · మాన్యువల్‌గా జోడించారు</string>
-    <string name="home_open_sitting">ధ్యానాన్ని తెరవండి</string>
-    <string name="home_duration">వ్యవధి</string>
-    <string name="home_delete_title">ఈ ధ్యానాన్ని తొలగించాలా?</string>
-    <string name="home_delete_text">దీన్ని రద్దు చేయలేరు</string>
-    <string name="home_cancel">రద్దు చేయి</string>
-    <string name="home_tip_home">మీ అన్ని ధ్యానాలు</string>
-    <string name="home_tip_sit">కొత్త ధ్యానం ప్రారంభించండి</string>
-    <string name="home_tip_progress">కాలక్రమేణా మీ పురోగతి చూడండి</string>
-    <string name="home_tip_skip">దాటవేయి</string>
-    <string name="home_tip_next">తర్వాత</string>
-    <string name="home_tip_done">పూర్తయింది</string>
-    <string name="calendar_back">వెనుకకు</string>
-    <string name="calendar_streak">వారాల వరుస</string>
-    <string name="calendar_day_morning">%1$s, ఉదయం</string>
-    <string name="calendar_day_evening">%1$s, సాయంత్రం</string>
-    <string name="calendar_day_both">%1$s, ఉదయం మరియు సాయంత్రం</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d వారం వరుస</item>
-        <item quantity="other">%1$d వారాల వరుస</item>
-    </plurals>
 </resources>

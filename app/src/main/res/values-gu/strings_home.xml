@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">જાતે સાધના ઉમેરો</string>
-    <string name="home_profile">તમારી પ્રોફાઇલ</string>
     <string name="home_streak">%1$d અઠવાડિયાનો સિલસિલો</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
         <item quantity="one">અઠવાડિયું</item>
         <item quantity="other">અઠવાડિયાં</item>
     </plurals>
-    <string name="home_open_calendar">સિલસિલાનું કેલેન્ડર ખોલો</string>
-    <string name="home_delete">કાઢી નાખો</string>
-    <string name="home_empty_title">તમારી સાધના શરૂ કરો</string>
-    <string name="home_empty_hint">પોતાના માટે એક કલાક</string>
-    <string name="home_empty_start">તમારી પહેલી સાધના શરૂ કરો</string>
     <string-array name="home_day_letters">
         <item>સો</item>
         <item>મં</item>
@@ -22,28 +14,4 @@
         <item>શ</item>
         <item>ર</item>
     </string-array>
-    <string name="home_more">આ સાધના માટે વધુ</string>
-    <string name="home_edit">બદલો</string>
-    <string name="home_when_tracked">%1$s · ઍપમાં નોંધાયેલ</string>
-    <string name="home_when_manual">%1$s · જાતે ઉમેરેલ</string>
-    <string name="home_open_sitting">સાધના ખોલો</string>
-    <string name="home_duration">સમયગાળો</string>
-    <string name="home_delete_title">આ સાધના કાઢી નાખવી છે?</string>
-    <string name="home_delete_text">આ પાછું લાવી શકાશે નહીં</string>
-    <string name="home_cancel">રદ કરો</string>
-    <string name="home_tip_home">તમારી બધી ધ્યાન સાધના</string>
-    <string name="home_tip_sit">નવી સાધના શરૂ કરો</string>
-    <string name="home_tip_progress">સમય સાથે તમારી પ્રગતિ જુઓ</string>
-    <string name="home_tip_skip">છોડો</string>
-    <string name="home_tip_next">આગળ</string>
-    <string name="home_tip_done">થઈ ગયું</string>
-    <string name="calendar_back">પાછા</string>
-    <string name="calendar_streak">અઠવાડિયાનો સિલસિલો</string>
-    <string name="calendar_day_morning">%1$s, સવાર</string>
-    <string name="calendar_day_evening">%1$s, સાંજ</string>
-    <string name="calendar_day_both">%1$s, સવાર અને સાંજ</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d અઠવાડિયાનો સિલસિલો</item>
-        <item quantity="other">%1$d અઠવાડિયાનો સિલસિલો</item>
-    </plurals>
 </resources>

@@ -14,10 +14,10 @@ import java.io.File
 class FixedColoursTest {
     @Test
     fun `screens use only theme colours`() {
-        val ui = File("src/main/java/com/dalmia/anicca/ui")
+        // The screens are in shared/, for both phones.
         val files =
-            ui
-                .walkTopDown()
+            listOf("commonMain", "androidMain", "iosMain")
+                .flatMap { File("../shared/src/$it/kotlin/com/dalmia/anicca/ui").walkTopDown() }
                 .filter { it.extension == "kt" && it.parentFile?.name !in SAME_IN_BOTH_THEMES }
                 .toList()
         assertWithMessage("screen files found").that(files).isNotEmpty()

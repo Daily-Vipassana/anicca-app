@@ -1,6 +1,7 @@
 # Writes the iPhone widget's colours and words from the Android sources. Do not edit the outputs by hand.
 #   AniccaWidget/Palette.swift          from design/system/tokens.json
-#   AniccaWidget/Localizable.xcstrings  from app/src/main/res/values*/strings*.xml, every language
+#   AniccaWidget/Localizable.xcstrings  from the strings*.xml of every language: the screens' text in
+#                                       shared/src/commonMain/composeResources/ and Android's own in app/src/main/res/
 # Run from the repo root: python3 iosApp/scripts/gen_widget_resources.py
 import json
 import re
@@ -9,7 +10,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / 'app/src/main/res'
+# The screens' text first, then the text only Android shows (the widget's description).
+RES = [ROOT / 'shared/src/commonMain/composeResources', ROOT / 'app/src/main/res']
 OUT = ROOT / 'iosApp/AniccaWidget'
 
 # The Android strings the widget uses.
@@ -65,7 +67,7 @@ def unit(value):
 
 def catalog():
     strings = {}
-    for folder in sorted(RES.glob('values*')):
+    for folder in [f for res in RES for f in sorted(res.glob('values*'))]:
         lang = language(folder.name)
         if not lang:
             continue

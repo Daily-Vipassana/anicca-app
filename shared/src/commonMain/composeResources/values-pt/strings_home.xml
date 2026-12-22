@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">Adicionar meditação manualmente</string>
+    <string name="home_profile">Seu perfil</string>
+    <string name="home_streak">Sequência de semanas: %1$d</string>
+    <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Semana</item>
+        <item quantity="many">Semanas</item>
+        <item quantity="other">Semanas</item>
+    </plurals>
+    <string name="home_open_calendar">Abrir o calendário da sequência</string>
+    <string name="home_delete">Excluir</string>
+    <string name="home_empty_title">Comece sua prática</string>
+    <string name="home_empty_hint">Uma hora para você</string>
+    <string name="home_empty_start">Comece sua primeira meditação</string>
+    <string-array name="home_day_letters">
+        <item>S</item>
+        <item>T</item>
+        <item>Q</item>
+        <item>Q</item>
+        <item>S</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string name="home_more">Mais opções desta meditação</string>
+    <string name="home_edit">Editar</string>
+    <string name="home_when_tracked">%1$s · Registrada no app</string>
+    <string name="home_when_manual">%1$s · Adicionada manualmente</string>
+    <string name="home_open_sitting">Abrir sessão</string>
+    <string name="home_duration">Duração</string>
+    <string name="home_delete_title">Excluir esta meditação?</string>
+    <string name="home_delete_text">Isso não pode ser desfeito</string>
+    <string name="home_cancel">Cancelar</string>
+    <string name="home_tip_home">Todas as suas sessões de meditação</string>
+    <string name="home_tip_sit">Comece uma nova sessão</string>
+    <string name="home_tip_progress">Veja seu progresso ao longo do tempo</string>
+    <string name="home_tip_skip">Pular</string>
+    <string name="home_tip_next">Próximo</string>
+    <string name="home_tip_done">Concluir</string>
+    <string name="calendar_back">Voltar</string>
+    <string name="calendar_streak">semanas de sequência</string>
+    <string name="calendar_day_morning">%1$s, manhã</string>
+    <string name="calendar_day_evening">%1$s, noite</string>
+    <string name="calendar_day_both">%1$s, manhã e noite</string>
+    <plurals name="streak_banner">
+        <item quantity="one">Sequência de %1$d semana</item>
+        <item quantity="many">Sequência de %1$d de semanas</item>
+        <item quantity="other">Sequência de %1$d semanas</item>
+    </plurals>
+</resources>

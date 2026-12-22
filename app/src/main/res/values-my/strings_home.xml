@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">တရားထိုင်ချိန် ကိုယ်တိုင်ထည့်ရန်</string>
-    <string name="home_profile">သင့်ပရိုဖိုင်</string>
     <string name="home_streak" tools:ignore="PluralsCandidate">%1$d ပတ် ဆက်တိုက်</string>
     <plurals name="home_streak_weeks">
         <item quantity="other">ပတ်</item>
     </plurals>
-    <string name="home_open_calendar">ဆက်တိုက်ပြက္ခဒိန် ဖွင့်ရန်</string>
-    <string name="home_delete">ဖျက်ရန်</string>
-    <string name="home_empty_title">သင့်ကျင့်စဉ်ကို စတင်ပါ</string>
-    <string name="home_empty_hint">ကိုယ့်အတွက် တစ်နာရီ</string>
-    <string name="home_empty_start">ပထမဆုံး တရားထိုင်ရန်</string>
     <string-array name="home_day_letters">
         <item>တ</item>
         <item>အ</item>
@@ -21,27 +13,4 @@
         <item>စ</item>
         <item>တ</item>
     </string-array>
-    <string name="home_more">ဤတရားထိုင်ချိန်အတွက် နောက်ထပ်</string>
-    <string name="home_edit">ပြင်ရန်</string>
-    <string name="home_when_tracked">%1$s · အက်ပ်တွင် မှတ်တမ်းတင်</string>
-    <string name="home_when_manual">%1$s · ကိုယ်တိုင်ထည့်</string>
-    <string name="home_open_sitting">တရားထိုင်ချိန် ဖွင့်ရန်</string>
-    <string name="home_duration">ကြာချိန်</string>
-    <string name="home_delete_title">ဤတရားထိုင်ချိန်ကို ဖျက်မလား</string>
-    <string name="home_delete_text">ပြန်ယူ၍ မရပါ</string>
-    <string name="home_cancel">မလုပ်တော့ပါ</string>
-    <string name="home_tip_home">သင့်တရားထိုင်ချိန်များ အားလုံး</string>
-    <string name="home_tip_sit">တရားထိုင်ချိန်အသစ် စတင်ရန်</string>
-    <string name="home_tip_progress">အချိန်နှင့်အမျှ သင့်တိုးတက်မှုကို ကြည့်ပါ</string>
-    <string name="home_tip_skip">ကျော်ရန်</string>
-    <string name="home_tip_next">ရှေ့သို့</string>
-    <string name="home_tip_done">ပြီးပြီ</string>
-    <string name="calendar_back">နောက်သို့</string>
-    <string name="calendar_streak">ပတ် ဆက်တိုက်</string>
-    <string name="calendar_day_morning">%1$s၊ နံနက်</string>
-    <string name="calendar_day_evening">%1$s၊ ညနေ</string>
-    <string name="calendar_day_both">%1$s၊ နံနက်နှင့် ညနေ</string>
-    <plurals name="streak_banner">
-        <item quantity="other">%1$d ပတ် ဆက်တိုက်</item>
-    </plurals>
 </resources>

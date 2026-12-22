@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">ಹಿಂದೆ</string>
+    <string name="profile_reminders">ಜ್ಞಾಪನೆಗಳು</string>
+    <string name="profile_theme">ಥೀಮ್</string>
+    <string name="profile_theme_light">ಲೈಟ್</string>
+    <string name="profile_theme_dark">ಡಾರ್ಕ್</string>
+    <string name="profile_theme_device">ಸಾಧನ</string>
+    <string name="profile_language">ಭಾಷೆ</string>
+    <string name="profile_change_language">ಭಾಷೆ ಬದಲಿಸಿ</string>
+    <string name="profile_morning">ಬೆಳಿಗ್ಗೆಯ ಧ್ಯಾನ</string>
+    <string name="profile_evening">ಸಂಜೆಯ ಧ್ಯಾನ</string>
+    <string name="profile_change_time">ಸಮಯ ಬದಲಿಸಿ</string>
+    <string name="profile_contribute">ಕೊಡುಗೆ ನೀಡಿ</string>
+    <string name="profile_log_out">ಲಾಗ್ ಔಟ್</string>
+    <string name="profile_more">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು</string>
+    <string name="profile_log_out_title">ಲಾಗ್ ಔಟ್ ಮಾಡಬೇಕೆ?</string>
+    <string name="profile_confirm">ಖಚಿತಪಡಿಸಿ</string>
+    <string name="profile_delete_account">ಖಾತೆ ಅಳಿಸಿ</string>
+    <string name="profile_delete_title">ನಿಮ್ಮ ಖಾತೆ ಅಳಿಸಬೇಕೆ?</string>
+    <string name="profile_delete_text">ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ</string>
+    <string name="profile_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="profile_delete">ಅಳಿಸಿ</string>
+    <string name="profile_delete_no_connection">ಸಂಪರ್ಕವಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="profile_delete_failed">ಏನೋ ತಪ್ಪಾಗಿದೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+</resources>

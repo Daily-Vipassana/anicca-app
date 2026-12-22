@@ -3,7 +3,8 @@
 
 Usage: python3 design/tools/svg2vector.py
 Reads design/system/assets/{icons,illustrations}/*.svg and writes
-app/src/main/res/drawable/{ic_,img_}<name>.xml.
+shared/src/commonMain/composeResources/drawable/{ic_,img_}<name>.xml, for the screens of both phones.
+A picture that also has a copy in app/src/main/res/drawable/ (the widget, notifications) is rewritten there too.
 
 Handles what our SVGs use: path, circle, rect, g with translate/scale.
 `currentColor` becomes black so Compose can tint the icon.
@@ -17,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "design/system/assets"
-OUT = ROOT / "app/src/main/res/drawable"
+OUT = ROOT / "shared/src/commonMain/composeResources/drawable"
+ANDROID_OUT = ROOT / "app/src/main/res/drawable"
 NS = "{http://www.w3.org/2000/svg}"
 INHERITED = ("fill", "fill-rule", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin")
 
@@ -123,10 +125,16 @@ def convert(svg: Path, name: str):
         + ">\n"
         f"{body}</vector>\n"
     )
-    (OUT / f"{name}.xml").write_text(xml)
+    write(f"{name}.xml", xml)
     # The dark theme gets a copy with the dark grey lifted, so it still shows on the dark background.
     if "#43423F" in xml:
-        (OUT / f"{name}_night.xml").write_text(xml.replace("#43423F", "#5A5954"))
+        write(f"{name}_night.xml", xml.replace("#43423F", "#5A5954"))
+
+
+def write(file_name, xml):
+    (OUT / file_name).write_text(xml)
+    if (ANDROID_OUT / file_name).exists():
+        (ANDROID_OUT / file_name).write_text(xml)
 
 
 def main():

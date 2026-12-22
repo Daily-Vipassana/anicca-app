@@ -18,6 +18,7 @@ import android.util.TypedValue
 import android.widget.RemoteViews
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.text.intl.Locale
 import com.dalmia.anicca.AniccaApp
 import com.dalmia.anicca.MainActivity
 import com.dalmia.anicca.R
@@ -32,7 +33,6 @@ import com.dalmia.anicca.domain.showsDate
 import com.dalmia.anicca.domain.streakWeek
 import com.dalmia.anicca.localized
 import com.dalmia.anicca.ui.common.dayName
-import com.dalmia.anicca.ui.common.locale
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.NightPalette
@@ -193,7 +193,7 @@ class StreakWidget : AppWidgetProvider() {
                 views.setTextViewText(DATE_IDS[index], if (day.showsDate) state.dates[index].toString() else "")
                 views.color(themes, DATE_IDS[index], "setTextColor") { it.ink }
 
-                val dayName = dayName(DayOfWeek(index + 1), context.resources.locale())
+                val dayName = dayName(DayOfWeek(index + 1), Locale(context.resources.configuration.locales[0]))
                 views.setContentDescription(
                     dayId,
                     context.getString(

@@ -8,20 +8,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
 import androidx.core.os.LocaleListCompat
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.Languages
 import com.dalmia.anicca.reminders.AskNotificationsAfterSignIn
 import com.dalmia.anicca.reminders.ReminderOpened
 import com.dalmia.anicca.reminders.ReminderScheduler
-import com.dalmia.anicca.ui.nav.AppNavHost
-import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.dalmia.anicca.widget.StreakWidget
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -52,22 +46,21 @@ class MainActivity : AppCompatActivity() {
             }
         }
         setContent {
-            val mode by modes.collectAsStateWithLifecycle(startMode)
-            val dark = mode.isDark(phoneDark = isSystemInDarkTheme())
-            // The status and navigation bar icons follow the app's theme, not the phone's.
-            DisposableEffect(dark) {
-                enableEdgeToEdge(
-                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
-                    navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { dark },
-                )
-                onDispose {}
-            }
-            CompositionLocalProvider(LocalAppContainer provides container) {
-                AniccaTheme(dark = dark) {
-                    AppNavHost()
-                    AskNotificationsAfterSignIn()
-                }
-            }
+            App(
+                container,
+                startMode,
+                systemBars = { dark ->
+                    // The status and navigation bar icons follow the app's theme, not the phone's.
+                    DisposableEffect(dark) {
+                        enableEdgeToEdge(
+                            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
+                            navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { dark },
+                        )
+                        onDispose {}
+                    }
+                },
+                extras = { AskNotificationsAfterSignIn() },
+            )
         }
     }
 

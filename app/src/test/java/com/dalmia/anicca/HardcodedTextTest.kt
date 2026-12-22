@@ -5,7 +5,8 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The app is translated, so every word a person sees comes from `res/values/strings_*.xml`
+ * The app is translated, so every word a person sees comes from `values/strings_*.xml` (the screens' in
+ * `shared/src/commonMain/composeResources/`, notifications' and the widget's in `app/src/main/res/`)
  * and its copy in each language folder. English typed into Kotlin would show in every language.
  * Dates, times and numbers follow the phone's language, so `Locale.ENGLISH` and `Locale.US` are not used.
  *
@@ -28,7 +29,7 @@ class HardcodedTextTest {
                 }
             }
 
-        assertWithMessage("Put this text in res/values/strings_*.xml and every language folder")
+        assertWithMessage("Put this text in values/strings_*.xml and every language folder")
             .that(typed)
             .isEmpty()
     }

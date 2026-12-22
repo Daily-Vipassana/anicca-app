@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">پاڻ مراقبو شامل ڪريو</string>
+    <string name="home_profile">توهان جي پروفائل</string>
+    <string name="home_streak" tools:ignore="PluralsCandidate">%1$d هفتن جو سلسلو</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="one">هفتو</item>
+        <item quantity="other">هفتا</item>
+    </plurals>
+    <string name="home_open_calendar">سلسلي جو ڪئلينڊر کوليو</string>
+    <string name="home_delete">ڊليٽ ڪريو</string>
+    <string name="home_empty_title">پنهنجي مشق شروع ڪريو</string>
+    <string name="home_empty_hint">هڪ ڪلاڪ پنهنجي لاءِ</string>
+    <string name="home_empty_start">پنهنجو پهريون مراقبو شروع ڪريو</string>
+    <string-array name="home_day_letters">
+        <item>س</item>
+        <item>ا</item>
+        <item>ا</item>
+        <item>خ</item>
+        <item>ج</item>
+        <item>ڇ</item>
+        <item>آ</item>
+    </string-array>
+    <string name="home_more">هن مراقبي لاءِ وڌيڪ</string>
+    <string name="home_edit">ترميم</string>
+    <string name="home_when_tracked">%1$s · ايپ ۾ رڪارڊ</string>
+    <string name="home_when_manual">%1$s · پاڻ شامل ڪيل</string>
+    <string name="home_open_sitting">مراقبو کوليو</string>
+    <string name="home_duration">مدو</string>
+    <string name="home_delete_title">هي مراقبو ڊليٽ ڪجي؟</string>
+    <string name="home_delete_text">هي واپس نٿو ٿي سگهي</string>
+    <string name="home_cancel">رد ڪريو</string>
+    <string name="home_tip_home">توهان جا سڀ مراقبا</string>
+    <string name="home_tip_sit">نئون مراقبو شروع ڪريو</string>
+    <string name="home_tip_progress">وقت سان پنهنجي ترقي ڏسو</string>
+    <string name="home_tip_skip">ڇڏيو</string>
+    <string name="home_tip_next">اڳيون</string>
+    <string name="home_tip_done">ٿي ويو</string>
+    <string name="calendar_back">واپس</string>
+    <string name="calendar_streak">هفتن جو سلسلو</string>
+    <string name="calendar_day_morning">%1$s، صبح</string>
+    <string name="calendar_day_evening">%1$s، شام</string>
+    <string name="calendar_day_both">%1$s، صبح ۽ شام</string>
+    <plurals name="streak_banner">
+        <item quantity="one">%1$d هفتن جو سلسلو</item>
+        <item quantity="other">%1$d هفتن جو سلسلو</item>
+    </plurals>
+</resources>

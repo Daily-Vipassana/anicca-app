@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">स्वयं ध्यानं योजयतु</string>
-    <string name="home_profile">भवतः परिचयः</string>
     <string name="home_streak">निरन्तरं %1$d सप्ताहाः</string>
     <plurals name="home_streak_weeks">
         <item quantity="other">सप्ताहाः</item>
     </plurals>
-    <string name="home_open_calendar">दिनदर्शिकाम् उद्घाटयतु</string>
-    <string name="home_delete">अपाकरोतु</string>
-    <string name="home_empty_title">स्वाभ्यासम् आरभताम्</string>
-    <string name="home_empty_hint">स्वस्मै एका होरा</string>
-    <string name="home_empty_start">प्रथमं ध्यानम् आरभताम्</string>
     <string-array name="home_day_letters">
         <item>सो</item>
         <item>मं</item>
@@ -21,27 +13,4 @@
         <item>श</item>
         <item>र</item>
     </string-array>
-    <string name="home_more">अस्य ध्यानस्य अधिकविकल्पाः</string>
-    <string name="home_edit">परिवर्तयतु</string>
-    <string name="home_when_tracked">%1$s · एप्-मध्ये अभिलिखितम्</string>
-    <string name="home_when_manual">%1$s · स्वयं योजितम्</string>
-    <string name="home_open_sitting">ध्यानम् उद्घाटयतु</string>
-    <string name="home_duration">अवधिः</string>
-    <string name="home_delete_title">इदं ध्यानम् अपाकरोतु?</string>
-    <string name="home_delete_text">इदं पुनः न लभ्यते</string>
-    <string name="home_cancel">निरस्यतु</string>
-    <string name="home_tip_home">भवतः सर्वाणि ध्यानानि</string>
-    <string name="home_tip_sit">नूतनं ध्यानम् आरभताम्</string>
-    <string name="home_tip_progress">कालक्रमेण स्वप्रगतिं पश्यतु</string>
-    <string name="home_tip_skip">त्यजतु</string>
-    <string name="home_tip_next">अग्रिमम्</string>
-    <string name="home_tip_done">सम्पन्नम्</string>
-    <string name="calendar_back">पृष्ठतः</string>
-    <string name="calendar_streak">निरन्तराः सप्ताहाः</string>
-    <string name="calendar_day_morning">%1$s, प्रातः</string>
-    <string name="calendar_day_evening">%1$s, सायम्</string>
-    <string name="calendar_day_both">%1$s, प्रातः सायं च</string>
-    <plurals name="streak_banner">
-        <item quantity="other">निरन्तरं %1$d सप्ताहाः</item>
-    </plurals>
 </resources>

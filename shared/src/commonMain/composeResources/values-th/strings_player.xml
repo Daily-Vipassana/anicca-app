@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">อานาปานะ</string>
+    <string name="section_vipassana">วิปัสสนา</string>
+    <string name="section_metta">เมตตา</string>
+    <string name="sit_title">นั่งสมาธิ</string>
+    <string name="sit_close">ปิด</string>
+    <string name="sit_start_with_anapana">เริ่มด้วยอานาปานะ</string>
+    <string name="sit_total">รวม</string>
+    <string name="sit_start">เริ่ม</string>
+    <string name="sit_minutes">%1$d นาที</string>
+    <string name="player_saving">กำลังบันทึก</string>
+    <string name="player_paused">หยุดชั่วคราว</string>
+    <string name="player_minimise">ย่อ</string>
+    <string name="player_skip_to">ข้ามไป%1$s</string>
+    <string name="player_pause">หยุดชั่วคราว</string>
+    <string name="player_resume_caps">ทำต่อ</string>
+    <string name="player_finish_caps">เสร็จสิ้น</string>
+    <string name="player_done">เสร็จ</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">จบการนั่งสมาธินี้ไหม</string>
+    <string name="player_end_save">บันทึกการนั่ง</string>
+    <string name="player_end_continue">นั่งต่อ</string>
+    <string name="player_end_delete">ลบการนั่ง</string>
+</resources>

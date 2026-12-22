@@ -18,16 +18,17 @@
 ## Modules
 
 - **`shared`**: code for both the Android and the iPhone app.
-  - `shared/src/commonMain/kotlin/`: `domain`, `player/SittingController.kt` and `player/SittingPlayer.kt`, and in `data` the Firestore sittings and settings code and the DataStore settings repositories.
-  - `shared/src/androidMain/` and `shared/src/iosMain/`: the few lines that differ per phone (writing a warning to the log).
+  - `shared/src/commonMain/kotlin/`: the screens (`ui`, Compose Multiplatform), the root composable `App`, `AppContainer` (the interface the screens read everything from), `domain`, `player/SittingController.kt` and `player/SittingPlayer.kt`, and in `data` the Firestore sittings and settings code and the DataStore settings repositories.
+  - `shared/src/commonMain/composeResources/`: the screens' text in every language (`values*/strings_*.xml`) and their pictures (`drawable/`).
+  - `shared/src/androidMain/` and `shared/src/iosMain/`: what each phone does its own way: dates and numbers in the chosen language, asking for notifications, the share sheet, the status bar icons, the Inter font (`androidMain/res/font/inter.ttf`, which the iPhone reads too), writing a warning to the log. `iosMain/` also has `MainViewController()`, the screens for the iPhone app (built as `Shared.framework`).
   - `shared/src/androidHostTest/kotlin/`: the tests of the code above, run on the computer.
   - `shared/src/fakes/kotlin/`: fakes used by the tests in both modules.
-- **`app`**: the Android app. The screens (`ui`), Google sign-in (`GoogleAuthRepository`), `AndroidAccountSteps`, `FirebaseEventLog`, the DataStore file itself, `player/SittingService.kt` and `SoundPoolBowls`, `reminders` and `widget`.
+- **`app`**: the Android app. `MainActivity` (it shows `App`), `DefaultAppContainer`, Google sign-in (`GoogleAuthRepository`), `AndroidAccountSteps`, `FirebaseEventLog`, the DataStore file itself, `player/SittingService.kt` and `SoundPoolBowls`, `reminders` and `widget`. The text and pictures only they show (notifications, the widget, the launcher icon) are in `app/src/main/res/`; the few words also shown on a screen are in both places (`TextInBothPlacesTest` keeps them equal).
 
 ## Layers
 
 ```
-ui (Compose screens, ViewModels)
+ui (Compose screens)
   │  calls
   ▼
 domain (pure Kotlin rules)  ◄── player reports played time / sections
@@ -62,8 +63,8 @@ data (Firestore sittings, DataStore settings, repositories)
   - A foreground service that runs the timed sitting and plays the bowls.
   - Exposes time sat, the current section and running/paused state as a `Flow`.
 - **`ui`**
-  - One package per screen.
-  - ViewModels turn domain/data into simple UI state.
+  - One package per screen, in `shared`, for both phones.
+  - Each screen's route turns domain/data into simple UI state.
   - Screens are stateless composables, so they're easy to test and screenshot.
 - **`ui.theme`**
   - Colours, type, spacing and shapes.

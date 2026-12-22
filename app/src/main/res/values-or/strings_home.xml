@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">ନିଜେ ସାଧନା ଯୋଡ଼ନ୍ତୁ</string>
-    <string name="home_profile">ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ</string>
     <string name="home_streak">%1$d ସପ୍ତାହର ଧାରା</string>
     <plurals name="home_streak_weeks">
         <item quantity="one">ସପ୍ତାହ</item>
         <item quantity="other">ସପ୍ତାହ</item>
     </plurals>
-    <string name="home_open_calendar">ଧାରା କ୍ୟାଲେଣ୍ଡର ଖୋଲନ୍ତୁ</string>
-    <string name="home_delete">ଡିଲିଟ କରନ୍ତୁ</string>
-    <string name="home_empty_title">ଆପଣଙ୍କ ଅଭ୍ୟାସ ଆରମ୍ଭ କରନ୍ତୁ</string>
-    <string name="home_empty_hint">ନିଜ ପାଇଁ ଏକ ଘଣ୍ଟା</string>
-    <string name="home_empty_start">ଆପଣଙ୍କ ପ୍ରଥମ ସାଧନା ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string-array name="home_day_letters">
         <item>ସୋ</item>
         <item>ମ</item>
@@ -22,28 +14,4 @@
         <item>ଶ</item>
         <item>ର</item>
     </string-array>
-    <string name="home_more">ଏହି ସାଧନା ପାଇଁ ଅଧିକ</string>
-    <string name="home_edit">ବଦଳାନ୍ତୁ</string>
-    <string name="home_when_tracked">%1$s · ଆପରେ ରେକର୍ଡ ହୋଇଛି</string>
-    <string name="home_when_manual">%1$s · ନିଜେ ଯୋଡ଼ାଯାଇଛି</string>
-    <string name="home_open_sitting">ସାଧନା ଖୋଲନ୍ତୁ</string>
-    <string name="home_duration">ଅବଧି</string>
-    <string name="home_delete_title">ଏହି ସାଧନା ଡିଲିଟ କରିବେ?</string>
-    <string name="home_delete_text">ଏହାକୁ ଫେରାଇ ହେବ ନାହିଁ</string>
-    <string name="home_cancel">ବାତିଲ କରନ୍ତୁ</string>
-    <string name="home_tip_home">ଆପଣଙ୍କ ସମସ୍ତ ଧ୍ୟାନ ସାଧନା</string>
-    <string name="home_tip_sit">ନୂଆ ସାଧନା ଆରମ୍ଭ କରନ୍ତୁ</string>
-    <string name="home_tip_progress">ସମୟ ସହ ଆପଣଙ୍କ ପ୍ରଗତି ଦେଖନ୍ତୁ</string>
-    <string name="home_tip_skip">ଛାଡ଼ନ୍ତୁ</string>
-    <string name="home_tip_next">ପରବର୍ତ୍ତୀ</string>
-    <string name="home_tip_done">ହୋଇଗଲା</string>
-    <string name="calendar_back">ପଛକୁ</string>
-    <string name="calendar_streak">ସପ୍ତାହର ଧାରା</string>
-    <string name="calendar_day_morning">%1$s, ସକାଳ</string>
-    <string name="calendar_day_evening">%1$s, ସନ୍ଧ୍ୟା</string>
-    <string name="calendar_day_both">%1$s, ସକାଳ ଓ ସନ୍ଧ୍ୟା</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d ସପ୍ତାହର ଧାରା</item>
-        <item quantity="other">%1$d ସପ୍ତାହର ଧାରା</item>
-    </plurals>
 </resources>
