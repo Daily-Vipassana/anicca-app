@@ -18,12 +18,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,10 +48,14 @@ import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
 
-/** The player: TIME SAT, the sections, Skip and Pause; when paused, RESUME and FINISH; the end sheet on top. */
+/**
+ * The player: TIME SAT, the sections, Skip and Pause; when paused, RESUME and FINISH; the end sheet on top.
+ * While [saving], only a spinner in the FINISH button.
+ */
 @Composable
 fun PlayerScreen(
     session: TimedSession,
+    saving: Boolean,
     showEndSheet: Boolean,
     actions: PlayerActions,
     modifier: Modifier = Modifier,
@@ -63,12 +69,16 @@ fun PlayerScreen(
                 .padding(start = AppSpace.LG, end = AppSpace.LG, top = AppSpace.MD, bottom = AppSpace.XXL),
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = actions.onMinimise) {
-                    Icon(
-                        painterResource(R.drawable.ic_chevron_down),
-                        stringResource(R.string.player_minimise),
-                        tint = AppColors.DarkText,
-                    )
+                if (saving) {
+                    Spacer(Modifier.minimumInteractiveComponentSize())
+                } else {
+                    IconButton(onClick = actions.onMinimise) {
+                        Icon(
+                            painterResource(R.drawable.ic_chevron_down),
+                            stringResource(R.string.player_minimise),
+                            tint = AppColors.DarkText,
+                        )
+                    }
                 }
                 Text(
                     stringResource(if (paused) R.string.player_paused else R.string.player_headline),
@@ -100,7 +110,7 @@ fun PlayerScreen(
             }
             Spacer(Modifier.weight(1f))
             val next = session.next
-            if (!paused && next != null) {
+            if (!paused && !saving && next != null) {
                 OutlinedButton(
                     onClick = actions.onSkip,
                     shape = AppShape.Base,
@@ -117,7 +127,22 @@ fun PlayerScreen(
                 }
                 Spacer(Modifier.height(AppSpace.XL))
             }
-            if (paused) {
+            if (saving) {
+                val label = stringResource(R.string.player_saving)
+                Box(
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .size(AppSize.PlayerButton)
+                        .border(BorderStroke(AppSize.Hairline * 2, AppColors.DarkText), AppShape.Pill),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator(
+                        color = AppColors.DarkText,
+                        strokeWidth = AppSize.ProgressTrack,
+                        modifier = Modifier.size(AppSize.Icon).semantics { contentDescription = label },
+                    )
+                }
+            } else if (paused) {
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(AppSpace.XXL, Alignment.CenterHorizontally),

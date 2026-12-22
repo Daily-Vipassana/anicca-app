@@ -6,8 +6,11 @@ import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeSittingDocs
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.time.Clock
@@ -122,6 +125,30 @@ class CloudSittingRepositoryTest {
             assertThat(doc.createdAtMs).isEqualTo(created)
             assertThat(doc.updatedAtMs).isEqualTo(now.toEpochMilli())
             assertThat(doc.startedAtMs).isEqualTo(Instant.parse("2026-12-13T07:00:00Z").toEpochMilli())
+        }
+
+    @Test
+    fun `a new sitting is saved without waiting for the server`() =
+        runTest {
+            // Like Firestore: asking for a sitting the phone does not have waits for the server.
+            val noAnswer =
+                object : SittingDocs by docs {
+                    override fun one(
+                        uid: String,
+                        id: String,
+                    ): Flow<SittingDoc?> = docs.one(uid, id).filterNotNull()
+                }
+
+            withTimeout(1_000) {
+                CloudSittingRepository(auth, noAnswer, clock).add(sitting("a", "2026-12-13T06:00:00Z"))
+            }
+
+            val doc =
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("a")
+            assertThat(doc.createdAtMs).isEqualTo(now.toEpochMilli())
+            assertThat(doc.updatedAtMs).isEqualTo(now.toEpochMilli())
         }
 
     @Test
