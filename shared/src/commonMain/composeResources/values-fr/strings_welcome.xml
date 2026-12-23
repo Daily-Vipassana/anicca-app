@@ -3,6 +3,7 @@
     <string name="welcome_name">Anicca</string>
     <string name="welcome_tagline">Gardez votre pratique de Vipassana vivante</string>
     <string name="welcome_continue">Continuer avec Google</string>
+    <string name="welcome_continue_apple">Continuer avec Apple</string>
     <string name="welcome_signing_in">Connexion</string>
     <string name="welcome_failed">Connexion impossible, réessayez</string>
     <string name="welcome_disclaimer">Cette app n'est pas officielle et n'est pas affiliée à Dhamma.org ni au Vipassana Research Institute</string>

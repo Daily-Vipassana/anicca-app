@@ -1,10 +1,16 @@
 package com.dalmia.anicca.ui.welcome
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -49,7 +55,7 @@ class WelcomeScreenTest {
 
     @Test
     fun `shows the name, tagline, button and disclaimer`() {
-        compose.setContent { AniccaTheme { WelcomeScreen(signingIn = false, failed = false, onContinue = {}) } }
+        compose.setContent { AniccaTheme { WelcomeScreen(signingIn = null, failed = false, onContinue = {}) } }
 
         compose.onNodeWithText("Anicca").assertIsDisplayed()
         compose.onNodeWithText("Keep your Vipassana practice alive").assertIsDisplayed()
@@ -62,7 +68,15 @@ class WelcomeScreenTest {
 
     @Test
     fun `the button can't be tapped twice while signing in`() {
-        compose.setContent { AniccaTheme { WelcomeScreen(signingIn = true, failed = false, onContinue = {}) } }
+        compose.setContent {
+            AniccaTheme {
+                WelcomeScreen(
+                    signingIn = SignInWay.Google,
+                    failed = false,
+                    onContinue = {},
+                )
+            }
+        }
 
         compose.onNodeWithText("Continue with Google").assertIsNotEnabled()
         compose.onNodeWithContentDescription("Signing in").assertIsDisplayed()
@@ -186,5 +200,73 @@ class WelcomeScreenTest {
         compose.mainClock.advanceTimeByFrame()
 
         compose.onNodeWithText("Could not sign in, try again").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Android shows no Apple button`() {
+        showRoute(FakeAuthRepository(), FakeNavigator())
+
+        compose.onNodeWithText("Continue with Google").assertIsDisplayed()
+        compose.onNodeWithText("Continue with Apple").assertDoesNotExist()
+    }
+
+    @Test
+    fun `continuing with Apple signs in and opens Home`() {
+        val auth = FakeAuthRepository(SignInResult.SignedIn, offersApple = true)
+        val navigator = FakeNavigator()
+        showRoute(auth, navigator)
+
+        compose.onNodeWithText("Continue with Apple").performClick()
+        compose.waitForIdle()
+
+        assertThat(auth.appleSignInCalls).isEqualTo(1)
+        assertThat(auth.signInCalls).isEqualTo(0)
+        assertThat(navigator.visited).containsExactly("home")
+    }
+
+    @Test
+    fun `while Apple signs in, both buttons wait and only Apple's shows the spinner`() {
+        compose.setContent {
+            AniccaTheme {
+                WelcomeScreen(signingIn = SignInWay.Apple, failed = false, onContinue = {}, onApple = {})
+            }
+        }
+
+        compose.onNodeWithText("Continue with Apple").assertIsNotEnabled()
+        compose.onNodeWithText("Continue with Google").assertIsNotEnabled()
+        compose.onAllNodesWithContentDescription("Signing in").assertCountEquals(1)
+        compose
+            .onNode(hasText("Continue with Apple") and hasAnyDescendant(hasContentDescription("Signing in")))
+            .assertExists()
+    }
+
+    @Test
+    fun `while Google signs in, the Apple button shows no spinner`() {
+        compose.setContent {
+            AniccaTheme {
+                WelcomeScreen(signingIn = SignInWay.Google, failed = false, onContinue = {}, onApple = {})
+            }
+        }
+
+        compose
+            .onNode(hasText("Continue with Google") and hasAnyDescendant(hasContentDescription("Signing in")))
+            .assertExists()
+        compose.onAllNodesWithContentDescription("Signing in").assertCountEquals(1)
+    }
+
+    @Test
+    fun `a failed Apple sign-in shows the same message, and closing Apple's sheet shows nothing`() {
+        val auth = FakeAuthRepository(SignInResult.Failed, offersApple = true)
+        showRoute(auth, FakeNavigator())
+
+        compose.onNodeWithText("Continue with Apple").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Could not sign in, try again").assertIsDisplayed()
+
+        auth.signInResult = SignInResult.Cancelled
+        compose.onNodeWithText("Continue with Apple").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Could not sign in, try again").assertDoesNotExist()
+        compose.onNodeWithText("Continue with Apple").assertIsEnabled()
     }
 }

@@ -3,6 +3,7 @@
     <string name="welcome_name">Anicca</string>
     <string name="welcome_tagline">अपना विपश्यना अभ्यास जारी रक्खो</string>
     <string name="welcome_continue">Google कन्नै अग्गें चलो</string>
+    <string name="welcome_continue_apple">Apple कन्नै अग्गें चलो</string>
     <string name="welcome_signing_in">साइन इन होआ करदा ऐ</string>
     <string name="welcome_failed">साइन इन नेईं होई सकेआ, फ्ही कोशश करो</string>
     <string name="welcome_disclaimer">एह इक अनधिकृत ऐप ऐ, Dhamma.org जां विपश्यना विशोधन विन्यास कन्नै जुड़े दा नेईं</string>

@@ -90,14 +90,22 @@ class FakeSittingRepository : SittingRepository {
 class FakeAuthRepository(
     /** How the Google sheet ends: SignedIn = picks an account. */
     var signInResult: SignInResult = SignInResult.SignedIn,
+    override val offersApple: Boolean = false,
 ) : AuthRepository {
     val current = MutableStateFlow<User?>(null)
     var signInCalls = 0
+    var appleSignInCalls = 0
 
     override val user: Flow<User?> = current
 
     override suspend fun signIn(): SignInResult {
         signInCalls++
+        if (signInResult == SignInResult.SignedIn) current.value = USER
+        return signInResult
+    }
+
+    override suspend fun signInWithApple(): SignInResult {
+        appleSignInCalls++
         if (signInResult == SignInResult.SignedIn) current.value = USER
         return signInResult
     }

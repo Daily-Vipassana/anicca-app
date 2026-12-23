@@ -8,6 +8,7 @@ import com.dalmia.anicca.domain.User
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.auth.UserProfileChangeRequest
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.app
 import dev.gitlive.firebase.crashlytics.crashlytics
@@ -31,11 +32,12 @@ import swiftPMImport.anicca.shared.GIDSignIn
 import swiftPMImport.anicca.shared.GIDSignInResult
 import swiftPMImport.anicca.shared.kGIDSignInErrorCodeCanceled
 import swiftPMImport.anicca.shared.kGIDSignInErrorDomain
+import swiftPMImport.dev.gitlive.firebase.auth.FIRAuth
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /**
- * Google sign-in through Firebase Auth, on the iPhone.
+ * Google and Apple sign-in through Firebase Auth, on the iPhone. Apple's sheet is in IosAppleSignIn.kt.
  *
  * 1. Google's sign-in page (GIDSignIn) opens over the app and returns a Google ID token and access token.
  * 2. Firebase Auth turns them into a Firebase user, the same user id as on Android.
@@ -54,8 +56,26 @@ class IosGoogleAuth(
         }
 
     override suspend fun signIn(): SignInResult =
-        try {
+        signInWith {
             firebase.signInWithCredential(googleCredential(showPicker())).await()
+        }
+
+    override val offersApple = true
+
+    override suspend fun signInWithApple(): SignInResult =
+        signInWith {
+            val apple = askApple()
+            val user = checkNotNull(firebase.signInWithCredential(apple.credential).await().user)
+            // Apple gives the name only once, and Firebase does not keep it on its own.
+            if (user.displayName.isNullOrBlank() && apple.name != null) {
+                user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(apple.name).build()).await()
+                user.reload().await()
+            }
+        }
+
+    private suspend fun signInWith(signIn: suspend () -> Unit): SignInResult =
+        try {
+            signIn()
             SignInResult.SignedIn
         } catch (_: SignInCancelled) {
             SignInResult.Cancelled
@@ -74,13 +94,28 @@ class IosGoogleAuth(
         GIDSignIn.sharedInstance.signOut()
     }
 
+    /** Set by [confirmAccount] for an Apple account, used by [deleteUser]. */
+    private var appleCode: String? = null
+
     /**
-     * Google confirms the signed-in person again, so Firebase lets the account be deleted.
-     * Quietly with the Google account already on the phone, else with Google's sign-in page.
-     * False if the person closed Google's page; any other failure throws.
+     * Google or Apple confirms the signed-in person again, so Firebase lets the account be deleted.
+     * Google quietly with the Google account already on the phone, else with Google's sign-in page.
+     * Apple always with its sheet, which also gives the code to revoke the app's access.
+     * False if the person closed the page; any other failure throws.
      */
     suspend fun confirmAccount(): Boolean {
         val user = checkNotNull(firebase.currentUser) { "Not signed in" }
+        if (user.providerData.any { it.providerId == APPLE }) {
+            val apple =
+                try {
+                    askApple()
+                } catch (_: SignInCancelled) {
+                    return false
+                }
+            user.reauthenticate(apple.credential).await()
+            appleCode = apple.authorizationCode
+            return true
+        }
         val google =
             try {
                 quietOrAsk(::quietUser, ::showPicker)
@@ -91,10 +126,28 @@ class IosGoogleAuth(
         return true
     }
 
-    /** Deletes the Firebase account, then forgets the Google account like [signOut]. */
+    /**
+     * For an Apple account, first stops Apple's sign-in for this app, as Apple asks of apps that delete
+     * accounts. Then deletes the Firebase account, and forgets the Google account like [signOut].
+     */
     suspend fun deleteUser() {
+        appleCode?.let { revokeApple(it) }
+        appleCode = null
         checkNotNull(firebase.currentUser).delete().await()
         GIDSignIn.sharedInstance.signOut()
+    }
+
+    /** A failure here does not stop the deletion: the person's data goes either way. */
+    private suspend fun revokeApple(code: String) {
+        val error =
+            suspendCancellableCoroutine { cont ->
+                FIRAuth.auth().revokeTokenWithAuthorizationCode(code) { error: NSError? -> cont.resume(error) }
+            }
+        if (error !=
+            null
+        ) {
+            logWarning(TAG, "Revoking Apple sign-in failed", IllegalStateException(error.localizedDescription))
+        }
     }
 
     private suspend fun showPicker(): GIDGoogleUser {
@@ -128,6 +181,7 @@ class IosGoogleAuth(
 
     private companion object {
         const val TAG = "IosGoogleAuth"
+        const val APPLE = "apple.com"
     }
 }
 

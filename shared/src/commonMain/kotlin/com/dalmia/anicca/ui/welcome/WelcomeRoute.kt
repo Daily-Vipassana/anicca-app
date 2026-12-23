@@ -20,8 +20,8 @@ import kotlinx.coroutines.launch
 const val FAILED_MESSAGE_MILLIS = 4_000L
 
 /**
- * Welcome: Google sign-in is the only way in. On success, Home, or first the language screen when the
- * account has no language saved. If the person closes Google's sheet, stay.
+ * Welcome: Google sign-in, and on iPhone also Apple sign-in. On success, Home, or first the language screen when the
+ * account has no language saved. If the person closes Google's or Apple's sheet, stay.
  * If sign-in fails, stay and say so at the top for a few seconds.
  */
 @Composable
@@ -32,7 +32,7 @@ fun WelcomeRoute(
     val container = LocalAppContainer.current
     val auth = container.auth
     val scope = rememberCoroutineScope()
-    var signingIn by remember { mutableStateOf(false) }
+    var signingIn by remember { mutableStateOf<SignInWay?>(null) }
     var failed by remember { mutableStateOf(false) }
     var choosingLanguage by rememberSaveable { mutableStateOf(false) }
 
@@ -57,7 +57,7 @@ fun WelcomeRoute(
     // and stops the sign-in below before it opens Home. Already signed in here means that happened.
     LaunchedEffect(Unit) {
         if (auth.user.first() != null) {
-            signingIn = true
+            signingIn = SignInWay.Google
             openApp()
         }
     }
@@ -67,31 +67,35 @@ fun WelcomeRoute(
         return
     }
 
+    fun signIn(way: SignInWay) {
+        signingIn = way
+        failed = false
+        scope.launch {
+            val result = if (way == SignInWay.Apple) auth.signInWithApple() else auth.signIn()
+            when (result) {
+                // The spinner stays until Home replaces this screen. On a new phone, the
+                // account's settings arrive first, so Home opens with the right tips and theme.
+                SignInResult.SignedIn -> {
+                    openApp()
+                }
+
+                SignInResult.Cancelled -> {
+                    signingIn = null
+                }
+
+                SignInResult.Failed -> {
+                    signingIn = null
+                    failed = true
+                }
+            }
+        }
+    }
+
     WelcomeScreen(
         signingIn = signingIn,
         failed = failed,
-        onContinue = {
-            signingIn = true
-            failed = false
-            scope.launch {
-                when (auth.signIn()) {
-                    // The spinner stays until Home replaces this screen. On a new phone, the
-                    // account's settings arrive first, so Home opens with the right tips and theme.
-                    SignInResult.SignedIn -> {
-                        openApp()
-                    }
-
-                    SignInResult.Cancelled -> {
-                        signingIn = false
-                    }
-
-                    SignInResult.Failed -> {
-                        signingIn = false
-                        failed = true
-                    }
-                }
-            }
-        },
+        onContinue = { signIn(SignInWay.Google) },
+        onApple = if (auth.offersApple) ({ signIn(SignInWay.Apple) }) else null,
         modifier = modifier,
     )
 }

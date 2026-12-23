@@ -3,6 +3,7 @@
     <string name="welcome_name">Anicca</string>
     <string name="welcome_tagline">Поддерживайте свою практику Випассаны</string>
     <string name="welcome_continue">Продолжить с Google</string>
+    <string name="welcome_continue_apple">Продолжить с Apple</string>
     <string name="welcome_signing_in">Вход</string>
     <string name="welcome_failed">Не удалось войти, попробуйте ещё раз</string>
     <string name="welcome_disclaimer">Это неофициальное приложение, не связанное с Dhamma.org или Vipassana Research Institute</string>

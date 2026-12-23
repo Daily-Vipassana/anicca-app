@@ -3,6 +3,7 @@
     <string name="welcome_name">Anicca</string>
     <string name="welcome_tagline">നിങ്ങളുടെ വിപസ്സന പരിശീലനം സജീവമായി നിലനിർത്തൂ</string>
     <string name="welcome_continue">Google ഉപയോഗിച്ച് തുടരുക</string>
+    <string name="welcome_continue_apple">Apple ഉപയോഗിച്ച് തുടരുക</string>
     <string name="welcome_signing_in">സൈൻ ഇൻ ചെയ്യുന്നു</string>
     <string name="welcome_failed">സൈൻ ഇൻ ചെയ്യാനായില്ല, വീണ്ടും ശ്രമിക്കുക</string>
     <string name="welcome_disclaimer">ഇതൊരു അനൗദ്യോഗിക ആപ്പാണ്, Dhamma.org-മായോ Vipassana Research Institute-മായോ ബന്ധമില്ല</string>

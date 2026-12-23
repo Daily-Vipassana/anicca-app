@@ -3,6 +3,7 @@
     <string name="welcome_name">Anicca</string>
     <string name="welcome_tagline">ヴィパッサナーの実践を続けよう</string>
     <string name="welcome_continue">Google で続ける</string>
+    <string name="welcome_continue_apple">Apple で続ける</string>
     <string name="welcome_signing_in">ログイン中</string>
     <string name="welcome_failed">ログインできませんでした。もう一度お試しください</string>
     <string name="welcome_disclaimer">これは非公式のアプリで、Dhamma.org および Vipassana Research Institute とは関係ありません</string>

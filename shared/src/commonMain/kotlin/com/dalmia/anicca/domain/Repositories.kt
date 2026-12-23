@@ -31,6 +31,11 @@ interface AuthRepository {
 
     suspend fun signIn(): SignInResult
 
+    /** Whether the welcome screen offers Continue with Apple. iPhone only. */
+    val offersApple: Boolean get() = false
+
+    suspend fun signInWithApple(): SignInResult = SignInResult.Failed
+
     suspend fun signOut()
 }
 
