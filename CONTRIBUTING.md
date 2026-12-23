@@ -66,6 +66,6 @@ When you open the repo, Claude Code offers to install the ponytail plugin.
 
 ## 9. Licence
 
-The code is under the MIT licence, with extra terms: the code, and anything made from it, may not be used to train AI. The full text is in [LICENSE](LICENSE).
+The code is under the MIT NON-AI License: the code, and anything made from it, may not be used to train AI. The full text is in [LICENSE](LICENSE).
 
 By opening a pull request, you agree that your contribution is under this licence.

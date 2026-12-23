@@ -6,4 +6,4 @@ Unofficial. Not affiliated with Dhamma.org.
 
 **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Licence:** MIT, with extra terms that forbid using the code to train AI. See [LICENSE](LICENSE).
+**Licence:** MIT NON-AI License, which forbids using the code to train AI. See [LICENSE](LICENSE).
