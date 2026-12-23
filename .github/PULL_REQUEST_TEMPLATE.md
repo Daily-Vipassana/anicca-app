@@ -1,3 +1,6 @@
+Fixes #
+<!-- List every issue this PR solves, one line each: Fixes #<number> -->
+
 ## What and why
 <!-- One or two plain sentences. Which v1 slice or fix is this? -->
 

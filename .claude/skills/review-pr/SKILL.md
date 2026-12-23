@@ -12,6 +12,7 @@ You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag
 - `gh pr diff <N>`: the full diff.
 - Read `AGENTS.md`, plus `design/mockups/<feature>/index.md` and its PNGs for any UI change.
 - Read the changed files in full when the diff alone is unclear.
+- On a PR from a fork, the PR's files are in `pr-head/`. Read the changed files there.
 
 ## 2. Check, in this order
 
@@ -60,6 +61,10 @@ You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag
 - Work on the main thread (Room, file I/O).
 - Missing permissions: `POST_NOTIFICATIONS`, exact alarms, foreground service type `mediaPlayback`.
 - Audio focus and interruptions; process death during playback.
+
+**G. Simpler and not repeated**
+- What can be deleted or done more simply: code nobody needs yet, a helper the standard library or an existing dependency already gives, an abstraction with only one use.
+- Code that already exists in the repo. Search for it (grep for similar function names and logic) and point to the existing code.
 
 ## 3. Comment
 - **Inline comments** only for real problems, on the exact line.

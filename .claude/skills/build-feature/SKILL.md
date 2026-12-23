@@ -47,7 +47,9 @@ Follow these steps in order. Don't skip any.
 
 ## 8. PR
 - Push the branch.
+- Find or create the issues this PR solves, as AGENTS.md §10 says.
 - `gh pr create`, filling in `.github/PULL_REQUEST_TEMPLATE.md` completely:
+  - `Fixes #<number>` for each issue it solves
   - link to the mockups
   - emulator test steps for Aman
   - phone checklist items

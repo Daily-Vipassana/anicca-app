@@ -12,6 +12,9 @@ scripts/check-pr-rules.sh "${BASE_REF:-origin/main}"
 step "Changelog page script"
 scripts/test-append-changelog.sh
 
+step "PR rules script"
+scripts/test-check-pr-rules.sh
+
 step "Firebase config"
 scripts/google-services.sh
 
@@ -25,7 +28,7 @@ step "Unit, Robolectric and Compose UI tests (app and shared) + coverage gate"
 ./gradlew --quiet testDebugUnitTest :shared:testAndroidHostTest :app:koverVerifyLogic :app:koverHtmlReportLogic
 
 step "Shared code builds and its tests pass for iPhone"
-./gradlew --quiet :shared:iosSimulatorArm64Test
+if xcodebuild -version >/dev/null 2>&1; then ./gradlew --quiet :shared:iosSimulatorArm64Test; else echo "Skipped: needs a Mac with Xcode"; fi
 
 step "Debug APK"
 ./gradlew --quiet assembleDebug

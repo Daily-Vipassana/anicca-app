@@ -1,15 +1,7 @@
 name: release
 
-# Every merge to main builds the release APK and app bundle (.aab) and attaches both to a
-# GitHub pre-release: the APK for Aman's phone, the .aab for him to upload to Play Console.
-# Both are signed with the upload key from these secrets, and the job fails without them:
-# RELEASE_KEYSTORE_BASE64, RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD.
-#
-# The ios job then adds the iPhone app (.ipa) to the same pre-release, for Aman to upload to
-# App Store Connect with Apple's Transporter app. It needs these secrets and fails without them:
-# GOOGLE_SERVICE_INFO_PLIST, IOS_DIST_CERT_P12_BASE64, IOS_DIST_CERT_PASSWORD (Apple Distribution
-# certificate), ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API key, so Xcode can
-# fetch the App Store signing profiles for the app and the widget).
+# Every merge to main builds the signed Android APK and app bundle and the signed iPhone app,
+# and attaches them to a GitHub pre-release. The secrets it needs are in docs/environment.md.
 on:
   push:
     branches: [main]
