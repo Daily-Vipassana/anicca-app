@@ -4,6 +4,12 @@ name: release
 # GitHub pre-release: the APK for Aman's phone, the .aab for him to upload to Play Console.
 # Both are signed with the upload key from these secrets, and the job fails without them:
 # RELEASE_KEYSTORE_BASE64, RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD.
+#
+# The ios job then adds the iPhone app (.ipa) to the same pre-release, for Aman to upload to
+# App Store Connect with Apple's Transporter app. It needs these secrets and fails without them:
+# GOOGLE_SERVICE_INFO_PLIST, IOS_DIST_CERT_P12_BASE64, IOS_DIST_CERT_PASSWORD (Apple Distribution
+# certificate), ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API key, so Xcode can
+# fetch the App Store signing profiles for the app and the widget).
 on:
   push:
     branches: [main]
@@ -63,3 +69,80 @@ jobs:
           gh release create "$TAG" "anicca-${TAG}.apk" "anicca-${TAG}.aab" --prerelease --target "$GITHUB_SHA" \
             --title "Test build ${{ github.run_number }}" \
             --notes "APK: install on your phone and run the phone checklist. AAB: upload to Play Console. Commit: ${GITHUB_SHA::7}"
+
+  ios:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Check the secrets
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+          IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for name in GOOGLE_SERVICE_INFO_PLIST IOS_DIST_CERT_P12_BASE64 IOS_DIST_CERT_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The $name secret is missing. App Store Connect only accepts a signed iPhone app."
+              exit 1
+            fi
+          done
+      - name: Firebase config
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: scripts/google-services.sh
+      - name: Use the newest Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+      - name: Install the signing certificate and API key
+        env:
+          IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          security create-keychain -p ci "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p ci "$keychain"
+          echo "$IOS_DIST_CERT_P12_BASE64" | base64 -d > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" -k "$keychain" -P "$IOS_DIST_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc_key.p8"
+      # Built unsigned, then signed for the App Store when exported: Apple's automatic signing
+      # only signs an archive for a registered iPhone, and the team has none.
+      - name: Build the iPhone app
+        run: |
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme Anicca -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} archive
+      - name: Sign it for the App Store
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
+            -exportOptionsPlist iosApp/ExportOptions.plist -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Add it to the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: build-${{ github.run_number }}
+        run: |
+          cp "$RUNNER_TEMP/export/Anicca.ipa" "anicca-${TAG}.ipa"
+          gh release upload "$TAG" "anicca-${TAG}.ipa"
+          gh release edit "$TAG" --notes "APK: install on your phone and run the phone checklist. AAB: upload to Play Console. IPA: upload to App Store Connect with Transporter. Commit: ${GITHUB_SHA::7}"
+      - name: Remove the signing keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true
