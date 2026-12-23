@@ -30,17 +30,24 @@ import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.testing.TestClock
 import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.minus
+import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.time.Clock
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w390dp-h844dp")
@@ -48,10 +55,11 @@ class SittingScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val zone = ZoneId.of("Asia/Kolkata")
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
 
     /** Friday 18 December 2026, 9:00 AM. */
-    private val clock = Clock.fixed(LocalDateTime.parse("2026-12-18T09:00").atZone(zone).toInstant(), zone)
+    private val clock =
+        TestClock(LocalDateTime.parse("2026-12-18T09:00").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE), zone)
     private val container = FakeAppContainer(clock = clock)
     private val navigator = FakeNavigator()
 
@@ -62,7 +70,7 @@ class SittingScreenTest {
         partSeconds: Map<Section, Long>? = null,
     ) = Sitting(
         id = id,
-        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        startedAt = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
         timeSatSeconds = seconds,
         source = SittingSource.PLAYER,
         partSeconds = partSeconds,
@@ -104,7 +112,16 @@ class SittingScreenTest {
 
     /** One sitting a week for the [weeks] weeks before this one. */
     private fun weeksBefore(weeks: Long) =
-        (1L..weeks).map { sitting("w$it", LocalDateTime.parse("2026-12-08T06:00").minusWeeks(it - 1).toString(), 600) }
+        (1L..weeks).map {
+            sitting(
+                "w$it",
+                LocalDateTime(
+                    LocalDate.parse("2026-12-08").minus(it - 1, DateTimeUnit.WEEK),
+                    LocalTime(6, 0),
+                ).toString(),
+                600,
+            )
+        }
 
     @Test
     fun `the first sitting of a 10th week in a row shows the streak banner`() {

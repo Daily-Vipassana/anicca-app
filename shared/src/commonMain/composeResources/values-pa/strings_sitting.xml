@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">ਵਾਪਸ</string>
+    <string name="sitting_share">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="sitting_done">ਹੋ ਗਿਆ</string>
+    <string name="sitting_time">ਸਮਾਂ</string>
+    <string name="share_title">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="share_close">ਬੰਦ ਕਰੋ</string>
+    <string name="share_share">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="share_save">ਤਸਵੀਰ ਸੰਭਾਲੋ</string>
+    <string name="share_saved">ਗੈਲਰੀ ਵਿੱਚ ਸੰਭਾਲੀ ਗਈ</string>
+    <string name="share_photos_off_title">Photos ਤੱਕ ਪਹੁੰਚ ਦਿਓ</string>
+    <string name="share_photos_off_message">ਤਸਵੀਰਾਂ ਸੰਭਾਲਣ ਲਈ, Settings ਵਿੱਚ Anicca ਨੂੰ Photos ਵਿੱਚ ਜੋੜਨ ਦਿਓ</string>
+    <string name="share_photos_not_now">ਹੁਣ ਨਹੀਂ</string>
+    <string name="share_photos_open_settings">Settings ਖੋਲ੍ਹੋ</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca ਨਾਲ ਮੇਰਾ ਰੋਜ਼ਾਨਾ ਵਿਪੱਸਨਾ ਅਭਿਆਸ ਜਾਰੀ ਹੈ, ਪੁਰਾਣੇ ਸਾਧਕਾਂ ਲਈ ਇੱਕ ਮੁਫ਼ਤ ਐਪ\n%1$s</string>
+    <string name="sitting_title_morning">ਸਵੇਰ ਦੀ ਸਾਧਨਾ</string>
+    <string name="sitting_title_afternoon">ਦੁਪਹਿਰ ਦੀ ਸਾਧਨਾ</string>
+    <string name="sitting_title_evening">ਸ਼ਾਮ ਦੀ ਸਾਧਨਾ</string>
+    <string name="sitting_title_night">ਰਾਤ ਦੀ ਸਾਧਨਾ</string>
+    <string name="share_headline_morning">ਸਵੇਰ ਦੀ ਵਿਪੱਸਨਾ</string>
+    <string name="share_headline_afternoon">ਦੁਪਹਿਰ ਦੀ ਵਿਪੱਸਨਾ</string>
+    <string name="share_headline_evening">ਸ਼ਾਮ ਦੀ ਵਿਪੱਸਨਾ</string>
+    <string name="share_headline_night">ਰਾਤ ਦੀ ਵਿਪੱਸਨਾ</string>
+</resources>

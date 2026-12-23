@@ -33,6 +33,15 @@ onFlowComplete:
     clearState: true
 - startRecording: 22-language
 - tapOn: "Continue with Google"
+# Google may ask which account to use: pick the one on this emulator
+- extendedWaitUntil:
+    visible: "Choose an account|Choose your language|Progress"
+    timeout: 15000
+- runFlow:
+    when:
+      visible: "Choose an account"
+    commands:
+      - tapOn: ".*@.*"
 - extendedWaitUntil:
     visible: "Choose an account|Choose your language|Progress|प्रगति"
     timeout: 20000

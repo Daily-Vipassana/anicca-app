@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">Voltar</string>
+    <string name="sitting_share">Compartilhar</string>
+    <string name="sitting_done">Concluir</string>
+    <string name="sitting_time">Tempo</string>
+    <string name="share_title">Compartilhar</string>
+    <string name="share_close">Fechar</string>
+    <string name="share_share">Compartilhar</string>
+    <string name="share_save">Salvar imagem</string>
+    <string name="share_saved">Salva na Galeria</string>
+    <string name="share_photos_off_title">Permitir acesso a Fotos</string>
+    <string name="share_photos_off_message">Para salvar imagens, permita que o Anicca adicione a Fotos em Ajustes</string>
+    <string name="share_photos_not_now">Agora não</string>
+    <string name="share_photos_open_settings">Abrir Ajustes</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Mantendo minha prática diária de Vipassana com o Anicca, um app gratuito para alunos antigos\n%1$s</string>
+    <string name="sitting_title_morning">Meditação da manhã</string>
+    <string name="sitting_title_afternoon">Meditação da tarde</string>
+    <string name="sitting_title_evening">Meditação da noite</string>
+    <string name="sitting_title_night">Meditação noturna</string>
+    <string name="share_headline_morning">Vipassana da manhã</string>
+    <string name="share_headline_afternoon">Vipassana da tarde</string>
+    <string name="share_headline_evening">Vipassana da noite</string>
+    <string name="share_headline_night">Vipassana noturno</string>
+</resources>

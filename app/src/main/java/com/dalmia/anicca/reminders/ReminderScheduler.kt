@@ -4,10 +4,11 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import com.dalmia.anicca.PhoneClock
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSlot
 import com.dalmia.anicca.domain.Reminders
-import java.time.Clock
+import com.dalmia.anicca.domain.ZonedClock
 
 /**
  * Sets one alarm per reminder slot. Alarms are inexact but allowed while the phone dozes,
@@ -15,7 +16,7 @@ import java.time.Clock
  */
 class ReminderScheduler(
     private val context: Context,
-    private val clock: Clock = Clock.systemDefaultZone(),
+    private val clock: ZonedClock = PhoneClock,
 ) {
     private val alarms: AlarmManager = context.getSystemService(AlarmManager::class.java)
 
@@ -28,12 +29,12 @@ class ReminderScheduler(
         slot: ReminderSlot,
     ) {
         val reminder = Reminders.reminderFor(settings, slot)
-        val at = Reminders.nextFireTime(reminder, clock.instant(), clock.zone)
+        val at = Reminders.nextFireTime(reminder, clock.now(), clock.zone)
         val alarm = pendingIntent(context, slot)
         if (at == null) {
             alarms.cancel(alarm)
         } else {
-            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toEpochMilli(), alarm)
+            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toEpochMilliseconds(), alarm)
         }
     }
 

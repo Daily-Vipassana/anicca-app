@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">واپس</string>
+    <string name="profile_reminders">یاد دہانیاں</string>
+    <string name="profile_theme">تھیم</string>
+    <string name="profile_theme_light">لائٹ</string>
+    <string name="profile_theme_dark">ڈارک</string>
+    <string name="profile_theme_device">ڈیوائس</string>
+    <string name="profile_language">زبان</string>
+    <string name="profile_change_language">زبان بدلیں</string>
+    <string name="profile_morning">صبح کا مراقبہ</string>
+    <string name="profile_evening">شام کا مراقبہ</string>
+    <string name="profile_change_time">وقت بدلیں</string>
+    <string name="profile_contribute">تعاون کریں</string>
+    <string name="profile_log_out">لاگ آؤٹ</string>
+    <string name="profile_more">مزید اختیارات</string>
+    <string name="profile_log_out_title">کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟</string>
+    <string name="profile_confirm">تصدیق کریں</string>
+    <string name="profile_delete_account">اکاؤنٹ حذف کریں</string>
+    <string name="profile_delete_title">اپنا اکاؤنٹ حذف کریں؟</string>
+    <string name="profile_delete_text">آپ کا اکاؤنٹ اور سارا ڈیٹا ہمیشہ کے لیے حذف ہو جائے گا</string>
+    <string name="profile_cancel">منسوخ کریں</string>
+    <string name="profile_delete">حذف کریں</string>
+    <string name="profile_delete_no_connection">کنکشن نہیں ہے، دوبارہ کوشش کریں</string>
+    <string name="profile_delete_failed">کچھ غلط ہو گیا، دوبارہ کوشش کریں</string>
+</resources>

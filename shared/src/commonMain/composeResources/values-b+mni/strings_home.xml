@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_name">Anicca</string>
+    <string name="home_add">নশামক্না ধ্যান হাপচিল্লু</string>
+    <string name="home_profile">নহাক্কী প্রোফাইল</string>
+    <string name="home_streak">হপ্তা %1$d মখা তানবা</string>
+    <plurals name="home_streak_weeks">
+        <item quantity="other">হপ্তা</item>
+    </plurals>
+    <string name="home_open_calendar">মখা তানবগী কেলেন্দর হাংদোকলু</string>
+    <string name="home_delete">মুত্থৎলু</string>
+    <string name="home_empty_title">নহাক্কী অভ্যাস হৌরু</string>
+    <string name="home_empty_hint">নশাগীদমক পুং অমা</string>
+    <string name="home_empty_start">নহাক্কী অহানবা ধ্যান হৌরু</string>
+    <string-array name="home_day_letters">
+        <item>নিং</item>
+        <item>লৈ</item>
+        <item>য়ু</item>
+        <item>স</item>
+        <item>ই</item>
+        <item>থা</item>
+        <item>নো</item>
+    </string-array>
+    <string name="home_more">ধ্যান অসিগী অহেনবা</string>
+    <string name="home_edit">শেমদোক্লু</string>
+    <string name="home_when_tracked">%1$s · এপতা রেকর্দ তৌবা</string>
+    <string name="home_when_manual">%1$s · নশামক্না হাপচিনবা</string>
+    <string name="home_open_sitting">ধ্যান হাংদোকলু</string>
+    <string name="home_duration">মতম কয়া</string>
+    <string name="home_delete_title">ধ্যান অসি মুত্থৎকদ্রা?</string>
+    <string name="home_delete_text">মসি হন্দোকপা ঙম্লোই</string>
+    <string name="home_cancel">কেন্সেল</string>
+    <string name="home_tip_home">নহাক্কী ধ্যান পুম্নমক</string>
+    <string name="home_tip_sit">অনৌবা ধ্যান অমা হৌরু</string>
+    <string name="home_tip_progress">মতম চৎলিঙৈদা নহাক্কী চাউখৎপা য়েংউ</string>
+    <string name="home_tip_skip">থাদোক্লু</string>
+    <string name="home_tip_next">মথংগী</string>
+    <string name="home_tip_done">লোইরে</string>
+    <string name="calendar_back">হল্লু</string>
+    <string name="calendar_streak">হপ্তা মখা তানবা</string>
+    <string name="calendar_day_morning">%1$s, অয়ুক</string>
+    <string name="calendar_day_evening">%1$s, নুমিদাং</string>
+    <string name="calendar_day_both">%1$s, অয়ুক অমসুং নুমিদাং</string>
+    <plurals name="streak_banner">
+        <item quantity="other">হপ্তা %1$d মখা তানবা</item>
+    </plurals>
+</resources>

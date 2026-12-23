@@ -25,6 +25,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.text.intl.Locale
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Section
@@ -34,6 +35,7 @@ import com.dalmia.anicca.domain.dailyAverageSeconds
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.testing.FakeSittingRepository
+import com.dalmia.anicca.testing.appStringsIn
 import com.dalmia.anicca.ui.common.StreakCardTags
 import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.theme.AniccaTheme
@@ -41,18 +43,18 @@ import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.LightPalette
 import com.dalmia.anicca.ui.theme.NightPalette
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RuntimeEnvironment
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.ZoneId
-import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
 class ProgressScreenTest {
-    private val units by lazy { durationUnits(RuntimeEnvironment.getApplication().resources) }
+    private val units by lazy { durationUnits(appStringsIn()) }
 
     @get:Rule
     val compose = createComposeRule()
@@ -82,7 +84,11 @@ class ProgressScreenTest {
         timed: Boolean = false,
     ) = Sitting(
         id = id,
-        startedAt = LocalDateTime.parse(localStart).atZone(ZoneId.of("Asia/Kolkata")).toInstant(),
+        startedAt =
+            LocalDateTime
+                .parse(
+                    localStart,
+                ).toInstant(TimeZoneContext.System.get("Asia/Kolkata"), TransitionHandler.USE_OFFSET_BEFORE),
         timeSatSeconds = minutes * 60,
         source = if (timed) SittingSource.PLAYER else SittingSource.MANUAL,
         partSeconds =
@@ -693,7 +699,7 @@ class ProgressScreenTest {
 
     @Test
     fun `times are written in hours and minutes, with big hours grouped`() {
-        val us = Locale.US
+        val us = Locale("en-US")
 
         assertThat(progressTime(0, units)).isEqualTo("0m")
         assertThat(progressTime(59, units)).isEqualTo("0m")

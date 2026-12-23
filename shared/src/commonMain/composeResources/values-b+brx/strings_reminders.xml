@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">नोंथाङनि फुङानि ध्यान</string>
+    <string name="reminder_morning_body">सान जागायनायनि सिगां गावनि थाखाय मोनसे घन्टा</string>
+    <string name="reminder_evening_title">नोंथाङनि बेलासिनि ध्यान</string>
+    <string name="reminder_evening_body">मोनसे घन्टा थिरैनाय जों सानखौ जोब</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="one">नोंथाङनि %1$d हप्ता सारिखौ लाखि</item>
+        <item quantity="other">नोंथाङनि %1$d हप्ता सारिखौ लाखि</item>
+    </plurals>
+    <string name="reminder_streak_body">दिनै मोनसे ध्याननो सारिखौ सालाय लांगोन</string>
+</resources>

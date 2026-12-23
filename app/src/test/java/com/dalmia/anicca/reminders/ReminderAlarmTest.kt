@@ -15,20 +15,23 @@ import com.dalmia.anicca.testing.FakeAnalytics
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeReminderSettingsRepository
 import com.dalmia.anicca.testing.FakeSittingRepository
+import com.dalmia.anicca.testing.TestClock
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
-import java.time.Clock
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 @RunWith(AndroidJUnit4::class)
 class ReminderAlarmTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
-    private val zone = ZoneId.of("Asia/Kolkata")
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
     private val notifications = shadowOf(app.getSystemService(NotificationManager::class.java))
     private val alarms = shadowOf(app.getSystemService(AlarmManager::class.java))
     private val settings = FakeReminderSettingsRepository()
@@ -42,7 +45,7 @@ class ReminderAlarmTest {
     }
 
     private fun alarmAt(text: String): ReminderAlarm {
-        val clock = Clock.fixed(LocalDateTime.parse(text).atZone(zone).toInstant(), zone)
+        val clock = TestClock(LocalDateTime.parse(text).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE), zone)
         return ReminderAlarm(
             settings,
             sittings,
@@ -54,14 +57,18 @@ class ReminderAlarmTest {
     }
 
     private fun sitting(text: String) =
-        Sitting(text, LocalDateTime.parse(text).atZone(zone).toInstant(), 3600, SittingSource.PLAYER)
+        Sitting(
+            text,
+            LocalDateTime.parse(text).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
+            3600,
+            SittingSource.PLAYER,
+        )
 
     private fun millis(text: String) =
         LocalDateTime
             .parse(text)
-            .atZone(zone)
-            .toInstant()
-            .toEpochMilli()
+            .toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
+            .toEpochMilliseconds()
 
     @Test
     fun `the morning alarm posts the morning reminder and sets tomorrow's`() =

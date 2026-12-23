@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">아침 명상 시간입니다</string>
+    <string name="reminder_morning_body">하루를 시작하기 전, 나를 위한 한 시간</string>
+    <string name="reminder_evening_title">저녁 명상 시간입니다</string>
+    <string name="reminder_evening_body">고요한 한 시간으로 하루를 마무리하세요</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">%1$d주 연속 기록을 이어가세요</item>
+    </plurals>
+    <string name="reminder_streak_body">오늘 한 번 명상하면 기록이 이어집니다</string>
+</resources>

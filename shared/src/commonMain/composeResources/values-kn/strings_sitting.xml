@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">ಹಿಂದೆ</string>
+    <string name="sitting_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="sitting_done">ಮುಗಿದಿದೆ</string>
+    <string name="sitting_time">ಸಮಯ</string>
+    <string name="share_title">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="share_close">ಮುಚ್ಚಿ</string>
+    <string name="share_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="share_save">ಚಿತ್ರ ಉಳಿಸಿ</string>
+    <string name="share_saved">ಗ್ಯಾಲರಿಗೆ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="share_photos_off_title">Photos ಪ್ರವೇಶ ಅನುಮತಿಸಿ</string>
+    <string name="share_photos_off_message">ಚಿತ್ರಗಳನ್ನು ಉಳಿಸಲು, Settings ನಲ್ಲಿ Anicca ಗೆ Photos ಗೆ ಸೇರಿಸಲು ಅನುಮತಿಸಿ</string>
+    <string name="share_photos_not_now">ಈಗ ಬೇಡ</string>
+    <string name="share_photos_open_settings">Settings ತೆರೆಯಿರಿ</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca ಮೂಲಕ ನನ್ನ ದೈನಂದಿನ ವಿಪಶ್ಯನಾ ಅಭ್ಯಾಸ ಮುಂದುವರಿಸುತ್ತಿದ್ದೇನೆ, ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ಉಚಿತ ಆ್ಯಪ್\n%1$s</string>
+    <string name="sitting_title_morning">ಬೆಳಿಗ್ಗೆಯ ಧ್ಯಾನ</string>
+    <string name="sitting_title_afternoon">ಮಧ್ಯಾಹ್ನದ ಧ್ಯಾನ</string>
+    <string name="sitting_title_evening">ಸಂಜೆಯ ಧ್ಯಾನ</string>
+    <string name="sitting_title_night">ರಾತ್ರಿಯ ಧ್ಯಾನ</string>
+    <string name="share_headline_morning">ಬೆಳಿಗ್ಗೆಯ ವಿಪಶ್ಯನಾ</string>
+    <string name="share_headline_afternoon">ಮಧ್ಯಾಹ್ನದ ವಿಪಶ್ಯನಾ</string>
+    <string name="share_headline_evening">ಸಂಜೆಯ ವಿಪಶ್ಯನಾ</string>
+    <string name="share_headline_night">ರಾತ್ರಿಯ ವಿಪಶ್ಯನಾ</string>
+</resources>

@@ -1,6 +1,5 @@
 package com.dalmia.anicca.ui.welcome
 
-import android.content.Context
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,12 +18,13 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
-import com.dalmia.anicca.R
+import com.dalmia.anicca.shared.resources.Res
+import com.dalmia.anicca.shared.resources.language_title
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.testing.appStringsIn
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -59,7 +59,7 @@ class LanguageScreenTest {
         // The phone is in Hindi, so the heading is the Hindi one
         compose
             .onNodeWithText(
-                ApplicationProvider.getApplicationContext<Context>().getString(R.string.language_title),
+                appStringsIn("hi").getString(Res.string.language_title),
             ).assertIsDisplayed()
         compose.onNodeWithText("Choose your language").assertDoesNotExist()
         compose.onAllNodes(selectableRows)[0].assert(hasText("Hindi")).assertIsSelected()

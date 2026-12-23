@@ -26,14 +26,17 @@ Name: **Anicca** (impermanence). Owner: Aman (`@dalmia`).
 
 ## 3. Architecture
 
-Native Kotlin + Jetpack Compose. AGP 9 with built-in Kotlin. Single `app` module. Package `com.dalmia.anicca`.
+Native Kotlin + Compose Multiplatform (Jetpack Compose on Android). AGP 9 with built-in Kotlin. Package `com.dalmia.anicca`. Two modules:
+
+- `shared`: Kotlin Multiplatform code for both the Android and the iPhone app, in `shared/src/commonMain/`: the screens in `ui` with their text and pictures in `composeResources/`, `domain`, the timed sitting rules in `player`, and the Firestore and DataStore code in `data`. What each phone does its own way (dates, the share sheet, asking for notifications) is in `androidMain/` and `iosMain/`. The rules' tests are in `shared/src/androidHostTest/`; the screens' tests are in `app/src/test/`.
+- `app`: the Android app. `MainActivity`, the Android parts of `data` (Google sign-in, analytics, account deletion steps), the player service and bowl sounds, reminders and the widget, with the text they show in `app/src/main/res/`.
 
 | Package | What goes there | Rules |
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
-| `data` | Firestore (sittings, settings), Room (paused sitting), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
-| `player` | The timed sitting: a foreground service, the bowl sounds, the notification | Keeps time with the screen off |
-| `ui` | Compose screens and view models | No business rules here; call `domain` |
+| `data` | Firestore (sittings, settings), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
+| `player` | The timed sitting: its rules (`shared`), plus a foreground service, the bowl sounds and the notification (`app`) | Keeps time with the screen off |
+| `ui` | Compose screens (`shared`) | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
 
 More in `docs/architecture.md`.
@@ -41,7 +44,7 @@ More in `docs/architecture.md`.
 ## 4. Audio (important)
 
 - The app has **no recordings**. Goenka-ji's recordings are VRI copyright and their terms don't allow copying or sharing them, so they stay out of the app unless VRI gives written permission.
-- The only sounds are our own generated bowls in `app/src/main/res/raw/` (made by `design/tools/sounds/`).
+- The only sounds are our own generated bowls in `app/src/main/res/raw/` and their iPhone copies in `iosApp/Sounds/` (both made by `design/tools/sounds/`).
 - **Never commit recordings** to this repo.
 
 ## 5. Commands
@@ -51,9 +54,10 @@ More in `docs/architecture.md`.
 | `scripts/verify.sh` | Runs every fast check below in CI order. **Run before every PR.** |
 | `./gradlew spotlessApply` / `spotlessCheck` | Format / check (ktlint). Compose rules run inside `lintDebug` |
 | `./gradlew lintDebug` | Android lint, warnings are errors |
-| `./gradlew testDebugUnitTest` | Unit, Robolectric and Compose UI tests |
-| `./gradlew koverVerifyDebug` | Coverage gate: ≥80% lines on `domain` + `data` |
-| `./gradlew koverHtmlReportDebug` | Coverage report (`app/build/reports/kover/`) |
+| `./gradlew testDebugUnitTest :shared:testAndroidHostTest` | Unit, Robolectric and Compose UI tests (`app`), and the tests of the shared code (`shared`) |
+| `./gradlew :shared:compileKotlinIosSimulatorArm64` | Checks the shared code builds for iPhone (needs a Mac) |
+| `./gradlew :app:koverVerifyLogic` | Coverage gate: ≥80% lines on `domain` + `data` |
+| `./gradlew :app:koverHtmlReportLogic` | Coverage report (`app/build/reports/kover/htmlLogic/`) |
 | `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
 | `maestro test --exclude-tags=deletes-account maestro/flows` | End-to-end flows on a running emulator, except 14, which deletes the signed-in account |
 | `scripts/check-pr-rules.sh` | Diff rules (see §8) |
@@ -83,11 +87,11 @@ More in `docs/architecture.md`.
 
 | If you change | You must also change | Override label |
 |---|---|---|
-| `app/src/main/**` | tests in `app/src/test/**` | `no-tests-needed` |
-| `app/src/main/**/ui/**` | `maestro/flows/**` or UI tests | — |
+| `app/src/main/**` or `shared/src/*Main/**` | tests in `app/src/test/**` or `shared/src/*Test/**` | `no-tests-needed` |
+| `app/src/main/**/ui/**` or `shared/src/*Main/**/ui/**` | `maestro/flows/**` or UI tests | — |
 
 These are also blocked:
-- Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg`. Recordings are never committed.
+- Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg` and `iosApp/Sounds/bowl_*.caf`. Recordings are never committed.
 - Any file over 2 MB, except PNGs under `design/**/png/`.
 
 Only Aman adds override labels.
@@ -120,7 +124,7 @@ Only Aman adds override labels.
 
 ## 9a. Translations
 
-- Every word a person sees goes in `res/values/strings_*.xml`, and in every `values-*` language folder, in the same PR.
+- Every word a person sees goes in `values/strings_*.xml`, and in every `values-*` language folder, in the same PR. The screens' words are in `shared/src/commonMain/composeResources/`; words only a notification or the widget shows are in `app/src/main/res/`. A word shown in both places goes in both.
 - No English text typed into Kotlin. `HardcodedTextTest` fails on it.
 - Dates, times and numbers use the phone's language. Never `Locale.ENGLISH` or `Locale.US`.
 - The PR description lists every new or changed string id. Aman exports just those with `uv run scripts/translations.py export --ids <ids>` and sends them to native speakers to check.
@@ -148,7 +152,7 @@ Only Aman adds override labels.
 
 ## 12. Don'ts
 
-- Don't commit audio, secrets, keystores, `google-services.json` or `local.properties`.
+- Don't commit audio, secrets, keystores, `google-services.json`, `GoogleService-Info.plist` or `local.properties`.
 - Don't add network calls other than Firebase Auth/Firestore without asking.
 - Don't add analytics or tracking SDKs. Firebase Crashlytics (crash reports) and Google Analytics for Firebase (usage counts) are the only exceptions.
 - Don't show the unofficial disclaimer anywhere except the welcome screen.
@@ -158,9 +162,16 @@ Only Aman adds override labels.
 ## 13. Map
 
 ```
+shared/                  code for both the Android and the iPhone app (Kotlin Multiplatform)
+  src/commonMain/kotlin/… ui/ ui/theme/ (screens), domain/ data/ player/ (rules and storage)
+  src/commonMain/composeResources/  the screens' text (values*/) and pictures (drawable/)
+  src/androidMain/, src/iosMain/    what each phone does its own way; the Inter font in androidMain/res/font/
+  src/androidHostTest/…  unit tests of the rules and storage
+  src/fakes/…            fakes used by the tests of both modules
 app/                     Android app
-  src/main/java/…        domain/ data/ player/ ui/ ui/theme/
-  src/test/java/…        unit, Robolectric, Compose UI tests
+  src/main/java/…        MainActivity, Android-only data/ player/ reminders/ widget/
+  src/main/res/          the text and pictures of notifications, the widget and the launcher icon
+  src/test/java/…        Robolectric and Compose UI tests, the screens' too
 design/system/           design system (tokens, rules, assets)
 design/mockups/<feature> approved mockups (HTML + PNG + index)
 maestro/flows/           end-to-end flows, one per mockup flow row

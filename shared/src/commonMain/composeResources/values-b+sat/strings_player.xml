@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">ᱟᱱᱟᱯᱟᱱᱟ</string>
+    <string name="section_vipassana">ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+    <string name="section_metta">ᱢᱮᱛᱛᱟ</string>
+    <string name="sit_close">ᱵᱚᱸᱫᱚ</string>
+    <string name="sit_start_with_anapana">ᱟᱱᱟᱯᱟᱱᱟ ᱥᱟᱶ ᱮᱛᱦᱚᱵ</string>
+    <string name="sit_total">ᱢᱩᱴ</string>
+    <string name="sit_start">ᱮᱛᱦᱚᱵ</string>
+    <string name="sit_minutes">%1$d ᱢᱤᱱᱤᱴ</string>
+    <string name="player_saving">ᱥᱟᱺᱪᱟᱣ ᱦᱩᱭ ᱠᱟᱱᱟ</string>
+    <string name="player_paused">ᱛᱤᱝᱜᱩ</string>
+    <string name="player_minimise">ᱦᱩᱰᱤᱧ ᱢᱮ</string>
+    <string name="player_skip_to">%1$s ᱛᱮ ᱪᱟᱞᱟᱜ ᱢᱮ</string>
+    <string name="player_pause">ᱛᱤᱝᱜᱩ ᱢᱮ</string>
+    <string name="player_resume_caps">ᱫᱚᱦᱲᱟ ᱮᱛᱦᱚᱵ</string>
+    <string name="player_finish_caps">ᱢᱩᱪᱟᱹᱫ</string>
+    <string name="player_done">ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">ᱱᱚᱶᱟ ᱫᱷᱭᱟᱱ ᱢᱩᱪᱟᱹᱫ ᱟᱢ ᱥᱮ?</string>
+    <string name="player_end_save">ᱫᱷᱭᱟᱱ ᱥᱟᱺᱪᱟᱣ</string>
+    <string name="player_end_continue">ᱫᱷᱭᱟᱱ ᱞᱟᱦᱟᱜ</string>
+    <string name="player_end_delete">ᱫᱷᱭᱟᱱ ᱢᱮᱴᱟᱣ</string>
+</resources>

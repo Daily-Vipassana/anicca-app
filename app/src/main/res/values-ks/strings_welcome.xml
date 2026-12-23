@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="welcome_name">Anicca</string>
-    <string name="welcome_tagline">پنٕنۍ وپاسنا مشق تھٲوِو زِندٕ</string>
-    <string name="welcome_continue">Google سٟتۍ جٲری تھٲوِو</string>
-    <string name="welcome_signing_in">سائن اِن گژھان</string>
-    <string name="welcome_failed">سائن اِن ہیٚوٚک نہٕ گٔژھِتھ، دوبارٕ کوشش کٔرِو</string>
-    <string name="welcome_disclaimer">یہ چھُ اَکھ غیر سرکٲری ایپ، Dhamma.org یا وپاسنا ریسرچ انسٹی ٹیوٹ سٟتۍ چھُس نہٕ کانٛہہ تعلُق</string>
-</resources>

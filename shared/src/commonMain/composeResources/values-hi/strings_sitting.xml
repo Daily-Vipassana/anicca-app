@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">वापस</string>
+    <string name="sitting_share">शेयर करें</string>
+    <string name="sitting_done">हो गया</string>
+    <string name="sitting_time">समय</string>
+    <string name="share_title">शेयर करें</string>
+    <string name="share_close">बंद करें</string>
+    <string name="share_share">शेयर करें</string>
+    <string name="share_save">इमेज सेव करें</string>
+    <string name="share_saved">गैलरी में सेव हुई</string>
+    <string name="share_photos_off_title">फ़ोटो का एक्सेस दें</string>
+    <string name="share_photos_off_message">इमेज सेव करने के लिए, सेटिंग्ज़ में Anicca को फ़ोटो में जोड़ने दें</string>
+    <string name="share_photos_not_now">अभी नहीं</string>
+    <string name="share_photos_open_settings">सेटिंग्ज़ खोलें</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca के साथ मेरा रोज़ का विपश्यना अभ्यास जारी है, पुराने साधकों के लिए एक मुफ़्त ऐप\n%1$s</string>
+    <string name="sitting_title_morning">सुबह का ध्यान</string>
+    <string name="sitting_title_afternoon">दोपहर का ध्यान</string>
+    <string name="sitting_title_evening">शाम का ध्यान</string>
+    <string name="sitting_title_night">रात का ध्यान</string>
+    <string name="share_headline_morning">सुबह की विपश्यना</string>
+    <string name="share_headline_afternoon">दोपहर की विपश्यना</string>
+    <string name="share_headline_evening">शाम की विपश्यना</string>
+    <string name="share_headline_night">रात की विपश्यना</string>
+</resources>

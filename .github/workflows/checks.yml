@@ -80,16 +80,16 @@ jobs:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: scripts/google-services.sh
 
-      - name: Unit, Robolectric and Compose UI tests
-        run: ./gradlew testDebugUnitTest
+      - name: Unit, Robolectric and Compose UI tests (app and shared)
+        run: ./gradlew testDebugUnitTest :shared:testAndroidHostTest
 
       - name: Coverage gate (domain + data at least 80%)
         if: ${{ !cancelled() }}
-        run: ./gradlew koverXmlReportDebug koverHtmlReportDebug koverVerifyDebug
+        run: ./gradlew :app:koverXmlReportLogic :app:koverHtmlReportLogic :app:koverVerifyLogic
 
       - name: Coverage summary
         if: always()
-        run: python3 scripts/coverage-summary.py app/build/reports/kover/reportDebug.xml >> "$GITHUB_STEP_SUMMARY" || true
+        run: python3 scripts/coverage-summary.py app/build/reports/kover/reportLogic.xml >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Build debug APK
         if: ${{ !cancelled() }}
@@ -110,4 +110,6 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
+            shared/build/reports/
+            shared/build/test-results/
           retention-days: 14

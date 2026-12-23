@@ -20,7 +20,7 @@ Follow these steps in order. Don't skip any.
 - Which parts are independent. Those can go to parallel agents.
 
 ## 3. Tests first for rules
-- Write the failing unit tests in `app/src/test/java/com/dalmia/anicca/domain/`. Use the `write-tests` skill.
+- Write the failing unit tests in `shared/src/androidHostTest/kotlin/com/dalmia/anicca/domain/`. Use the `write-tests` skill.
 - Then write the code in `domain/` until they pass. No Android imports in `domain`.
 
 ## 4. Data
@@ -28,12 +28,12 @@ Follow these steps in order. Don't skip any.
 - Robolectric tests for each DAO query and repository method.
 
 ## 5. UI
-- One package per screen under `ui/<screen>/`:
+- One package per screen under `shared/src/commonMain/kotlin/com/dalmia/anicca/ui/<screen>/`, for both phones:
   - stateless `XScreen(state, onAction)`
   - `XViewModel` that maps domain/data to the state
 - Use only `ui.theme` tokens. No hex values, no hard-coded dp outside the tokens.
 - Copy must match the mockups exactly. Very few words, no full stops on one-liners.
-- Every new or changed string goes in `res/values/strings_*.xml` and every `values-*` language folder. List the ids in the PR description (see AGENTS.md, Translations).
+- Every new or changed string goes in `shared/src/commonMain/composeResources/values/strings_*.xml` and every `values-*` language folder there (text only a notification or the widget shows: `app/src/main/res/`). List the ids in the PR description (see AGENTS.md, Translations).
 - Tests for each screen:
   - a Compose UI test for its main action
   - a Compose UI test for each state in the mockups, checking the copy and elements shown

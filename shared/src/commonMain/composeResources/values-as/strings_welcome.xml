@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">আপোনাৰ বিপশ্যনা অনুশীলন জীয়াই ৰাখক</string>
+    <string name="welcome_continue">Googleৰে আগবাঢ়ক</string>
+    <string name="welcome_continue_apple">Appleৰে আগবাঢ়ক</string>
+    <string name="welcome_signing_in">ছাইন ইন হৈ আছে</string>
+    <string name="welcome_failed">ছাইন ইন কৰিব পৰা নগ'ল, পুনৰ চেষ্টা কৰক</string>
+    <string name="welcome_disclaimer">এইটো এটা অনানুষ্ঠানিক এপ, Dhamma.org বা Vipassana Research Institute-ৰ সৈতে জড়িত নহয়</string>
+</resources>

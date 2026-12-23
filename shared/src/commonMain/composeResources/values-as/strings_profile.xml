@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">উভতি যাওক</string>
+    <string name="profile_reminders">ৰিমাইণ্ডাৰ</string>
+    <string name="profile_theme">থীম</string>
+    <string name="profile_theme_light">পোহৰ</string>
+    <string name="profile_theme_dark">আন্ধাৰ</string>
+    <string name="profile_theme_device">ডিভাইচ</string>
+    <string name="profile_language">ভাষা</string>
+    <string name="profile_change_language">ভাষা সলনি কৰক</string>
+    <string name="profile_morning">পুৱাৰ ধ্যান</string>
+    <string name="profile_evening">সন্ধিয়াৰ ধ্যান</string>
+    <string name="profile_change_time">সময় সলনি কৰক</string>
+    <string name="profile_contribute">অৰিহণা যোগাওক</string>
+    <string name="profile_log_out">লগ আউট</string>
+    <string name="profile_more">আৰু বিকল্প</string>
+    <string name="profile_log_out_title">আপুনি লগ আউট কৰিব বিচাৰে নেকি?</string>
+    <string name="profile_confirm">নিশ্চিত কৰক</string>
+    <string name="profile_delete_account">একাউণ্ট মচক</string>
+    <string name="profile_delete_title">আপোনাৰ একাউণ্ট মচিব নেকি?</string>
+    <string name="profile_delete_text">আপোনাৰ একাউণ্ট আৰু সকলো তথ্য চিৰদিনৰ বাবে মচি পেলোৱা হ'ব</string>
+    <string name="profile_cancel">বাতিল</string>
+    <string name="profile_delete">মচক</string>
+    <string name="profile_delete_no_connection">সংযোগ নাই, পুনৰ চেষ্টা কৰক</string>
+    <string name="profile_delete_failed">কিবা ভুল হ'ল, পুনৰ চেষ্টা কৰক</string>
+</resources>

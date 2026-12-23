@@ -1,21 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">ध्यान सत्र दर्ज करें</string>
-    <string name="home_profile">आपकी प्रोफ़ाइल</string>
     <string name="home_streak">लगातार %1$d हफ़्ते</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
         <item quantity="one">हफ़्ता</item>
         <item quantity="other">हफ़्ते</item>
     </plurals>
-    <string name="home_open_calendar">कैलेंडर खोलें</string>
-    <string name="home_paused">रुका हुआ ध्यान</string>
-    <string name="home_paused_time">%1$s ध्यान</string>
-    <string name="home_delete">हटाएँ</string>
-    <string name="home_resume">फिर शुरू करें</string>
-    <string name="home_empty_title">अपना अभ्यास शुरू करें</string>
-    <string name="home_empty_hint">एक घंटा अपने लिए</string>
-    <string name="home_empty_start">अपना पहला ध्यान शुरू करें</string>
     <string-array name="home_day_letters">
         <item>सो</item>
         <item>मं</item>
@@ -25,28 +14,4 @@
         <item>श</item>
         <item>र</item>
     </string-array>
-    <string name="home_more">इस ध्यान के और विकल्प</string>
-    <string name="home_edit">बदलें</string>
-    <string name="home_when_tracked">%1$s · ऐप में दर्ज</string>
-    <string name="home_when_manual">%1$s · ख़ुद जोड़ा</string>
-    <string name="home_open_sitting">ध्यान खोलें</string>
-    <string name="home_duration">अवधि</string>
-    <string name="home_delete_title">यह ध्यान हटाएँ?</string>
-    <string name="home_delete_text">इसे वापस नहीं लाया जा सकता</string>
-    <string name="home_cancel">रद्द करें</string>
-    <string name="home_tip_home">आपके सभी ध्यान</string>
-    <string name="home_tip_sit">नया ध्यान शुरू करें</string>
-    <string name="home_tip_progress">समय के साथ अपनी प्रगति देखें</string>
-    <string name="home_tip_skip">छोड़ें</string>
-    <string name="home_tip_next">आगे</string>
-    <string name="home_tip_done">हो गया</string>
-    <string name="calendar_back">वापस</string>
-    <string name="calendar_streak">हफ़्ते लगातार</string>
-    <string name="calendar_day_morning">%1$s, सुबह</string>
-    <string name="calendar_day_evening">%1$s, शाम</string>
-    <string name="calendar_day_both">%1$s, सुबह और शाम</string>
-    <plurals name="streak_banner">
-        <item quantity="one">लगातार %1$d हफ़्ता</item>
-        <item quantity="other">लगातार %1$d हफ़्ते</item>
-    </plurals>
 </resources>

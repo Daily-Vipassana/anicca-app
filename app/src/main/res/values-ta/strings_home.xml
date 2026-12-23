@@ -1,21 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">தியானத்தைக் கைமுறையாகச் சேர்க்கவும்</string>
-    <string name="home_profile">உங்கள் சுயவிவரம்</string>
     <string name="home_streak">%1$d வாரத் தொடர்</string>
     <plurals name="home_streak_weeks">
         <item quantity="one">வாரம்</item>
         <item quantity="other">வாரங்கள்</item>
     </plurals>
-    <string name="home_open_calendar">தொடர் நாட்காட்டியைத் திற</string>
-    <string name="home_paused">இடைநிறுத்தப்பட்ட தியானம்</string>
-    <string name="home_paused_time">%1$s தியானம்</string>
-    <string name="home_delete">நீக்கு</string>
-    <string name="home_resume">தொடர்க</string>
-    <string name="home_empty_title">உங்கள் பயிற்சியைத் தொடங்குங்கள்</string>
-    <string name="home_empty_hint">உங்களுக்காக ஒரு மணி நேரம்</string>
-    <string name="home_empty_start">முதல் தியானத்தைத் தொடங்குங்கள்</string>
     <string-array name="home_day_letters">
         <item>தி</item>
         <item>செ</item>
@@ -25,28 +14,4 @@
         <item>ச</item>
         <item>ஞா</item>
     </string-array>
-    <string name="home_more">இந்தத் தியானத்திற்கு மேலும்</string>
-    <string name="home_edit">திருத்து</string>
-    <string name="home_when_tracked">%1$s · ஆப்பில் பதிவானது</string>
-    <string name="home_when_manual">%1$s · கைமுறையாகச் சேர்த்தது</string>
-    <string name="home_open_sitting">தியானத்தைத் திற</string>
-    <string name="home_duration">நேர அளவு</string>
-    <string name="home_delete_title">இந்தத் தியானத்தை நீக்கவா?</string>
-    <string name="home_delete_text">இதைத் திரும்பப் பெற முடியாது</string>
-    <string name="home_cancel">ரத்துசெய்</string>
-    <string name="home_tip_home">உங்கள் எல்லாத் தியானங்களும்</string>
-    <string name="home_tip_sit">புதிய தியானத்தைத் தொடங்குங்கள்</string>
-    <string name="home_tip_progress">காலப்போக்கில் உங்கள் முன்னேற்றம்</string>
-    <string name="home_tip_skip">தவிர்</string>
-    <string name="home_tip_next">அடுத்து</string>
-    <string name="home_tip_done">முடிந்தது</string>
-    <string name="calendar_back">பின்செல்</string>
-    <string name="calendar_streak">வாரத் தொடர்</string>
-    <string name="calendar_day_morning">%1$s, காலை</string>
-    <string name="calendar_day_evening">%1$s, மாலை</string>
-    <string name="calendar_day_both">%1$s, காலையும் மாலையும்</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d வாரத் தொடர்</item>
-        <item quantity="other">%1$d வாரத் தொடர்</item>
-    </plurals>
 </resources>

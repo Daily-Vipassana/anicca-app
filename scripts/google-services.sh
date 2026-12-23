@@ -20,3 +20,21 @@ else
   cp config/google-services.placeholder.json "$target"
   echo "google-services.json: placeholder copied (Google sign-in won't work in this build)"
 fi
+
+# The iPhone app's Firebase file, iosApp/Anicca/GoogleService-Info.plist. Also gitignored.
+# - Aman's Mac keeps one copy outside every working copy, at ~/.config/anicca/. It is copied in.
+# - CI: the GOOGLE_SERVICE_INFO_PLIST secret holds the real file, once an iPhone build runs there.
+# - Anyone else: nothing is copied. Only the iPhone app's own build needs it.
+ios_target=iosApp/Anicca/GoogleService-Info.plist
+ios_copy="$HOME/.config/anicca/GoogleService-Info.plist"
+if [[ -f "$ios_target" ]]; then
+  echo "GoogleService-Info.plist: already present"
+elif [[ -f "$ios_copy" ]]; then
+  cp "$ios_copy" "$ios_target"
+  echo "GoogleService-Info.plist: copied from ~/.config/anicca/"
+elif [[ -n "${GOOGLE_SERVICE_INFO_PLIST:-}" ]]; then
+  printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > "$ios_target"
+  echo "GoogleService-Info.plist: written from the GOOGLE_SERVICE_INFO_PLIST secret"
+else
+  echo "GoogleService-Info.plist: not found (only the iPhone build needs it)"
+fi

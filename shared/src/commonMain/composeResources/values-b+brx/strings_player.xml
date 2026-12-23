@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">आनापान</string>
+    <string name="section_vipassana">विपश्यना</string>
+    <string name="section_metta">मैत्री</string>
+    <string name="sit_close">बन्द खालाम</string>
+    <string name="sit_start_with_anapana">आनापाननिफ्राय जागाय</string>
+    <string name="sit_total">गासै</string>
+    <string name="sit_start">जागाय</string>
+    <string name="sit_minutes">%1$d मिनिट</string>
+    <string name="player_saving">थिना दोनगासिनो दं</string>
+    <string name="player_paused">थादनाय</string>
+    <string name="player_minimise">फिसा खालाम</string>
+    <string name="player_skip_to">%1$sआव थां</string>
+    <string name="player_pause">थाद</string>
+    <string name="player_resume_caps">फिन जागाय</string>
+    <string name="player_finish_caps">जोबथा</string>
+    <string name="player_done">जाबाय</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">बे ध्यानखौ जोबनो?</string>
+    <string name="player_end_save">ध्यान थिना दोन</string>
+    <string name="player_end_continue">ध्यान सालाय लां</string>
+    <string name="player_end_delete">ध्यान खोमोर</string>
+</resources>

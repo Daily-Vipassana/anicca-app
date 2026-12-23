@@ -1,28 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="profile_back">Zurück</string>
-    <string name="profile_reminders">Erinnerungen</string>
-    <string name="profile_theme">Design</string>
-    <string name="profile_theme_light">Hell</string>
-    <string name="profile_theme_dark">Dunkel</string>
-    <string name="profile_theme_device">Gerät</string>
-    <string name="profile_language">Sprache</string>
-    <string name="profile_change_language">Sprache ändern</string>
-    <string name="profile_morning">Morgenmeditation</string>
-    <string name="profile_evening">Abendmeditation</string>
-    <string name="profile_change_time">Zeit ändern</string>
-    <string name="profile_contribute">Mitwirken</string>
-    <string name="profile_log_out">Abmelden</string>
-    <string name="profile_more">Weitere Optionen</string>
-    <string name="profile_log_out_title">Möchten Sie sich abmelden?</string>
-    <string name="profile_confirm">Bestätigen</string>
-    <string name="profile_delete_account">Konto löschen</string>
-    <string name="profile_delete_title">Ihr Konto löschen?</string>
-    <string name="profile_delete_text">Ihr Konto und alle Ihre Daten werden endgültig gelöscht</string>
-    <string name="profile_cancel">Abbrechen</string>
-    <string name="profile_delete">Löschen</string>
-    <string name="profile_delete_no_connection">Keine Verbindung, bitte erneut versuchen</string>
-    <string name="profile_delete_failed">Etwas ist schiefgelaufen, bitte erneut versuchen</string>
     <string name="reminder_channel">Erinnerungen</string>
     <string name="reminder_morning_title">Ihre Morgenmeditation</string>
     <string name="reminder_morning_body">Eine Stunde für sich, bevor der Tag beginnt</string>

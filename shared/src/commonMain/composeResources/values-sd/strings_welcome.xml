@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">پنهنجي وپاسنا مشق کي جيئرو رکو</string>
+    <string name="welcome_continue">Google سان جاري رکو</string>
+    <string name="welcome_continue_apple">Apple سان جاري رکو</string>
+    <string name="welcome_signing_in">سائن ان ٿي رهيو آهي</string>
+    <string name="welcome_failed">سائن ان نه ٿي سگهيو، ٻيهر ڪوشش ڪريو</string>
+    <string name="welcome_disclaimer">هي هڪ غير سرڪاري ايپ آهي، جنهن جو Dhamma.org يا وپاسنا ريسرچ انسٽيٽيوٽ سان ڪو تعلق ناهي</string>
+</resources>

@@ -1,5 +1,7 @@
 # Gradle / Android
 .gradle/
+# Kotlin compiler files (Kotlin Multiplatform, in shared/)
+.kotlin/
 build/
 /local.properties
 /captures/
@@ -35,3 +37,6 @@ design/tools/node_modules/
 node_modules/
 firebase-debug.log
 firestore-debug.log
+
+# Firebase settings for iPhone, never committed (like google-services.json)
+GoogleService-Info.plist

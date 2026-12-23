@@ -21,8 +21,11 @@ step "Format (spotlessApply, then spotlessCheck)"
 step "Android lint"
 ./gradlew --quiet lintDebug
 
-step "Unit, Robolectric and Compose UI tests + coverage gate"
-./gradlew --quiet testDebugUnitTest koverVerifyDebug koverHtmlReportDebug
+step "Unit, Robolectric and Compose UI tests (app and shared) + coverage gate"
+./gradlew --quiet testDebugUnitTest :shared:testAndroidHostTest :app:koverVerifyLogic :app:koverHtmlReportLogic
+
+step "Shared code builds and its tests pass for iPhone"
+./gradlew --quiet :shared:iosSimulatorArm64Test
 
 step "Debug APK"
 ./gradlew --quiet assembleDebug
@@ -34,4 +37,4 @@ if [[ "${1:-}" == "--e2e" ]]; then
   maestro test --exclude-tags=deletes-account maestro/flows
 fi
 
-printf '\n✓ All checks passed. Coverage report: app/build/reports/kover/htmlDebug/index.html\n'
+printf '\n✓ All checks passed. Coverage report: app/build/reports/kover/htmlLogic/index.html\n'

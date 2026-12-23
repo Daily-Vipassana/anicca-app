@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">பின்செல்</string>
+    <string name="sitting_share">பகிர்</string>
+    <string name="sitting_done">முடிந்தது</string>
+    <string name="sitting_time">நேரம்</string>
+    <string name="share_title">பகிர்</string>
+    <string name="share_close">மூடு</string>
+    <string name="share_share">பகிர்</string>
+    <string name="share_save">படத்தைச் சேமி</string>
+    <string name="share_saved">கேலரியில் சேமிக்கப்பட்டது</string>
+    <string name="share_photos_off_title">Photos அணுகலை அனுமதி</string>
+    <string name="share_photos_off_message">படங்களைச் சேமிக்க, Settings-இல் Anicca-வை Photos-இல் சேர்க்க அனுமதி</string>
+    <string name="share_photos_not_now">இப்போது வேண்டாம்</string>
+    <string name="share_photos_open_settings">Settings-ஐத் திற</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca மூலம் என் தினசரி விபஸ்ஸனா பயிற்சியைத் தொடர்கிறேன், பழைய மாணவர்களுக்கான இலவச ஆப்\n%1$s</string>
+    <string name="sitting_title_morning">காலை தியானம்</string>
+    <string name="sitting_title_afternoon">மதிய தியானம்</string>
+    <string name="sitting_title_evening">மாலை தியானம்</string>
+    <string name="sitting_title_night">இரவு தியானம்</string>
+    <string name="share_headline_morning">காலை விபஸ்ஸனா</string>
+    <string name="share_headline_afternoon">மதிய விபஸ்ஸனா</string>
+    <string name="share_headline_evening">மாலை விபஸ்ஸனா</string>
+    <string name="share_headline_night">இரவு விபஸ்ஸனா</string>
+</resources>

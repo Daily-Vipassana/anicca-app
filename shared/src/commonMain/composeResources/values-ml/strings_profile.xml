@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_back">തിരികെ</string>
+    <string name="profile_reminders">ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="profile_theme">തീം</string>
+    <string name="profile_theme_light">ലൈറ്റ്</string>
+    <string name="profile_theme_dark">ഡാർക്ക്</string>
+    <string name="profile_theme_device">ഉപകരണം</string>
+    <string name="profile_language">ഭാഷ</string>
+    <string name="profile_change_language">ഭാഷ മാറ്റുക</string>
+    <string name="profile_morning">രാവിലത്തെ ധ്യാനം</string>
+    <string name="profile_evening">വൈകുന്നേരത്തെ ധ്യാനം</string>
+    <string name="profile_change_time">സമയം മാറ്റുക</string>
+    <string name="profile_contribute">സംഭാവന ചെയ്യുക</string>
+    <string name="profile_log_out">ലോഗ് ഔട്ട്</string>
+    <string name="profile_more">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="profile_log_out_title">ലോഗ് ഔട്ട് ചെയ്യണോ?</string>
+    <string name="profile_confirm">സ്ഥിരീകരിക്കുക</string>
+    <string name="profile_delete_account">അക്കൗണ്ട് ഇല്ലാതാക്കുക</string>
+    <string name="profile_delete_title">നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കണോ?</string>
+    <string name="profile_delete_text">നിങ്ങളുടെ അക്കൗണ്ടും എല്ലാ ഡാറ്റയും ശാശ്വതമായി ഇല്ലാതാക്കും</string>
+    <string name="profile_cancel">റദ്ദാക്കുക</string>
+    <string name="profile_delete">ഇല്ലാതാക്കുക</string>
+    <string name="profile_delete_no_connection">കണക്ഷനില്ല, വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="profile_delete_failed">എന്തോ കുഴപ്പം സംഭവിച്ചു, വീണ്ടും ശ്രമിക്കുക</string>
+</resources>

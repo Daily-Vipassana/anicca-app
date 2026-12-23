@@ -20,12 +20,12 @@ import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
+import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class AddSittingScreenTest {
@@ -113,7 +113,7 @@ class AddSittingScreenTest {
 
     @Test
     fun `a duration of zero can't be saved`() {
-        val draft = ManualSittingDraft(today, LocalTime.of(11, 0), 0)
+        val draft = ManualSittingDraft(today, LocalTime(11, 0), 0)
 
         showScreen(AddSittingState(draft, today, ManualSittingProblem.NO_DURATION))
 
@@ -123,7 +123,7 @@ class AddSittingScreenTest {
 
     @Test
     fun `a start time later today can't be saved`() {
-        val draft = ManualSittingDraft(today, LocalTime.of(20, 0), 60)
+        val draft = ManualSittingDraft(today, LocalTime(20, 0), 60)
 
         showScreen(AddSittingState(draft, today, ManualSittingProblem.IN_THE_FUTURE))
 
@@ -133,7 +133,7 @@ class AddSittingScreenTest {
 
     @Test
     fun `an earlier date shows its weekday and date`() {
-        val draft = ManualSittingDraft(LocalDate.parse("2026-12-10"), LocalTime.of(19, 30), 60)
+        val draft = ManualSittingDraft(LocalDate.parse("2026-12-10"), LocalTime(19, 30), 60)
 
         showScreen(AddSittingState(draft, today, problem = null))
 

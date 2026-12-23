@@ -1,21 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">নিজে ধ্যান যোগ করুন</string>
-    <string name="home_profile">আপনার প্রোফাইল</string>
     <string name="home_streak">%1$d সপ্তাহের ধারা</string>
     <plurals name="home_streak_weeks" tools:ignore="ImpliedQuantity">
         <item quantity="one">সপ্তাহ</item>
         <item quantity="other">সপ্তাহ</item>
     </plurals>
-    <string name="home_open_calendar">ধারার ক্যালেন্ডার খুলুন</string>
-    <string name="home_paused">থামানো ধ্যান</string>
-    <string name="home_paused_time">%1$s ধ্যান হয়েছে</string>
-    <string name="home_delete">মুছুন</string>
-    <string name="home_resume">আবার শুরু</string>
-    <string name="home_empty_title">আপনার অনুশীলন শুরু করুন</string>
-    <string name="home_empty_hint">নিজের জন্য এক ঘণ্টা</string>
-    <string name="home_empty_start">আপনার প্রথম ধ্যান শুরু করুন</string>
     <string-array name="home_day_letters">
         <item>সো</item>
         <item>ম</item>
@@ -25,28 +14,4 @@
         <item>শ</item>
         <item>র</item>
     </string-array>
-    <string name="home_more">এই ধ্যানের আরও বিকল্প</string>
-    <string name="home_edit">সম্পাদনা</string>
-    <string name="home_when_tracked">%1$s · অ্যাপে রেকর্ড করা</string>
-    <string name="home_when_manual">%1$s · নিজে যোগ করা</string>
-    <string name="home_open_sitting">ধ্যান খুলুন</string>
-    <string name="home_duration">সময়কাল</string>
-    <string name="home_delete_title">এই ধ্যান মুছবেন?</string>
-    <string name="home_delete_text">এটি আর ফেরানো যাবে না</string>
-    <string name="home_cancel">বাতিল</string>
-    <string name="home_tip_home">আপনার সব ধ্যান</string>
-    <string name="home_tip_sit">নতুন ধ্যান শুরু করুন</string>
-    <string name="home_tip_progress">সময়ের সাথে আপনার অগ্রগতি দেখুন</string>
-    <string name="home_tip_skip">এড়িয়ে যান</string>
-    <string name="home_tip_next">পরবর্তী</string>
-    <string name="home_tip_done">হয়েছে</string>
-    <string name="calendar_back">পিছনে</string>
-    <string name="calendar_streak">সপ্তাহের ধারা</string>
-    <string name="calendar_day_morning">%1$s, সকাল</string>
-    <string name="calendar_day_evening">%1$s, সন্ধ্যা</string>
-    <string name="calendar_day_both">%1$s, সকাল ও সন্ধ্যা</string>
-    <plurals name="streak_banner">
-        <item quantity="one">%1$d সপ্তাহের ধারা</item>
-        <item quantity="other">%1$d সপ্তাহের ধারা</item>
-    </plurals>
 </resources>

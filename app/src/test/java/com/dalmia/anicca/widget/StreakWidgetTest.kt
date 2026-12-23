@@ -26,7 +26,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.Instant
+import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class StreakWidgetTest {
@@ -169,6 +169,8 @@ class StreakWidgetTest {
         }
 
         val alarms = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms
-        assertThat(alarms.map { it.triggerAtMs }).containsExactly(now.plus(StreakWidget.RETRY_AFTER).toEpochMilli())
+        assertThat(
+            alarms.map { it.triggerAtMs },
+        ).containsExactly(now.plus(StreakWidget.RETRY_AFTER).toEpochMilliseconds())
     }
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">पृष्ठतः</string>
+    <string name="sitting_share">वितरतु</string>
+    <string name="sitting_done">सम्पन्नम्</string>
+    <string name="sitting_time">समयः</string>
+    <string name="share_title">वितरतु</string>
+    <string name="share_close">पिदधातु</string>
+    <string name="share_share">वितरतु</string>
+    <string name="share_save">चित्रं रक्षतु</string>
+    <string name="share_saved">चित्रसङ्ग्रहे रक्षितम्</string>
+    <string name="share_photos_off_title">Photos-प्रवेशम् अनुमन्यताम्</string>
+    <string name="share_photos_off_message">चित्राणि रक्षितुं Settings-मध्ये Anicca-इत्यस्मै Photos-मध्ये योजनम् अनुमन्यताम्</string>
+    <string name="share_photos_not_now">इदानीं न</string>
+    <string name="share_photos_open_settings">Settings उद्घाटयतु</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca द्वारा मम दैनिकः विपश्यना-अभ्यासः प्रचलति, पुरातनसाधकेभ्यः निःशुल्कम् एप्\n%1$s</string>
+    <string name="sitting_title_morning">प्रातःकालीनं ध्यानम्</string>
+    <string name="sitting_title_afternoon">मध्याह्नकालीनं ध्यानम्</string>
+    <string name="sitting_title_evening">सायंकालीनं ध्यानम्</string>
+    <string name="sitting_title_night">रात्रिकालीनं ध्यानम्</string>
+    <string name="share_headline_morning">प्रातःकालीना विपश्यना</string>
+    <string name="share_headline_afternoon">मध्याह्नकालीना विपश्यना</string>
+    <string name="share_headline_evening">सायंकालीना विपश्यना</string>
+    <string name="share_headline_night">रात्रिकालीना विपश्यना</string>
+</resources>

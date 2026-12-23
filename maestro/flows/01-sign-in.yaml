@@ -11,6 +11,15 @@ name: 01 - Sign in
 - assertVisible: "This is an unofficial app, not affiliated with Dhamma.org or the Vipassana Research Institute"
 - takeScreenshot: 01-welcome
 - tapOn: "Continue with Google"
+# Google may ask which account to use: pick the one on this emulator
+- extendedWaitUntil:
+    visible: "Choose an account|Choose your language|Progress"
+    timeout: 15000
+- runFlow:
+    when:
+      visible: "Choose an account"
+    commands:
+      - tapOn: ".*@.*"
 # Someone with no language saved picks one first: keep the one ticked (English on this emulator)
 - extendedWaitUntil:
     visible: "Choose your language|Progress"

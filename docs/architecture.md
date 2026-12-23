@@ -6,24 +6,35 @@
 |---|---|---|
 | Language/UI | Kotlin, Jetpack Compose, Material 3 (restyled) | Standard native Android; needed later for the widget |
 | Build | AGP 9 (built-in Kotlin), Gradle version catalog `gradle/libs.versions.toml` | One place for versions |
+| Shared code | Kotlin Multiplatform module `shared` (`org.jetbrains.kotlin.multiplatform` + `com.android.kotlin.multiplatform.library`), for Android and iPhone | The rules and storage are written once for both apps |
+| Firestore from shared code | GitLive `dev.gitlive:firebase-firestore` | The same Firestore calls build for iPhone. On Android it calls the Firebase Android SDK |
 | Timer | Foreground service + bowl sounds | Keeps time and rings the bowls with the screen off |
 | Sittings | Firestore, with its built-in offline copy | The cloud is the main copy, so sittings survive sign-out, reinstalls and new phones; the offline copy keeps the app working without a network |
 | Settings | DataStore on the phone, copied to Firestore at `users/{uid}` | Reminders, the tips, "Start with Anapana" and the theme follow the account to a new phone. The phone keeps its own copy so reminders can be set again after a restart with no network |
-| Phone-only data | Room (paused sitting) | Only makes sense on the phone it was set on |
 | Account | Firebase Auth (Google) | Sign-in; every sitting belongs to one account |
 | Reminders | `AlarmManager` exact alarms + notification channel | Reliable morning and evening times |
 | Sharing | `Intent.ACTION_SEND` + `createChooser` | Native Sharesheet; no third-party SDKs |
 
+## Modules
+
+- **`shared`**: code for both the Android and the iPhone app.
+  - `shared/src/commonMain/kotlin/`: the screens (`ui`, Compose Multiplatform), the root composable `App`, `AppContainer` (the interface the screens read everything from), `domain`, `player/SittingController.kt` and `player/SittingPlayer.kt`, and in `data` the Firestore sittings and settings code and the DataStore settings repositories.
+  - `shared/src/commonMain/composeResources/`: the screens' text in every language (`values*/strings_*.xml`) and their pictures (`drawable/`).
+  - `shared/src/androidMain/` and `shared/src/iosMain/`: what each phone does its own way: dates and numbers in the chosen language, asking for notifications, the share sheet, the status bar icons, the Inter font (`androidMain/res/font/inter.ttf`, which the iPhone reads too), writing a warning to the log. `iosMain/` also has the iPhone app's container (`IosAppContainer`, the same Firestore and settings code as Android, with the settings file `settings.preferences_pb` in the app's Documents folder), Google sign-in (`IosGoogleAuth`: Google's sign-in page, then Firebase Auth) and `appViewController()`, the screens for the iPhone app (built as `Shared.framework`). The Firebase iOS SDK and Google Sign-In are linked by Gradle (`swiftPMDependencies` in `shared/build.gradle.kts`), not added in Xcode.
+  - `shared/src/androidHostTest/kotlin/`: the tests of the code above, run on the computer.
+  - `shared/src/fakes/kotlin/`: fakes used by the tests in both modules.
+- **`app`**: the Android app. `MainActivity` (it shows `App`), `DefaultAppContainer`, Google sign-in (`GoogleAuthRepository`), `AndroidAccountSteps`, `FirebaseEventLog`, the DataStore file itself, `player/SittingService.kt` and `SoundPoolBowls`, `reminders` and `widget`. The text and pictures only they show (notifications, the widget, the launcher icon) are in `app/src/main/res/`; the few words also shown on a screen are in both places (`TextInBothPlacesTest` keeps them equal).
+
 ## Layers
 
 ```
-ui (Compose screens, ViewModels)
+ui (Compose screens)
   │  calls
   ▼
 domain (pure Kotlin rules)  ◄── player reports played time / sections
   ▲
   │  implemented by
-data (Firestore sittings, Room paused sitting, repositories)
+data (Firestore sittings, DataStore settings, repositories)
 ```
 
 - **`domain`**
@@ -44,8 +55,7 @@ data (Firestore sittings, Room paused sitting, repositories)
     - Firestore keeps its own copy on the phone. Offline, reads come from it and writes queue there, then go to the cloud when the phone is online. So writes never wait for the network.
     - Signed out, there are no sittings. Signing back in brings them back.
     - Conflicts: last write wins, per sitting ID.
-  - Room keeps only the paused sitting.
-  - Settings: each repository (reminders, tips, "Start with Anapana", theme) reads and writes DataStore. `CloudSettingsSync` copies them to and from `users/{uid}` (`data/CloudSettings.kt`).
+  - Settings: each repository (reminders, tips, "Start with Anapana", theme) reads and writes DataStore. `CloudSettingsSync` copies them to and from `users/{uid}` (`shared/src/commonMain/kotlin/com/dalmia/anicca/data/CloudSettings.kt`).
     - The cloud wins when its document arrives. A change on the phone is then sent up.
     - With no document yet, the phone's settings are sent up, but only once the server itself says there is none.
     - Signing in waits up to 3 seconds for the settings before Home opens. Logging out clears them from the phone.
@@ -53,8 +63,8 @@ data (Firestore sittings, Room paused sitting, repositories)
   - A foreground service that runs the timed sitting and plays the bowls.
   - Exposes time sat, the current section and running/paused state as a `Flow`.
 - **`ui`**
-  - One package per screen.
-  - ViewModels turn domain/data into simple UI state.
+  - One package per screen, in `shared`, for both phones.
+  - Each screen's route turns domain/data into simple UI state.
   - Screens are stateless composables, so they're easy to test and screenshot.
 - **`ui.theme`**
   - Colours, type, spacing and shapes.
@@ -65,7 +75,6 @@ data (Firestore sittings, Room paused sitting, repositories)
 - **`Sitting`**
   - Saved fields: id, startedAt, timeSatSeconds, startWithAnapana (null when added by hand), source (`player` | `manual`), createdAt, updatedAt, deleted flag.
   - Not saved, derived instead: morning/evening, which week it falls in, medals.
-- **`PausedSitting`**: at most one; holds the plan, where in it you are and time sat so far.
 - **`ReminderSettings`**: morning/evening on/off + time.
 
 Raw events are stored so that future analytics (daily streaks, yearly recap) can be computed later without a migration.

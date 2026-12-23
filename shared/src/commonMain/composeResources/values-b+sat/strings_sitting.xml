@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">ᱨᱩᱣᱟᱹᱲ</string>
+    <string name="sitting_share">ᱦᱟᱹᱴᱤᱧ</string>
+    <string name="sitting_done">ᱦᱩᱭ ᱮᱱᱟ</string>
+    <string name="sitting_time">ᱚᱠᱛᱚ</string>
+    <string name="share_title">ᱦᱟᱹᱴᱤᱧ</string>
+    <string name="share_close">ᱵᱚᱸᱫᱚ</string>
+    <string name="share_share">ᱦᱟᱹᱴᱤᱧ</string>
+    <string name="share_save">ᱪᱤᱛᱟᱹᱨ ᱥᱟᱺᱪᱟᱣ</string>
+    <string name="share_saved">ᱜᱮᱞᱟᱨᱤ ᱨᱮ ᱥᱟᱺᱪᱟᱣ ᱮᱱᱟ</string>
+    <string name="share_photos_off_title">Photos ᱨᱮ ᱦᱩᱠᱩᱢ ᱮᱢ ᱢᱮ</string>
+    <string name="share_photos_off_message">ᱪᱤᱛᱟᱹᱨ ᱥᱟᱺᱪᱟᱣ ᱞᱟᱹᱜᱤᱫ, Settings ᱨᱮ Anicca ᱫᱚ Photos ᱨᱮ ᱥᱮᱞᱮᱫ ᱞᱟᱹᱜᱤᱫ ᱦᱩᱠᱩᱢ ᱮᱢ ᱢᱮ</string>
+    <string name="share_photos_not_now">ᱱᱤᱛᱚᱜ ᱫᱚ ᱵᱟᱝ</string>
+    <string name="share_photos_open_settings">Settings ᱡᱷᱤᱡᱽ ᱢᱮ</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca ᱥᱟᱶ ᱤᱧᱟᱜ ᱫᱤᱱᱟᱹᱢ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ ᱥᱟᱫᱷᱚᱱᱟ ᱞᱟᱦᱟᱜ ᱠᱟᱱᱟ, ᱢᱟᱨᱮ ᱥᱟᱫᱷᱚᱠ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱯᱷᱨᱤ ᱮᱯ\n%1$s</string>
+    <string name="sitting_title_morning">ᱥᱮᱛᱟᱜ ᱫᱷᱭᱟᱱ</string>
+    <string name="sitting_title_afternoon">ᱛᱟᱞᱟ ᱥᱤᱧ ᱫᱷᱭᱟᱱ</string>
+    <string name="sitting_title_evening">ᱟᱭᱩᱵ ᱫᱷᱭᱟᱱ</string>
+    <string name="sitting_title_night">ᱧᱤᱫᱟᱹ ᱫᱷᱭᱟᱱ</string>
+    <string name="share_headline_morning">ᱥᱮᱛᱟᱜ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+    <string name="share_headline_afternoon">ᱛᱟᱞᱟ ᱥᱤᱧ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+    <string name="share_headline_evening">ᱟᱭᱩᱵ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+    <string name="share_headline_night">ᱧᱤᱫᱟᱹ ᱵᱤᱯᱟᱥᱥᱟᱱᱟ</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">নহাক্কী অয়ুক্কী ধ্যান</string>
+    <string name="reminder_morning_body">নুমিৎ হৌদ্রিঙৈদা নশাগীদমক পুং অমা</string>
+    <string name="reminder_evening_title">নহাক্কী নুমিদাংগী ধ্যান</string>
+    <string name="reminder_evening_body">পুং অমগী শান্তিনা নুমিৎ অসি লোইশিল্লু</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">নহাক্কী হপ্তা %1$d মখা তানবা থম্মু</item>
+    </plurals>
+    <string name="reminder_streak_body">ঙসি ধ্যান অমনা মখা চত্থনগনি</string>
+</resources>

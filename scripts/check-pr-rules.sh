@@ -36,14 +36,19 @@ any() { # any <regex> : is there a touched path matching regex?
 
 echo "Checking ${#TOUCHED[@]} changed paths against $BASE"
 
+# Product code: app/src/main/ and shared/src/<platform>Main/. Tests: app/src/test/ and androidTest/,
+# shared/src/<platform>Test/ (for example androidHostTest) and the fakes in shared/src/fakes/.
+MAIN='^(app/src/main|shared/src/[A-Za-z]+Main)/'
+TESTS='^(app/src/(test|androidTest)|shared/src/([A-Za-z]+Test|fakes))/'
+
 # 1. Product code changes need test changes.
-if any '^app/src/main/' && ! any '^app/src/(test|androidTest)/'; then
-  has_label no-tests-needed || err "app/src/main changed but no tests changed. Add tests (or Aman adds label no-tests-needed)."
+if any "$MAIN" && ! any "$TESTS"; then
+  has_label no-tests-needed || err "App or shared code changed but no tests changed. Add tests (or Aman adds label no-tests-needed)."
 fi
 
 # 2. UI changes need a UI test or an end-to-end flow.
-if any '^app/src/main/.*/ui/'; then
-  if ! any '^maestro/flows/' && ! any '^app/src/test/.*/ui/'; then
+if any '^(app/src/main|shared/src/[A-Za-z]+Main)/.*/ui/'; then
+  if ! any '^maestro/flows/' && ! any '^(app/src/test|shared/src/[A-Za-z]+Test)/.*/ui/'; then
     err "UI changed but no Maestro flow or UI test changed."
   fi
 fi
@@ -60,11 +65,12 @@ done
 # calling an empty list unset.
 
 # 4. No audio or video in the repo (recordings are VRI copyright and never committed).
-#    Only exception: our own generated singing bowls, app/src/main/res/raw/bowl_*.ogg.
+#    Only exception: our own generated singing bowls, app/src/main/res/raw/bowl_*.ogg and iosApp/Sounds/bowl_*.caf.
 for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
   [[ "$f" =~ ^app/src/main/res/raw/bowl_[a-z0-9_]+\.ogg$ ]] && continue
-  if [[ "$f" =~ \.(mp3|m4a|wav|aac|ogg|flac|opus|mp4|mov|webm)$ ]]; then
-    err "$f: audio/video must not be committed (only our own bowl_*.ogg sounds are allowed)."
+  [[ "$f" =~ ^iosApp/Sounds/bowl_[a-z0-9_]+\.caf$ ]] && continue
+  if [[ "$f" =~ \.(mp3|m4a|wav|aac|ogg|caf|flac|opus|mp4|mov|webm)$ ]]; then
+    err "$f: audio/video must not be committed (only our own bowl_*.ogg and bowl_*.caf sounds are allowed)."
   fi
 done
 
@@ -79,7 +85,7 @@ done
 
 # 6. Secrets and local files must never be committed.
 for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
-  if [[ "$f" =~ (^|/)(local\.properties|google-services\.json|.*\.jks|.*\.keystore|\.env)$ ]]; then
+  if [[ "$f" =~ (^|/)(local\.properties|google-services\.json|GoogleService-Info\.plist|.*\.jks|.*\.keystore|\.env)$ ]]; then
     err "$f must not be committed."
   fi
 done

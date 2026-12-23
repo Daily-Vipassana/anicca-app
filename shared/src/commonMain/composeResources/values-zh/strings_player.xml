@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_anapana">安那般那</string>
+    <string name="section_vipassana">内观</string>
+    <string name="section_metta">慈心禅</string>
+    <string name="sit_close">关闭</string>
+    <string name="sit_start_with_anapana">从安那般那开始</string>
+    <string name="sit_total">总计</string>
+    <string name="sit_start">开始</string>
+    <string name="sit_minutes">%1$d 分钟</string>
+    <string name="player_saving">正在保存</string>
+    <string name="player_paused">已暂停</string>
+    <string name="player_minimise">最小化</string>
+    <string name="player_skip_to">跳到%1$s</string>
+    <string name="player_pause">暂停</string>
+    <string name="player_resume_caps">继续</string>
+    <string name="player_finish_caps">结束</string>
+    <string name="player_done">完成</string>
+    <string name="player_section_progress">%1$s / %2$s</string>
+    <string name="player_end_title">结束这次静坐？</string>
+    <string name="player_end_save">保存静坐</string>
+    <string name="player_end_continue">继续静坐</string>
+    <string name="player_end_delete">删除静坐</string>
+</resources>

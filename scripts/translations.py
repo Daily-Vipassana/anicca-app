@@ -17,7 +17,11 @@ from pathlib import Path
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font
 
-RES = Path(__file__).resolve().parent.parent / "app/src/main/res"
+ROOT = Path(__file__).resolve().parent.parent
+# The screens' text, for both phones (Compose resources), and the text only Android shows: notifications, the
+# widget (Android resources). A few ids are in both; a correction goes to every copy.
+SCREENS = ROOT / "shared/src/commonMain/composeResources"
+ANDROID = ROOT / "app/src/main/res"
 LANGUAGES = {
     "as": "Assamese", "bn": "Bengali", "brx": "Bodo", "my": "Burmese", "zh": "Chinese", "doi": "Dogri",
     "fr": "French", "de": "German", "gu": "Gujarati", "hi": "Hindi", "ja": "Japanese", "kn": "Kannada",
@@ -30,22 +34,45 @@ HEADER = ["Id", "Where it appears", "English", "Translation", "Correction"]
 PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[a-zA-Z%]")
 
 
-def folder(code):
-    return RES / (f"values-b+{code}" if len(code) == 3 else f"values-{code}")
+def folder(root, code):
+    return root / (f"values-b+{code}" if len(code) == 3 else f"values-{code}")
 
 
-def unescape(text):
+def folders(code):
+    """The language's folders: the screens' first, then Android's."""
+    return [folder(root, code) for root in (SCREENS, ANDROID)]
+
+
+def unescape(text, root):
+    if root == SCREENS:
+        # Compose resources only read \\n, \\t, \\uXXXX and \\\\; everything else is as written.
+        special = {"n": "\n", "t": "\t", "\\": "\\"}
+        text = re.sub(r"\\(u[0-9a-fA-F]{4}|[nt\\])", lambda m: special.get(m[1]) or chr(int(m[1][1:], 16)), text or "")
+        return text.strip()
     return re.sub(r"\\(.)", lambda m: "\n" if m[1] == "n" else m[1], text or "").strip()
 
 
-def escape(text):
+def escape(text, root):
+    if root == SCREENS:
+        text = text.replace("\\", "\\\\").replace("\n", "\\n").replace("\t", "\\t")
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     text = text.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"').replace("\n", "\\n")
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return "\\" + text if text[:1] in "@?" else text
 
 
+def read_all(directories):
+    """{row id: (file name, text)} for every translatable string in a language's folders. The first copy wins."""
+    rows = {}
+    for directory in directories:
+        for row_id, row in read(directory).items():
+            rows.setdefault(row_id, row)
+    return rows
+
+
 def read(directory):
     """{row id: (file name, text)} for every translatable string in one values folder."""
+    root = directory.parent
     rows = {}
     for path in sorted(directory.glob("strings*.xml")):
         for el in ET.parse(path).getroot():
@@ -53,10 +80,10 @@ def read(directory):
             if el.get("translatable") == "false":
                 continue
             if el.tag == "string":
-                rows[name] = (path.name, unescape("".join(el.itertext())))
+                rows[name] = (path.name, unescape("".join(el.itertext()), root))
             for i, item in enumerate(el.findall("item")):
                 key = item.get("quantity") if el.tag == "plurals" else str(i)
-                rows[f"{name}#{key}"] = (path.name, unescape("".join(item.itertext())))
+                rows[f"{name}#{key}"] = (path.name, unescape("".join(item.itertext()), root))
     return rows
 
 
@@ -86,14 +113,14 @@ def rows(english, translated):
 
 
 def export(ids, out):
-    english = read(RES / "values")
+    english = read_all([SCREENS / "values", ANDROID / "values"])
     wanted = set(ids.split(",")) if ids else None
     book = Workbook()
     book.remove(book.active)
     for code, language in LANGUAGES.items():
-        if not folder(code).is_dir():
+        if not any(f.is_dir() for f in folders(code)):
             continue
-        translated = read(folder(code))
+        translated = read_all(folders(code))
         sheet = book.create_sheet(language)
         sheet.append(HEADER)
         for row_id, file_name, text in rows(english, translated):
@@ -145,12 +172,12 @@ def check(code, row_id, correction, english):
 
 
 def import_(xlsx):
-    english = read(RES / "values")
+    english = read_all([SCREENS / "values", ANDROID / "values"])
     codes = {language: code for code, language in LANGUAGES.items()}
     problems = 0
     for sheet in load_workbook(xlsx).worksheets:
         code, done = codes.get(sheet.title), 0
-        files = sorted(folder(code).glob("strings*.xml")) if code else []
+        files = [path for f in folders(code) for path in sorted(f.glob("strings*.xml"))] if code else []
         sources = {path: path.read_text(encoding="utf-8") for path in files}
         for number, (row_id, _, _, _, correction) in enumerate(sheet.iter_rows(min_row=2, values_only=True), 2):
             if not correction or not str(correction).strip():
@@ -158,12 +185,13 @@ def import_(xlsx):
             correction = str(correction).strip()
             problem = check(code, row_id, correction, english)
             if not problem:
-                problem = f"not found in {folder(code).name}"
+                problem = f"not found in {folder(SCREENS, code).name}"
+                found = False
                 for path, source in sources.items():
-                    new = replace(source, row_id, escape(correction))
+                    new = replace(source, row_id, escape(correction, path.parent.parent))
                     if new is not None:
-                        sources[path], done, problem = new, done + 1, None
-                        break
+                        sources[path], found, problem = new, True, None
+                done += found
             if problem:
                 print(f"Skipped {sheet.title} row {number} ({row_id}): {problem}")
                 problems += 1

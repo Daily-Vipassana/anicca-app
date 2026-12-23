@@ -22,7 +22,6 @@ class AndroidAccountSteps(
     private val auth: GoogleAuthRepository,
     private val sittings: SittingRepository,
     private val cloudSettings: CloudSettingsSync,
-    private val database: AppDatabase,
     private val settings: DataStore<Preferences>,
     private val player: SittingPlayer,
 ) : AccountSteps {
@@ -38,7 +37,7 @@ class AndroidAccountSteps(
 
     override suspend fun deleteUser() = auth.deleteUser()
 
-    override suspend fun wipePhone() = wipePhone(context, database, settings)
+    override suspend fun wipePhone() = wipePhone(context, settings)
 }
 
 internal fun hasInternet(context: Context): Boolean {
@@ -48,10 +47,9 @@ internal fun hasInternet(context: Context): Boolean {
         ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
 }
 
-/** Removes everything this app keeps on the phone: paused sitting, settings, cached pictures, notifications. */
+/** Removes everything this app keeps on the phone: settings, cached pictures, notifications. */
 internal suspend fun wipePhone(
     context: Context,
-    database: AppDatabase,
     settings: DataStore<Preferences>,
 ): Unit =
     withContext(Dispatchers.IO) {
@@ -69,7 +67,6 @@ internal suspend fun wipePhone(
                 Log.w("AndroidAccountSteps", "Wiping $what failed", e)
             }
         }
-        clear("the database") { database.clearAllTables() }
         clear("the settings") { settings.edit { it.clear() } }
         clear("the notification answer") {
             context.getSharedPreferences(NotificationAskOnce.PREFS, Context.MODE_PRIVATE).edit { clear() }

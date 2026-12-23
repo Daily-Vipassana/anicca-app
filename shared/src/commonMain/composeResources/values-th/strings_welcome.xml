@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">รักษาการปฏิบัติวิปัสสนาของคุณให้ต่อเนื่อง</string>
+    <string name="welcome_continue">ดำเนินการต่อด้วย Google</string>
+    <string name="welcome_continue_apple">ดำเนินการต่อด้วย Apple</string>
+    <string name="welcome_signing_in">กำลังลงชื่อเข้าใช้</string>
+    <string name="welcome_failed">ลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง</string>
+    <string name="welcome_disclaimer">แอปนี้ไม่เป็นทางการ และไม่มีส่วนเกี่ยวข้องกับ Dhamma.org หรือสถาบันวิจัยวิปัสสนา (Vipassana Research Institute)</string>
+</resources>

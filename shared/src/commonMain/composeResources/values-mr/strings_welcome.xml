@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_name">Anicca</string>
+    <string name="welcome_tagline">तुमचा विपश्यना अभ्यास सुरू ठेवा</string>
+    <string name="welcome_continue">Google सह पुढे चला</string>
+    <string name="welcome_continue_apple">Apple सह पुढे चला</string>
+    <string name="welcome_signing_in">साइन इन होत आहे</string>
+    <string name="welcome_failed">साइन इन झाले नाही, पुन्हा प्रयत्न करा</string>
+    <string name="welcome_disclaimer">हे अनधिकृत ॲप आहे, Dhamma.org किंवा विपश्यना विशोधन विन्यासाशी संलग्न नाही</string>
+</resources>

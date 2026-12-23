@@ -1,22 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">Añadir una meditación manualmente</string>
-    <string name="home_profile">Tu perfil</string>
     <string name="home_streak">Racha de semanas: %1$d</string>
     <plurals name="home_streak_weeks">
         <item quantity="one">Semana</item>
         <item quantity="many">Semanas</item>
         <item quantity="other">Semanas</item>
     </plurals>
-    <string name="home_open_calendar">Abrir el calendario de la racha</string>
-    <string name="home_paused">Meditación en pausa</string>
-    <string name="home_paused_time">%1$s meditados</string>
-    <string name="home_delete">Eliminar</string>
-    <string name="home_resume">Reanudar</string>
-    <string name="home_empty_title">Empieza tu práctica</string>
-    <string name="home_empty_hint">Una hora para ti</string>
-    <string name="home_empty_start">Empieza tu primera meditación</string>
     <string-array name="home_day_letters">
         <item>L</item>
         <item>M</item>
@@ -26,29 +15,4 @@
         <item>S</item>
         <item>D</item>
     </string-array>
-    <string name="home_more">Más opciones de esta meditación</string>
-    <string name="home_edit">Editar</string>
-    <string name="home_when_tracked">%1$s · Registrada en la app</string>
-    <string name="home_when_manual">%1$s · Añadida a mano</string>
-    <string name="home_open_sitting">Abrir la sesión</string>
-    <string name="home_duration">Duración</string>
-    <string name="home_delete_title">¿Eliminar esta meditación?</string>
-    <string name="home_delete_text">No se puede deshacer</string>
-    <string name="home_cancel">Cancelar</string>
-    <string name="home_tip_home">Todas tus sesiones de meditación</string>
-    <string name="home_tip_sit">Empieza una sesión nueva</string>
-    <string name="home_tip_progress">Mira tu progreso con el tiempo</string>
-    <string name="home_tip_skip">Omitir</string>
-    <string name="home_tip_next">Siguiente</string>
-    <string name="home_tip_done">Listo</string>
-    <string name="calendar_back">Atrás</string>
-    <string name="calendar_streak">semanas de racha</string>
-    <string name="calendar_day_morning">%1$s, mañana</string>
-    <string name="calendar_day_evening">%1$s, noche</string>
-    <string name="calendar_day_both">%1$s, mañana y noche</string>
-    <plurals name="streak_banner">
-        <item quantity="one">Racha de %1$d semana</item>
-        <item quantity="many">Racha de %1$d de semanas</item>
-        <item quantity="other">Racha de %1$d semanas</item>
-    </plurals>
 </resources>

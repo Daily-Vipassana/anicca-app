@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">পিছনে</string>
+    <string name="sitting_share">শেয়ার</string>
+    <string name="sitting_done">হয়েছে</string>
+    <string name="sitting_time">সময়</string>
+    <string name="share_title">শেয়ার</string>
+    <string name="share_close">বন্ধ</string>
+    <string name="share_share">শেয়ার</string>
+    <string name="share_save">ছবি সংরক্ষণ</string>
+    <string name="share_saved">গ্যালারিতে সংরক্ষিত</string>
+    <string name="share_photos_off_title">Photos-এ অ্যাক্সেস দিন</string>
+    <string name="share_photos_off_message">ছবি সংরক্ষণ করতে, Settings-এ Anicca-কে Photos-এ যোগ করার অনুমতি দিন</string>
+    <string name="share_photos_not_now">এখন নয়</string>
+    <string name="share_photos_open_settings">Settings খুলুন</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca দিয়ে প্রতিদিনের বিপশ্যনা অনুশীলন চালিয়ে যাচ্ছি, পুরোনো সাধকদের জন্য একটি বিনামূল্যের অ্যাপ\n%1$s</string>
+    <string name="sitting_title_morning">সকালের ধ্যান</string>
+    <string name="sitting_title_afternoon">দুপুরের ধ্যান</string>
+    <string name="sitting_title_evening">সন্ধ্যার ধ্যান</string>
+    <string name="sitting_title_night">রাতের ধ্যান</string>
+    <string name="share_headline_morning">সকালের বিপশ্যনা</string>
+    <string name="share_headline_afternoon">দুপুরের বিপশ্যনা</string>
+    <string name="share_headline_evening">সন্ধ্যার বিপশ্যনা</string>
+    <string name="share_headline_night">রাতের বিপশ্যনা</string>
+</resources>

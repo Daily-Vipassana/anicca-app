@@ -1,20 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_app_name">Anicca</string>
-    <string name="home_add">手动添加静坐</string>
-    <string name="home_profile">个人资料</string>
     <string name="home_streak">连续 %1$d 周</string>
     <plurals name="home_streak_weeks">
         <item quantity="other">周</item>
     </plurals>
-    <string name="home_open_calendar">打开连续记录日历</string>
-    <string name="home_paused">已暂停的静坐</string>
-    <string name="home_paused_time">已坐 %1$s</string>
-    <string name="home_delete">删除</string>
-    <string name="home_resume">继续</string>
-    <string name="home_empty_title">开始你的练习</string>
-    <string name="home_empty_hint">给自己一小时</string>
-    <string name="home_empty_start">开始第一次静坐</string>
     <string-array name="home_day_letters">
         <item>一</item>
         <item>二</item>
@@ -24,27 +13,4 @@
         <item>六</item>
         <item>日</item>
     </string-array>
-    <string name="home_more">此次静坐的更多选项</string>
-    <string name="home_edit">编辑</string>
-    <string name="home_when_tracked">%1$s · 应用内记录</string>
-    <string name="home_when_manual">%1$s · 手动添加</string>
-    <string name="home_open_sitting">打开静坐</string>
-    <string name="home_duration">时长</string>
-    <string name="home_delete_title">删除这次静坐？</string>
-    <string name="home_delete_text">此操作无法撤消</string>
-    <string name="home_cancel">取消</string>
-    <string name="home_tip_home">你所有的禅修记录</string>
-    <string name="home_tip_sit">开始新的静坐</string>
-    <string name="home_tip_progress">查看你的长期进展</string>
-    <string name="home_tip_skip">跳过</string>
-    <string name="home_tip_next">下一步</string>
-    <string name="home_tip_done">完成</string>
-    <string name="calendar_back">返回</string>
-    <string name="calendar_streak">连续周数</string>
-    <string name="calendar_day_morning">%1$s，早上</string>
-    <string name="calendar_day_evening">%1$s，晚上</string>
-    <string name="calendar_day_both">%1$s，早上和晚上</string>
-    <plurals name="streak_banner">
-        <item quantity="other">连续 %1$d 周</item>
-    </plurals>
 </resources>

@@ -8,9 +8,9 @@ description: Write unit, Robolectric or Compose UI tests in this repo the house 
 ## Pick the right layer
 | Testing… | Layer | Location |
 |---|---|---|
-| A rule (time sat, streak, under-10-min, reminders, progress, medals) | Unit (JUnit + Truth) | `app/src/test/java/com/dalmia/anicca/domain/` |
-| Room DAO, repository, sync mapping, player section logic | Robolectric | `…/data/`, `…/player/` |
-| A screen reacting to taps | Compose UI test on Robolectric | `…/ui/<screen>/<Screen>Test.kt` |
+| A rule (time sat, streak, under-10-min, reminders, progress, medals) | Unit (JUnit + Truth) | `shared/src/androidHostTest/kotlin/com/dalmia/anicca/domain/` |
+| Repository, sync mapping, player section logic | JUnit + Truth (Robolectric for Android-only code) | `shared/src/androidHostTest/kotlin/…/data/`, `…/player/`; Android-only code in `app/src/test/java/…/data/`, `…/player/` |
+| A screen reacting to taps | Compose UI test on Robolectric | `app/src/test/java/…/ui/<screen>/<Screen>Test.kt` |
 | A whole user journey | Maestro (see `e2e-flow` skill) | `maestro/flows/` |
 
 Test a rule in the lowest layer that can catch it.
@@ -60,6 +60,6 @@ class SitScreenTest {
 ```
 
 ## Coverage
-- Gate: `./gradlew koverVerifyDebug`, ≥80% lines on `domain` + `data`.
-- If it fails, add real assertions for the uncovered branches. Look in `app/build/reports/kover/htmlDebug/`.
+- Gate: `./gradlew :app:koverVerifyLogic`, ≥80% lines on `domain` + `data`.
+- If it fails, add real assertions for the uncovered branches. Look in `app/build/reports/kover/htmlLogic/`.
 - Don't exclude code just to pass.

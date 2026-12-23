@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The iPhone's reminders. The same text as Android's in app/src/main/res. -->
+    <string name="reminder_morning_title">朝の瞑想の時間です</string>
+    <string name="reminder_morning_body">一日が始まる前に、自分のための1時間を</string>
+    <string name="reminder_evening_title">夜の瞑想の時間です</string>
+    <string name="reminder_evening_body">静かな1時間で一日を締めくくりましょう</string>
+    <plurals name="reminder_streak_title">
+        <item quantity="other">%1$d週連続を続けましょう</item>
+    </plurals>
+    <string name="reminder_streak_body">今日1回瞑想すれば連続記録が続きます</string>
+</resources>

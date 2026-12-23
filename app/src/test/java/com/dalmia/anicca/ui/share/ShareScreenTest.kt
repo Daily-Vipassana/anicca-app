@@ -1,8 +1,8 @@
 package com.dalmia.anicca.ui.share
 
-import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
@@ -32,19 +32,22 @@ import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.testing.TestClock
 import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowToast
-import java.time.Clock
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w390dp-h844dp")
@@ -53,8 +56,9 @@ class ShareScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val zone = ZoneId.of("Asia/Kolkata")
-    private val clock = Clock.fixed(LocalDateTime.parse("2026-12-18T09:00").atZone(zone).toInstant(), zone)
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
+    private val clock =
+        TestClock(LocalDateTime.parse("2026-12-18T09:00").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE), zone)
     private val container = FakeAppContainer(clock = clock)
     private val navigator = FakeNavigator()
     private val sharer = FakeImageSharer()
@@ -67,7 +71,7 @@ class ShareScreenTest {
             listOf(
                 Sitting(
                     id = "today",
-                    startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+                    startedAt = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
                     timeSatSeconds = 30 * 60 + 52,
                     source = SittingSource.PLAYER,
                 ),
@@ -236,14 +240,14 @@ class ShareScreenTest {
 }
 
 private class FakeImageSharer : ImageSharer {
-    val shared = mutableListOf<Bitmap>()
-    val saved = mutableListOf<Bitmap>()
+    val shared = mutableListOf<ImageBitmap>()
+    val saved = mutableListOf<ImageBitmap>()
 
-    override suspend fun share(image: Bitmap) {
+    override suspend fun share(image: ImageBitmap) {
         shared += image
     }
 
-    override suspend fun save(image: Bitmap): Boolean {
+    override suspend fun save(image: ImageBitmap): Boolean {
         saved += image
         return true
     }

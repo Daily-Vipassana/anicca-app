@@ -17,13 +17,16 @@ import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeNavigator
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.ZoneId
 
 @RunWith(AndroidJUnit4::class)
 class EditSittingScreenTest {
@@ -33,13 +36,13 @@ class EditSittingScreenTest {
     // FakeAppContainer's clock: 2026-12-14 06:00 UTC = 11:30 AM in Kolkata.
     private val container = FakeAppContainer()
     private val navigator = FakeNavigator()
-    private val zone = ZoneId.of("Asia/Kolkata")
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
 
     /** Today at 6:02 AM, a timed sitting of 1 hour, as in the mockups. */
     private val morning =
         Sitting(
             id = "morning-1",
-            startedAt = LocalDateTime.parse("2026-12-14T06:02:20").atZone(zone).toInstant(),
+            startedAt = LocalDateTime.parse("2026-12-14T06:02:20").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
             timeSatSeconds = 3_600,
             source = SittingSource.PLAYER,
             startWithAnapana = true,
@@ -109,11 +112,11 @@ class EditSittingScreenTest {
                 AddSittingScreen(
                     state =
                         AddSittingState(
-                            draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime.of(19, 0), 60),
+                            draft = ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime(19, 0), 60),
                             today = LocalDate.parse("2026-12-14"),
                             problem =
-                                ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime.of(19, 0), 60)
-                                    .problem(container.clock.instant().atZone(zone)),
+                                ManualSittingDraft(LocalDate.parse("2026-12-14"), LocalTime(19, 0), 60)
+                                    .problem(container.clock.now(), zone),
                             editing = true,
                         ),
                     onClose = {},

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sitting_back">फाटीं</string>
+    <string name="sitting_share">शेअर करात</string>
+    <string name="sitting_done">जालें</string>
+    <string name="sitting_time">वेळ</string>
+    <string name="share_title">शेअर करात</string>
+    <string name="share_close">बंद करात</string>
+    <string name="share_share">शेअर करात</string>
+    <string name="share_save">फोटो सांबाळात</string>
+    <string name="share_saved">गॅलरींत सांबाळ्ळो</string>
+    <string name="share_photos_off_title">Photos वापरपाक परवानगी दियात</string>
+    <string name="share_photos_off_message">फोटो सांबाळपाक, Settings हांगा Aniccaक Photos हांगा जोडूंक दियात</string>
+    <string name="share_photos_not_now">आतां न्हय</string>
+    <string name="share_photos_open_settings">Settings उगडात</string>
+    <string name="share_brand">Anicca</string>
+    <string name="share_message">Anicca वांगडा म्हजो दिसपट्टो विपश्यना अभ्यास चालू आसा, पोन्न्या साधकांखातीर एक फुकट ॲप\n%1$s</string>
+    <string name="sitting_title_morning">सकाळचें ध्यान</string>
+    <string name="sitting_title_afternoon">दनपारचें ध्यान</string>
+    <string name="sitting_title_evening">सांजेचें ध्यान</string>
+    <string name="sitting_title_night">रातचें ध्यान</string>
+    <string name="share_headline_morning">सकाळची विपश्यना</string>
+    <string name="share_headline_afternoon">दनपारची विपश्यना</string>
+    <string name="share_headline_evening">सांजेची विपश्यना</string>
+    <string name="share_headline_night">रातची विपश्यना</string>
+</resources>

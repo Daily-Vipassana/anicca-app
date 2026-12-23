@@ -26,7 +26,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.AchievementKind
-import com.dalmia.anicca.domain.PausedSitting
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
@@ -36,20 +35,26 @@ import com.dalmia.anicca.domain.User
 import com.dalmia.anicca.testing.FakeAppContainer
 import com.dalmia.anicca.testing.FakeAuthRepository
 import com.dalmia.anicca.testing.FakeNavigator
+import com.dalmia.anicca.testing.TestClock
+import com.dalmia.anicca.testing.appStringsIn
 import com.dalmia.anicca.ui.achievements.AchievementTags
 import com.dalmia.anicca.ui.common.STREAK_BANNER_TAG
 import com.dalmia.anicca.ui.common.StreakCardTags
 import com.dalmia.anicca.ui.common.UserAvatarTags
 import com.dalmia.anicca.ui.theme.AniccaTheme
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.minus
+import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.time.Clock
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w390dp-h1400dp")
@@ -57,10 +62,11 @@ class HomeScreenTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val zone = ZoneId.of("Asia/Kolkata")
+    private val zone = TimeZoneContext.System.get("Asia/Kolkata")
 
     /** Friday 18 December 2026, 9:00 AM, as in the mockups. */
-    private val clock = Clock.fixed(LocalDateTime.parse("2026-12-18T09:00").atZone(zone).toInstant(), zone)
+    private val clock =
+        TestClock(LocalDateTime.parse("2026-12-18T09:00").toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE), zone)
 
     private val container = FakeAppContainer(clock = clock)
     private val navigator = FakeNavigator()
@@ -73,7 +79,7 @@ class HomeScreenTest {
         partSeconds: Map<Section, Long>? = null,
     ) = Sitting(
         id = id,
-        startedAt = LocalDateTime.parse(local).atZone(zone).toInstant(),
+        startedAt = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
         timeSatSeconds = minutes * 60,
         source = source,
         partSeconds = partSeconds,
@@ -87,15 +93,13 @@ class HomeScreenTest {
             sitting("2026-12-16T06:00", 45),
             sitting("2026-12-17T06:05", 61, id = "thu-morning"),
             sitting("2026-12-17T19:30", 60, id = "thu-evening"),
-        ) + (1L..5L).map { sitting(LocalDateTime.parse("2026-12-09T06:00").minusWeeks(it - 1).toString(), 60) }
+        ) + (1L..5L).map { sitting("${LocalDate.parse("2026-12-09").minus(it - 1, DateTimeUnit.WEEK)}T06:00", 60) }
 
     private fun show(
         sittings: List<Sitting> = emptyList(),
-        paused: PausedSitting? = null,
         user: User = FakeAuthRepository.USER,
     ) {
         container.sittings.all.value = sittings
-        container.pausedSitting.current.value = paused
         container.auth.current.value = user
         compose.setContent {
             CompositionLocalProvider(LocalAppContainer provides container) {
@@ -385,44 +389,6 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `a paused sitting shows its time with Resume and Delete`() {
-        show(listOf(sitting("2026-12-17T19:30", 60)), paused = paused())
-
-        compose.onNodeWithText("Paused sitting").assertIsDisplayed()
-        compose.onNodeWithText("6:40 sat").assertIsDisplayed()
-        compose.onNodeWithText("Resume").assertIsDisplayed()
-        compose.onNodeWithText("Delete").assertIsDisplayed()
-    }
-
-    @Test
-    fun `Resume opens the player`() {
-        show(paused = paused())
-
-        compose.onNodeWithText("Resume").performClick()
-
-        assertThat(navigator.visited).containsExactly("player")
-    }
-
-    @Test
-    fun `Delete throws the paused sitting away`() {
-        show(paused = paused())
-
-        compose.onNodeWithText("Delete").performClick()
-        compose.waitForIdle()
-
-        assertThat(container.pausedSitting.current.value).isNull()
-        compose.onNodeWithText("Paused sitting").assertDoesNotExist()
-        compose.onNodeWithText("Begin your practice").assertIsDisplayed()
-    }
-
-    @Test
-    fun `without a paused sitting there is no paused card`() {
-        show(mockupWeek)
-
-        compose.onNodeWithText("Paused sitting").assertDoesNotExist()
-    }
-
-    @Test
     fun `plus opens the add form`() {
         show()
 
@@ -652,10 +618,10 @@ class HomeScreenTest {
                 achievements = achievements,
                 streakBanner = streakBanner,
             )
-        val state = HomeState("A", null, StreakWeek(6, emptyList(), emptyList()), null, listOf(card))
+        val state = HomeState("A", null, StreakWeek(6, emptyList(), emptyList()), listOf(card))
         compose.setContent {
             AniccaTheme {
-                HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})
+                HomeScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, showTips = false, onTipsDone = {})
             }
         }
     }
@@ -723,7 +689,7 @@ class HomeScreenTest {
         val earlier =
             (1L..9L).map {
                 sitting(
-                    LocalDateTime.parse("2026-12-07T06:00").minusWeeks(it - 1).toString(),
+                    "${LocalDate.parse("2026-12-07").minus(it - 1, DateTimeUnit.WEEK)}T06:00",
                     60,
                 )
             }
@@ -742,16 +708,16 @@ class HomeScreenTest {
         val earlier =
             (1L..9L).map {
                 sitting(
-                    LocalDateTime.parse("2026-12-07T06:00").minusWeeks(it - 1).toString(),
+                    "${LocalDate.parse("2026-12-07").minus(it - 1, DateTimeUnit.WEEK)}T06:00",
                     60,
                 )
             }
         val sittings =
             earlier + sitting("2026-12-14T06:00", 30, id = "first") + sitting("2026-12-17T06:00", 30, id = "second")
 
-        val res = RuntimeEnvironment.getApplication().resources
+        val res = appStringsIn()
         val cards =
-            homeState(sittings, null, null, clock.instant(), zone, res).cards.associate {
+            homeState(sittings, null, clock.now(), zone, res).cards.associate {
                 it.id to
                     it.streakBanner
             }
@@ -782,13 +748,4 @@ class HomeScreenTest {
 
         compose.onNodeWithTag(STREAK_BANNER_TAG).assertDoesNotExist()
     }
-
-    private fun paused() =
-        PausedSitting(
-            startedAt = LocalDateTime.parse("2026-12-18T06:00").atZone(zone).toInstant(),
-            startWithAnapana = true,
-            timeSatSeconds = 400,
-            sectionIndex = 0,
-            sectionElapsedSeconds = 400,
-        )
 }

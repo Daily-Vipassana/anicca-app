@@ -1,39 +1,37 @@
 package com.dalmia.anicca.ui.common
 
-import android.content.res.Configuration
-import android.content.res.Resources
+import androidx.compose.ui.text.intl.Locale
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.domain.Languages
 import com.dalmia.anicca.domain.PartOfDay
 import com.dalmia.anicca.domain.Period
 import com.dalmia.anicca.domain.SittingDay
 import com.dalmia.anicca.domain.formatSittingDuration
+import com.dalmia.anicca.testing.appStringsIn
+import com.dalmia.anicca.ui.common.AppStrings
 import com.google.common.truth.Truth.assertThat
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.toInstant
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RuntimeEnvironment
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.YearMonth
-import java.time.ZoneId
-import java.util.Locale
+import kotlin.time.Instant
 
 @RunWith(AndroidJUnit4::class)
 class LocalFormatsTest {
-    private val en: Resources get() = RuntimeEnvironment.getApplication().resources
+    private val en: AppStrings get() = appStringsIn("en")
 
-    private fun resourcesIn(tag: String): Resources {
-        val app = RuntimeEnvironment.getApplication()
-        val config = Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag)) }
-        return app.createConfigurationContext(config).resources
-    }
+    private fun resourcesIn(tag: String): AppStrings = appStringsIn(tag)
 
     @Test
     fun `in Urdu a time in Latin letters is marked to read left to right`() {
-        val time = clockTime(resourcesIn("ur"), LocalTime.of(6, 0))
+        val time = clockTime(resourcesIn("ur"), LocalTime(6, 0))
 
         // Without the marks, the right-to-left line shows "AM 6:00".
         assertThat(time).contains("\u202A6:00 AM\u202C")
@@ -41,26 +39,26 @@ class LocalFormatsTest {
 
     @Test
     fun `in English a time has no direction marks`() {
-        assertThat(clockTime(en, LocalTime.of(6, 0))).isEqualTo("6:00 AM")
+        assertThat(clockTime(en, LocalTime(6, 0))).isEqualTo("6:00 AM")
     }
 
     @Test
     fun `every language can write every date and time the app shows`() {
-        val today = LocalDate.of(2026, 12, 18)
+        val today = LocalDate(2026, 12, 18)
         Languages.all.forEach { language ->
             val res = resourcesIn(language.code)
-            listOf(LocalTime.of(6, 2), LocalTime.of(19, 30)).forEach { clockTime(res, it) }
-            cardDay(res, SittingDay.Date(LocalDate.of(2026, 3, 4), withYear = false))
-            cardDay(res, SittingDay.Date(LocalDate.of(2025, 3, 4), withYear = true))
-            manualDay(res, SittingDay.Date(LocalDate.of(2026, 3, 4), withYear = false))
-            manualDay(res, SittingDay.Date(LocalDate.of(2025, 3, 4), withYear = true))
-            Period.entries.forEach { periodLabel(it, LocalDate.of(2025, 11, 30), today, res.locale()) }
+            listOf(LocalTime(6, 2), LocalTime(19, 30)).forEach { clockTime(res, it) }
+            cardDay(res, SittingDay.Date(LocalDate(2026, 3, 4), withYear = false))
+            cardDay(res, SittingDay.Date(LocalDate(2025, 3, 4), withYear = true))
+            manualDay(res, SittingDay.Date(LocalDate(2026, 3, 4), withYear = false))
+            manualDay(res, SittingDay.Date(LocalDate(2025, 3, 4), withYear = true))
+            Period.entries.forEach { periodLabel(it, LocalDate(2025, 11, 30), today, res.locale) }
         }
     }
 
     @Test
     fun `a card's when-line reads today, yesterday, the weekday or the date, with the time`() {
-        val zone = ZoneId.of("Asia/Kolkata")
+        val zone = TimeZoneContext.System.get("Asia/Kolkata")
         // Friday 18 December 2026, 9:00 PM.
         val now = at("2026-12-18T21:00", zone)
 
@@ -75,15 +73,15 @@ class LocalFormatsTest {
 
     private fun at(
         local: String,
-        zone: ZoneId,
-    ): Instant = LocalDateTime.parse(local).atZone(zone).toInstant()
+        zone: TimeZone,
+    ): Instant = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     @Test
     fun `times use a 12 hour clock in English, noon and midnight as 12 PM and 12 AM`() {
-        assertThat(clockTime(en, LocalTime.of(19, 0))).isEqualTo("7:00 PM")
-        assertThat(clockTime(en, LocalTime.of(6, 5))).isEqualTo("6:05 AM")
-        assertThat(clockTime(en, LocalTime.NOON)).isEqualTo("12:00 PM")
-        assertThat(clockTime(en, LocalTime.MIDNIGHT)).isEqualTo("12:00 AM")
+        assertThat(clockTime(en, LocalTime(19, 0))).isEqualTo("7:00 PM")
+        assertThat(clockTime(en, LocalTime(6, 5))).isEqualTo("6:05 AM")
+        assertThat(clockTime(en, LocalTime(12, 0))).isEqualTo("12:00 PM")
+        assertThat(clockTime(en, LocalTime(0, 0))).isEqualTo("12:00 AM")
     }
 
     @Test
@@ -122,7 +120,7 @@ class LocalFormatsTest {
 
         val date = cardDay(hi, SittingDay.Date(LocalDate.parse("2026-12-03"), withYear = false))
         val weekday = cardDay(hi, SittingDay.Weekday(DayOfWeek.THURSDAY))
-        val month = format(hi.locale(), YearMonth.of(2025, 12), "yMMM", "MMM yyyy")
+        val month = calendarMonth(hi.locale, YearMonth(2025, 12), thisYear = 2026)
 
         assertThat(date).contains("दिसंबर")
         listOf(date, weekday, month).forEach { assertThat(it).doesNotContainMatch("[A-Za-z]") }
@@ -131,12 +129,12 @@ class LocalFormatsTest {
 
     // Names of periods on Progress
 
-    private val today = LocalDate.of(2026, 12, 22)
+    private val today = LocalDate(2026, 12, 22)
 
     private fun label(
         period: Period,
         start: String,
-        locale: Locale = Locale.ENGLISH,
+        locale: Locale = Locale("en"),
     ) = periodLabel(period, LocalDate.parse(start), today, locale)
 
     @Test
@@ -164,7 +162,7 @@ class LocalFormatsTest {
 
     @Test
     fun `in Hindi, a week and a month follow the Hindi order, with no English letters`() {
-        val hi = Locale.forLanguageTag("hi")
+        val hi = Locale("hi")
 
         val week = label(Period.WEEK, "2026-12-21", hi)
         val month = label(Period.MONTH, "2025-12-01", hi)
