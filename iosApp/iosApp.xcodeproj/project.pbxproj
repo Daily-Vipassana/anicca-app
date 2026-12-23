@@ -355,7 +355,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n# Kotlin skips the C++ parts of Firebase it cannot read and prints why, with \"error:\" in the line.\n# Xcode fails the build on any such line, so those lines are printed as warnings. A real failure still stops the build.\nset -o pipefail\n./gradlew :shared:embedAndSignAppleFrameworkForXcode 2>&1 | sed -E '/swiftPM(XcodeDumps|Checkouts)/ s/(fatal )?error:/warning:/g'\n";
 		};
 		AA0000000000000000000091 = {
 			isa = PBXShellScriptBuildPhase;
