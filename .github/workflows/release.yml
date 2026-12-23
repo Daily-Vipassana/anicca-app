@@ -5,7 +5,8 @@ name: release
 # Both are signed with the upload key from these secrets, and the job fails without them:
 # RELEASE_KEYSTORE_BASE64, RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD.
 #
-# The ios job then adds the iPhone app (.ipa) to the same pre-release, for Aman to upload to
+# When started by hand (Actions -> release -> Run workflow), the ios job also adds the iPhone
+# app (.ipa) to the same pre-release, for Aman to upload to
 # App Store Connect with Apple's Transporter app. It needs these secrets and fails without them:
 # GOOGLE_SERVICE_INFO_PLIST, IOS_DIST_CERT_P12_BASE64, IOS_DIST_CERT_PASSWORD (Apple Distribution
 # certificate), ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API key, so Xcode can
@@ -72,6 +73,7 @@ jobs:
 
   ios:
     needs: build
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
