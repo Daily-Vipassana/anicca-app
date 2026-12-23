@@ -17,6 +17,12 @@ Fixes #
 - [ ] Screen changes checked in light and dark (Profile → Theme)
 - [ ] New or changed text is translated in every language, ids listed below
 
+## Before you ask for a review
+- [ ] I read my whole diff, line by line
+- [ ] Tried it on the Android emulator
+- [ ] Tried it on the iPhone simulator, if shared or iPhone code changed
+- [ ] Screen changes checked on a small phone and a large phone
+
 ## Try it on the emulator
 <!-- Steps for Aman: check out the branch in Android Studio → Run → … -->
 1.
