@@ -21,16 +21,16 @@ Set in the repo on GitHub: Settings → Secrets and variables → Actions.
 | `CLAUDE_CODE_OAUTH_TOKEN` | Claude writes the changelog line for each merged pull request (`changelog.yml`). This one needs the OAuth token, not the API key | CI | GitHub secrets | The line uses the pull request title instead, and the changelog run fails so it is noticed |
 | `WEBSITE_TOKEN` | A GitHub token of an admin of `Daily-Vipassana/anicca-website`. `changelog.yml` uses it to commit the changelog line to the website's `main` | CI | GitHub secrets | The line does not reach https://dailyvipassana.org/changelog |
 | `GOOGLE_SERVICES_JSON` | The whole `google-services.json` of the real Firebase project, for the APKs CI builds (`checks.yml`, `release.yml`, through `scripts/google-services.sh`) | CI | GitHub secrets | CI uses the sample file, and Google sign-in does not work in its APKs |
-| `GOOGLE_SERVICE_INFO_PLIST` | The whole `GoogleService-Info.plist` of the real Firebase project, for the iPhone app CI builds (`release.yml`, through `scripts/google-services.sh`) | Release only | GitHub secrets | The `ios` job in `release.yml` fails |
+| `GOOGLE_SERVICE_INFO_PLIST` | The whole `GoogleService-Info.plist` of the real Firebase project, for the iPhone app `ios-build.yml` builds, through `scripts/google-services.sh` | Release only | GitHub secrets | `ios-build.yml` fails |
 | `RELEASE_KEYSTORE_BASE64` | The upload key that signs the release APK and Play bundle, as base64 | Release only | GitHub secrets | The `build` job in `release.yml` fails |
 | `RELEASE_KEYSTORE_PASSWORD` | The upload key file's password | Release only | GitHub secrets | The `build` job in `release.yml` fails |
 | `RELEASE_KEY_ALIAS` | The name of the key inside the upload key file | Release only | GitHub secrets | The `build` job in `release.yml` fails |
 | `RELEASE_KEY_PASSWORD` | The key's password | Release only | GitHub secrets | The `build` job in `release.yml` fails |
-| `IOS_DIST_CERT_P12_BASE64` | The Apple Distribution certificate that signs the iPhone app, as base64 | Release only | GitHub secrets | The `ios` job in `release.yml` fails |
-| `IOS_DIST_CERT_PASSWORD` | The certificate's password | Release only | GitHub secrets | The `ios` job in `release.yml` fails |
-| `ASC_KEY_ID` | The ID of the App Store Connect API key, so Xcode can get the App Store signing profiles | Release only | GitHub secrets | The `ios` job in `release.yml` fails |
-| `ASC_ISSUER_ID` | The issuer ID of the App Store Connect API key | Release only | GitHub secrets | The `ios` job in `release.yml` fails |
-| `ASC_KEY_P8` | The App Store Connect API key itself, the text of its `.p8` file | Release only | GitHub secrets | The `ios` job in `release.yml` fails |
+| `IOS_DIST_CERT_P12_BASE64` | The Apple Distribution certificate that signs the iPhone app, as base64 | Release only | GitHub secrets | `ios-build.yml` fails |
+| `IOS_DIST_CERT_PASSWORD` | The certificate's password | Release only | GitHub secrets | `ios-build.yml` fails |
+| `ASC_KEY_ID` | The ID of the App Store Connect API key, so Xcode can get the App Store signing profiles | Release only | GitHub secrets | `ios-build.yml` fails |
+| `ASC_ISSUER_ID` | The issuer ID of the App Store Connect API key | Release only | GitHub secrets | `ios-build.yml` fails |
+| `ASC_KEY_P8` | The App Store Connect API key itself, the text of its `.p8` file | Release only | GitHub secrets | `ios-build.yml` fails |
 
 ## Settings read when building or running scripts
 
