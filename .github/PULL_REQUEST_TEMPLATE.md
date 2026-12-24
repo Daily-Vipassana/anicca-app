@@ -24,7 +24,7 @@ Fixes #
 - [ ] Screen changes checked on a small phone and a large phone
 
 ## Try it on the emulator
-<!-- Steps for Aman: check out the branch in Android Studio → Run → … -->
+<!-- Steps to test it: check out the branch in Android Studio → Run → … -->
 1.
 
 ## Phone checklist after merge
