@@ -22,6 +22,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Achievement
@@ -476,13 +477,29 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `the more button on a sitting tracked in the app offers Delete but no Edit`() {
+    fun `the more button on a sitting tracked in the app offers Edit and Delete too`() {
         show(listOf(sitting("2026-12-17T19:30", 60, id = "abc", source = SittingSource.PLAYER)))
 
         compose.onNodeWithTag(HomeTags.more("abc")).performClick()
+        compose.onNodeWithText("Edit").performClick()
 
-        compose.onNodeWithText("Delete").assertIsDisplayed()
-        compose.onNodeWithText("Edit").assertDoesNotExist()
+        assertThat(navigator.visited).containsExactly("edit:abc")
+    }
+
+    @Test
+    fun `a card shows the typed name and the first two lines of its note`() {
+        val note =
+            "Mind wandered a lot. Calmer after the bowl. Felt the breath clearly at the nostrils " +
+                "for the last ten minutes, then a long quiet stretch until the end of the session."
+        show(listOf(sitting("2026-12-17T19:30", 60, id = "abc").copy(name = "Before work", note = note)))
+
+        compose.onNodeWithText("Before work").assertIsDisplayed()
+        compose.onNodeWithText("Evening Sitting").assertDoesNotExist()
+        val shown = compose.onNodeWithText(note, useUnmergedTree = true).fetchSemanticsNode()
+        val layout = mutableListOf<TextLayoutResult>()
+        assertThat(shown.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layout)).isTrue()
+        assertThat(layout.single().layoutInput.maxLines).isEqualTo(2)
+        assertThat(layout.single().layoutInput.overflow).isEqualTo(TextOverflow.Ellipsis)
     }
 
     @Test

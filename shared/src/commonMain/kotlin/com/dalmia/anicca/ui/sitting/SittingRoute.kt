@@ -58,6 +58,7 @@ fun SittingRoute(
             onBack = navigator::home,
             onShare = { navigator.share(id) },
             onDone = navigator::home,
+            onEdit = { navigator.edit(id) },
         )
         if (showPetals) Petals(onDone = { showPetals = false }, Modifier.fillMaxSize())
     }

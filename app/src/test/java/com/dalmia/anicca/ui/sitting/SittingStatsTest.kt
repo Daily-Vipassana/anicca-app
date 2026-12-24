@@ -35,7 +35,7 @@ class SittingStatsTest {
             (0L until 104L).map { Sitting("w$it", today - (it * 7).days, 4500, SittingSource.MANUAL) }
         val res = appStringsIn()
         val state = sittingState(weekly.first(), weekly, today, TimeZone.UTC, res)
-        compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onShare = {}, onDone = {}) } }
+        compose.setContent { AniccaTheme { SittingScreen(state, onBack = {}, onEdit = {}, onShare = {}, onDone = {}) } }
 
         assertThat(layoutOf("104 week streak").lineCount).isEqualTo(1)
         assertOneFullLine("1h 15m")

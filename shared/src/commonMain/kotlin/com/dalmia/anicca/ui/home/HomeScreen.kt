@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.shared.resources.Res
@@ -328,16 +329,22 @@ private fun SittingCard(
                     style = AppType.Caption,
                     color = AppColors.Ink,
                 )
+                card.note?.let {
+                    Spacer(Modifier.height(AppSpace.MD))
+                    Text(
+                        it,
+                        style = AppType.Body,
+                        color = AppColors.Ink,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 if (card.parts.isEmpty()) {
                     Spacer(Modifier.height(AppSpace.LG))
                     CardStat(stringResource(Res.string.home_duration), card.time)
                 }
             }
-            MoreMenu(
-                id = card.id,
-                onEdit = onEdit.takeIf { card.source == SittingSource.MANUAL },
-                onDelete = onDelete,
-            )
+            MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
         }
         if (card.parts.isNotEmpty()) {
             Row(
@@ -447,11 +454,11 @@ private fun CardStat(
 
 private val CardTime = AppType.CardTitle.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
-/** The ⋯ on a sitting card and its flat Edit / Delete menu. Edit shows only when [onEdit] is set. */
+/** The ⋯ on a sitting card and its flat Edit / Delete menu. */
 @Composable
 private fun MoreMenu(
     id: String,
-    onEdit: (() -> Unit)?,
+    onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
@@ -484,18 +491,16 @@ private fun MoreMenu(
             shadowElevation = AppElevation.None,
             border = BorderStroke(AppSize.Hairline, AppColors.Hairline),
         ) {
-            if (onEdit != null) {
-                MenuRow(
-                    icon = Res.drawable.ic_edit,
-                    label = stringResource(Res.string.home_edit),
-                    color = AppColors.Ink,
-                    onClick = {
-                        open = false
-                        onEdit()
-                    },
-                )
-                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
-            }
+            MenuRow(
+                icon = Res.drawable.ic_edit,
+                label = stringResource(Res.string.home_edit),
+                color = AppColors.Ink,
+                onClick = {
+                    open = false
+                    onEdit()
+                },
+            )
+            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
             MenuRow(
                 icon = Res.drawable.ic_delete,
                 label = stringResource(Res.string.home_delete),

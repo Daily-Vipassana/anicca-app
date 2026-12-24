@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
@@ -36,21 +35,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.shared.resources.Res
 import com.dalmia.anicca.shared.resources.achievements_title
 import com.dalmia.anicca.shared.resources.ic_back
+import com.dalmia.anicca.shared.resources.ic_edit
 import com.dalmia.anicca.shared.resources.img_sky_dawn
 import com.dalmia.anicca.shared.resources.img_sky_dawn_night
 import com.dalmia.anicca.shared.resources.img_sky_dusk
 import com.dalmia.anicca.shared.resources.img_sky_dusk_night
+import com.dalmia.anicca.shared.resources.note_edit
 import com.dalmia.anicca.shared.resources.sitting_back
 import com.dalmia.anicca.shared.resources.sitting_done
 import com.dalmia.anicca.shared.resources.sitting_share
@@ -90,40 +96,44 @@ fun TimeOfDay.skyImage(): DrawableResource =
         TimeOfDay.EVENING -> themedDrawable(Res.drawable.img_sky_dusk, Res.drawable.img_sky_dusk_night)
     }
 
-/** One sitting: the sky, any streak banner, its title and time, the achievements it earned, then Share and Done. */
+/**
+ * One sitting: the sky, any streak banner, its title, note and time, the achievements it earned, then Share and Done.
+ * As the page scrolls, the sky fades into a bar with Back, the title and Edit.
+ */
 @Composable
 fun SittingScreen(
     state: SittingState,
     onBack: () -> Unit,
+    onEdit: () -> Unit,
     onShare: () -> Unit,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scroll = rememberScrollState()
-    val scrolled by remember { derivedStateOf { scroll.value > 0 } }
-    // The sky at the top is light in both themes. Once the page scrolls, the text would run under the clock,
-    // so the strip behind it takes the page colour and the icons follow the theme.
-    StatusBarIcons(dark = !scrolled || LocalPalette.current == LightPalette)
+    val density = LocalDensity.current
+    val statusBarPx = WindowInsets.statusBars.getTop(density)
+    // How far the page scrolls before the sky is gone behind the bar: 0 at the top, 1 once the bar is solid.
+    val collapsed by remember(density, statusBarPx) {
+        val distance = with(density) { (AppSize.SkyHero - BarHeight).toPx() } - statusBarPx
+        derivedStateOf { (scroll.value / distance).coerceIn(0f, 1f) }
+    }
+    // The sky at the top is light in both themes. Once the bar covers it, the icons follow the theme.
+    StatusBarIcons(dark = collapsed < 0.5f || LocalPalette.current == LightPalette)
     Box(modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().background(AppColors.Surface)) {
             // Everything above Share and Done scrolls together, the sky included, so Share and Done stay on screen.
             Column(Modifier.weight(1f).verticalScroll(scroll)) {
-                Box(Modifier.fillMaxWidth().height(AppSize.SkyHero)) {
-                    Image(
-                        painterResource(state.sky.skyImage()),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize().testTag(SittingTags.SKY),
-                    )
-                    Row(
+                Image(
+                    painterResource(state.sky.skyImage()),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier =
                         Modifier
                             .fillMaxWidth()
-                            .statusBarsPadding()
-                            .padding(horizontal = AppSpace.SM, vertical = AppSpace.MD),
-                    ) {
-                        RoundButton(Res.drawable.ic_back, stringResource(Res.string.sitting_back), onBack)
-                    }
-                }
+                            .height(AppSize.SkyHero)
+                            .graphicsLayer { alpha = 1f - collapsed }
+                            .testTag(SittingTags.SKY),
+                )
                 state.streakBanner?.let {
                     StreakBanner(
                         it,
@@ -140,6 +150,10 @@ fun SittingScreen(
                     )
                     Spacer(Modifier.height(AppSpace.XS))
                     Text(state.title, style = AppType.ScreenTitle, color = AppColors.Ink)
+                    state.note?.let {
+                        Spacer(Modifier.height(AppSpace.MD))
+                        Text(it, style = AppType.Body, color = AppColors.Ink)
+                    }
                     Spacer(Modifier.height(AppSpace.XL))
                     Stat(stringResource(Res.string.sitting_time), state.time)
                     if (state.parts.isNotEmpty()) {
@@ -184,17 +198,74 @@ fun SittingScreen(
                 }
             }
         }
-        if (scrolled) {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .windowInsetsTopHeight(WindowInsets.statusBars)
-                    .background(AppColors.Surface)
-                    .testTag(SittingTags.STATUS_STRIP),
+        TopBar(state.title, collapsed, onBack, onEdit)
+    }
+}
+
+/**
+ * Back and Edit, fixed at the top. On the sky they sit on white circles; as [collapsed] goes to 1 a bar in the
+ * page colour fades in behind them, with the title in the middle, so text never runs under the clock.
+ */
+@Composable
+private fun TopBar(
+    title: String,
+    collapsed: Float,
+    onBack: () -> Unit,
+    onEdit: () -> Unit,
+) {
+    val bubble = lerp(AppColors.Surface, AppColors.Background, collapsed)
+    Column(Modifier.fillMaxWidth()) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .then(
+                    if (collapsed > 0f) {
+                        Modifier.background(AppColors.Surface.copy(alpha = collapsed)).testTag(SittingTags.STATUS_STRIP)
+                    } else {
+                        Modifier
+                    },
+                ).statusBarsPadding()
+                .padding(horizontal = AppSpace.SM, vertical = BarPadding),
+        ) {
+            RoundButton(
+                Res.drawable.ic_back,
+                stringResource(Res.string.sitting_back),
+                onBack,
+                bubble,
+                Modifier.align(Alignment.CenterStart),
             )
+            // Only there once the page scrolls, so the title is not read out twice at the top.
+            if (collapsed > 0f) {
+                Text(
+                    title,
+                    style = AppType.Title,
+                    color = AppColors.Ink.copy(alpha = collapsed),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier =
+                        Modifier
+                            .align(Alignment.Center)
+                            .padding(horizontal = AppSize.TouchMin + AppSpace.SM),
+                )
+            }
+            RoundButton(
+                Res.drawable.ic_edit,
+                stringResource(Res.string.note_edit),
+                onEdit,
+                bubble,
+                Modifier.align(Alignment.CenterEnd),
+            )
+        }
+        if (collapsed > 0f) {
+            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline.copy(alpha = collapsed))
         }
     }
 }
+
+private val BarPadding = AppSpace.MD
+
+/** The bar under the status bar: a round button with [BarPadding] above and below. */
+private val BarHeight = AppSize.TouchMin + BarPadding * 2
 
 private val Side = AppSpace.LG + AppSpace.XS
 private val ButtonText = AppType.Title
@@ -204,13 +275,14 @@ private fun RoundButton(
     icon: DrawableResource,
     label: String,
     onClick: () -> Unit,
+    background: Color,
     modifier: Modifier = Modifier,
 ) {
     Box(
         modifier
             .size(AppSize.TouchMin)
             .clip(AppShape.Pill)
-            .background(AppColors.Surface)
+            .background(background)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
