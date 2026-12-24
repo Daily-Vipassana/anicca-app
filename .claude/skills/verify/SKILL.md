@@ -18,7 +18,8 @@ description: Run every local check this repo's CI runs, and fix failures before 
    - delete, skip or weaken tests
    - add lint suppressions without a comment explaining why
    - lower the coverage bound
-4. Report in one line: "All checks pass", or which check fails and why, in plain words.
+4. A change to anything a person sees or does is not ready until it has been tried on the Android emulator and the iPhone simulator, as the `build-feature` skill says in step 7.
+5. Report in one line: "All checks pass", or which check fails and why, in plain words. Add what was tried on each phone, and what was not.
 
 Reports:
 - lint: `app/build/reports/lint-results-debug.html`

@@ -72,6 +72,7 @@ More in `docs/architecture.md`.
 - [ ] Compose UI tests cover what each new or changed screen shows and does
 - [ ] A Maestro flow covers each new or changed user flow (one file per mockup flow row)
 - [ ] `scripts/verify.sh` passes locally
+- [ ] The agent tried the change itself on the Android emulator and the iPhone simulator, through every mockup row, before opening the PR (`build-feature` skill, step 7). It asked the person only to sign in
 - [ ] PR template filled in, including the phone checklist items this change touches
 - [ ] CI is green and Claude review has no open blocking comments
 
