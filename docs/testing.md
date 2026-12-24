@@ -67,7 +67,7 @@ One file per row on the mockup canvas:
 | `20-progress-year.yaml` | Add two sessions by hand → Progress → Year → day squares → back one year → delete both |
 | `21-progress-new-person.yaml` | Progress → Week → add a session by hand → one more under Sessions → delete it |
 | `22-language.yaml` | Sign in → pick Hindi → Profile shows हिन्दी → change back to English from the Language sheet |
-| `23-edit-a-session-tracked-in-app.yaml` | A timed session → card ⋯ → Edit → only the name and note → Save → the card shows them → delete it |
+| `24-edit-a-session-tracked-in-app.yaml` | A timed session → card ⋯ → Edit → only the name and note → Save → the card shows them → delete it |
 
 Each flow records a video.
 

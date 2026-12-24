@@ -3,9 +3,6 @@
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">Nom</string>
     <string name="note_how">Comment ça s’est passé ?</string>
-    <string name="note_save">Enregistrer</string>
-    <string name="note_edit">Modifier</string>
     <string name="discard_title">Abandonner les modifications ?</string>
-    <string name="discard_cancel">Annuler</string>
     <string name="discard_confirm">Abandonner</string>
 </resources>

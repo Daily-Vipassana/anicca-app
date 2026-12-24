@@ -13,6 +13,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.storedName
@@ -66,6 +69,12 @@ fun NoteRoute(
     }
     val changed = name.text.toString() != openedName || note.text.toString() != openedNote
     rememberLeaveGuard(changed, onLeave = ::openSitting)
+    // With nothing changed the guard leaves Back alone; here it must still open the session, not the player.
+    NavigationBackHandler(
+        rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = !changed,
+        onBackCompleted = ::openSitting,
+    )
 
     NoteScreen(
         sky = timeOfDay(sitting.startedAt, zone),

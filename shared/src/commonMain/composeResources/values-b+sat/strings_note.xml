@@ -3,9 +3,6 @@
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">ᱧᱩᱛᱩᱢ</string>
     <string name="note_how">ᱪᱮᱫ ᱞᱮᱠᱟ ᱦᱩᱭ ᱮᱱᱟ?</string>
-    <string name="note_save">ᱥᱟᱺᱪᱟᱣ</string>
-    <string name="note_edit">ᱥᱟᱯᱲᱟᱣ</string>
     <string name="discard_title">ᱥᱟᱯᱲᱟᱣ ᱠᱚ ᱚᱪᱚᱜ ᱟᱢ ᱥᱮ?</string>
-    <string name="discard_cancel">ᱵᱟᱹᱫ</string>
     <string name="discard_confirm">ᱚᱪᱚᱜ ᱢᱮ</string>
 </resources>

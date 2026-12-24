@@ -37,9 +37,9 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import com.dalmia.anicca.domain.NAME_MAX_LENGTH
 import com.dalmia.anicca.domain.NOTE_MAX_LENGTH
 import com.dalmia.anicca.shared.resources.Res
-import com.dalmia.anicca.shared.resources.discard_cancel
 import com.dalmia.anicca.shared.resources.discard_confirm
 import com.dalmia.anicca.shared.resources.discard_title
+import com.dalmia.anicca.shared.resources.home_cancel
 import com.dalmia.anicca.shared.resources.note_how
 import com.dalmia.anicca.shared.resources.note_name
 import com.dalmia.anicca.ui.theme.AppColors
@@ -127,8 +127,8 @@ private fun TextBox(
 }
 
 /**
- * What ✕ should call on a form; the phone's Back button does the same. With [changed], it first asks
- * "Discard your changes?". Unchanged, it calls [onLeave] at once.
+ * What ✕ should call on a form. With [changed], it first asks "Discard your changes?", and so does the
+ * phone's Back. Unchanged, ✕ calls [onLeave] at once and Back is left to the app, which keeps the back-swipe preview.
  */
 @Composable
 fun rememberLeaveGuard(
@@ -138,7 +138,8 @@ fun rememberLeaveGuard(
     var asking by rememberSaveable { mutableStateOf(false) }
     NavigationBackHandler(
         rememberNavigationEventState(NavigationEventInfo.None),
-        onBackCompleted = { if (changed) asking = true else onLeave() },
+        isBackEnabled = changed,
+        onBackCompleted = { asking = true },
     )
     if (asking) {
         DiscardChangesDialog(
@@ -152,43 +153,20 @@ fun rememberLeaveGuard(
     return { if (changed) asking = true else onLeave() }
 }
 
-/** "Discard your changes?" with Cancel and Discard. Looks like the Delete confirmation on Home. */
+/** "Discard your changes?" with Cancel and Discard. */
 @Composable
 fun DiscardChangesDialog(
     onCancel: () -> Unit,
     onDiscard: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onCancel,
-        modifier = Modifier.testTag(NameAndNoteTags.DISCARD),
-        shape = AppShape.Base,
-        containerColor = AppColors.Surface,
-        tonalElevation = AppElevation.None,
-        title = {
-            Text(stringResource(Res.string.discard_title), style = AppType.SheetTitle, color = AppColors.Ink)
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onCancel,
-                shape = AppShape.Base,
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                Text(stringResource(Res.string.discard_cancel), style = AppType.Title, color = AppColors.Ink)
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onDiscard,
-                shape = AppShape.Base,
-                colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = AppColors.Destructive,
-                        contentColor = AppColors.OnAccent,
-                    ),
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                Text(stringResource(Res.string.discard_confirm), style = AppType.Title)
-            }
-        },
+    ConfirmDialog(
+        tag = NameAndNoteTags.DISCARD,
+        title = Res.string.discard_title,
+        text = null,
+        confirm = Res.string.discard_confirm,
+        confirmColor = AppColors.Destructive,
+        cancel = Res.string.home_cancel,
+        onCancel = onCancel,
+        onConfirm = onDiscard,
     )
 }

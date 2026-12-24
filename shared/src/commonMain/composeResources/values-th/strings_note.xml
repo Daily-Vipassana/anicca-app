@@ -3,9 +3,6 @@
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">ชื่อ</string>
     <string name="note_how">เป็นอย่างไรบ้าง</string>
-    <string name="note_save">บันทึก</string>
-    <string name="note_edit">แก้ไข</string>
     <string name="discard_title">ละทิ้งการเปลี่ยนแปลงไหม</string>
-    <string name="discard_cancel">ยกเลิก</string>
     <string name="discard_confirm">ละทิ้ง</string>
 </resources>

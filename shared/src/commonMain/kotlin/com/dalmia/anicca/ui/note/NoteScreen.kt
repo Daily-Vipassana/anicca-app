@@ -24,7 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.shared.resources.Res
-import com.dalmia.anicca.shared.resources.note_save
+import com.dalmia.anicca.shared.resources.add_save
 import com.dalmia.anicca.ui.common.NameAndNoteFields
 import com.dalmia.anicca.ui.common.StatusBarIcons
 import com.dalmia.anicca.ui.common.stringResource
@@ -74,7 +74,7 @@ fun NoteScreen(
                 .clickable(enabled = !saving, role = Role.Button, onClick = onSave),
             contentAlignment = Alignment.Center,
         ) {
-            Text(stringResource(Res.string.note_save), style = AppType.Title, color = AppColors.OnAccent)
+            Text(stringResource(Res.string.add_save), style = AppType.Title, color = AppColors.OnAccent)
         }
     }
 }

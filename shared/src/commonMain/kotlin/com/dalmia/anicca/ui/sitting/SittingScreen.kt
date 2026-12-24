@@ -50,13 +50,13 @@ import com.dalmia.anicca.domain.Achievement
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.shared.resources.Res
 import com.dalmia.anicca.shared.resources.achievements_title
+import com.dalmia.anicca.shared.resources.home_edit
 import com.dalmia.anicca.shared.resources.ic_back
 import com.dalmia.anicca.shared.resources.ic_edit
 import com.dalmia.anicca.shared.resources.img_sky_dawn
 import com.dalmia.anicca.shared.resources.img_sky_dawn_night
 import com.dalmia.anicca.shared.resources.img_sky_dusk
 import com.dalmia.anicca.shared.resources.img_sky_dusk_night
-import com.dalmia.anicca.shared.resources.note_edit
 import com.dalmia.anicca.shared.resources.sitting_back
 import com.dalmia.anicca.shared.resources.sitting_done
 import com.dalmia.anicca.shared.resources.sitting_share
@@ -250,7 +250,7 @@ private fun TopBar(
             }
             RoundButton(
                 Res.drawable.ic_edit,
-                stringResource(Res.string.note_edit),
+                stringResource(Res.string.home_edit),
                 onEdit,
                 bubble,
                 Modifier.align(Alignment.CenterEnd),

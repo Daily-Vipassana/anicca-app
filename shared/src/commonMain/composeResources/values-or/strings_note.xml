@@ -3,9 +3,6 @@
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">ନାମ</string>
     <string name="note_how">କେମିତି ହେଲା?</string>
-    <string name="note_save">ସେଭ କରନ୍ତୁ</string>
-    <string name="note_edit">ବଦଳାନ୍ତୁ</string>
     <string name="discard_title">ପରିବର୍ତ୍ତନ ଛାଡ଼ିଦେବେ?</string>
-    <string name="discard_cancel">ବାତିଲ କରନ୍ତୁ</string>
     <string name="discard_confirm">ଛାଡ଼ିଦିଅନ୍ତୁ</string>
 </resources>

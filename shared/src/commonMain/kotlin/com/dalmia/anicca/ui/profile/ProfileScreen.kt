@@ -94,6 +94,7 @@ import com.dalmia.anicca.shared.resources.profile_theme_device
 import com.dalmia.anicca.shared.resources.profile_theme_light
 import com.dalmia.anicca.shared.resources.website_url
 import com.dalmia.anicca.ui.add.TimePickerSheet
+import com.dalmia.anicca.ui.common.ConfirmDialog
 import com.dalmia.anicca.ui.common.LanguageList
 import com.dalmia.anicca.ui.common.UserAvatar
 import com.dalmia.anicca.ui.common.clockTime
@@ -277,6 +278,7 @@ fun ProfileScreen(
                 confirm = Res.string.profile_confirm,
                 confirmColor = AppColors.Ink,
                 confirmTextColor = AppColors.Surface,
+                cancel = Res.string.profile_cancel,
                 onCancel = { confirmLogOut = false },
                 onConfirm = {
                     confirmLogOut = false
@@ -292,6 +294,7 @@ fun ProfileScreen(
                 text = Res.string.profile_delete_text,
                 confirm = Res.string.profile_delete,
                 confirmColor = AppColors.Destructive,
+                cancel = Res.string.profile_cancel,
                 onCancel = onDeleteCancel,
                 onConfirm = onDeleteConfirm,
                 busy = it.busy,
@@ -426,87 +429,6 @@ private fun MenuRow(
         text = { Text(label, style = AppType.Body.copy(fontWeight = FontWeight.SemiBold), color = color) },
         onClick = onClick,
         contentPadding = PaddingValues(horizontal = AppSpace.LG, vertical = AppSpace.SM),
-    )
-}
-
-/** Copies Home's DeleteSittingDialog. While [busy], nothing closes it, so a delete is not cut off. */
-@Composable
-private fun ConfirmDialog(
-    tag: String,
-    title: StringResource,
-    text: StringResource?,
-    confirm: StringResource,
-    confirmColor: Color,
-    onCancel: () -> Unit,
-    onConfirm: () -> Unit,
-    confirmTextColor: Color = AppColors.OnAccent,
-    busy: Boolean = false,
-    error: StringResource? = null,
-) {
-    val cancel = { if (!busy) onCancel() }
-    AlertDialog(
-        onDismissRequest = cancel,
-        modifier = Modifier.testTag(tag),
-        shape = AppShape.Base,
-        containerColor = AppColors.Surface,
-        tonalElevation = AppElevation.None,
-        title = {
-            Text(
-                stringResource(title),
-                style = AppType.SheetTitle,
-                color = AppColors.Ink,
-            )
-        },
-        text = {
-            Column {
-                text?.let { Text(stringResource(it), style = AppType.Body, color = AppColors.Ink) }
-                error?.let {
-                    Text(
-                        stringResource(it),
-                        style = AppType.Body.copy(fontWeight = FontWeight.SemiBold),
-                        color = AppColors.DestructiveText,
-                        modifier = Modifier.padding(top = AppSpace.MD),
-                    )
-                }
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = cancel,
-                shape = AppShape.Base,
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                Text(stringResource(Res.string.profile_cancel), style = AppType.Title, color = AppColors.Ink)
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { if (!busy) onConfirm() },
-                shape = AppShape.Base,
-                colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = confirmColor,
-                        contentColor = confirmTextColor,
-                    ),
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                // The word stays, hidden, under the spinner so the button keeps its width.
-                Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        stringResource(confirm),
-                        style = AppType.Title,
-                        modifier = Modifier.alpha(if (busy) 0f else 1f),
-                    )
-                    if (busy) {
-                        CircularProgressIndicator(
-                            color = AppColors.OnAccent,
-                            strokeWidth = AppSize.ProgressTrack,
-                            modifier = Modifier.size(AppSize.Icon),
-                        )
-                    }
-                }
-            }
-        },
     )
 }
 

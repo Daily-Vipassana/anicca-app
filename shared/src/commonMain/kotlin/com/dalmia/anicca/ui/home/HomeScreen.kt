@@ -97,6 +97,7 @@ import com.dalmia.anicca.ui.common.label
 import com.dalmia.anicca.ui.common.stringResource
 import com.dalmia.anicca.ui.nav.BottomBar
 import com.dalmia.anicca.ui.nav.Tab
+import com.dalmia.anicca.ui.common.ConfirmDialog
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppElevation
 import com.dalmia.anicca.ui.theme.AppShape
@@ -178,9 +179,15 @@ fun HomeScreen(
         if (showTips) NavTips(buttons, onDone = onTipsDone)
     }
     deleting?.let { id ->
-        DeleteSittingDialog(
+        ConfirmDialog(
+            tag = HomeTags.DELETE_CONFIRM,
+            title = Res.string.home_delete_title,
+            text = Res.string.home_delete_text,
+            confirm = Res.string.home_delete,
+            confirmColor = AppColors.Destructive,
+            cancel = Res.string.home_cancel,
             onCancel = { deleting = null },
-            onDelete = {
+            onConfirm = {
                 deleting = null
                 onDelete(id)
             },
@@ -537,47 +544,3 @@ private fun MenuRow(
 }
 
 /** "Delete this sitting?" with Cancel and a red Delete. */
-@Composable
-private fun DeleteSittingDialog(
-    onCancel: () -> Unit,
-    onDelete: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onCancel,
-        modifier = Modifier.testTag(HomeTags.DELETE_CONFIRM),
-        shape = AppShape.Base,
-        containerColor = AppColors.Surface,
-        tonalElevation = AppElevation.None,
-        title = {
-            Text(
-                stringResource(Res.string.home_delete_title),
-                style = AppType.SheetTitle,
-                color = AppColors.Ink,
-            )
-        },
-        text = { Text(stringResource(Res.string.home_delete_text), style = AppType.Body, color = AppColors.Ink) },
-        dismissButton = {
-            TextButton(
-                onClick = onCancel,
-                shape = AppShape.Base,
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                Text(stringResource(Res.string.home_cancel), style = AppType.Title, color = AppColors.Ink)
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onDelete,
-                shape = AppShape.Base,
-                colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = AppColors.Destructive,
-                        contentColor = AppColors.OnAccent,
-                    ),
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                Text(stringResource(Res.string.home_delete), style = AppType.Title)
-            }
-        },
-    )
-}

@@ -3,9 +3,6 @@
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">ناو</string>
     <string name="note_how">کِتھ پٲٹھۍ گٔیہِ؟</string>
-    <string name="note_save">محفوظ کٔرِو</string>
-    <string name="note_edit">ترمیم</string>
     <string name="discard_title">تبدیلی ترٲوِو؟</string>
-    <string name="discard_cancel">منسوخ کٔرِو</string>
     <string name="discard_confirm">ترٲوِو</string>
 </resources>

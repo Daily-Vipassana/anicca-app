@@ -3,9 +3,6 @@
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">이름</string>
     <string name="note_how">어땠나요?</string>
-    <string name="note_save">저장</string>
-    <string name="note_edit">수정</string>
     <string name="discard_title">변경 사항을 버릴까요?</string>
-    <string name="discard_cancel">취소</string>
     <string name="discard_confirm">버리기</string>
 </resources>

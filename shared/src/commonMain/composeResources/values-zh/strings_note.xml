@@ -3,9 +3,6 @@
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">名称</string>
     <string name="note_how">感觉如何？</string>
-    <string name="note_save">保存</string>
-    <string name="note_edit">编辑</string>
     <string name="discard_title">放弃更改？</string>
-    <string name="discard_cancel">取消</string>
     <string name="discard_confirm">放弃</string>
 </resources>

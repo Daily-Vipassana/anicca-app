@@ -68,6 +68,6 @@ interface AppNavigator {
 
     fun share(id: String)
 
-    /** Name a just-saved timed sitting and write how it went, in place of the player. */
+    /** Name a just-saved timed sitting and write how it went, on top of the player. */
     fun note(id: String)
 }

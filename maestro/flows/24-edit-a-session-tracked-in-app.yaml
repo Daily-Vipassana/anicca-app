@@ -3,11 +3,11 @@
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
 # Sits for a few seconds and finishes early to make a session tracked in-app, then edits it from the card's ⋯ menu.
 appId: com.dalmia.anicca.debug
-name: 23 - Edit a session tracked in-app
+name: 24 - Edit a session tracked in-app
 ---
 - launchApp:
     clearState: true
-- startRecording: 23-edit-a-session-tracked-in-app
+- startRecording: 24-edit-a-session-tracked-in-app
 - tapOn: "Continue with Google"
 # Google may ask which account to use: pick the one on this emulator
 - extendedWaitUntil:
@@ -71,7 +71,7 @@ name: 23 - Edit a session tracked in-app
     text: "More for this sitting"
     childOf:
       containsChild: "${maestro.copiedText}"
-- takeScreenshot: 23-menu
+- takeScreenshot: 24-menu
 # Edit → only the name and the note: no Date, Start time or Duration
 - tapOn: "Edit"
 - extendedWaitUntil:
@@ -88,7 +88,7 @@ name: 23 - Edit a session tracked in-app
     below: "How did it go?"
 - inputText: "Calmer after the bowl"
 - hideKeyboard
-- takeScreenshot: 23-edit
+- takeScreenshot: 24-edit
 # Save → Home, the same card with the new name and note
 - tapOn: "Save"
 - extendedWaitUntil:
@@ -97,7 +97,7 @@ name: 23 - Edit a session tracked in-app
 - assertVisible: "Before work, at home"
 - assertVisible: "Calmer after the bowl"
 - assertVisible: "${maestro.copiedText}"
-- takeScreenshot: 23-home-after
+- takeScreenshot: 24-home-after
 # Delete the sitting this flow added, so the account is left as it was
 - tapOn:
     text: "More for this sitting"
