@@ -127,7 +127,7 @@ jobs:
             -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-      # The run only finishes once the build can be installed, so GitHub's "run finished" email means it is ready.
+      # The run only finishes once the build can be installed, so a green tick means it is ready in TestFlight.
       - name: Wait until it is ready in TestFlight
         if: steps.source.outputs.kind == 'branch'
         env:
