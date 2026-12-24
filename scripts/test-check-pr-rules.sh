@@ -17,6 +17,15 @@ done
 PR_BODY='' PR_AUTHOR='dependabot[bot]' passes HEAD || fail "a dependabot PR needs no linked issue"
 passes HEAD || fail "without PR_BODY the linked issue is not checked"
 
+# ONLY runs one group of rules.
+PR_BODY='' ONLY=files passes HEAD || fail "ONLY=files does not check the linked issue"
+if PR_BODY='' ONLY=issue passes HEAD; then fail "ONLY=issue checks the linked issue"; fi
+mkdir -p app/src/main && echo x > app/src/main/A.kt && git add app/src/main/A.kt
+git -c user.name=t -c user.email=t@t commit -q -m code
+if ONLY=tests passes HEAD~1; then fail "ONLY=tests refuses code without tests"; fi
+ONLY=files passes HEAD~1 || fail "ONLY=files does not check for tests"
+ONLY=mockups passes HEAD~1 || fail "ONLY=mockups does not check for tests"
+
 passes --staged || fail "nothing staged passes"
 mkdir -p app/src/main/res/raw && echo hi > ok.txt && echo x > app/src/main/res/raw/bowl_start.ogg
 git add ok.txt app/src/main/res/raw/bowl_start.ogg

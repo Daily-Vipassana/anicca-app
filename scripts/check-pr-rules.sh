@@ -6,6 +6,7 @@
 # CI also passes the PR description in PR_BODY and the author in PR_AUTHOR, to check the PR links its issue.
 # Labels on the PR (CI passes them in PR_LABELS, comma separated) can waive some rules:
 #   no-tests-needed   - main code changed without test changes (only the code owners add labels)
+# ONLY=issue|tests|mockups|files runs one group of rules, so CI can show each group as its own check.
 set -euo pipefail
 
 STAGED=0
@@ -14,6 +15,8 @@ BASE="${1:-origin/main}"
 LABELS=",${PR_LABELS:-},"
 MAX_BYTES=$((2 * 1024 * 1024))
 fail=0
+ONLY="${ONLY:-all}"
+want() { [[ "$ONLY" == all || "$ONLY" == "$1" ]]; }
 
 err() {
   echo "::error::$1"
@@ -25,13 +28,19 @@ has_label() { [[ "$LABELS" == *",$1,"* ]]; }
 # 0. The PR description links the issue it solves with a closing word GitHub knows, e.g. "Fixes #130".
 #    The template's <!-- --> comments are left out, because one holds an example.
 ISSUE_RE='(^|[^[:alnum:]])(close[sd]?|fix(e[sd])?|resolve[sd]?):?[[:space:]]*(#[0-9]+|https://github\.com/[^/[:space:]]+/[^/[:space:]]+/issues/[0-9]+)'
-if ((!STAGED)); then
+if ((!STAGED)) && want issue; then
   if [[ -z "${PR_BODY+set}" ]]; then
     echo "No PR_BODY, so the linked issue is not checked"
   elif [[ "${PR_AUTHOR:-}" != "dependabot[bot]" ]]; then
     body=$(printf '%s' "$PR_BODY" | perl -0pe 's/<!--.*?-->//gs')
     grep -Eiq "$ISSUE_RE" <<<"$body" || err "Link the issue this PR solves in the description, for example: Fixes #130"
   fi
+fi
+
+if [[ "$ONLY" == issue ]]; then
+  ((fail)) && exit 1
+  echo "✓ The PR links its issue"
+  exit 0
 fi
 
 # Read with while loops, not mapfile: the bash that ships with macOS (3.2) has no mapfile.
@@ -67,26 +76,30 @@ TESTS='^(app/src/(test|androidTest)|shared/src/([A-Za-z]+Test|fakes))/'
 if ((!STAGED)); then
 
 # 1. Product code changes need test changes.
-if any "$MAIN" && ! any "$TESTS"; then
+if want tests && any "$MAIN" && ! any "$TESTS"; then
   has_label no-tests-needed || err "App or shared code changed but no tests changed. Add tests (or one of the code owners adds the label no-tests-needed)."
 fi
 
 # 2. UI changes need a UI test or an end-to-end flow.
-if any '^(app/src/main|shared/src/[A-Za-z]+Main)/.*/ui/'; then
+if want tests && any '^(app/src/main|shared/src/[A-Za-z]+Main)/.*/ui/'; then
   if ! any '^maestro/flows/' && ! any '^(app/src/test|shared/src/[A-Za-z]+Test)/.*/ui/'; then
     err "UI changed but no Maestro flow or UI test changed."
   fi
 fi
 
 # 3. Every mockup folder must be complete: index.md, at least one HTML and one PNG.
-for dir in $(printf '%s\n' "${TOUCHED[@]}" | grep -E '^design/mockups/[^/]+/' | cut -d/ -f1-3 | sort -u); do
-  [[ -d "$dir" ]] || continue
-  [[ -f "$dir/index.md" ]] || err "$dir is missing index.md"
-  compgen -G "$dir/*.html" >/dev/null || err "$dir has no standalone HTML mockups"
-  compgen -G "$dir/png/*.png" >/dev/null || err "$dir has no PNG exports in png/"
-done
+if want mockups; then
+  for dir in $(printf '%s\n' "${TOUCHED[@]}" | grep -E '^design/mockups/[^/]+/' | cut -d/ -f1-3 | sort -u); do
+    [[ -d "$dir" ]] || continue
+    [[ -f "$dir/index.md" ]] || err "$dir is missing index.md"
+    compgen -G "$dir/*.html" >/dev/null || err "$dir has no standalone HTML mockups"
+    compgen -G "$dir/png/*.png" >/dev/null || err "$dir has no PNG exports in png/"
+  done
+fi
 
 fi
+
+if want files; then
 
 # CHANGED can be empty (a PR that only deletes files). ${CHANGED[@]+...} below keeps macOS bash 3.2 from
 # calling an empty list unset.
@@ -120,6 +133,8 @@ for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
     err "$f must not be committed."
   fi
 done
+
+fi
 
 if ((fail)); then
   echo "PR rules failed." >&2

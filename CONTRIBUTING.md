@@ -49,12 +49,17 @@ The full rules are in [AGENTS.md](AGENTS.md).
 - Link every issue the PR solves with a line like `Fixes #12`. A CI check fails the PR without one.
 - Answer or fix every review comment.
 
-These checks run on every PR. On your first PR, they start once one of the code owners approves them:
+These checks run on every PR, each on its own line. On your first PR, they start once one of the code owners approves them:
 
-- PR rules, including the linked issue
-- gitleaks, which looks for passwords and keys
-- format and Android lint
-- unit, Robolectric and Compose UI tests, and the coverage gate
-- the debug APK
-- the iPhone build and the widget tests, when the PR changes `shared/`, `iosApp/` or the build files
-- a Claude review. On a PR from a fork, it starts once one of the code owners adds the `review` label.
+- PR links the issue it solves
+- Tests changed with the code
+- Mockup folders are complete
+- No audio, big or private files
+- No secrets in the commits
+- Code is formatted (ktlint)
+- Android lint passes
+- Unit, Robolectric and Compose UI tests pass
+- Tests cover at least 80% of domain and data
+- Debug APK builds
+- iPhone build and widget tests, when the PR changes `shared/`, `iosApp/` or the build files
+- review: Claude's review. On a PR from a fork, it starts once one of the code owners adds the `review` label.

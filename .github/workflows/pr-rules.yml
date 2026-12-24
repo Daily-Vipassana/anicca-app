@@ -1,7 +1,8 @@
 name: pr-rules
 
-# The PR rules, the linked issue and gitleaks. Its own workflow, so a label or a description change
-# runs only these again, and never shows the tests in checks.yml as skipped.
+# The quick rule checks, each its own job so the PR shows exactly which one broke.
+# Its own workflow, so a label or a description change runs only these again,
+# and never shows the tests in checks.yml as skipped.
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled, edited]
@@ -14,41 +15,49 @@ permissions:
   contents: read
 
 jobs:
-  pr-rules:
-    name: PR rules
+  issue:
+    name: PR links the issue it solves
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          ONLY: issue
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: scripts/check-pr-rules.sh
+
+  rules:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - only: tests
+            name: Tests changed with the code
+          - only: mockups
+            name: Mockup folders are complete
+          - only: files
+            name: No audio, big or private files
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          ONLY: ${{ matrix.only }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
+
+  gitleaks:
+    name: No secrets in the commits
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Check diff rules (linked issue, tests, mockups, no audio, no big files)
-        env:
-          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
-      # Each script's test runs only when the PR changes that script or its test.
-      - name: PR rules script, when it changed
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE '^scripts/(test-)?check-pr-rules\.sh$'; then
-            scripts/test-check-pr-rules.sh
-          else
-            echo "Skipped: scripts/check-pr-rules.sh did not change"
-          fi
-      - name: Changelog page script, when it changed
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE '^scripts/(test-)?append-changelog\.sh$'; then
-            scripts/test-append-changelog.sh
-          else
-            echo "Skipped: scripts/append-changelog.sh did not change"
-          fi
-      - name: No secrets in the PR's commits (gitleaks)
-        env:
+      - env:
           VERSION: 8.30.1
+          # From gitleaks_8.30.1_checksums.txt on the release page.
           SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
           BASE_REF: ${{ github.base_ref }}
         run: |
@@ -57,3 +66,32 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/$file" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git --log-opts="$(git merge-base "origin/$BASE_REF" HEAD)..HEAD" --redact --no-banner
+
+  # Each script's test runs only when the PR changes that script or its test.
+  script-tests:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PR rules script still works
+            files: '^scripts/(test-)?check-pr-rules\.sh$'
+            test: scripts/test-check-pr-rules.sh
+          - name: Changelog page script still works
+            files: '^scripts/(test-)?append-changelog\.sh$'
+            test: scripts/test-append-changelog.sh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          BASE_REF: ${{ github.base_ref }}
+          FILES: ${{ matrix.files }}
+          TEST: ${{ matrix.test }}
+        run: |
+          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE "$FILES"; then
+            "$TEST"
+          else
+            echo "Skipped: the script did not change"
+          fi
