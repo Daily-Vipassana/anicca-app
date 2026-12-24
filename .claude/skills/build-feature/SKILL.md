@@ -43,7 +43,15 @@ Follow these steps in order. Don't skip any.
 
 ## 7. Verify
 - Run the `verify` skill (`scripts/verify.sh`). Fix everything it reports.
-- Run the app on an emulator and compare each screen with the mockup PNGs yourself.
+- Try the change yourself on both phones before opening the PR. Passing tests are not enough. Do not wait to be asked, and do not hand this step to the person you are working with.
+  - **Android emulator:** `./gradlew assembleDebug`, then `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Read the screen with `adb exec-out uiautomator dump /dev/tty`, tap with `adb shell input tap x y`, and look with `adb exec-out screencap -p`.
+  - **iPhone simulator:** build with `xcodebuild -project iosApp/iosApp.xcodeproj -scheme Anicca -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build`, install the built `Anicca.app`, and tap through it with the iOS simulator tools.
+  - Tap through every row of the mockups on each phone and compare the screens with the PNGs. A change that saves something: close the app completely, open it again, and check it is still there.
+  - Signing in is the only step to ask the person for: never sign in with their account yourself.
+  - Google sign-in fails on Android if `app/google-services.json` is the placeholder that `scripts/google-services.sh` copies into a new copy of the repo. Ask the person to copy in the real file.
+  - A change that saves something to the cloud: check the emulator log (`adb logcat -d | grep PERMISSION_DENIED`). A refused save means `firestore.rules` must change and go live first.
+  - End and delete any test session you start, and put back every setting you changed.
+  - In the PR description, tick what you tried on each phone, and say plainly what you could not try and why.
 
 ## 8. PR
 - Push the branch.
