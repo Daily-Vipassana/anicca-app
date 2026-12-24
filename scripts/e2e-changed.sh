@@ -10,7 +10,7 @@ ui=shared/src/commonMain/kotlin/com/dalmia/anicca/ui
 tests=app/src/test/java/com/dalmia/anicca/ui
 base=$(git merge-base "${BASE_REF:-origin/main}" HEAD)
 # The branch's commits, edits not committed yet, and new files
-changed=$({ git diff --name-only "$base"; git ls-files --others --exclude-standard; } | sort -u)
+changed=$({ git diff --name-only --no-renames "$base"; git ls-files --others --exclude-standard; } | sort -u)
 
 flow_tags() { awk '/^tags:/{t=1; next} t && /^  - /{print $2; next} {t=0} /^---/{exit}' "$1"; }
 

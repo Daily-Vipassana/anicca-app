@@ -13,7 +13,7 @@ description: Run every local check this repo's CI runs, and fix failures before 
    5. `./gradlew :app:koverVerifyLogic`: ≥80% lines on `domain` + `data`
    6. `./gradlew assembleDebug`
    7. `./gradlew :shared:compileKotlinIosSimulatorArm64`: the shared code still builds for iPhone
-2. If an emulator is running, also run `./gradlew installDebug && maestro test maestro/flows`.
+2. If an emulator is running, also run `./gradlew installDebug && scripts/e2e-changed.sh`. It runs only the flows the branch touches, and never 14, which deletes the signed-in account.
 3. Fix the cause of each failure. Never:
    - delete, skip or weaken tests
    - add lint suppressions without a comment explaining why
