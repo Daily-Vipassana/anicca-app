@@ -24,7 +24,7 @@ google-services.json
 # Never commit audio recordings (the app has none; only our own bowl sounds in res/raw)
 app/src/main/assets/audio/
 
-# Firebase config: real file on Aman's laptop and in CI (secret); see scripts/google-services.sh
+# Firebase config: each person's own file (docs/firebase-setup.md), and in CI from a secret; see scripts/google-services.sh
 app/google-services.json
 
 # Maestro local output

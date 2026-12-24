@@ -8,7 +8,7 @@ description: Build one feature or v1 slice end to end in this repo, from approve
 Follow these steps in order. Don't skip any.
 
 ## 0. Check scope and mockups
-- The feature must be in `docs/product.md` v1. If it isn't, stop and ask Aman.
+- The feature must be in `docs/product.md` v1. If it isn't, stop and ask one of the code owners.
 - Approved mockups must exist in `design/mockups/<feature>/`. If they don't, run the `feature-mockups` skill first and wait for approval.
 - Read `design/system/design-system.md` and the mockups' `index.md`.
 
@@ -47,12 +47,14 @@ Follow these steps in order. Don't skip any.
 
 ## 8. PR
 - Push the branch.
+- Find or create the issues this PR solves, as AGENTS.md §10 says.
 - `gh pr create`, filling in `.github/PULL_REQUEST_TEMPLATE.md` completely:
+  - `Fixes #<number>` for each issue it solves
   - link to the mockups
-  - emulator test steps for Aman
+  - emulator test steps for the reviewer
   - phone checklist items
-- Never merge. Report to Aman in one or two lines: what changed, the PR link, what to try on the emulator.
+- Never merge. Report to the person you are working with in one or two lines: what changed, the PR link, what to try on the emulator.
 
 ## 9. After CI
 - Read the CI results and the Claude review.
-- Fix real problems. If a fix is large or changes scope, explain it to Aman in plain words first.
+- Fix real problems. If a fix is large or changes scope, explain it to the person you are working with in plain words first.

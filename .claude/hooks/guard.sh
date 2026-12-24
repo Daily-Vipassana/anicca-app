@@ -11,7 +11,7 @@ cmd=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("tool_input
 # in this folder. Pushing to main by name is blocked either way.
 dir=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("cwd") or ".")' "$input" 2>/dev/null || echo .)
 
-block() { echo "Blocked by .claude/hooks/guard.sh: $1. Ask Aman instead of working around this." >&2; exit 2; }
+block() { echo "Blocked by .claude/hooks/guard.sh: $1. Ask the person you are working with instead of working around this." >&2; exit 2; }
 
 if grep -Eq -- '--no-verify' <<<"$cmd"; then
   block "--no-verify skips checks"

@@ -97,10 +97,10 @@ Raw events are stored so that future analytics (daily streaks, yearly recap) can
 
 - There is no server code of our own. The phone talks to Firestore directly, and `firestore.rules` decides who may read and write what.
 - A person can read and change only their own settings and sittings, and only with the fields the app writes. Everything else is closed.
-- Test: `scripts/test-rules.sh` (local emulator, no real project). Deploy: `scripts/deploy-rules.sh <project-id>` (Aman, after a rules change is merged).
+- Test: `scripts/test-rules.sh` (local emulator, no real project). Deploy: `scripts/deploy-rules.sh <project-id>` (one of the code owners, after a rules change is merged).
 - Database location: Mumbai (`asia-south1`). It can't be changed later.
 
 ## Firebase config
 
-- `app/google-services.json` is never committed. Aman's laptop has the real file; CI writes it from the `GOOGLE_SERVICES_JSON` secret.
+- `app/google-services.json` is never committed. Each person puts their own Firebase project's file there (see [Firebase setup](firebase-setup.md)); CI writes it from the `GOOGLE_SERVICES_JSON` secret.
 - `scripts/google-services.sh` copies `config/google-services.placeholder.json` when neither exists, so anyone can build and run the tests. Sign-in can't work in such a build.

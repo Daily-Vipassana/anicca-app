@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Makes sure app/google-services.json exists before a build.
 #
-# - Aman's laptop: the real file (downloaded from Firebase) is already there. Nothing happens.
+# - Your computer, after docs/firebase-setup.md: your own Firebase project's file is already there. Nothing happens.
 # - CI: the GOOGLE_SERVICES_JSON secret holds the real file. It is written out.
-# - Anyone else (or CI without the secret): a placeholder is copied in. The app builds and every
+# - No file yet (or CI without the secret): a placeholder is copied in. The app builds and every
 #   test runs, but Google sign-in can't work in that build.
 #
 # The file is gitignored and must never be committed.
@@ -22,9 +22,9 @@ else
 fi
 
 # The iPhone app's Firebase file, iosApp/Anicca/GoogleService-Info.plist. Also gitignored.
-# - Aman's Mac keeps one copy outside every working copy, at ~/.config/anicca/. It is copied in.
+# - A Mac with a copy at ~/.config/anicca/ (kept outside every working copy): it is copied in.
 # - CI: the GOOGLE_SERVICE_INFO_PLIST secret holds the real file, once an iPhone build runs there.
-# - Anyone else: nothing is copied. Only the iPhone app's own build needs it.
+# - Otherwise: nothing is copied. Only the iPhone app's own build needs it.
 ios_target=iosApp/Anicca/GoogleService-Info.plist
 ios_copy="$HOME/.config/anicca/GoogleService-Info.plist"
 if [[ -f "$ios_target" ]]; then

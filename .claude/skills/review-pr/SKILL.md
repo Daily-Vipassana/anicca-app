@@ -5,13 +5,14 @@ description: Review a pull request in this repo against AGENTS.md - tests for ev
 
 # Review a PR
 
-You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag only real problems.
+You are reviewing for the code owners, who read at a PM level. Be precise and short. Flag only real problems.
 
 ## 1. Gather
 - `gh pr view <N>`: title, description, labels.
 - `gh pr diff <N>`: the full diff.
 - Read `AGENTS.md`, plus `design/mockups/<feature>/index.md` and its PNGs for any UI change.
 - Read the changed files in full when the diff alone is unclear.
+- On a PR from a fork, the PR's files are in `pr-head/`. Read the changed files there.
 
 ## 2. Check, in this order
 
@@ -61,6 +62,10 @@ You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag
 - Missing permissions: `POST_NOTIFICATIONS`, exact alarms, foreground service type `mediaPlayback`.
 - Audio focus and interruptions; process death during playback.
 
+**G. Simpler and not repeated**
+- What can be deleted or done more simply: code nobody needs yet, a helper the standard library or an existing dependency already gives, an abstraction with only one use.
+- Code that already exists in the repo. Search for it (grep for similar function names and logic) and point to the existing code.
+
 ## 3. Comment
 - **Inline comments** only for real problems, on the exact line.
   - Each comment gives: what is wrong, why it matters, and a concrete fix.
@@ -80,4 +85,4 @@ You are reviewing for Aman, who is a PM-level reader. Be precise and short. Flag
 ```
 - Give **CHANGES NEEDED** if there is any blocking issue, including a missing test for a changed behaviour.
 - Otherwise give **APPROVE**.
-- Never approve or merge through GitHub's review state. Aman merges.
+- Never approve or merge through GitHub's review state. One of the code owners merges.

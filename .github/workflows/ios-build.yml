@@ -1,14 +1,11 @@
 name: ios-build
 
-# Adds the iPhone app (.ipa) to an existing test build, for Aman to upload to App Store Connect
+# Adds the iPhone app (.ipa) to an existing test build, for one of the code owners to upload to App Store Connect
 # with Apple's Transporter app. Start it by hand: Actions -> ios-build -> Run workflow, and type
 # the number of the "Test build N" pre-release. The app is built from that build's commit, and
 # N is its build number, so each upload to Apple is higher than the last.
 #
-# It needs these secrets and fails without them: GOOGLE_SERVICE_INFO_PLIST,
-# IOS_DIST_CERT_P12_BASE64, IOS_DIST_CERT_PASSWORD (Apple Distribution certificate), ASC_KEY_ID,
-# ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API key, so Xcode can fetch the App Store signing
-# profiles for the app and the widget).
+# The secrets it needs are in docs/environment.md.
 on:
   workflow_dispatch:
     inputs:

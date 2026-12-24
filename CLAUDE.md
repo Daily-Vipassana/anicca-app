@@ -23,9 +23,9 @@
 - pushes to `main`
 - `git add` of audio files
 
-If it blocks you, don't work around it. Tell Aman.
+If it blocks you, don't work around it. Tell the person you are working with.
 
 ### Style of replies
 
 - Short, plain, PM-level. Lead with the answer.
-- When you finish a PR, give one line on what changed, the PR link, and what Aman should test on the emulator.
+- When you finish a PR, give one line on what changed, the PR link, and what to test on the emulator.
