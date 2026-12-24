@@ -176,7 +176,8 @@ class EditSittingScreenTest {
         show()
 
         name().assertTextEquals("Morning Sitting")
-        note().assertTextEquals("")
+        // What was typed, not the hint inside the empty box
+        compose.onNodeWithTag(NameAndNoteTags.NOTE, useUnmergedTree = true).assertTextEquals("")
     }
 
     @Test

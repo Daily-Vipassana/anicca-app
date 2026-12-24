@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -68,8 +69,43 @@ class NoteRouteTest {
         open()
 
         compose.onNodeWithTag(NameAndNoteTags.NAME).assertTextEquals("Morning Sitting")
-        compose.onNodeWithTag(NameAndNoteTags.NOTE).assertTextEquals("")
+        // What was typed, not the hint inside the empty box
+        compose.onNodeWithTag(NameAndNoteTags.NOTE, useUnmergedTree = true).assertTextEquals("")
         compose.onNodeWithText("Save").assertIsDisplayed()
+    }
+
+    private val hints =
+        listOf(
+            "Was the mind calm or wandering? Could you stay equanimous?",
+            "Which sensations did you feel? Did you react to them?",
+        )
+
+    private fun hintsShown() =
+        hints.filter {
+            compose.onAllNodesWithText(it, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+
+    @Test
+    fun `the empty note box shows one of the two hints under How did you feel`() {
+        open()
+
+        compose.onNodeWithText("How did you feel?").assertIsDisplayed()
+        assertThat(hintsShown()).hasSize(1)
+    }
+
+    @Test
+    fun `the hint goes away while typing, comes back when the note is cleared, and is never saved`() {
+        open()
+
+        compose.onNodeWithTag(NameAndNoteTags.NOTE).performTextInput("Calm")
+        assertThat(hintsShown()).isEmpty()
+
+        compose.onNodeWithTag(NameAndNoteTags.NOTE).performTextClearance()
+        assertThat(hintsShown()).hasSize(1)
+
+        compose.onNodeWithText("Save").performClick()
+        compose.waitForIdle()
+        assertThat(stored().note).isNull()
     }
 
     @Test

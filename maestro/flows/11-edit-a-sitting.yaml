@@ -72,7 +72,7 @@ tags:
 - assertVisible: "Today"
 - assertVisible: "1h"
 - assertVisible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
-- assertVisible: "How did it go?"
+- assertVisible: "How did you feel?"
 - takeScreenshot: 11-edit
 # Duration: 1h → 1h 15m
 - tapOn: "Duration"
@@ -89,7 +89,7 @@ tags:
 # Hide the keyboard first, or it covers the note box and the tap lands on a key
 - hideKeyboard
 - tapOn:
-    below: "How did it go?"
+    below: "How did you feel?"
 - inputText: "Restless at first"
 - hideKeyboard
 - takeScreenshot: 11-changed

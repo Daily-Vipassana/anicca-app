@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">মমিং</string>
-    <string name="note_how">করম্না চৎখিবগে?</string>
+    <string name="note_how">নহাক্না করম্না ফাওখিবগে?</string>
+    <string name="note_hint_calm">থম্মোই শান্ত ওইরম্বরা নত্ত্রগা মরুম-মরুম চৎলম্বরা? নহাক্না সমতাদা লৈবা ঙম্লব্রা?</string>
+    <string name="note_hint_sensations">নহাক্না করি সংবেদনাশিং ফাওখিবগে? মখোয়দা প্রতিক্রিয়া পীখিবরা?</string>
     <string name="discard_title">অহোংবশিং থাদোক্কদ্রা?</string>
     <string name="discard_confirm">থাদোক্লু</string>
 </resources>

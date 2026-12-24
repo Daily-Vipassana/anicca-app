@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">Nombre</string>
-    <string name="note_how">¿Qué tal fue?</string>
+    <string name="note_how">¿Cómo te sentiste?</string>
+    <string name="note_hint_calm">¿La mente estaba en calma o divagaba? ¿Pudiste mantener la ecuanimidad?</string>
+    <string name="note_hint_sensations">¿Qué sensaciones sentiste? ¿Reaccionaste ante ellas?</string>
     <string name="discard_title">¿Descartar los cambios?</string>
     <string name="discard_confirm">Descartar</string>
 </resources>

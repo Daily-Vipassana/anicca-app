@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">ᱧᱩᱛᱩᱢ</string>
-    <string name="note_how">ᱪᱮᱫ ᱞᱮᱠᱟ ᱦᱩᱭ ᱮᱱᱟ?</string>
+    <string name="note_how">ᱟᱢ ᱪᱮᱫ ᱞᱮᱠᱟ ᱵᱩᱡᱷᱟᱹᱣ ᱞᱮᱫᱟ?</string>
+    <string name="note_hint_calm">ᱢᱚᱱ ᱥᱟᱱᱛᱤ ᱛᱟᱦᱮᱸ ᱠᱟᱱᱟ ᱥᱮ ᱵᱩᱞᱩᱜ ᱠᱟᱱᱟ? ᱟᱢ ᱥᱚᱢᱚᱛᱟ ᱨᱮ ᱛᱟᱦᱮᱸ ᱫᱟᱲᱮᱭᱟᱫ ᱟ?</string>
+    <string name="note_hint_sensations">ᱟᱢ ᱪᱮᱫ ᱪᱮᱫ ᱥᱚᱢᱵᱮᱫᱚᱱᱟ ᱵᱩᱡᱷᱟᱹᱣ ᱞᱮᱫᱟ? ᱚᱱᱟ ᱨᱮ ᱟᱢ ᱯᱨᱚᱛᱤᱠᱨᱤᱭᱟ ᱞᱮᱫᱟ?</string>
     <string name="discard_title">ᱥᱟᱯᱲᱟᱣ ᱠᱚ ᱚᱪᱚᱜ ᱟᱢ ᱥᱮ?</string>
     <string name="discard_confirm">ᱚᱪᱚᱜ ᱢᱮ</string>
 </resources>

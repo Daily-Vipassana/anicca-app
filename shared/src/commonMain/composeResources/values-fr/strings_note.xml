@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">Nom</string>
-    <string name="note_how">Comment ça s’est passé ?</string>
+    <string name="note_how">Qu’avez-vous ressenti ?</string>
+    <string name="note_hint_calm">L’esprit était-il calme ou vagabond ? Avez-vous pu rester équanime ?</string>
+    <string name="note_hint_sensations">Quelles sensations avez-vous ressenties ? Y avez-vous réagi ?</string>
     <string name="discard_title">Abandonner les modifications ?</string>
     <string name="discard_confirm">Abandonner</string>
 </resources>

@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">نالو</string>
-    <string name="note_how">ڪيئن رهيو؟</string>
+    <string name="note_how">توهان کي ڪيئن محسوس ٿيو؟</string>
+    <string name="note_hint_calm">ڇا من پرسڪون هو يا ڀٽڪي رهيو هو؟ ڇا توهان سمتا ۾ رهي سگهيا؟</string>
+    <string name="note_hint_sensations">توهان ڪهڙا احساس محسوس ڪيا؟ ڇا توهان انهن تي ردعمل ڏنو؟</string>
     <string name="discard_title">تبديليون ڇڏي ڏجن؟</string>
     <string name="discard_confirm">ڇڏي ڏيو</string>
 </resources>

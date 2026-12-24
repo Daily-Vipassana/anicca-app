@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">मुं</string>
-    <string name="note_how">माबोरै जादों?</string>
+    <string name="note_how">नोंनि माबोरै मोनबाय?</string>
+    <string name="note_hint_calm">गोसोआ थिरां जादोंमोन नामा एबा बेरखां लांदोंमोन? नों समताआव थानो हायबाय नामा?</string>
+    <string name="note_hint_sensations">नों मा मा संवेदना मोनबाय? नों बेफोरनि सिम प्रतिक्रिया होबाय नामा?</string>
     <string name="discard_title">सोलायनायफोरखौ बोखावनो?</string>
     <string name="discard_confirm">बोखाव</string>
 </resources>

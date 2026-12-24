@@ -21,7 +21,7 @@ If this page and a mockup disagree, the approved mockup wins, and this page gets
 3. **Black for sitting:** the Sit and player screens are pure black with white text. This keeps them calm in a dark room and saves battery on OLED.
    - **Dark theme:** every light screen also has a dark grey version (`color.night` in `tokens.json`). The Sit and player screens stay black in both themes, and so does the share image.
 4. **High contrast only**
-   - Text on light screens is always ink `#21211F`. There is no grey secondary text.
+   - Text on light screens is always ink `#21211F`. The one grey text is the hint inside an empty note box (`hintText`), which disappears as soon as the person types.
    - On black, text is white. The one exception is `#D6D5D0` for paused time.
 5. **Very few words**
    - Say only what the user needs to act.

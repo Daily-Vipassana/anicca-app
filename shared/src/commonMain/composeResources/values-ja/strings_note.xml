@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">名前</string>
-    <string name="note_how">どうでしたか？</string>
+    <string name="note_how">どう感じましたか？</string>
+    <string name="note_hint_calm">心は静かでしたか、さまよっていましたか？平静さを保てましたか？</string>
+    <string name="note_hint_sensations">どんな感覚を感じましたか？それに反応しましたか？</string>
     <string name="discard_title">変更を破棄しますか？</string>
     <string name="discard_confirm">破棄</string>
 </resources>

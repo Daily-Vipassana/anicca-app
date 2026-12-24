@@ -3,6 +3,7 @@ package com.dalmia.anicca.ui.common
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.maxLengthTrim
@@ -36,6 +38,8 @@ import com.dalmia.anicca.shared.resources.Res
 import com.dalmia.anicca.shared.resources.discard_confirm
 import com.dalmia.anicca.shared.resources.discard_title
 import com.dalmia.anicca.shared.resources.home_cancel
+import com.dalmia.anicca.shared.resources.note_hint_calm
+import com.dalmia.anicca.shared.resources.note_hint_sensations
 import com.dalmia.anicca.shared.resources.note_how
 import com.dalmia.anicca.shared.resources.note_name
 import com.dalmia.anicca.ui.theme.AppColors
@@ -43,6 +47,7 @@ import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
 import com.dalmia.anicca.ui.theme.AppSpace
 import com.dalmia.anicca.ui.theme.AppType
+import kotlin.random.Random
 
 object NameAndNoteTags {
     const val NAME = "name_field"
@@ -54,7 +59,8 @@ object NameAndNoteTags {
 private const val NOTE_MIN_LINES = 5
 
 /**
- * "Name" over its box, then "How did it go?" over the note box. Typing stops at the length limits.
+ * "Name" over its box, then "How did you feel?" over the note box. The empty note box shows one of two hints,
+ * picked at random when the screen opens and kept when the phone turns. Typing stops at the length limits.
  * Make the states with `rememberTextFieldState(...)`, which keeps them when the phone turns.
  */
 @Composable
@@ -73,8 +79,10 @@ fun NameAndNoteFields(
         )
         Spacer(Modifier.height(AppSpace.LG + AppSpace.XS))
         Heading(stringResource(Res.string.note_how))
+        val calm = rememberSaveable { Random.nextBoolean() }
         TextBox(
             state = note,
+            hint = stringResource(if (calm) Res.string.note_hint_calm else Res.string.note_hint_sensations),
             maxLength = NOTE_MAX_LENGTH,
             lines = TextFieldLineLimits.MultiLine(minHeightInLines = NOTE_MIN_LINES),
             modifier = Modifier.testTag(NameAndNoteTags.NOTE),
@@ -98,6 +106,7 @@ private fun TextBox(
     maxLength: Int,
     lines: TextFieldLineLimits,
     modifier: Modifier = Modifier,
+    hint: String? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
@@ -109,6 +118,15 @@ private fun TextBox(
         cursorBrush = SolidColor(AppColors.Accent),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         interactionSource = interaction,
+        decorator =
+            TextFieldDecorator { innerTextField ->
+                Box {
+                    if (hint != null && state.text.isEmpty()) {
+                        Text(hint, style = AppType.Body, color = AppColors.HintText)
+                    }
+                    innerTextField()
+                }
+            },
         modifier =
             modifier
                 .fillMaxWidth()
