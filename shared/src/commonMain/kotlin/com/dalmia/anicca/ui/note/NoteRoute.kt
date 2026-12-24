@@ -18,13 +18,11 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.Sitting
-import com.dalmia.anicca.domain.storedName
-import com.dalmia.anicca.domain.storedNote
 import com.dalmia.anicca.domain.timeOfDay
-import com.dalmia.anicca.ui.common.defaultName
 import com.dalmia.anicca.ui.common.displayName
 import com.dalmia.anicca.ui.common.rememberAppStrings
 import com.dalmia.anicca.ui.common.rememberLeaveGuard
+import com.dalmia.anicca.ui.common.withNameAndNote
 import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 import kotlinx.coroutines.launch
@@ -55,7 +53,6 @@ fun NoteRoute(
 
     val res = rememberAppStrings()
     val zone = container.clock.zone
-    val defaultName = defaultName(res, sitting.startedAt, zone)
     val openedName = remember { sitting.displayName(res, zone) }
     val openedNote = remember { sitting.note.orEmpty() }
     val name = rememberTextFieldState(openedName)
@@ -84,11 +81,7 @@ fun NoteRoute(
         // NoteScreen turns Save off while saving, so it cannot run twice.
         onSave = {
             saving = true
-            val named =
-                sitting.copy(
-                    name = storedName(name.text.toString(), defaultName),
-                    note = storedNote(note.text.toString()),
-                )
+            val named = sitting.withNameAndNote(name.text.toString(), note.text.toString(), res, zone)
             scope.launch {
                 container.sittings.save(named)
                 openSitting()

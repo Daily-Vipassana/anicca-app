@@ -14,15 +14,12 @@ import androidx.compose.ui.Modifier
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.AppEvent
 import com.dalmia.anicca.domain.ManualSittingDraft
-import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.minutesSat
-import com.dalmia.anicca.domain.storedName
-import com.dalmia.anicca.domain.storedNote
 import com.dalmia.anicca.domain.timeOfDay
-import com.dalmia.anicca.ui.common.AppStrings
 import com.dalmia.anicca.ui.common.defaultName
 import com.dalmia.anicca.ui.common.rememberAppStrings
 import com.dalmia.anicca.ui.common.rememberLeaveGuard
+import com.dalmia.anicca.ui.common.withNameAndNote
 import com.dalmia.anicca.ui.nav.AppNavigator
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
@@ -137,11 +134,3 @@ internal fun SittingForm(
         modifier = modifier,
     )
 }
-
-/** This sitting with the typed name and note as stored: a name equal to its default name is left out. */
-internal fun Sitting.withNameAndNote(
-    typedName: String,
-    typedNote: String,
-    res: AppStrings,
-    zone: TimeZone,
-) = copy(name = storedName(typedName, defaultName(res, startedAt, zone)), note = storedNote(typedNote))

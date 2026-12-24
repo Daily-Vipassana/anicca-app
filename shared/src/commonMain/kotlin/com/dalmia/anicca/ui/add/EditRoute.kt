@@ -15,6 +15,7 @@ import com.dalmia.anicca.domain.Sitting
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.ui.common.displayName
 import com.dalmia.anicca.ui.common.rememberAppStrings
+import com.dalmia.anicca.ui.common.withNameAndNote
 import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 import kotlinx.coroutines.flow.first
