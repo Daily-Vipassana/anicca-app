@@ -18,7 +18,7 @@ Fixes #
 - [ ] New or changed text is translated in every language, ids listed below
 
 ## Before you ask for a review
-- [ ] I reviewed my code and checked the change works, edge cases included
+- [ ] I reviewed my code and checked the change works for all edge cases
 - [ ] Tried it on the Android emulator
 - [ ] Tried it on the iPhone simulator, if shared or iPhone code changed
 - [ ] Screen changes checked on a small phone and a large phone
