@@ -1,4 +1,4 @@
-# Talks to App Store Connect for .github/workflows/ios-build.yml. Needs ASC_KEY_ID and ASC_ISSUER_ID.
+# Talks to App Store Connect for .github/workflows/ios-prod-build.yml and ios-dev-build.yml. Needs ASC_KEY_ID and ASC_ISSUER_ID.
 #
 #   ruby scripts/app-store-connect.rb version <version in the repo> <path to .p8 key>
 #     Prints the version to label the upload with: the repo's version, or one above the version

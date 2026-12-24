@@ -1,18 +1,25 @@
-name: ios-build
+name: ios-prod-build
 
-# Builds the iPhone app. Start it by hand: Actions -> ios-build -> Run workflow, and type either:
-# - the number of a "Test build N" pre-release: the app (.ipa) is built from that build's commit
-#   with build number N and added to the pre-release, for one of the code owners to upload to
-#   App Store Connect with Apple's Transporter app.
-# - a branch name: the app is built from the branch's latest commit and sent straight to
-#   App Store Connect. The run finishes once the build is ready to install from TestFlight.
+# Builds the iPhone app. Start it by hand: Actions -> ios-prod-build -> Run workflow, and type the
+# number of a "Test build N" pre-release. The app (.ipa) is built from that build's commit with
+# build number N and added to the pre-release, for one of the code owners to upload to
+# App Store Connect with Apple's Transporter app.
+#
+# ios-dev-build.yml runs the same steps with a branch name instead: the app is built from the
+# branch's latest commit and sent straight to App Store Connect. The run finishes once the build
+# is ready to install from TestFlight.
 #
 # The secrets it needs are in docs/environment.md.
 on:
   workflow_dispatch:
     inputs:
-      source:
-        description: Test build number (for example 89) or branch name (for example feat/my-change)
+      build:
+        description: Test build number, for example 89
+        required: true
+        type: number
+  workflow_call:
+    inputs:
+      branch:
         required: true
         type: string
 
@@ -27,7 +34,7 @@ jobs:
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE: ${{ inputs.source }}
+          SOURCE: ${{ inputs.branch || inputs.build }}
         run: |
           source=$(printf '%s' "$SOURCE" | xargs)
           if [[ "$source" =~ ^[0-9]+$ ]]; then
@@ -47,6 +54,8 @@ jobs:
             # So after a branch build, the newest test build itself can no longer be uploaded; the next one can.
             newest=$(gh release list -R "$GITHUB_REPOSITORY" -L 1000 --json tagName --jq '[.[].tagName | select(test("^build-[0-9]+$")) | ltrimstr("build-") | tonumber] | max')
             build="$newest.$GITHUB_RUN_NUMBER"
+            # A re-run keeps its run number, so it gets one more part: 89.12.2.
+            if [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then build="$build.$GITHUB_RUN_ATTEMPT"; fi
             echo "kind=branch" >> "$GITHUB_OUTPUT"
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"

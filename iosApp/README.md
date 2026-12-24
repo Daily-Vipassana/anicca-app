@@ -43,7 +43,7 @@ Compare the pictures with `design/mockups/iphone-widget/png/`.
 
 You need Write access to this repo and an invite to the app's team in App Store Connect (ask one of the code owners), and the TestFlight app on your iPhone.
 
-1. Push your branch. On GitHub, open **Actions → ios-build → Run workflow**, type your branch name, and press **Run workflow**.
+1. Push your branch. On GitHub, open **Actions → ios-dev-build → Run workflow**, pick your branch under **Use workflow from**, and press **Run workflow**.
 2. Wait for the run to finish on the Actions page, about 30 minutes. A green tick means the build is ready in TestFlight. The run's summary shows its build number.
 3. Open TestFlight on your iPhone and update Anicca to that build number.
 
