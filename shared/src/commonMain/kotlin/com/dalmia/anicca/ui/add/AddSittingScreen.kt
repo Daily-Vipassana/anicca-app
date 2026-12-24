@@ -1,5 +1,6 @@
 package com.dalmia.anicca.ui.add
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,9 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,9 +30,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import com.dalmia.anicca.domain.ManualSittingDraft
 import com.dalmia.anicca.domain.ManualSittingProblem
+import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.domain.formatManualDuration
 import com.dalmia.anicca.domain.manualDay
 import com.dalmia.anicca.shared.resources.Res
@@ -39,11 +46,13 @@ import com.dalmia.anicca.shared.resources.add_start_time
 import com.dalmia.anicca.shared.resources.add_title
 import com.dalmia.anicca.shared.resources.edit_title
 import com.dalmia.anicca.shared.resources.ic_close
+import com.dalmia.anicca.ui.common.NameAndNoteFields
 import com.dalmia.anicca.ui.common.clockTime
 import com.dalmia.anicca.ui.common.durationUnits
 import com.dalmia.anicca.ui.common.manualDay
 import com.dalmia.anicca.ui.common.rememberAppStrings
 import com.dalmia.anicca.ui.common.stringResource
+import com.dalmia.anicca.ui.sitting.skyImage
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppShape
 import com.dalmia.anicca.ui.theme.AppSize
@@ -59,20 +68,29 @@ data class AddSittingState(
     val draft: ManualSittingDraft,
     val today: LocalDate,
     val problem: ManualSittingProblem?,
+    /** The sky under the top bar, for the start time. */
+    val sky: TimeOfDay,
     /** True once Save is tapped, so it can't save twice. */
     val saving: Boolean = false,
     /** True when changing a saved sitting: the title says "Edit sitting". */
     val editing: Boolean = false,
+    /** False for a sitting tracked in-app: only its name and note can change, so the Date, Start time and Duration rows are hidden. */
+    val editsTime: Boolean = true,
 ) {
     val canSave: Boolean get() = problem == null && !saving
 }
 
 private enum class Picker { DATE, TIME, DURATION }
 
-/** Add or edit a sitting by hand: ✕, title, Save; then Date / Start time / Duration rows that open pickers. */
+/**
+ * Add or edit a sitting: ✕, title, Save; the sky; Date / Start time / Duration rows that open pickers;
+ * then the name and note boxes. The page scrolls when the keyboard covers it.
+ */
 @Composable
 fun AddSittingScreen(
     state: AddSittingState,
+    name: TextFieldState,
+    note: TextFieldState,
     onClose: () -> Unit,
     onSave: () -> Unit,
     onDateChange: (LocalDate) -> Unit,
@@ -82,36 +100,30 @@ fun AddSittingScreen(
 ) {
     var open by rememberSaveable { mutableStateOf<Picker?>(null) }
 
-    val res = rememberAppStrings()
     Column(modifier.fillMaxSize().background(AppColors.Background)) {
         TopBar(editing = state.editing, canSave = state.canSave, onClose = onClose, onSave = onSave)
         Column(
             Modifier
-                .padding(AppSpace.SM)
-                .fillMaxWidth()
-                .background(AppColors.Surface, AppShape.Base)
-                .padding(horizontal = AppSpace.LG),
+                .weight(1f)
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = AppSpace.SM),
         ) {
-            FormRow(
-                label = stringResource(Res.string.add_date),
-                value = manualDay(res, manualDay(state.draft.date, state.today)),
-                onClick = { open = Picker.DATE },
+            Image(
+                painterResource(state.sky.skyImage()),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(AppSize.SkyForm),
             )
-            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
-            FormRow(
-                label = stringResource(Res.string.add_start_time),
-                value = clockTime(res, state.draft.startTime),
-                isProblem = state.problem == ManualSittingProblem.IN_THE_FUTURE,
-                onClick = { open = Picker.TIME },
-            )
-            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
-            FormRow(
-                label = stringResource(Res.string.add_duration),
-                value = formatManualDuration(state.draft.durationMinutes, durationUnits(res)),
-                isProblem =
-                    state.problem == ManualSittingProblem.NO_DURATION ||
-                        state.problem == ManualSittingProblem.TOO_LONG,
-                onClick = { open = Picker.DURATION },
+            if (state.editsTime) TimeCard(state, onOpen = { open = it })
+            NameAndNoteFields(
+                name,
+                note,
+                Modifier
+                    .padding(start = AppSpace.SM, end = AppSpace.SM, top = AppSpace.SM)
+                    .fillMaxWidth()
+                    .background(AppColors.Surface, AppShape.Base)
+                    .padding(AppSpace.LG),
             )
         }
     }
@@ -154,6 +166,43 @@ fun AddSittingScreen(
         }
 
         null -> {}
+    }
+}
+
+@Composable
+private fun TimeCard(
+    state: AddSittingState,
+    onOpen: (Picker) -> Unit,
+) {
+    val res = rememberAppStrings()
+    Column(
+        Modifier
+            .padding(start = AppSpace.SM, end = AppSpace.SM, top = AppSpace.SM)
+            .fillMaxWidth()
+            .background(AppColors.Surface, AppShape.Base)
+            .padding(horizontal = AppSpace.LG),
+    ) {
+        FormRow(
+            label = stringResource(Res.string.add_date),
+            value = manualDay(res, manualDay(state.draft.date, state.today)),
+            onClick = { onOpen(Picker.DATE) },
+        )
+        HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+        FormRow(
+            label = stringResource(Res.string.add_start_time),
+            value = clockTime(res, state.draft.startTime),
+            isProblem = state.problem == ManualSittingProblem.IN_THE_FUTURE,
+            onClick = { onOpen(Picker.TIME) },
+        )
+        HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
+        FormRow(
+            label = stringResource(Res.string.add_duration),
+            value = formatManualDuration(state.draft.durationMinutes, durationUnits(res)),
+            isProblem =
+                state.problem == ManualSittingProblem.NO_DURATION ||
+                    state.problem == ManualSittingProblem.TOO_LONG,
+            onClick = { onOpen(Picker.DURATION) },
+        )
     }
 }
 

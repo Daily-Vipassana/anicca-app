@@ -73,7 +73,8 @@ data class ManualSittingDraft(
         )
     }
 
-    private fun startAt(zone: TimeZone): Instant =
+    /** When the sitting starts, in the phone's time zone. */
+    fun startAt(zone: TimeZone): Instant =
         LocalDateTime(date, startTime).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
 
     companion object {

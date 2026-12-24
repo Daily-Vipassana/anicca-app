@@ -1,4 +1,5 @@
 # Mockup row 6 · Add a sitting by hand (design/mockups/v1/06-add-a-sitting-by-hand.html)
+# and row 2 · Add a session by hand, with a name and a note (design/mockups/session-note/03-add-a-session-by-hand-with-a-name-and-a-note.html)
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
 # The Home + button must have the content description "Add a sitting".
 appId: com.dalmia.anicca.debug
@@ -41,6 +42,9 @@ name: 06 - Add a sitting by hand
     timeout: 5000
 - assertVisible: "Today"
 - assertVisible: "1h"
+# The name box opens with the default name for the start time, the note box empty
+- assertVisible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
+- assertVisible: "How did it go?"
 - takeScreenshot: 06-form
 # Duration: 1h → 1h 15m
 - tapOn: "Duration"
@@ -53,12 +57,30 @@ name: 06 - Add a sitting by hand
 - tapOn: "Date"
 - tapOn: "Done"
 - assertVisible: "Today"
+# A name of its own and a note
+- tapOn:
+    below: "Name"
+- eraseText: 60
+- inputText: "Before work"
+- tapOn:
+    below: "How did it go?"
+- inputText: "Calm after the bowl"
+- hideKeyboard
+- takeScreenshot: 06-typed
+# ✕ with something changed asks first; Cancel keeps the form as it was
+- tapOn: "Close"
+- assertVisible: "Discard your changes?"
+- takeScreenshot: 06-discard
+- tapOn: "Cancel"
+- assertVisible: "Before work"
 # Save → the new sitting's screen, as after a timed sitting
 - tapOn: "Save"
 - extendedWaitUntil:
     visible: "Share"
     timeout: 10000
 - assertVisible: "1h 15m"
+- assertVisible: "Before work"
+- assertVisible: "Calm after the bowl"
 - takeScreenshot: 06-sitting
 # Done → Home with the new card
 - tapOn: "Done"
@@ -68,6 +90,7 @@ name: 06 - Add a sitting by hand
 - assertVisible: "Progress"
 # The card says the sitting was added manually (design/mockups/session-source)
 - assertVisible: "Today at .* · Added manually"
+- assertVisible: "Before work"
 - takeScreenshot: 06-home-added
 # The new sitting is the newest, so its card is the first one: remember its when-line to find it again
 - copyTextFrom: "Today at .* · Added manually"

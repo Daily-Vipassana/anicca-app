@@ -1,0 +1,109 @@
+# Mockup row 4 · Edit a session tracked in-app: only the name and the note
+# (design/mockups/session-note/07-edit-a-session-tracked-in-app-only-the-name-and-the-note.html)
+# Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
+# Sits for a few seconds and finishes early to make a session tracked in-app, then edits it from the card's ⋯ menu.
+appId: com.dalmia.anicca.debug
+name: 23 - Edit a session tracked in-app
+---
+- launchApp:
+    clearState: true
+- startRecording: 23-edit-a-session-tracked-in-app
+- tapOn: "Continue with Google"
+# Google may ask which account to use: pick the one on this emulator
+- extendedWaitUntil:
+    visible: "Choose an account|Choose your language|Progress"
+    timeout: 15000
+- runFlow:
+    when:
+      visible: "Choose an account"
+    commands:
+      - tapOn: ".*@.*"
+# Someone with no language saved picks one first: keep the one ticked (English on this emulator)
+- extendedWaitUntil:
+    visible: "Choose your language|Progress"
+    timeout: 20000
+- runFlow:
+    when:
+      visible: "Choose your language"
+    commands:
+      - tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 15000
+# The three tips show only for an account that has not seen them yet: skip them if they show
+# (15-nav-tips.yaml walks through them)
+- tapOn:
+    text: "Skip"
+    optional: true
+# A session tracked in-app: Sit → START → Pause → FINISH → Save sitting
+- tapOn: "Sit"
+- tapOn: "START"
+# Android 13+ asks once for notifications when the first sitting starts.
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- assertVisible: "Pause"
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: "Pause"
+- tapOn: "FINISH"
+- extendedWaitUntil:
+    visible: "End this sitting?"
+    timeout: 5000
+- tapOn: "Save sitting"
+# The note screen: Save with the default name and no note
+- extendedWaitUntil:
+    visible: "How did it go?"
+    timeout: 5000
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Done"
+    timeout: 5000
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+# The new sitting is the newest, so its card is the first one: remember its when-line to find it again
+- copyTextFrom: "Today at .* · Tracked in-app"
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
+- takeScreenshot: 23-menu
+# Edit → only the name and the note: no Date, Start time or Duration
+- tapOn: "Edit"
+- extendedWaitUntil:
+    visible: "Edit sitting"
+    timeout: 5000
+- assertVisible: "How did it go?"
+- assertNotVisible: "Start time"
+- assertNotVisible: "Duration"
+- tapOn:
+    below: "Name"
+- eraseText: 60
+- inputText: "Before work, at home"
+- tapOn:
+    below: "How did it go?"
+- inputText: "Calmer after the bowl"
+- hideKeyboard
+- takeScreenshot: 23-edit
+# Save → Home, the same card with the new name and note
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Progress"
+    timeout: 10000
+- assertVisible: "Before work, at home"
+- assertVisible: "Calmer after the bowl"
+- assertVisible: "${maestro.copiedText}"
+- takeScreenshot: 23-home-after
+# Delete the sitting this flow added, so the account is left as it was
+- tapOn:
+    text: "More for this sitting"
+    childOf:
+      containsChild: "${maestro.copiedText}"
+- tapOn: "Delete"
+- tapOn: "Delete"
+- assertNotVisible: "${maestro.copiedText}"
+- stopRecording

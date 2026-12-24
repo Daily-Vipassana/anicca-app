@@ -127,8 +127,8 @@ private fun TextBox(
 }
 
 /**
- * What ✕ or Save-less leaving should call on a form. With [changed], it first asks
- * "Discard your changes?"; the phone's Back button asks too. Unchanged, it leaves at once.
+ * What ✕ should call on a form; the phone's Back button does the same. With [changed], it first asks
+ * "Discard your changes?". Unchanged, it calls [onLeave] at once.
  */
 @Composable
 fun rememberLeaveGuard(
@@ -138,8 +138,7 @@ fun rememberLeaveGuard(
     var asking by rememberSaveable { mutableStateOf(false) }
     NavigationBackHandler(
         rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = changed,
-        onBackCompleted = { asking = true },
+        onBackCompleted = { if (changed) asking = true else onLeave() },
     )
     if (asking) {
         DiscardChangesDialog(
