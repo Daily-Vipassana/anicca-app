@@ -3,18 +3,18 @@ package com.dalmia.anicca.player
 import com.dalmia.anicca.domain.SittingPlan
 import com.dalmia.anicca.domain.TimedSession
 
-/** Which of the two bowl sounds. */
+/** Which of the two bell sounds. */
 enum class Bowl { FULL, SOFT }
 
-/** A bowl at [atMs] on a track. */
+/** A bell sound at [atMs] on a track. */
 data class BowlAt(
     val atMs: Long,
     val bowl: Bowl,
 )
 
 /**
- * The sitting's whole track, as long as the plan: the full bowl at the start and at the end,
- * the soft bowl at the start of every later section, silence in between.
+ * The sitting's whole track, as long as the plan: the full bell sound at the start and at the end,
+ * the soft bell sound at the start of every later section, silence in between.
  */
 fun bowlsOnTrack(plan: SittingPlan): List<BowlAt> {
     var atMs = 0L
@@ -28,7 +28,7 @@ fun bowlsOnTrack(plan: SittingPlan): List<BowlAt> {
 
 /**
  * Where on the track the session is at [nowMs]: the start of its section plus the time run in it.
- * After "Skip to …" that is the start of the next section, where its soft bowl is.
+ * After "Skip to …" that is the start of the next section, where its soft bell sound is.
  */
 fun trackPositionMs(
     session: TimedSession,
@@ -41,8 +41,8 @@ fun trackPositionMs(
 }
 
 /**
- * The bowls still to play when the track starts from [positionMs], with [BowlAt.atMs] counted
- * from there. A bowl that was due up to [LATE_MS] ago still plays, at once, so the start bowl is
+ * The bell sounds still to play when the track starts from [positionMs], with [BowlAt.atMs] counted
+ * from there. A bell sound that was due up to [LATE_MS] ago still plays, at once, so the start bell sound is
  * not lost to the moment it takes to start the sound.
  */
 fun bowlsFrom(
@@ -50,7 +50,7 @@ fun bowlsFrom(
     positionMs: Long,
 ): List<BowlAt> =
     bowlsOnTrack(plan)
-        // Only the start bowl may be late: a bowl just behind a resume has already rung.
+        // Only the start bell sound may be late: a bell sound just behind a resume has already rung.
         .filter { it.atMs >= positionMs || (it.atMs == 0L && positionMs < LATE_MS) }
         .map { it.copy(atMs = (it.atMs - positionMs).coerceAtLeast(0)) }
 

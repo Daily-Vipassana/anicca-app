@@ -30,7 +30,7 @@ Fixes #
 
 ## Phone checklist
 <!-- Tick the items this change touches, after trying them on your phone. -->
-- [ ] Timer and bowls with the screen off
+- [ ] Timer and bell sounds with the screen off
 - [ ] Notification Pause / Resume
 - [ ] Reminders arrive on time and stay quiet after a sitting
 - [ ] Share to WhatsApp and Instagram

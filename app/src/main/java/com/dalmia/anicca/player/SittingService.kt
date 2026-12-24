@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 /**
- * Keeps the app alive while a sitting is going, so the timer and bowls work with the screen off.
+ * Keeps the app alive while a sitting is going, so the timer and bell sounds work with the screen off.
  * Shows one quiet notification ("Sitting · Vipassana") with Pause or Resume.
  * The sitting itself lives in [SittingController]; this service only hosts it.
  */

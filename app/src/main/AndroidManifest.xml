@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The timed sitting keeps going, and rings the bowls, with the screen off. -->
+    <!-- The timed sitting keeps going, and rings the bell sounds, with the screen off. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- The sitting notification and reminders (Android 13+ asks). -->

@@ -104,7 +104,7 @@ The flows work on an account that already has sittings and has already seen the 
 
 Plug in your phone, pick it next to Run in Android Studio, and press Run. Then check the items your change touches:
 
-- [ ] The timer keeps going with the screen off for 5+ minutes, and the bowls ring on time
+- [ ] The timer keeps going with the screen off for 5+ minutes, and the bell sounds ring on time
 - [ ] The notification's Pause and Resume work
 - [ ] Google sign-in works on the phone APK
 - [ ] The morning reminder arrives at the set time

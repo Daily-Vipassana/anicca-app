@@ -5,7 +5,7 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import com.dalmia.anicca.R
 
-/** Plays the two bowls. Both are short files, loaded once and kept in memory. */
+/** Plays the two bell sounds. Both are short files, loaded once and kept in memory. */
 class SoundPoolBowls(
     context: Context,
 ) : Bowls {
