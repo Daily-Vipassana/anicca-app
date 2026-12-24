@@ -13,7 +13,8 @@ Fixes #
 - [ ] Data → Robolectric tests
 - [ ] Each changed screen → Compose UI test
 - [ ] Each changed flow → Maestro flow in `maestro/flows/`
-- [ ] `scripts/verify.sh` passes locally
+- [ ] Tests added or updated for every changed behaviour
+- [ ] All tests pass: `scripts/verify.sh` on my computer and every check on this PR
 - [ ] Screen changes checked in light and dark (Profile → Theme)
 - [ ] New or changed text is translated in every language, ids listed below
 
