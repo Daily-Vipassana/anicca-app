@@ -49,7 +49,7 @@ The full rules are in [AGENTS.md](AGENTS.md).
 - Link every issue the PR solves with a line like `Fixes #12`. A CI check fails the PR without one.
 - Answer or fix every review comment.
 
-These checks run on every PR. On your first PR, they start once a maintainer approves them:
+These checks run on every PR. On your first PR, they start once one of the code owners approves them:
 
 - PR rules, including the linked issue
 - gitleaks, which looks for passwords and keys
@@ -57,4 +57,4 @@ These checks run on every PR. On your first PR, they start once a maintainer app
 - unit, Robolectric and Compose UI tests, and the coverage gate
 - the debug APK
 - the iPhone build and the widget tests, when the PR changes `shared/`, `iosApp/` or the build files
-- a Claude review. On a PR from a fork, it starts once a maintainer adds the `review` label.
+- a Claude review. On a PR from a fork, it starts once one of the code owners adds the `review` label.
