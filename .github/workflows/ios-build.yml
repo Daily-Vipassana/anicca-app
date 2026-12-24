@@ -1,18 +1,20 @@
 name: ios-build
 
-# Adds the iPhone app (.ipa) to an existing test build, for one of the code owners to upload to App Store Connect
-# with Apple's Transporter app. Start it by hand: Actions -> ios-build -> Run workflow, and type
-# the number of the "Test build N" pre-release. The app is built from that build's commit, and
-# N is its build number, so each upload to Apple is higher than the last.
+# Builds the iPhone app. Start it by hand: Actions -> ios-build -> Run workflow, and type either:
+# - the number of a "Test build N" pre-release: the app (.ipa) is built from that build's commit
+#   with build number N and added to the pre-release, for one of the code owners to upload to
+#   App Store Connect with Apple's Transporter app.
+# - a branch name: the app is built from the branch's latest commit and sent straight to
+#   App Store Connect, so it shows up in TestFlight a few minutes later.
 #
 # The secrets it needs are in docs/environment.md.
 on:
   workflow_dispatch:
     inputs:
-      build:
-        description: Test build number, for example 79
+      source:
+        description: Test build number (for example 89) or branch name (for example feat/my-change)
         required: true
-        type: number
+        type: string
 
 permissions:
   contents: write
@@ -21,15 +23,43 @@ jobs:
   ios:
     runs-on: macos-latest
     steps:
-      - name: Find the commit of the test build
-        id: release
+      - name: Find the commit and build number
+        id: source
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: build-${{ inputs.build }}
-        run: echo "sha=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)" >> "$GITHUB_OUTPUT"
+          SOURCE: ${{ inputs.source }}
+        run: |
+          source=$(printf '%s' "$SOURCE" | xargs)
+          if [[ "$source" =~ ^[0-9]+$ ]]; then
+            if ! sha=$(gh release view "build-$source" -R "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish); then
+              echo "::error::There is no Test build $source."
+              exit 1
+            fi
+            build=$source
+            echo "kind=release" >> "$GITHUB_OUTPUT"
+          else
+            if ! sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/heads/$source" --jq .sha); then
+              echo "::error::There is no branch called \"$source\" in this repo."
+              exit 1
+            fi
+            # Apple wants every upload of a version to have a higher build number than the last.
+            # <newest test build>.<run number> is above every earlier upload and never repeats.
+            newest=$(gh release list -R "$GITHUB_REPOSITORY" -L 1000 --json tagName --jq '[.[].tagName | select(test("^build-[0-9]+$")) | ltrimstr("build-") | tonumber] | max')
+            build="$newest.$GITHUB_RUN_NUMBER"
+            echo "kind=branch" >> "$GITHUB_OUTPUT"
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          {
+            echo "| | |"
+            echo "|---|---|"
+            echo "| From | \`$source\` |"
+            echo "| Commit | \`$sha\` |"
+            echo "| Build number | **$build** |"
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v7
         with:
-          ref: ${{ steps.release.outputs.sha }}
+          ref: ${{ steps.source.outputs.sha }}
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -80,20 +110,31 @@ jobs:
         run: |
           xcodebuild -project iosApp/iosApp.xcodeproj -scheme Anicca -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ inputs.build }} archive
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ steps.source.outputs.build }} archive
+      # For a branch, the same export also sends the app to App Store Connect.
       - name: Sign it for the App Store
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KIND: ${{ steps.source.outputs.kind }}
         run: |
+          options="$RUNNER_TEMP/ExportOptions.plist"
+          cp iosApp/ExportOptions.plist "$options"
+          if [ "$KIND" = branch ]; then
+            /usr/libexec/PlistBuddy -c "Set :destination upload" "$options"
+          fi
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
-            -exportOptionsPlist iosApp/ExportOptions.plist -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Say where to find it
+        if: steps.source.outputs.kind == 'branch'
+        run: echo "Sent to App Store Connect. It shows up in TestFlight as build ${{ steps.source.outputs.build }} once Apple has processed it, usually in 5 to 15 minutes." >> "$GITHUB_STEP_SUMMARY"
       - name: Add it to the pre-release
+        if: steps.source.outputs.kind == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: build-${{ inputs.build }}
+          TAG: build-${{ steps.source.outputs.build }}
         run: |
           cp "$RUNNER_TEMP/export/Anicca.ipa" "anicca-${TAG}.ipa"
           gh release upload "$TAG" "anicca-${TAG}.ipa" --clobber

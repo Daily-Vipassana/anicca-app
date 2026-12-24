@@ -39,6 +39,14 @@ TEST_RUNNER_SHOTS_DIR=/tmp/widget-shots xcodebuild -project iosApp/iosApp.xcodep
 
 Compare the pictures with `design/mockups/iphone-widget/png/`.
 
+## Try your branch on your iPhone, without a Mac
+
+You need Write access to this repo and an invite to the app's team in App Store Connect (ask one of the code owners), and the TestFlight app on your iPhone.
+
+1. Push your branch. On GitHub, open **Actions → ios-build → Run workflow**, type your branch name, and press **Run workflow**.
+2. Wait for the run to finish, about 15 minutes. Its summary shows the build number.
+3. Wait 5 to 15 minutes more for Apple, then open TestFlight on your iPhone and update Anicca to that build number.
+
 ## The widget's colours and words
 
 Do not edit `AniccaWidget/Palette.swift` or `AniccaWidget/Localizable.xcstrings` by hand. After a change to `design/system/tokens.json` or to the widget's Android strings, run from the repo root:
