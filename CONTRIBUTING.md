@@ -31,6 +31,16 @@ Save the mockups in `design/mockups/<feature>/`, push them on your branch, and l
 
 The repo has skills for each of these steps in `.claude/skills/`. The table in [CLAUDE.md](CLAUDE.md) says when to use each one.
 
+### Testing the iOS app on Ubuntu
+
+Only a Mac can build the iOS app. On Linux or Windows:
+
+1. **For most changes, use Android.** Run the app on an Android emulator or phone from Android Studio. A lot of the code is shared between them, so they look and work the same on iPhone.
+2. **For iPhone-only parts**: let GitHub build your branch and send it to TestFlight on your iPhone. First ask one of the [code owners](.github/CODEOWNERS) for Write access to this repo and an invite to the app's team in App Store Connect. Then:
+   1. Push your branch. On GitHub, open **Actions → ios-dev-build → Run workflow**, pick your branch under **Use workflow from**, and press **Run workflow**.
+   2. Wait for the run to finish on the Actions page, about 30 minutes. A green tick means the build is ready in TestFlight. The run's summary shows its build number.
+   3. Open TestFlight on your iPhone and update the app to that build number.
+
 ## 5. Rules every pull request must meet
 
 1. Every changed behaviour has a test. For a bug fix, first write a test that fails because of the bug, then fix it.
