@@ -3,6 +3,8 @@
 # Progress now opens on All time (design/mockups/progress/01-all-time.html); 17 to 20 cover each tab, and 21 covers a new person.
 appId: com.dalmia.anicca.debug
 name: 07 - Streak and progress - Progress
+tags:
+  - progress
 ---
 - launchApp:
     clearState: true

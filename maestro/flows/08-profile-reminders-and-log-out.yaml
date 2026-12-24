@@ -2,6 +2,8 @@
 # Starts signed in: the emulator needs a Google account added in Settings first (see 01-sign-in.yaml).
 appId: com.dalmia.anicca.debug
 name: 08 - Profile, reminders and logout
+tags:
+  - profile
 ---
 - launchApp:
     clearState: true

@@ -4,6 +4,13 @@
 # "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
 appId: com.dalmia.anicca.debug
 name: 07 - Streak calendar from Home
+tags:
+  - home
+  - calendar
+  - sit
+  - player
+  - sitting
+  - note
 ---
 - launchApp:
     clearState: true

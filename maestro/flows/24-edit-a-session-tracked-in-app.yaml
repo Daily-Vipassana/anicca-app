@@ -4,6 +4,11 @@
 # Sits for a few seconds and finishes early to make a session tracked in-app, then edits it from the card's ⋯ menu.
 appId: com.dalmia.anicca.debug
 name: 24 - Edit a session tracked in-app
+tags:
+  - sit
+  - player
+  - note
+  - home
 ---
 - launchApp:
     clearState: true

@@ -5,6 +5,10 @@
 # Deletes both at the end.
 appId: com.dalmia.anicca.debug
 name: 20 - Progress - Year
+tags:
+  - add
+  - sitting
+  - progress
 ---
 - launchApp:
     clearState: true

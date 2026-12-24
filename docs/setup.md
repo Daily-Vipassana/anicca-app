@@ -53,7 +53,7 @@ To run the end-to-end flows on the virtual phone too, install Maestro:
 curl -fsSL "https://get.maestro.mobile.dev" | bash
 ```
 
-Then add a Google account in the virtual phone's Settings, start it, and run `scripts/verify.sh --e2e`.
+Then add a Google account in the virtual phone's Settings, start it, and run `scripts/verify.sh --e2e`. It runs the Maestro flows your branch touches.
 
 ## 4. iPhone (needs a Mac)
 

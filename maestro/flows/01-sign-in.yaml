@@ -2,6 +2,9 @@
 # "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
 appId: com.dalmia.anicca.debug
 name: 01 - Sign in
+tags:
+  - welcome
+  - home
 ---
 - launchApp:
     clearState: true

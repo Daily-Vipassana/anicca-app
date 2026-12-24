@@ -67,18 +67,31 @@ One file per row on the mockup canvas:
 | `20-progress-year.yaml` | Add two sessions by hand → Progress → Year → day squares → back one year → delete both |
 | `21-progress-new-person.yaml` | Progress → Week → add a session by hand → one more under Sessions → delete it |
 | `22-language.yaml` | Sign in → pick Hindi → Profile shows हिन्दी → change back to English from the Language sheet |
+| `23-session-length.yaml` | Sit → Vipassana set to 40 min → START → the player counts to 40:00 → end without saving |
 | `24-edit-a-session-tracked-in-app.yaml` | A timed session → card ⋯ → Edit → only the name and note → Save → the card shows them → delete it |
 
 Each flow records a video.
 
+### Which flows a branch runs
+
+Each flow has tags naming the screens it checks, one per folder in `shared/src/commonMain/kotlin/com/dalmia/anicca/ui/` (`home`, `add`, `sitting`, `sit`, `player`, `progress`, `calendar`, `profile`, `share`, `welcome`, `note`). `scripts/e2e-changed.sh` looks at the files the branch changed:
+- A screen's folder, or its tests in `app/src/test/java/com/dalmia/anicca/ui/`: the flows tagged with that screen.
+- Code every screen uses: every flow. That is `ui/common`, `ui/nav`, `ui/theme`, `ui/achievements`, the rest of `shared/src/commonMain` (data, domain, player, the words and pictures), `shared/src/androidMain`, `app/src/main` and the Gradle files.
+- A flow file: that flow.
+- Anything else, such as docs, design or the iPhone app: no flow.
+
+It never runs 14. A new screen needs its tag on the flows that check it, or a change to it runs no flow: the script warns when that happens.
+
 ### Running them on the emulator
 
 1. Add a Google account in the emulator's Settings, and install the debug app.
-2. Run every flow except 14:
+2. Run the flows your branch touches:
    ```bash
-   maestro test --exclude-tags=deletes-account maestro/flows
+   scripts/e2e-changed.sh
    ```
-   `scripts/verify.sh --e2e` runs the same. Run 14 only with an account you do not need: it deletes the account and all its sittings.
+   It prints the flows it picked, then runs them. `scripts/e2e-changed.sh --list` only prints them. `scripts/verify.sh --e2e` runs the same.
+   To run every flow except 14, run `maestro test --exclude-tags=deletes-account maestro/flows`, or `scripts/verify.sh --e2e-all`.
+   Run 14 only with an account you do not need: it deletes the account and all its sittings.
 3. Each flow that signs in opens Google's account sheet. The flows do not tap it: tap the account by hand when it shows.
 
 The flows work on an account that already has sittings and has already seen the tips:

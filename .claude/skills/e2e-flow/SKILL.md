@@ -7,6 +7,7 @@ description: Add or update a Maestro end-to-end flow that runs on an Android emu
 
 - Write one YAML file per mockup flow row: `maestro/flows/<NN>-<flow-name>.yaml`. The list is in `docs/testing.md`.
 - Use app ID `com.dalmia.anicca.debug`. Flows test the debug build.
+- Tag the flow with every screen it checks, by the screen's folder name in `shared/src/commonMain/kotlin/com/dalmia/anicca/ui/` (`home`, `add`, `sitting`, ...). `scripts/e2e-changed.sh` uses the tags to run only the flows a branch touches. Tag `home` or `welcome` only when the flow checks something on that screen, not when it just passes through. When you change a flow, check its tags still match.
 - Find elements by **visible text** or **content description**, so flows read like the mockups. Add a `testTag`/content description in code only when there's no visible text, e.g. icon buttons.
 - Every flow:
   1. Starts clean: `launchApp: { clearState: true }`.
@@ -26,6 +27,9 @@ description: Add or update a Maestro end-to-end flow that runs on an Android emu
 ```yaml
 appId: com.dalmia.anicca.debug
 name: 04 End before 10 minutes
+tags:
+  - sit
+  - player
 ---
 - launchApp:
     clearState: true
@@ -50,7 +54,7 @@ name: 04 End before 10 minutes
 ## Run locally
 1. Start the emulator in Android Studio.
 2. Run `./gradlew installDebug`.
-3. Run `maestro test maestro/flows/01-sign-in.yaml`. Run all flows except 14, which deletes the signed-in account, with `maestro test --exclude-tags=deletes-account maestro/flows`.
+3. Run `maestro test maestro/flows/01-sign-in.yaml`. Run the flows your branch touches with `scripts/e2e-changed.sh`. Run all flows except 14, which deletes the signed-in account, with `maestro test --exclude-tags=deletes-account maestro/flows`.
 4. Watch the recording. Check it matches the mockup flow screen by screen.
 
 CI does not run the flows yet. Run them locally before a PR that changes a flow.

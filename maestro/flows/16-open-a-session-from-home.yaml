@@ -3,6 +3,10 @@
 # Adds a session by hand (Today, 1h), then taps its card on Home to open the session screen.
 appId: com.dalmia.anicca.debug
 name: 16 - Open a session from Home
+tags:
+  - add
+  - sitting
+  - home
 ---
 - launchApp:
     clearState: true

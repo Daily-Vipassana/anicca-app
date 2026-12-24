@@ -3,6 +3,11 @@
 # Adds a sitting by hand (Today, 1h), then shares it from the Share row under the card's sky picture.
 appId: com.dalmia.anicca.debug
 name: 13 - Share a sitting from Home
+tags:
+  - add
+  - sitting
+  - share
+  - home
 ---
 - launchApp:
     clearState: true

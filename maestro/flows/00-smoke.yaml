@@ -4,6 +4,7 @@ appId: com.dalmia.anicca.debug
 name: Smoke - app opens
 tags:
   - smoke
+  - welcome
 ---
 - launchApp:
     clearState: true

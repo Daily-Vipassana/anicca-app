@@ -3,6 +3,10 @@
 # Adds a sitting by hand, then deletes it from the card's ⋯ menu (Cancel first, then Delete).
 appId: com.dalmia.anicca.debug
 name: 12 - Delete a sitting
+tags:
+  - add
+  - sitting
+  - home
 ---
 - launchApp:
     clearState: true
