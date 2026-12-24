@@ -4,6 +4,7 @@ Status: approved by Aman on 2026-12-15.
 
 - No recordings in the app (VRI copyright). A sitting is a silent timer.
 - Anapana on: Anapana 10 · Vipassana 45 · Metta 10 min. Off: Vipassana 55 · Metta 10 min.
+- Replaced on 2026-12-24: each part's length can now be changed, and Anapana off keeps Vipassana at its chosen minutes. See `../session-length/`.
 - Sounds: the full singing bowl at the start and when the sitting ends on its own; a soft bowl at each section change.
 - Replaces the Sit and player screens of `../v1/` (rows 2–5 there show the old recording-based design).
 - Updated on 2026-12-22, as Aman asked: the player has no "Sitting" title and no "TIME SAT" label.

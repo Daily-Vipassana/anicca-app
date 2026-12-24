@@ -55,7 +55,14 @@ data class SettingsSnapshot(
 /** The phone settings that follow the account. Each is read and written by its own repository. */
 private val BOOLEANS =
     listOf("nav_tips_seen", "morning_enabled", "evening_enabled", "sit_start_with_anapana").map(::booleanPreferencesKey)
-private val INTS = listOf("morning_minute_of_day", "evening_minute_of_day").map(::intPreferencesKey)
+private val INTS =
+    listOf(
+        "morning_minute_of_day",
+        "evening_minute_of_day",
+        "sit_anapana_minutes",
+        "sit_vipassana_minutes",
+        "sit_metta_minutes",
+    ).map(::intPreferencesKey)
 private val STRINGS = listOf("theme_mode", "language").map(::stringPreferencesKey)
 
 /** The synced settings saved on the phone. A setting never changed is left out. */

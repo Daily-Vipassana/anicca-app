@@ -21,6 +21,7 @@ class AchievementsTest {
         source: SittingSource = SittingSource.PLAYER,
         startWithAnapana: Boolean? = null,
         parts: Map<Section, Long>? = null,
+        noSkips: Boolean? = null,
     ) = Sitting(
         id = id,
         startedAt = LocalDateTime.parse(local).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE),
@@ -28,6 +29,7 @@ class AchievementsTest {
         source = source,
         startWithAnapana = startWithAnapana,
         partSeconds = parts,
+        noSkips = noSkips,
     )
 
     /** A timed sitting with these minutes in each part. */
@@ -239,7 +241,33 @@ class AchievementsTest {
     }
 
     @Test
-    fun `the first timed sitting with every part played in full earns first with no skips`() {
+    fun `the first sitting saved as run to the end earns first with no skips`() {
+        val skipped = sat("2026-12-01T06:00", 75, noSkips = false)
+        val full = sat("2026-12-02T06:00", 30, noSkips = true)
+        val fullAgain = sat("2026-12-03T06:00", 30, noSkips = true)
+        val all = listOf(skipped, full, fullAgain)
+
+        assertThat(kinds(all, skipped.id)).doesNotContain(AchievementKind.FIRST_NO_SKIPS)
+        assertThat(kinds(all, full.id)).contains(AchievementKind.FIRST_NO_SKIPS)
+        assertThat(kinds(all, fullAgain.id)).doesNotContain(AchievementKind.FIRST_NO_SKIPS)
+    }
+
+    @Test
+    fun `a sitting saved as not run to the end earns no first with no skips even if its parts match the old plan`() {
+        val sitting =
+            sat(
+                "2026-12-01T06:00",
+                65,
+                startWithAnapana = true,
+                parts = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2700L, Section.METTA to 600L),
+                noSkips = false,
+            )
+
+        assertThat(kinds(listOf(sitting), sitting.id)).doesNotContain(AchievementKind.FIRST_NO_SKIPS)
+    }
+
+    @Test
+    fun `an older timed sitting with every part played in full earns first with no skips`() {
         val skipped = timed("2026-12-01T06:00", 10, 45, 0)
         val full = timed("2026-12-02T06:00", 10, 45, 10)
         val fullAgain = timed("2026-12-03T06:00", 10, 45, 10)
@@ -259,7 +287,7 @@ class AchievementsTest {
     }
 
     @Test
-    fun `a full sitting without anapana also counts as no skips`() {
+    fun `an older full sitting without anapana counts as no skips at 55 and 10 minutes`() {
         val full =
             sat(
                 "2026-12-04T06:00",

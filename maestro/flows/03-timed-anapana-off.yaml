@@ -42,14 +42,16 @@ name: 03 - Timed sitting, Anapana off
 # Sit remembers the switch: turn it off only if it is on.
 - runFlow:
     when:
-      notVisible: "55 min"
+      visible: "Anapana"
     commands:
       - tapOn: "Start with Anapana"
-- assertVisible: "55 min"
+- assertNotVisible: "Anapana"
+- assertVisible: "45 min"
+- assertVisible: "55m"
 # Close Sit and open it again: the switch is still off.
 - tapOn: "Close"
 - tapOn: "Sit"
-- assertVisible: "55 min"
+- assertVisible: "55m"
 - assertNotVisible: "Anapana"
 - tapOn: "START"
 - runFlow:

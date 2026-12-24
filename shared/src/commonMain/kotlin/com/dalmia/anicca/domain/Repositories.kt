@@ -51,6 +51,11 @@ interface SitSettingsRepository {
     fun startWithAnapana(): Flow<Boolean>
 
     suspend fun saveStartWithAnapana(on: Boolean)
+
+    /** The minutes chosen for each part; 10, 45 and 10 until changed. */
+    fun partMinutes(): Flow<PartMinutes>
+
+    suspend fun savePartMinutes(minutes: PartMinutes)
 }
 
 /** Light, dark, or the same as the phone. */

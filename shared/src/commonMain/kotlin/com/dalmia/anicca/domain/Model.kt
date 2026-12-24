@@ -21,6 +21,11 @@ data class Sitting(
      * Null when not known: added by hand, duration edited, or saved before parts were counted.
      */
     val partSeconds: Map<Section, Long>? = null,
+    /**
+     * Whether a timed sitting ran every part to the end, with no skip.
+     * Null when not known: added by hand, or saved before this was kept.
+     */
+    val noSkips: Boolean? = null,
 )
 
 /** The signed-in person. */

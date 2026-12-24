@@ -85,11 +85,12 @@ class SittingControllerTest {
             assertThat(bowls.rung).containsExactly("full", "full").inOrder()
             assertThat(controller.status.value).isEqualTo(PlayerStatus.Completed("s1"))
             val saved = sittings.all.value.single()
-            assertThat(saved.timeSatSeconds).isEqualTo(65 * 60)
+            assertThat(saved.timeSatSeconds).isEqualTo(55 * 60)
             assertThat(saved.startedAt).isEqualTo(startedAt)
             assertThat(saved.source).isEqualTo(SittingSource.PLAYER)
             assertThat(saved.startWithAnapana).isFalse()
-            assertThat(saved.partSeconds).containsExactly(Section.VIPASSANA, 3300L, Section.METTA, 600L)
+            assertThat(saved.partSeconds).containsExactly(Section.VIPASSANA, 2700L, Section.METTA, 600L)
+            assertThat(saved.noSkips).isTrue()
             assertThat(host.alive).isFalse()
         }
 
@@ -115,6 +116,39 @@ class SittingControllerTest {
                     .partSeconds,
             ).containsExactly(Section.ANAPANA, 600L, Section.VIPASSANA, 120L, Section.METTA, 0L)
             assertThat(controller.status.value).isEqualTo(PlayerStatus.Idle)
+        }
+
+    @Test
+    fun `finishing early is saved as not run to the end`() =
+        scope.runTest {
+            controller.start(SittingPlan(startWithAnapana = true))
+            minutes(12)
+
+            controller.finish()
+
+            assertThat(
+                sittings.all.value
+                    .single()
+                    .noSkips,
+            ).isFalse()
+        }
+
+    @Test
+    fun `a sitting run to the end after a skip is saved as not run to the end`() =
+        scope.runTest {
+            controller.start(SittingPlan(startWithAnapana = true))
+            controller.skipToNext()
+            minutes(56)
+
+            controller.tick()
+            runCurrent()
+
+            assertThat(controller.status.value).isEqualTo(PlayerStatus.Completed("s1"))
+            assertThat(
+                sittings.all.value
+                    .single()
+                    .noSkips,
+            ).isFalse()
         }
 
     @Test
@@ -201,7 +235,7 @@ class SittingControllerTest {
             runCurrent()
 
             assertThat(analytics.logged)
-                .containsExactly(AppEvent.SITTING_STARTED to null, AppEvent.SITTING_FINISHED to 65L)
+                .containsExactly(AppEvent.SITTING_STARTED to null, AppEvent.SITTING_FINISHED to 55L)
                 .inOrder()
         }
 

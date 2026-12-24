@@ -132,6 +132,7 @@ class SittingController(
                     source = SittingSource.PLAYER,
                     startWithAnapana = session.plan.startWithAnapana,
                     partSeconds = session.partSeconds,
+                    noSkips = session.isComplete && session.skipped.isEmpty(),
                 ),
             )
         } finally {
