@@ -273,6 +273,25 @@ class CloudSittingRepositoryTest {
         }
 
     @Test
+    fun `a name and a note come back unchanged`() =
+        runTest {
+            val original =
+                sitting(
+                    "a",
+                    "2026-12-13T06:00:00Z",
+                ).copy(name = "Morning by the lake", note = "Calm, a little sleepy")
+
+            sittings.save(original)
+
+            val doc =
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("a")
+            assertThat(doc.toMap()).containsAtLeast("name", "Morning by the lake", "note", "Calm, a little sleepy")
+            assertThat(sittings.sitting("a").first()).isEqualTo(original)
+        }
+
+    @Test
     fun `a sitting with skips not known stores no skips field`() =
         runTest {
             sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
@@ -284,5 +303,19 @@ class CloudSittingRepositoryTest {
                     .toMap(),
             ).doesNotContainKey("noSkips")
             assertThat(sittings.sitting("a").first()?.noSkips).isNull()
+        }
+
+    @Test
+    fun `a sitting without a name or note stores neither field`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+
+            val doc =
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("a")
+            assertThat(doc.toMap().keys).containsNoneOf("name", "note")
+            assertThat(sittings.sitting("a").first()?.name).isNull()
+            assertThat(sittings.sitting("a").first()?.note).isNull()
         }
 }

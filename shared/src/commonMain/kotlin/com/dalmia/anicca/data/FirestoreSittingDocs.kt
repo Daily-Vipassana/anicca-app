@@ -89,7 +89,10 @@ private fun logError(error: Exception) {
     logWarning("FirestoreSittingDocs", "Listening to sittings failed", error)
 }
 
-/** A part's seconds and [SittingDoc.noSkips] are written only when known, so old and hand-added sittings have no such fields. */
+/**
+ * A part's seconds and [SittingDoc.noSkips] are written only when known, so old and hand-added sittings have no such fields.
+ * The same for a name and a note: written only when the person gave one.
+ */
 internal fun SittingDoc.toMap(): Map<String, Any?> =
     mapOf<String, Any?>(
         "startedAtMs" to startedAtMs,
@@ -104,6 +107,8 @@ internal fun SittingDoc.toMap(): Map<String, Any?> =
             "vipassanaSeconds" to vipassanaSeconds,
             "mettaSeconds" to mettaSeconds,
             "noSkips" to noSkips,
+            "name" to name,
+            "note" to note,
         ).filter { it.second != null }
 
 /** Null for a missing or malformed document, so one bad document can't break the list. */
@@ -121,5 +126,7 @@ private fun DocumentSnapshot.toSittingDoc(): SittingDoc? {
         vipassanaSeconds = getLong("vipassanaSeconds"),
         mettaSeconds = getLong("mettaSeconds"),
         noSkips = getBoolean("noSkips"),
+        name = getString("name"),
+        note = getString("note"),
     )
 }
