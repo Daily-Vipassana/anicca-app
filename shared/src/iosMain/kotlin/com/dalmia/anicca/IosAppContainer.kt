@@ -130,8 +130,8 @@ class IosAppContainer : AppContainer {
             }
         }
 
-    // The bowls do nothing here: on iPhone the whole sitting plays as one track (IosSittingAudio), which also
-    // keeps the app running with the screen locked. So a bowl can never play twice.
+    // The bell sounds do nothing here: on iPhone the whole sitting plays as one track (IosSittingAudio), which also
+    // keeps the app running with the screen locked. So a bell sound can never play twice.
     override val player: SittingPlayer =
         SittingController(
             clock,

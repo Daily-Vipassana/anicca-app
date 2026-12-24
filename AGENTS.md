@@ -14,7 +14,7 @@ Name: **Anicca** (impermanence). Code owners: listed in `.github/CODEOWNERS`.
 
 ## 2. v1 scope (short)
 
-- **Sit:** a silent timed sitting. Minus and plus set each part's minutes (5 to 180, steps of 5; 10 · 45 · 10 until changed), remembered on the phone and the account. One switch, "Start with Anapana": off leaves out the Anapana part. A singing bowl at the start and end, a soft bowl at each change.
+- **Sit:** a silent timed sitting. Minus and plus set each part's minutes (5 to 180, steps of 5; 10 · 45 · 10 until changed), remembered on the phone and the account. One switch, "Start with Anapana": off leaves out the Anapana part. A bell sound at the start and end, a soft bell sound at each change.
 - **Player:** section list, "Skip to {next}", pause/resume. Time sat counts only the time actually played; skipped parts don't count.
 - **Ending before 10 minutes:** a sheet titled "End this sitting?" with Save / Continue / Delete. Never mention the 10-minute rule in the UI.
 - **Home:** sitting cards and a weekly streak (Strava rule: any sitting in a week keeps the streak). There are no goals.
@@ -29,13 +29,13 @@ Name: **Anicca** (impermanence). Code owners: listed in `.github/CODEOWNERS`.
 Native Kotlin + Compose Multiplatform (Jetpack Compose on Android). AGP 9 with built-in Kotlin. Package `com.dalmia.anicca`. Two modules:
 
 - `shared`: Kotlin Multiplatform code for both the Android and the iPhone app, in `shared/src/commonMain/`: the screens in `ui` with their text and pictures in `composeResources/`, `domain`, the timed sitting rules in `player`, and the Firestore and DataStore code in `data`. What each phone does its own way (dates, the share sheet, asking for notifications) is in `androidMain/` and `iosMain/`. The rules' tests are in `shared/src/androidHostTest/`; the screens' tests are in `app/src/test/`.
-- `app`: the Android app. `MainActivity`, the Android parts of `data` (Google sign-in, analytics, account deletion steps), the player service and bowl sounds, reminders and the widget, with the text they show in `app/src/main/res/`.
+- `app`: the Android app. `MainActivity`, the Android parts of `data` (Google sign-in, analytics, account deletion steps), the player service and bell sounds, reminders and the widget, with the text they show in `app/src/main/res/`.
 
 | Package | What goes there | Rules |
 |---|---|---|
 | `domain` | Pure Kotlin rules: time sat, streak, under-10-min, reminder logic | No Android imports. 100% unit-testable |
 | `data` | Firestore (sittings, settings), DataStore (the phone's copy of settings), repositories | The cloud is the main copy of sittings and settings; the phone's copies cover no network |
-| `player` | The timed sitting: its rules (`shared`), plus a foreground service, the bowl sounds and the notification (`app`) | Keeps time with the screen off |
+| `player` | The timed sitting: its rules (`shared`), plus a foreground service, the bell sounds and the notification (`app`) | Keeps time with the screen off |
 | `ui` | Compose screens (`shared`) | No business rules here; call `domain` |
 | `ui.theme` | Colours, type, spacing tokens | Must match `design/system/tokens.json` |
 
@@ -44,7 +44,7 @@ More in `docs/architecture.md`.
 ## 4. Audio (important)
 
 - The app has **no recordings**. Goenka-ji's recordings are VRI copyright and their terms don't allow copying or sharing them, so they stay out of the app unless VRI gives written permission.
-- The only sounds are our own generated bowls in `app/src/main/res/raw/` and their iPhone copies in `iosApp/Sounds/` (both made by `design/tools/sounds/`).
+- The only sounds are our own generated bell sounds in `app/src/main/res/raw/` and their iPhone copies in `iosApp/Sounds/` (both made by `design/tools/sounds/`).
 - **Never commit recordings** to this repo.
 
 ## 5. Commands
@@ -96,7 +96,7 @@ More in `docs/architecture.md`.
 These are also blocked:
 - A PR whose description links no issue with `Fixes #<number>`.
 - Passwords, keys and tokens in the PR's commits (gitleaks).
-- Audio/media files anywhere, except our own generated bowl sounds `app/src/main/res/raw/bowl_*.ogg` and `iosApp/Sounds/bowl_*.caf`. Recordings are never committed.
+- Audio/media files anywhere, except our own generated bell sounds `app/src/main/res/raw/bowl_*.ogg` and `iosApp/Sounds/bowl_*.caf`. Recordings are never committed.
 - Any file over 2 MB, except PNGs under `design/**/png/`.
 
 Only the code owners add override labels.

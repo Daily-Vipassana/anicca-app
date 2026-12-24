@@ -22,7 +22,7 @@ do this when you are sure: when in doubt, write the sentence.
 - Plain everyday words. No technical vocabulary at all: no screen state, view
   model, database, Firestore, Room, service, notification channel, refactor,
   API, render, cache, sync.
-- Use the app's own words: sitting, Sit, Anapana, Vipassana, Metta, bowl,
+- Use the app's own words: sitting, Sit, Anapana, Vipassana, Metta, bell sound,
   player, section, Home, streak, Progress, streak calendar, profile, reminder,
   share image.
 - Calm and plain. No goals, scores, competition or marketing words.

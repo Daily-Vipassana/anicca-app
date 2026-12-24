@@ -14,7 +14,7 @@ def write(sig, name, peak):
     sig = sig / np.max(np.abs(sig)) * peak
     wavfile.write(f"{name}.wav", g.SR, (sig * 32767).astype(np.int16))
 
-# 1 · One soft strike: same bowl, about half as loud, rings for 7 s.
+# 1 · One soft strike: same bell sound, about half as loud, rings for 7 s.
 write(bowl(7, 0.55, 0.06), "change-1-soft", 0.45)
 
 # 2 · Two soft taps, 1.2 s apart: clearly "something changed", still gentle.

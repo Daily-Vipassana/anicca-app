@@ -15,7 +15,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Bowl rings · Anapana",
+   "title": "Bell sound · Anapana",
    "page": "timed"
   },
   "T1Vipassana.dc.html": {
@@ -23,7 +23,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Soft bowl · Vipassana",
+   "title": "Soft bell sound · Vipassana",
    "page": "timed"
   },
   "T1Metta.dc.html": {
@@ -31,7 +31,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Soft bowl · Metta",
+   "title": "Soft bell sound · Metta",
    "page": "timed"
   },
   "T2Sit.dc.html": {
@@ -47,7 +47,7 @@
    "y": 1144,
    "w": 390,
    "h": 844,
-   "title": "Bowl rings · Vipassana",
+   "title": "Bell sound · Vipassana",
    "page": "timed"
   },
   "T2Metta.dc.html": {
@@ -55,7 +55,7 @@
    "y": 1144,
    "w": 390,
    "h": 844,
-   "title": "Soft bowl · Metta",
+   "title": "Soft bell sound · Metta",
    "page": "timed"
   },
   "TSit.dc.html": {
@@ -117,7 +117,7 @@
    "page": "timed",
    "fill": "orange",
    "size": "m",
-   "text": "Sounds\n\n• Start and end: the singing bowl, full\n• Each change (Anapana → Vipassana → Metta): the same bowl, soft\n• No recordings in the app for now. The screen stays on the timer; you sit in silence"
+   "text": "Sounds\n\n• Start and end: the bell sound, full\n• Each change (Anapana → Vipassana → Metta): the same bell sound, soft\n• No recordings in the app for now. The screen stays on the timer; you sit in silence"
   }
  },
  "order": [

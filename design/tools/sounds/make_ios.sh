@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes the iPhone copies of the bowl sounds from the Android ones, so both play the same sound.
+# Writes the iPhone copies of the bell sounds from the Android ones, so both play the same sound.
 # iPhone cannot play .ogg, so these are .caf (uncompressed 16-bit, same sample rate and length).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"

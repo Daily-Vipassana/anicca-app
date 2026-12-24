@@ -11,7 +11,7 @@ class SittingTrackTest {
     private val withoutAnapana = SittingPlan(startWithAnapana = false)
 
     @Test
-    fun `with Anapana the track has the full bowl at 0 and 65 minutes and soft bowls at 10 and 55`() {
+    fun `with Anapana the track has the full bell sound at 0 and 65 minutes and soft bell sounds at 10 and 55`() {
         assertEquals(
             listOf(
                 BowlAt(0, Bowl.FULL),
@@ -24,7 +24,7 @@ class SittingTrackTest {
     }
 
     @Test
-    fun `without Anapana the track has one soft bowl at 45 minutes`() {
+    fun `without Anapana the track has one soft bell sound at 45 minutes`() {
         assertEquals(
             listOf(BowlAt(0, Bowl.FULL), BowlAt(45 * minute, Bowl.SOFT), BowlAt(55 * minute, Bowl.FULL)),
             bowlsOnTrack(withoutAnapana),
@@ -32,7 +32,7 @@ class SittingTrackTest {
     }
 
     @Test
-    fun `resuming just after a soft bowl does not ring it again`() {
+    fun `resuming just after a soft bell sound does not ring it again`() {
         assertEquals(
             listOf(BowlAt(45 * minute - 300, Bowl.SOFT), BowlAt(55 * minute - 300, Bowl.FULL)),
             bowlsFrom(withAnapana, 10 * minute + 300),
@@ -40,7 +40,7 @@ class SittingTrackTest {
     }
 
     @Test
-    fun `the start bowl still rings when the sound starts a moment late`() {
+    fun `the start bell sound still rings when the sound starts a moment late`() {
         assertEquals(Bowl.FULL, bowlsFrom(withAnapana, 300).first().bowl)
     }
 
@@ -57,7 +57,7 @@ class SittingTrackTest {
     }
 
     @Test
-    fun `skipping Anapana jumps the track to the start of Vipassana and its soft bowl plays at once`() {
+    fun `skipping Anapana jumps the track to the start of Vipassana and its soft bell sound plays at once`() {
         val skipped = TimedSession.start(withAnapana, 0).skipToNext(3 * minute).session
         val position = trackPositionMs(skipped, 3 * minute)
         assertEquals(10 * minute, position)
@@ -71,12 +71,12 @@ class SittingTrackTest {
     }
 
     @Test
-    fun `starting the track a moment late still plays the start bowl`() {
+    fun `starting the track a moment late still plays the start bell sound`() {
         assertEquals(BowlAt(0, Bowl.FULL), bowlsFrom(withAnapana, 200).first())
     }
 
     @Test
-    fun `resuming after a bowl does not play it again`() {
+    fun `resuming after a bell sound does not play it again`() {
         assertEquals(
             listOf(BowlAt(7 * minute, Bowl.SOFT), BowlAt(52 * minute, Bowl.SOFT), BowlAt(62 * minute, Bowl.FULL)),
             bowlsFrom(withAnapana, 3 * minute),
