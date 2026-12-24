@@ -272,7 +272,7 @@ if (blocksPage) {
   md.push('## Building blocks', '', '[Open components](components.html)', '');
   htmlList.push('<li><a href="components.html">Building blocks</a></li>');
 }
-// Keep approval / status lines written by hand (e.g. "Approved by Aman on 2026-12-14") across re-exports.
+// Keep approval / status lines written by hand (e.g. "Approved by <name> on 2026-12-14") across re-exports.
 const indexPath = join(out, 'index.md');
 if (existsSync(indexPath)) {
   const kept = readFileSync(indexPath, 'utf8').split('\n').filter((l) => /^(Approved by|Status:|Open:)/.test(l));

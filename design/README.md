@@ -35,7 +35,7 @@ Each feature folder keeps its mockups in three formats.
 | Format | What it's for |
 |---|---|
 | `NN-<flow>.html` | **Source of truth for review.** Static HTML and CSS, no scripts. Opens offline in any browser, and any person or AI can read or edit it. |
-| `png/*.png` | Previews you can view anywhere (GitHub, chat, Figma import, an image viewer). Also what Aman compares the app against on the emulator. |
+| `png/*.png` | Previews you can view anywhere (GitHub, chat, Figma import, an image viewer). Also what the code owners compare the app against on the emulator. |
 | `source/` | The original Claude Design canvas, so it can be uploaded to Claude Design and edited there again. |
 
 If Claude Design is ever unavailable, the HTML and PNG files are still complete. To make changes then, edit the HTML directly, or write new mockups as plain HTML in the same shape: one `<figure class="screen">` per screen, 390 × 844.

@@ -4,7 +4,7 @@
 
 ```
 design/mockups/<feature>/
-  index.md            "Approved by Aman on YYYY-MM-DD" + list of flows and PNG links
+  index.md            "Approved by <name> on YYYY-MM-DD" + list of flows and PNG links
   index.html          same list, for the browser
   01-<flow>.html      standalone flow page (no scripts, offline)
   02-<flow>.html

@@ -5,7 +5,7 @@
 #        scripts/check-pr-rules.sh --staged           (the pre-commit hook: only the file rules 4 to 6, on staged files)
 # CI also passes the PR description in PR_BODY and the author in PR_AUTHOR, to check the PR links its issue.
 # Labels on the PR (CI passes them in PR_LABELS, comma separated) can waive some rules:
-#   no-tests-needed   - main code changed without test changes (only Aman adds labels)
+#   no-tests-needed   - main code changed without test changes (only the code owners add labels)
 set -euo pipefail
 
 STAGED=0
@@ -68,7 +68,7 @@ if ((!STAGED)); then
 
 # 1. Product code changes need test changes.
 if any "$MAIN" && ! any "$TESTS"; then
-  has_label no-tests-needed || err "App or shared code changed but no tests changed. Add tests (or Aman adds label no-tests-needed)."
+  has_label no-tests-needed || err "App or shared code changed but no tests changed. Add tests (or one of the code owners adds the label no-tests-needed)."
 fi
 
 # 2. UI changes need a UI test or an end-to-end flow.

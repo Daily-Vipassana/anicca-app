@@ -1,6 +1,6 @@
 ---
 name: feature-mockups
-description: Design the screens for a new or changed feature BEFORE writing UI code, using the Anicca design system, then store the mockups in the repo (standalone HTML + PNG + index) and get Aman's approval. Use for any new screen, changed screen, new state, or copy change.
+description: Design the screens for a new or changed feature BEFORE writing UI code, using the Anicca design system, then store the mockups in the repo (standalone HTML + PNG + index) and get it approved by one of the code owners. Use for any new screen, changed screen, new state, or copy change.
 ---
 
 # Feature mockups
@@ -14,11 +14,11 @@ No UI code before the mockups are approved. This skill takes you from an idea to
 - `design/mockups/v1/index.html` (or `index.md`): what exists. Reuse the existing components; do not invent new ones.
 - `AGENTS.md` §2 (scope) and §9 (design rules)
 
-If the feature isn't in scope (`docs/product.md`), stop and ask Aman.
+If the feature isn't in scope (`docs/product.md`), stop and ask one of the code owners.
 
 ## 1. List the flows and states before drawing
 
-Write a short list, ask Aman to confirm it if it is not obvious, and design from it:
+Write a short list, ask one of the code owners to confirm it if it is not obvious, and design from it:
 
 - **One row per user flow**, named in plain words, e.g. "3 · Short instructions, sat to the end".
 - **Every state of every screen:**
@@ -56,7 +56,7 @@ Rules while drawing (from the design system):
 - Reuse the assets in `design/system/assets/` (diya, streak flame, sky, medal, section icons).
 - **Draw every new or changed screen twice: light and dark.** Dark uses the `color.night` tokens. Sit and player stay black in both.
 
-## 3. Self-review (before showing Aman)
+## 3. Self-review (before asking for approval)
 
 Go through every screen and fix anything that fails:
 
@@ -91,9 +91,9 @@ Check the export: open `index.html`, look at every PNG, and confirm that the num
 
 ## 5. Get approval
 
-- Show Aman the PNGs (send the images, or the PR link) with one line per flow.
-- Change things until he says yes. Re-export after every change, so the repo always matches the canvas.
-- When he approves, add a line at the top of `design/mockups/<feature>/index.md`: `Approved by Aman on YYYY-MM-DD`.
+- Show one of the code owners the PNGs (send the images, or the PR link) with one line per flow.
+- Change things until they say yes. Re-export after every change, so the repo always matches the canvas.
+- When they approve, add a line at the top of `design/mockups/<feature>/index.md`: `Approved by <name> on YYYY-MM-DD`.
 
 ## 6. Then build
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publishes firestore.rules to the real Firebase project. Aman runs this after merging a rules change.
+# Publishes firestore.rules to the real Firebase project. One of the code owners runs this after merging a rules change.
 # Usage: scripts/deploy-rules.sh <firebase-project-id>   (needs `npx firebase login` once)
 set -euo pipefail
 project="${1:?Usage: scripts/deploy-rules.sh <firebase-project-id>}"

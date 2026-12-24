@@ -1,6 +1,6 @@
 name: ios-build
 
-# Adds the iPhone app (.ipa) to an existing test build, for Aman to upload to App Store Connect
+# Adds the iPhone app (.ipa) to an existing test build, for one of the code owners to upload to App Store Connect
 # with Apple's Transporter app. Start it by hand: Actions -> ios-build -> Run workflow, and type
 # the number of the "Test build N" pre-release. The app is built from that build's commit, and
 # N is its build number, so each upload to Apple is higher than the last.

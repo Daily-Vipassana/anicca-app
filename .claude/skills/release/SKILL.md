@@ -1,6 +1,6 @@
 ---
 name: release
-description: Produce a test release APK for Aman's phone and the phone checklist, and point to the Play bundle. Use after a merge to main, or when asked for an APK, bundle, build or release.
+description: Produce a test release APK for a code owner's phone and the phone checklist, and point to the Play bundle. Use after a merge to main, or when asked for an APK, bundle, build or release.
 ---
 
 # Test release
@@ -11,11 +11,11 @@ That workflow builds the release APK and the Play bundle (`.aab`) and attaches b
 ## When asked for an APK
 1. Find the latest run: `gh run list --workflow release.yml --limit 3`.
 2. If it failed, explain why in plain words, then fix it on a `fix/` branch through a normal PR.
-3. Give Aman:
+3. Give the person you are working with:
    - the release link: `gh release list --limit 1`, then `gh release view <tag> --json url`
    - one line on how to install it: open the link on the phone, download the APK, allow installs from the browser if asked
    - the phone checklist items (from `docs/testing.md`) that the merged PRs touched
-4. Never upload to the Play Store: Aman uploads the `.aab` to Play Console by hand. Never make a release public: that needs VRI permission and Aman's go-ahead.
+4. Never upload to the Play Store: One of the code owners uploads the `.aab` to Play Console by hand. Never make a release public: that needs VRI permission and the code owners' go-ahead.
 
 ## Signing
 - CI signs both files with the upload key from the `RELEASE_KEYSTORE_*` secrets. If any secret is missing, the job fails.

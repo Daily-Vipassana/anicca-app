@@ -4,7 +4,7 @@ name: claude-review
 # a test for every changed behaviour, matches the mockups, follows AGENTS.md.
 # Needs a Claude secret, see docs/environment.md. Without it this check fails (red).
 # The check also fails when Claude's verdict is CHANGES NEEDED, so a review with a blocking problem stops the merge.
-# PRs from forks are not reviewed on their own. Aman adds the `review` label to start a review; the label is removed after it.
+# PRs from forks are not reviewed on their own. One of the code owners adds the `review` label to start a review; the label is removed after it.
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
@@ -39,7 +39,7 @@ jobs:
       - name: Wait for the review label
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
         run: |
-          echo "::error::PRs from forks are reviewed when Aman adds the review label."
+          echo "::error::PRs from forks are reviewed when one of the code owners adds the review label."
           exit 1
 
       - name: Check a Claude secret is set

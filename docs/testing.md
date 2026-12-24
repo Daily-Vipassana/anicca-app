@@ -8,7 +8,7 @@
 | 2. Integration | DataStore and repositories (cloud store faked), player section logic | JUnit 4, and Robolectric for the Android-only parts | `shared/src/androidHostTest/kotlin/…/data/` and `…/player/`; the Android-only parts in `app/src/test/java/…/data/`, `…/player/` | Every PR |
 | 3. UI | One screen: what it shows, tap → expected state | Compose UI test (on Robolectric) | `app/src/test/java/…/ui/<screen>/` (the screens themselves are in `shared/src/commonMain/kotlin/…/ui/`) | Every PR |
 | 4. End to end | A full user flow on a real emulator | Maestro | `maestro/flows/<NN>-<flow>.yaml` | Locally on the emulator for now (`scripts/verify.sh --e2e`); back in CI once real flows exist |
-| 5. Manual | What emulators can't do reliably | Aman's phone | phone checklist below | After merge |
+| 5. Manual | What emulators can't do reliably | A code owner's phone | phone checklist below | After merge |
 
 Also on every PR:
 - **Format:** spotless with ktlint. Compose rules run inside Android lint (compose-lint-checks).
@@ -27,7 +27,7 @@ Also on every PR:
 - Each screen needs:
   - a UI test for each meaningful state (e.g. empty, ready, paused, after a sitting) checking what it shows
   - at least one UI test for its main action
-- How screens look is checked by Aman on the emulator and phone against the mockups. There are no screenshot tests.
+- How screens look is checked by one of the code owners on the emulator and phone against the mockups. There are no screenshot tests.
 
 ## Device matrix
 

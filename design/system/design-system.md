@@ -170,7 +170,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 - Each row has a 24 px status icon, the section name (bold when current), and on the right either the time or "elapsed / total".
 - States:
   - **Done:** green circle with a white tick (`assets/icons/section-done.svg`).
-  - **Skipped:** white ring with a skip mark (`section-skipped.svg`). This icon is still an open question with Aman; check before reusing it.
+  - **Skipped:** white ring with a skip mark (`section-skipped.svg`). This icon is still an open question for the code owners; check before reusing it.
   - **Current:** orange dot plus a 3 px progress bar under the name (`section-current.svg`).
   - **Next:** hollow white ring plus the duration (`section-next.svg`).
 
@@ -200,7 +200,7 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Bottom bar**
 - White, with a hairline on top.
 - Tabs: Home, a round 64 px orange circle with "Sit" written inside (no icon), Progress. Option C adds You.
-- Which option ships (A, B or C) is still Aman's choice. Row 09 shows all three.
+- Which option ships (A, B or C) is still the code owners' choice. Row 09 shows all three.
 
 **Form rows (add a sitting)**
 - White rows split by hairlines: label on the left, value on the right (e.g. Date / Start time / Duration).
