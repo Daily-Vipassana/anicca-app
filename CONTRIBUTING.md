@@ -37,9 +37,9 @@ Only a Mac can build the iOS app. On Linux or Windows:
 
 1. **For most changes, use Android.** Run the app on an Android emulator or phone from Android Studio. A lot of the code is shared between them, so they look and work the same on iPhone.
 2. **For iPhone-only parts**: let GitHub build your branch and send it to TestFlight on your iPhone. First ask one of the [code owners](.github/CODEOWNERS) for Write access to this repo and an invite to the app's team in App Store Connect. Then:
-   1. Push your branch. On GitHub, open **Actions → ios-build → Run workflow**, type your branch name, and press **Run workflow**.
-   2. Wait for the run to finish, about 15 minutes. Its summary shows the build number.
-   3. Wait 5 to 15 minutes more for Apple. Then open TestFlight on your iPhone and update the app to the latest build.
+   1. Push your branch. On GitHub, open **Actions → ios-dev-build → Run workflow**, pick your branch under **Use workflow from**, and press **Run workflow**.
+   2. Wait for the run to finish on the Actions page, about 30 minutes. A green tick means the build is ready in TestFlight. The run's summary shows its build number.
+   3. Open TestFlight on your iPhone and update the app to that build number.
 
 ## 5. Rules every pull request must meet
 
