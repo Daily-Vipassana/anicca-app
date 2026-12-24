@@ -1,16 +1,17 @@
-# Waits until App Store Connect has finished processing an iPhone build, so it can be installed
-# from TestFlight. Used by .github/workflows/ios-build.yml after it sends a branch's build.
+# Talks to App Store Connect for .github/workflows/ios-build.yml. Needs ASC_KEY_ID and ASC_ISSUER_ID.
 #
-#   ruby scripts/wait-for-testflight.rb <build number> <path to .p8 key>
-#
-# Needs ASC_KEY_ID and ASC_ISSUER_ID. Gives up after 45 minutes.
+#   ruby scripts/app-store-connect.rb version <version in the repo> <path to .p8 key>
+#     Prints the version to label the upload with: the repo's version, or one above the version
+#     live on the App Store if that is not lower, because Apple takes no uploads for a live version.
+#   ruby scripts/app-store-connect.rb wait <build number> <path to .p8 key>
+#     Waits until the build can be installed from TestFlight. Gives up after 45 minutes.
 require "base64"
 require "json"
 require "net/http"
 require "openssl"
 
 BUNDLE_ID = "com.dalmia.anicca".freeze
-build, key_path = ARGV
+command, arg, key_path = ARGV
 key = OpenSSL::PKey::EC.new(File.read(key_path))
 
 # App Store Connect wants a short-lived token signed with the API key (ES256).
@@ -31,7 +32,27 @@ def get(key, path)
   JSON.parse(res.body)["data"]
 end
 
+# "1.0" -> "1.0.1", "1.0.1" -> "1.0.2"
+def next_version(version)
+  parts = version.split(".").map(&:to_i)
+  parts << 0 while parts.size < 3
+  parts[-1] += 1
+  parts.join(".")
+end
+
 app = get(key, "apps?filter[bundleId]=#{BUNDLE_ID}").first or abort "No app #{BUNDLE_ID} in App Store Connect"
+
+if command == "version"
+  live = get(key, "apps/#{app['id']}/appStoreVersions?filter[platform]=IOS&limit=50")
+         .select { |v| v.dig("attributes", "appVersionState") == "READY_FOR_DISTRIBUTION" || v.dig("attributes", "appStoreState") == "READY_FOR_SALE" }
+         .map { |v| v.dig("attributes", "versionString") }
+         .max_by { |v| Gem::Version.new(v) }
+  candidates = [arg, live && next_version(live)].compact
+  puts candidates.max_by { |v| Gem::Version.new(v) }
+  exit 0
+end
+
+build = arg
 deadline = Time.now + 45 * 60
 loop do
   state = get(key, "builds?filter[app]=#{app['id']}&filter[version]=#{build}").first&.dig("attributes", "processingState")

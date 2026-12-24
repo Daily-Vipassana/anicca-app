@@ -105,13 +105,24 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain" > /dev/null
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
           printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc_key.p8"
+      - name: Pick the version number
+        id: version
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          repo=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' iosApp/iosApp.xcodeproj/project.pbxproj | cut -d' ' -f3)
+          version=$(ruby scripts/app-store-connect.rb version "$repo" "$RUNNER_TEMP/asc_key.p8")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "| Version | **$version** |" >> "$GITHUB_STEP_SUMMARY"
       # Built unsigned, then signed for the App Store when exported: Apple's automatic signing
       # only signs an archive for a registered iPhone, and the team has none.
       - name: Build the iPhone app
         run: |
           xcodebuild -project iosApp/iosApp.xcodeproj -scheme Anicca -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ steps.source.outputs.build }} archive
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ steps.source.outputs.build }} \
+            MARKETING_VERSION=${{ steps.version.outputs.version }} archive
       # For a branch, the same export also sends the app to App Store Connect.
       - name: Sign it for the App Store
         env:
@@ -136,7 +147,7 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           BUILD: ${{ steps.source.outputs.build }}
         run: |
-          ruby scripts/wait-for-testflight.rb "$BUILD" "$RUNNER_TEMP/asc_key.p8"
+          ruby scripts/app-store-connect.rb wait "$BUILD" "$RUNNER_TEMP/asc_key.p8"
           echo "Ready in TestFlight: update Anicca to build $BUILD." >> "$GITHUB_STEP_SUMMARY"
       - name: Add it to the pre-release
         if: steps.source.outputs.kind == 'release'
