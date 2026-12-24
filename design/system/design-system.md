@@ -200,7 +200,6 @@ Each component lists where it appears in the v1 mockups (`../mockups/v1/`).
 **Bottom bar**
 - White, with a hairline on top.
 - Tabs: Home, a round 64 px orange circle with "Sit" written inside (no icon), Progress.
-- These three tabs are what the app has. There is no You tab. Row 09 of the mockups shows the three options (A, B, C) that were compared.
 
 **Form rows (add a sitting)**
 - White rows split by hairlines: label on the left, value on the right (e.g. Date / Start time / Duration).
