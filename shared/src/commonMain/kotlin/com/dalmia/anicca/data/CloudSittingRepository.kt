@@ -61,6 +61,8 @@ data class SittingDoc(
     val anapanaSeconds: Long? = null,
     val vipassanaSeconds: Long? = null,
     val mettaSeconds: Long? = null,
+    /** Null when not known. */
+    val noSkips: Boolean? = null,
 )
 
 /**
@@ -125,6 +127,7 @@ internal fun SittingDoc.toDomain() =
                 vipassanaSeconds?.let { Section.VIPASSANA to it },
                 mettaSeconds?.let { Section.METTA to it },
             ).toMap().ifEmpty { null },
+        noSkips = noSkips,
     )
 
 internal fun Sitting.toDoc(
@@ -141,6 +144,7 @@ internal fun Sitting.toDoc(
     anapanaSeconds = partSeconds?.get(Section.ANAPANA),
     vipassanaSeconds = partSeconds?.get(Section.VIPASSANA),
     mettaSeconds = partSeconds?.get(Section.METTA),
+    noSkips = noSkips,
 )
 
 internal const val SOURCE_PLAYER = "player"

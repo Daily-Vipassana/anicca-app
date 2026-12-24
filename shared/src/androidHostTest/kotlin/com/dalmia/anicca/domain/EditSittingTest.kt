@@ -141,6 +141,26 @@ class EditSittingTest {
         assertThat(edited.partSeconds).isEqualTo(parts)
     }
 
+    @Test
+    fun `a new duration drops whether every part ran to the end`() {
+        val noSkips = timed.copy(noSkips = true)
+        val draft = ManualSittingDraft.editing(noSkips, kolkata).copy(durationMinutes = 45)
+
+        val edited = draft.applyTo(noSkips, now, kolkata)
+
+        assertThat(edited.noSkips).isNull()
+    }
+
+    @Test
+    fun `a new start time keeps whether every part ran to the end`() {
+        val noSkips = timed.copy(noSkips = true)
+        val draft = ManualSittingDraft.editing(noSkips, kolkata).copy(startTime = LocalTime(5, 0))
+
+        val edited = draft.applyTo(noSkips, now, kolkata)
+
+        assertThat(edited.noSkips).isTrue()
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun `an edit that starts in the future cannot be saved`() {
         val draft = ManualSittingDraft.editing(timed, kolkata).copy(startTime = LocalTime(9, 5))

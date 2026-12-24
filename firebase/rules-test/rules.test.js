@@ -53,6 +53,12 @@ describe('your own sittings', () => {
     await assertSucceeds(setDoc(mine(db, 'a'), sitting({ anapanaSeconds: 600, vipassanaSeconds: 2700, mettaSeconds: 300 })));
     await assertSucceeds(setDoc(mine(db, 'b'), sitting({ startWithAnapana: false, vipassanaSeconds: 3300, mettaSeconds: 0 })));
   });
+
+  it('a timed sitting may store whether it had no skips', async () => {
+    const db = as('aman');
+    await assertSucceeds(setDoc(mine(db, 'a'), sitting({ noSkips: true })));
+    await assertSucceeds(setDoc(mine(db, 'b'), sitting({ noSkips: false })));
+  });
 });
 
 describe("someone else's sittings", () => {
@@ -90,6 +96,7 @@ describe('bad sittings are refused', () => {
     'an unknown source': sitting({ source: 'hacked' }),
     'an Anapana choice that is not true or false': sitting({ startWithAnapana: 'yes' }),
     'a start time of zero': sitting({ startedAtMs: 0 }),
+    'no skips as text': sitting({ noSkips: 'yes' }),
   };
   for (const [name, data] of Object.entries(refused)) {
     it(name, async () => assertFails(setDoc(mine(as('aman')), data)));
@@ -117,6 +124,12 @@ describe('your own settings', () => {
     await assertSucceeds(deleteDoc(doc(db, 'users/aman')));
   });
 
+  it('the minutes of each part may be 5 to 180', async () => {
+    const db = as('aman');
+    await assertSucceeds(setDoc(doc(db, 'users/aman'), settings({ sit_anapana_minutes: 5, sit_vipassana_minutes: 180, sit_metta_minutes: 5 })));
+    await assertSucceeds(setDoc(doc(db, 'users/aman'), settings({ sit_anapana_minutes: 180, sit_vipassana_minutes: 5, sit_metta_minutes: 180 })));
+  });
+
   it('every setting may be left out', async () => {
     await assertSucceeds(setDoc(doc(as('aman'), 'users/aman'), {}));
   });
@@ -141,6 +154,11 @@ describe('your own settings', () => {
     ['a time past midnight', { evening_minute_of_day: 1440 }],
     ['a negative time', { morning_minute_of_day: -1 }],
     ['an unknown theme', { theme_mode: 'blue' }],
+    ...['sit_anapana_minutes', 'sit_vipassana_minutes', 'sit_metta_minutes'].flatMap((name) => [
+      [`${name} of 0`, { [name]: 0 }],
+      [`${name} of 200`, { [name]: 200 }],
+      [`${name} as text`, { [name]: '10' }],
+    ]),
     ['an unknown language', { language: 'klingon' }],
   ];
   for (const [what, fields] of bad) {

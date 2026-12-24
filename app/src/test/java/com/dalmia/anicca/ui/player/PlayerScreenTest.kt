@@ -104,7 +104,7 @@ class PlayerScreenTest {
 
     @Test
     fun `in Metta there is nothing left to skip to`() {
-        showScreen(session(anapana = false, atMs = minutes(61)))
+        showScreen(session(anapana = false, atMs = minutes(51)))
 
         compose.onNodeWithText("6:00 / 10:00").assertIsDisplayed()
         compose.onNodeWithText("Skip to", substring = true).assertDoesNotExist()

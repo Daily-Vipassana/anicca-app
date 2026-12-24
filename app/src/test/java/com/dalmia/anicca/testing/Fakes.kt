@@ -3,6 +3,7 @@ package com.dalmia.anicca.testing
 import com.dalmia.anicca.AppContainer
 import com.dalmia.anicca.domain.NotificationAccess
 import com.dalmia.anicca.domain.NotificationState
+import com.dalmia.anicca.domain.PartMinutes
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ReminderSettingsRepository
 import com.dalmia.anicca.domain.SettingsSync
@@ -97,6 +98,19 @@ class FakeSitSettingsRepository : SitSettingsRepository {
 
     override suspend fun saveStartWithAnapana(on: Boolean) {
         anapana.value = on
+    }
+
+    val minutes = MutableStateFlow(PartMinutes())
+
+    /** False holds every save back, as a slow phone would; the last one asked for is in [lastSaved]. */
+    var savesArrive = true
+    var lastSaved: PartMinutes? = null
+
+    override fun partMinutes(): Flow<PartMinutes> = minutes
+
+    override suspend fun savePartMinutes(minutes: PartMinutes) {
+        lastSaved = minutes
+        if (savesArrive) this.minutes.value = minutes
     }
 }
 

@@ -231,18 +231,34 @@ class TimedSessionTest {
     }
 
     @Test
-    fun `without Anapana Vipassana runs 55 minutes then Metta`() {
+    fun `without Anapana Vipassana runs 45 minutes then Metta`() {
         val session = TimedSession.start(withoutAnapana, t0)
 
-        val beforeChange = session.advance(t0 + min(55) - 1)
-        val afterChange = session.advance(t0 + min(55))
-        val end = session.advance(t0 + min(65))
+        val beforeChange = session.advance(t0 + min(45) - 1)
+        val afterChange = session.advance(t0 + min(45))
+        val end = session.advance(t0 + min(55))
 
         assertThat(session.current.section).isEqualTo(Section.VIPASSANA)
         assertThat(beforeChange.session.current.section).isEqualTo(Section.VIPASSANA)
         assertThat(afterChange.session.current.section).isEqualTo(Section.METTA)
         assertThat(afterChange.sectionChanged).isTrue()
         assertThat(end.completed).isTrue()
+    }
+
+    @Test
+    fun `each part runs for its chosen minutes`() {
+        val plan = SittingPlan(startWithAnapana = true, minutes = PartMinutes(anapana = 5, vipassana = 20, metta = 5))
+        val session = TimedSession.start(plan, t0)
+
+        val inVipassana = session.advance(t0 + min(5))
+        val inMetta = session.advance(t0 + min(25))
+        val end = session.advance(t0 + min(30))
+
+        assertThat(inVipassana.session.current.section).isEqualTo(Section.VIPASSANA)
+        assertThat(inMetta.session.current.section).isEqualTo(Section.METTA)
+        assertThat(end.completed).isTrue()
+        assertThat(end.session.partSeconds)
+            .containsExactly(Section.ANAPANA, 300L, Section.VIPASSANA, 1200L, Section.METTA, 300L)
     }
 
     @Test
@@ -303,7 +319,7 @@ class TimedSessionTest {
 
         val parts = session.advance(t0 + min(70)).session.partSeconds
 
-        assertThat(parts).containsExactly(Section.VIPASSANA, 3300L, Section.METTA, 600L)
+        assertThat(parts).containsExactly(Section.VIPASSANA, 2700L, Section.METTA, 600L)
     }
 
     @Test

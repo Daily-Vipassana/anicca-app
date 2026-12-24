@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sit screen with a length for each part</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#000000;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:12px 20px 40px">
+  <div style="display:flex;align-items:center;margin:0 -12px">
+    <a href="#" aria-label="Close" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </div>
+  <div style="flex-grow:1"></div>
+  <div style="border-top:1px solid #33322F">
+    <a href="{{switchHref}}" style="display:flex;justify-content:space-between;align-items:center;min-height:68px;border-bottom:1px solid #33322F;color:#FFFFFF;text-decoration:none">
+      <span style="font-size:18px;font-weight:600">Start with Anapana</span>
+      <span role="switch" aria-checked="{{anapanaOn}}" style="width:52px;height:32px;border-radius:16px;background:{{track}};position:relative"><span style="position:absolute;top:4px;{{knob}};width:24px;height:24px;border-radius:12px;background:#FFFFFF"></span></span>
+    </a>
+    <sc-for list="{{parts}}" as="r" hint-placeholder-count="3">
+      <div style="display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid #33322F">
+        <span style="font-size:17px;font-weight:500">{{r.name}}</span>
+        <div style="display:flex;align-items:center">
+          <a href="{{r.minusHref}}" aria-label="Fewer minutes" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:{{r.minusColor}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></a>
+          <span style="min-width:64px;text-align:center;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums">{{r.mins}}</span>
+          <a href="#" aria-label="More minutes" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:{{r.plusColor}};margin-right:-10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+        </div>
+      </div>
+    </sc-for>
+    <div style="display:flex;justify-content:space-between;align-items:center;min-height:52px">
+      <span style="font-size:17px;font-weight:700">Total</span>
+      <span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">{{total}}</span>
+    </div>
+  </div>
+  <div style="flex-grow:1"></div>
+  <a href="#" style="align-self:center;width:96px;height:96px;border-radius:48px;background:#FC5200;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:17px;font-weight:700;text-decoration:none">START</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"anapana":{"editor":"boolean","default":true},"a":{"editor":"int","default":10},"v":{"editor":"int","default":45},"m":{"editor":"int","default":10},"switchHref":{"editor":null},"minusHref":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const on = p.anapana ?? true;
+    const a = p.a ?? 10, v = p.v ?? 45, m = p.m ?? 10;
+    const row = (name, n, vip) => ({
+      name, mins: n + ' min',
+      minusColor: n <= 5 ? '#4A4945' : '#FFFFFF',
+      plusColor: n >= 180 ? '#4A4945' : '#FFFFFF',
+      minusHref: vip ? (p.minusHref ?? '#') : '#'
+    });
+    const parts = (on ? [row('Anapana', a, false)] : []).concat([row('Vipassana', v, true), row('Metta', m, false)]);
+    const t = (on ? a : 0) + v + m;
+    const h = Math.floor(t / 60), mm = t % 60;
+    return {
+      parts,
+      total: h ? (h + 'h' + (mm ? ' ' + mm + 'm' : '')) : mm + 'm',
+      anapanaOn: on ? 'true' : 'false',
+      track: on ? '#FC5200' : '#4A4945',
+      knob: on ? 'right:4px' : 'left:4px',
+      switchHref: p.switchHref ?? '#'
+    };
+  }
+}
+</script>
+</body>
+</html>

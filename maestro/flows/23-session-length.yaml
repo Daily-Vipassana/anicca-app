@@ -1,0 +1,100 @@
+# Choose the length of a part (design/mockups/session-length, row 1).
+# Signs in first if needed: the emulator needs a Google account added in Settings.
+appId: com.dalmia.anicca.debug
+name: 23 - Choose the length of a part
+---
+- launchApp
+# Maestro runs a folder's flows in any order, so an earlier flow may have left the app signed out
+- extendedWaitUntil:
+    visible: "Continue with Google|Progress"
+    timeout: 10000
+- runFlow:
+    when:
+      visible: "Continue with Google"
+    commands:
+      - tapOn: "Continue with Google"
+      # Google may ask which account to use: pick the one on this emulator
+      - extendedWaitUntil:
+          visible: "Choose an account|Choose your language|Progress"
+          timeout: 15000
+      - runFlow:
+          when:
+            visible: "Choose an account"
+          commands:
+            - tapOn: ".*@.*"
+      # Someone with no language saved picks one first: keep the one ticked (English on this emulator)
+      - extendedWaitUntil:
+          visible: "Choose your language|Progress"
+          timeout: 20000
+      - runFlow:
+          when:
+            visible: "Choose your language"
+          commands:
+            - tapOn: "Continue"
+      - extendedWaitUntil:
+          visible: "Progress"
+          timeout: 15000
+      - tapOn:
+          text: "Skip"
+          optional: true
+- startRecording: 23-session-length
+- tapOn: "Sit"
+# Turn Anapana off so Vipassana is the first row and the first part of the sitting.
+- runFlow:
+    when:
+      visible: "Anapana"
+    commands:
+      - tapOn: "Start with Anapana"
+# Sit remembers the minutes: bring Vipassana down to 5 min first, so the flow starts from a known length.
+- repeat:
+    times: 40
+    while:
+      visible:
+        text: "Fewer minutes"
+        index: 0
+        enabled: true
+    commands:
+      - tapOn:
+          text: "Fewer minutes"
+          index: 0
+- assertVisible:
+    text: "Fewer minutes"
+    index: 0
+    enabled: false
+# 5 min, then plus 8 times: 45 min, the usual length. Minus once: 40 min.
+- repeat:
+    times: 8
+    commands:
+      - tapOn:
+          text: "More minutes"
+          index: 0
+- assertVisible: "45 min"
+- tapOn:
+    text: "Fewer minutes"
+    index: 0
+- assertVisible: "40 min"
+- takeScreenshot: 23-sit
+- tapOn: "START"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- assertVisible: "Skip to Metta"
+- assertVisible: "[0-9]+:[0-9]+ / 40:00"
+- takeScreenshot: 23-vipassana
+# End the sitting without saving it
+- tapOn:
+    text: "Pause"
+- tapOn: "FINISH"
+- assertVisible: "End this sitting?"
+- tapOn: "Delete sitting"
+- assertVisible: "Home"
+# Put Vipassana back to 45 min for the other flows.
+- tapOn: "Sit"
+- tapOn:
+    text: "More minutes"
+    index: 0
+- assertVisible: "45 min"
+- tapOn: "Close"
+- stopRecording

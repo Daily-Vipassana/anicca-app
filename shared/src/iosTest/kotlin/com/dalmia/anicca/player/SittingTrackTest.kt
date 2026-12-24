@@ -24,9 +24,9 @@ class SittingTrackTest {
     }
 
     @Test
-    fun `without Anapana the track has one soft bowl at 55 minutes`() {
+    fun `without Anapana the track has one soft bowl at 45 minutes`() {
         assertEquals(
-            listOf(BowlAt(0, Bowl.FULL), BowlAt(55 * minute, Bowl.SOFT), BowlAt(65 * minute, Bowl.FULL)),
+            listOf(BowlAt(0, Bowl.FULL), BowlAt(45 * minute, Bowl.SOFT), BowlAt(55 * minute, Bowl.FULL)),
             bowlsOnTrack(withoutAnapana),
         )
     }
@@ -67,7 +67,7 @@ class SittingTrackTest {
     @Test
     fun `skipping Vipassana jumps the track to the start of Metta`() {
         val skipped = TimedSession.start(withoutAnapana, 0).skipToNext(20 * minute).session
-        assertEquals(55 * minute, trackPositionMs(skipped, 20 * minute))
+        assertEquals(45 * minute, trackPositionMs(skipped, 20 * minute))
     }
 
     @Test

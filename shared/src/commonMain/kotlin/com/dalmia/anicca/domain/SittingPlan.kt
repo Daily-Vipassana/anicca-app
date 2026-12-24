@@ -6,26 +6,48 @@ data class PlanSection(
     val durationSeconds: Long,
 )
 
-/**
- * What a timed sitting runs, picked with the one switch on the Sit screen.
- * Both plans are 1h 5m: Anapana 10 · Vipassana 45 · Metta 10, or Vipassana 55 · Metta 10.
- */
+/** The minutes chosen for each part on the Sit screen. Each is from [MIN] to [MAX], in steps of [STEP]. */
+data class PartMinutes(
+    val anapana: Int = 10,
+    val vipassana: Int = 45,
+    val metta: Int = 10,
+) {
+    operator fun get(section: Section): Int =
+        when (section) {
+            Section.ANAPANA -> anapana
+            Section.VIPASSANA -> vipassana
+            Section.METTA -> metta
+        }
+
+    /** A copy with [section] set to [minutes], kept between [MIN] and [MAX]. */
+    fun with(
+        section: Section,
+        minutes: Int,
+    ): PartMinutes {
+        val kept = minutes.coerceIn(MIN, MAX)
+        return when (section) {
+            Section.ANAPANA -> copy(anapana = kept)
+            Section.VIPASSANA -> copy(vipassana = kept)
+            Section.METTA -> copy(metta = kept)
+        }
+    }
+
+    companion object {
+        const val MIN = 5
+        const val MAX = 180
+        const val STEP = 5
+    }
+}
+
+/** What a timed sitting runs: Anapana (if the switch is on), Vipassana and Metta, each for its chosen minutes. */
 data class SittingPlan(
     val startWithAnapana: Boolean,
+    val minutes: PartMinutes = PartMinutes(),
 ) {
     val sections: List<PlanSection> =
-        if (startWithAnapana) {
-            listOf(
-                PlanSection(Section.ANAPANA, 10 * SECONDS_PER_MINUTE),
-                PlanSection(Section.VIPASSANA, 45 * SECONDS_PER_MINUTE),
-                PlanSection(Section.METTA, 10 * SECONDS_PER_MINUTE),
-            )
-        } else {
-            listOf(
-                PlanSection(Section.VIPASSANA, 55 * SECONDS_PER_MINUTE),
-                PlanSection(Section.METTA, 10 * SECONDS_PER_MINUTE),
-            )
-        }
+        Section.entries
+            .filter { startWithAnapana || it != Section.ANAPANA }
+            .map { PlanSection(it, minutes[it] * SECONDS_PER_MINUTE) }
 
     val totalSeconds: Long get() = sections.sumOf { it.durationSeconds }
 

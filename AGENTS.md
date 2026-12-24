@@ -14,7 +14,7 @@ Name: **Anicca** (impermanence). Code owners: listed in `.github/CODEOWNERS`.
 
 ## 2. v1 scope (short)
 
-- **Sit:** a silent timed sitting. One switch, "Start with Anapana": on = Anapana 10 · Vipassana 45 · Metta 10 min, off = Vipassana 55 · Metta 10 min. A singing bowl at the start and end, a soft bowl at each change.
+- **Sit:** a silent timed sitting. Minus and plus set each part's minutes (5 to 180, steps of 5; 10 · 45 · 10 until changed), remembered on the phone and the account. One switch, "Start with Anapana": off leaves out the Anapana part. A singing bowl at the start and end, a soft bowl at each change.
 - **Player:** section list, "Skip to {next}", pause/resume. Time sat counts only the time actually played; skipped parts don't count.
 - **Ending before 10 minutes:** a sheet titled "End this sitting?" with Save / Continue / Delete. Never mention the 10-minute rule in the UI.
 - **Home:** sitting cards and a weekly streak (Strava rule: any sitting in a week keeps the streak). There are no goals.

@@ -1,6 +1,7 @@
 package com.dalmia.anicca.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import com.dalmia.anicca.domain.PartMinutes
 import com.dalmia.anicca.domain.Reminder
 import com.dalmia.anicca.domain.ReminderSettings
 import com.dalmia.anicca.domain.ThemeMode
@@ -102,6 +103,18 @@ class CloudSettingsSyncTest {
                     "language",
                     "hi",
                 )
+        }
+
+    @Test
+    fun `the minutes of each part follow the account both ways`() =
+        scope.runTest {
+            signIn()
+            docs.send(mapOf("sit_anapana_minutes" to 15L, "sit_vipassana_minutes" to 60L, "sit_metta_minutes" to 5L))
+            assertThat(sit.partMinutes().first()).isEqualTo(PartMinutes(15, 60, 5))
+
+            sit.savePartMinutes(PartMinutes(15, 90, 5))
+
+            assertThat(docs.puts).containsExactly(mapOf("sit_vipassana_minutes" to 90))
         }
 
     @Test

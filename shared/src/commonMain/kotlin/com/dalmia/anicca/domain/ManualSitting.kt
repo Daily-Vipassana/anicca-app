@@ -69,6 +69,7 @@ data class ManualSittingDraft(
             timeSatSeconds = if (sameDuration) original.timeSatSeconds else durationMinutes * SECONDS_PER_MINUTE,
             // The parts no longer add up to a new time sat, so they are dropped.
             partSeconds = if (sameDuration) original.partSeconds else null,
+            noSkips = if (sameDuration) original.noSkips else null,
         )
     }
 

@@ -12,9 +12,9 @@ Many old students stop practising after their 10-day course. This app makes dail
 
 ### Sit
 - A silent timed sitting. No recordings.
-- One switch, **Start with Anapana**:
-  - on → Anapana 10 min · Vipassana 45 min · Metta 10 min
-  - off → Vipassana 55 min · Metta 10 min
+- Each part (Anapana, Vipassana, Metta) has minus and plus: 5 min a tap, from 5 to 180 min. Until changed: Anapana 10 min · Vipassana 45 min · Metta 10 min.
+- The lengths stay until changed, on the phone and on the account.
+- One switch, **Start with Anapana**: off leaves out the Anapana part; the others keep their minutes.
 - Sounds: the full singing bowl at the start and when the sitting ends on its own; a soft bowl at each section change.
 
 ### Player

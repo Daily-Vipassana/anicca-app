@@ -218,13 +218,20 @@ private fun crosses(
     mark: Long,
 ): Boolean = before < mark && before + added >= mark
 
-/** A timed sitting where every part ran its full planned time. */
+/**
+ * A timed sitting that ran every part to the end. Sittings saved before [Sitting.noSkips] existed are
+ * checked against the plan of that time: Anapana 10, Vipassana 45, Metta 10, or Vipassana 55, Metta 10.
+ */
 private fun Sitting.hasNoSkips(): Boolean {
+    noSkips?.let { return it }
     val parts = partSeconds ?: return false
     val anapana = startWithAnapana ?: return false
-    return source == SittingSource.PLAYER &&
-        SittingPlan(anapana).sections.all { parts[it.section] == it.durationSeconds }
+    val old = if (anapana) OLD_PLAN_WITH_ANAPANA else OLD_PLAN_WITHOUT_ANAPANA
+    return source == SittingSource.PLAYER && old.all { (section, seconds) -> parts[section] == seconds }
 }
+
+private val OLD_PLAN_WITH_ANAPANA = mapOf(Section.ANAPANA to 600L, Section.VIPASSANA to 2700L, Section.METTA to 600L)
+private val OLD_PLAN_WITHOUT_ANAPANA = mapOf(Section.VIPASSANA to 3300L, Section.METTA to 600L)
 
 private const val HOUR = 3600L
 private const val DAYS_IN_WEEK = 7

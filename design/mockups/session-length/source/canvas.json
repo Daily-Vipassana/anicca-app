@@ -1,0 +1,121 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T05:22:36Z"
+ },
+ "title": "Choose the length of each part of a session",
+ "launch": {
+  "page": "final",
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "final",
+   "name": "Option B, final"
+  },
+  {
+   "id": "blocks",
+   "name": "Blocks"
+  }
+ ],
+ "boards": {
+  "L1Sit.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sit, before any change",
+   "page": "final",
+   "is_interactive": true
+  },
+  "L1Less.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "After tapping minus on Vipassana",
+   "page": "final",
+   "is_interactive": true
+  },
+  "L2Max.dc.html": {
+   "x": 0,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Vipassana at the longest, 180 min",
+   "page": "final",
+   "is_interactive": true
+  },
+  "L2Min.dc.html": {
+   "x": 470,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Metta at the shortest, 5 min",
+   "page": "final",
+   "is_interactive": true
+  },
+  "L3Off.dc.html": {
+   "x": 0,
+   "y": 2288,
+   "w": 390,
+   "h": 844,
+   "title": "Anapana off",
+   "page": "final",
+   "is_interactive": true
+  },
+  "SessionLength.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Building block: Sit screen with a length for each part",
+   "page": "blocks"
+  }
+ },
+ "order": [
+  "L1Sit.dc.html",
+  "L1Less.dc.html",
+  "L2Max.dc.html",
+  "L2Min.dc.html",
+  "L3Off.dc.html",
+  "SessionLength.dc.html"
+ ],
+ "notes": {
+  "f1": {
+   "x": 0,
+   "y": -260,
+   "text": "1 · Change a part's length",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "final"
+  },
+  "f2": {
+   "x": 0,
+   "y": 884,
+   "text": "2 · Longest and shortest",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "final"
+  },
+  "f3": {
+   "x": 0,
+   "y": 2028,
+   "text": "3 · Anapana off",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "final"
+  },
+  "fn": {
+   "x": 940,
+   "y": 0,
+   "w": 340,
+   "text": "Each tap changes a part by 5 min, from 5 to 180. The lengths stay until changed, on this phone and on the account. The Sit screen is black in both themes",
+   "fill": "orange",
+   "page": "final"
+  }
+ },
+ "designSystems": [],
+ "noteOrder": []
+}

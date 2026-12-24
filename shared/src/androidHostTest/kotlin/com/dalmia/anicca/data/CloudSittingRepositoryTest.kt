@@ -255,4 +255,34 @@ class CloudSittingRepositoryTest {
             assertThat(doc.toMap().keys).containsNoneOf("anapanaSeconds", "vipassanaSeconds", "mettaSeconds")
             assertThat(sittings.sitting("a").first()?.partSeconds).isNull()
         }
+
+    @Test
+    fun `whether a timed sitting had no skips comes back unchanged`() =
+        runTest {
+            val original = sitting("a", "2026-12-13T06:00:00Z").copy(noSkips = true)
+
+            sittings.save(original)
+
+            assertThat(
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("a")
+                    .toMap(),
+            ).containsEntry("noSkips", true)
+            assertThat(sittings.sitting("a").first()).isEqualTo(original)
+        }
+
+    @Test
+    fun `a sitting with skips not known stores no skips field`() =
+        runTest {
+            sittings.save(sitting("a", "2026-12-13T06:00:00Z"))
+
+            assertThat(
+                docs.byUser.value
+                    .getValue(uid)
+                    .getValue("a")
+                    .toMap(),
+            ).doesNotContainKey("noSkips")
+            assertThat(sittings.sitting("a").first()?.noSkips).isNull()
+        }
 }
