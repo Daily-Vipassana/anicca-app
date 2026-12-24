@@ -1,0 +1,430 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T05:36:04Z"
+ },
+ "title": "Anicca: a note on each session",
+ "launch": {
+  "page": "note",
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "note",
+   "name": "A note and a name on each session"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping FINISH: the default name, and a note to write",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "ANameLight.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping the name: changing it",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "ANoteLight.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping the note box: typing",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "ADiscardLight.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After pressing the phone's Back button with something typed",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "AResultLight.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping Save: the session, with its name and note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "AScrolledLight.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · A session with a long note, scrolled to the end: the sky has shrunk into a bar with Back, the name and Edit",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "AHomeLight.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping Done: Home",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "AStepDark.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping FINISH: the default name, and a note to write",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "ANameDark.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping the name: changing it",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "ANoteDark.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping the note box: typing",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "ADiscardDark.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After pressing the phone's Back button with something typed",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "AResultDark.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping Save: the session, with its name and note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "AScrolledDark.dc.html": {
+   "x": 2350,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · A session with a long note, scrolled to the end: the sky has shrunk into a bar with Back, the name and Edit",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "AHomeDark.dc.html": {
+   "x": 2820,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping Done: Home",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MHomeLight.dc.html": {
+   "x": 0,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · Home, before adding",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MFormLight.dc.html": {
+   "x": 470,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping +: the default name, and a note to write",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MTypingLight.dc.html": {
+   "x": 940,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After changing the name and writing a note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MDiscardLight.dc.html": {
+   "x": 1410,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping X or Back with something changed: the same on every add and edit form",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MResultLight.dc.html": {
+   "x": 1880,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping Save: the session, with its name and note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MHomeAfterLight.dc.html": {
+   "x": 2350,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping Done: Home",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MHomeDark.dc.html": {
+   "x": 0,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · Home, before adding",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MFormDark.dc.html": {
+   "x": 470,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping +: the default name, and a note to write",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MTypingDark.dc.html": {
+   "x": 940,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After changing the name and writing a note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MDiscardDark.dc.html": {
+   "x": 1410,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping X or Back with something changed: the same on every add and edit form",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MResultDark.dc.html": {
+   "x": 1880,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping Save: the session, with its name and note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "MHomeAfterDark.dc.html": {
+   "x": 2350,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping Done: Home",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "EFormLight.dc.html": {
+   "x": 0,
+   "y": 4696,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping ⋯ then Edit on a session added by hand: name and note can be changed too",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "EFormDark.dc.html": {
+   "x": 0,
+   "y": 5660,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping ⋯ then Edit on a session added by hand: name and note can be changed too",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "TMenuLight.dc.html": {
+   "x": 0,
+   "y": 7044,
+   "w": 390,
+   "h": 844,
+   "title": "Light · Home, after tapping ⋯ on a session tracked in-app",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "TEditLight.dc.html": {
+   "x": 470,
+   "y": 7044,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping Edit: only the name and the note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "THomeAfterLight.dc.html": {
+   "x": 940,
+   "y": 7044,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping Save: Home",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "TMenuDark.dc.html": {
+   "x": 0,
+   "y": 8008,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · Home, after tapping ⋯ on a session tracked in-app",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "TEditDark.dc.html": {
+   "x": 470,
+   "y": 8008,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping Edit: only the name and the note",
+   "is_interactive": true,
+   "page": "note"
+  },
+  "THomeAfterDark.dc.html": {
+   "x": 940,
+   "y": 8008,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping Save: Home",
+   "is_interactive": true,
+   "page": "note"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "ANameLight.dc.html",
+  "ANoteLight.dc.html",
+  "ADiscardLight.dc.html",
+  "AResultLight.dc.html",
+  "AScrolledLight.dc.html",
+  "AHomeLight.dc.html",
+  "AStepDark.dc.html",
+  "ANameDark.dc.html",
+  "ANoteDark.dc.html",
+  "ADiscardDark.dc.html",
+  "AResultDark.dc.html",
+  "AScrolledDark.dc.html",
+  "AHomeDark.dc.html",
+  "MHomeLight.dc.html",
+  "MFormLight.dc.html",
+  "MTypingLight.dc.html",
+  "MDiscardLight.dc.html",
+  "MResultLight.dc.html",
+  "MHomeAfterLight.dc.html",
+  "MHomeDark.dc.html",
+  "MFormDark.dc.html",
+  "MTypingDark.dc.html",
+  "MDiscardDark.dc.html",
+  "MResultDark.dc.html",
+  "MHomeAfterDark.dc.html",
+  "EFormLight.dc.html",
+  "EFormDark.dc.html",
+  "TMenuLight.dc.html",
+  "TEditLight.dc.html",
+  "THomeAfterLight.dc.html",
+  "TMenuDark.dc.html",
+  "TEditDark.dc.html",
+  "THomeAfterDark.dc.html"
+ ],
+ "notes": {
+  "t0": {
+   "x": 0,
+   "y": -300,
+   "text": "1 · After a timed session: name it and write a note, then Save",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  },
+  "t1": {
+   "x": 0,
+   "y": 2048,
+   "text": "2 · Add a session by hand, with a name and a note",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  },
+  "t2": {
+   "x": 0,
+   "y": 4396,
+   "text": "3 · Edit a session added by hand",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  },
+  "t3": {
+   "x": 0,
+   "y": 6744,
+   "text": "4 · Edit a session tracked in-app: only the name and the note",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  },
+  "d0": {
+   "x": 0,
+   "y": 714,
+   "text": "1 · After a timed session: name it and write a note, then Save (dark)",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  },
+  "d1": {
+   "x": 0,
+   "y": 3062,
+   "text": "2 · Add a session by hand, with a name and a note (dark)",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  },
+  "d2": {
+   "x": 0,
+   "y": 5410,
+   "text": "3 · Edit a session added by hand (dark)",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  },
+  "d3": {
+   "x": 0,
+   "y": 7758,
+   "text": "4 · Edit a session tracked in-app: only the name and the note (dark)",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "note"
+  }
+ },
+ "designSystems": [],
+ "noteOrder": []
+}
