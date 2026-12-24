@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 
 /**
  * The running sitting. Finish under the threshold asks first (Save / Continue / Delete);
- * otherwise it saves. When the time runs out by itself, the sitting is saved and its screen opens.
+ * otherwise it saves. When the time runs out by itself, the sitting is saved too. Either way the note screen opens.
  */
 @Composable
 fun PlayerRoute(
@@ -33,7 +33,7 @@ fun PlayerRoute(
         when (val now = status) {
             is PlayerStatus.Completed -> {
                 player.acknowledgeCompleted()
-                navigator.sitting(now.sittingId)
+                navigator.note(now.sittingId)
             }
 
             PlayerStatus.Idle -> {
@@ -48,8 +48,8 @@ fun PlayerRoute(
 
     val active = status as? PlayerStatus.Active ?: return
 
-    fun saveAndOpen() {
-        scope.launch { player.finish()?.let(navigator::sitting) }
+    fun saveAndNote() {
+        scope.launch { player.finish()?.let(navigator::note) }
     }
 
     PlayerScreen(
@@ -63,11 +63,11 @@ fun PlayerRoute(
                 onPause = player::pause,
                 onResume = player::resume,
                 onFinish = {
-                    if (shouldAskBeforeEnding(active.session.timeSatSeconds)) endSheet = true else saveAndOpen()
+                    if (shouldAskBeforeEnding(active.session.timeSatSeconds)) endSheet = true else saveAndNote()
                 },
                 onSave = {
                     endSheet = false
-                    saveAndOpen()
+                    saveAndNote()
                 },
                 onContinue = {
                     endSheet = false
