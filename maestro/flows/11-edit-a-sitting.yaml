@@ -82,6 +82,8 @@ name: 11 - Edit a sitting
     below: "Name"
 - eraseText: 60
 - inputText: "On the way to work"
+# Hide the keyboard first, or it covers the note box and the tap lands on a key
+- hideKeyboard
 - tapOn:
     below: "How did it go?"
 - inputText: "Restless at first"

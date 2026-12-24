@@ -84,6 +84,8 @@ name: 24 - Edit a session tracked in-app
     below: "Name"
 - eraseText: 60
 - inputText: "Before work, at home"
+# Hide the keyboard first, or it covers the note box and the tap lands on a key
+- hideKeyboard
 - tapOn:
     below: "How did it go?"
 - inputText: "Calmer after the bowl"

@@ -62,6 +62,8 @@ name: 06 - Add a sitting by hand
     below: "Name"
 - eraseText: 60
 - inputText: "Before work"
+# Hide the keyboard first, or it covers the note box and the tap lands on a key
+- hideKeyboard
 - tapOn:
     below: "How did it go?"
 - inputText: "Calm after the bowl"
