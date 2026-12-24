@@ -2,7 +2,10 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">Name</string>
-    <string name="note_how">How did it go?</string>
+    <string name="note_how">How did you feel?</string>
+    <!-- Grey hint inside the empty note box, one picked at random (design/mockups/note-hint) -->
+    <string name="note_hint_calm">Was the mind calm or wandering? Could you stay equanimous?</string>
+    <string name="note_hint_sensations">Which sensations did you feel? Did you react to them?</string>
     <string name="discard_title">Discard your changes?</string>
     <string name="discard_confirm">Discard</string>
 </resources>

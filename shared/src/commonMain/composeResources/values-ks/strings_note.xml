@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">ناو</string>
-    <string name="note_how">کِتھ پٲٹھۍ گٔیہِ؟</string>
+    <string name="note_how">تۄہہ کیٛاہ محسوس کوٚرِو؟</string>
+    <string name="note_hint_calm">کیٛا من اوس شانت یا اوس اورِ یورِ پھیران؟ کیٛا ہیٚکِو تۄہہ سمتاہس منٛز روٗزِتھ؟</string>
+    <string name="note_hint_sensations">تۄہہ کیٛاہ احساس گٔیہِ جسمس منٛز؟ کیٛا کوٚرِو تۄہہ تِمن پیٹھ ردِعمل؟</string>
     <string name="discard_title">تبدیلی ترٲوِو؟</string>
     <string name="discard_confirm">ترٲوِو</string>
 </resources>

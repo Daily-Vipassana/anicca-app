@@ -259,8 +259,9 @@ class AddSittingScreenTest {
 
         compose.onNodeWithText("Name").assertIsDisplayed()
         name().assertTextEquals("Morning Sitting")
-        compose.onNodeWithText("How did it go?").assertIsDisplayed()
-        note().assertTextEquals("")
+        compose.onNodeWithText("How did you feel?").assertIsDisplayed()
+        // What was typed, not the hint inside the empty box
+        compose.onNodeWithTag(NameAndNoteTags.NOTE, useUnmergedTree = true).assertTextEquals("")
     }
 
     @Test

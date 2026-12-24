@@ -70,14 +70,18 @@ tags:
 - tapOn: "Save sitting"
 # The note screen (design/mockups/session-note): the default name, and a note to write
 - extendedWaitUntil:
-    visible: "How did it go?"
+    visible: "How did you feel?"
     timeout: 5000
 - assertVisible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
+# The empty note box shows one of two hints (design/mockups/note-hint)
+- assertVisible: "Was the mind calm or wandering.*|Which sensations did you feel.*"
 # The empty note box is the first thing under its heading
 - tapOn:
-    below: "How did it go?"
+    below: "How did you feel?"
 - inputText: "Calm after the bowl"
 - hideKeyboard
+# The hint is gone once there is a note
+- assertNotVisible: "Was the mind calm or wandering.*|Which sensations did you feel.*"
 - takeScreenshot: 02-note
 - tapOn: "Save"
 # The sitting screen, with the note under the name

@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">ชื่อ</string>
-    <string name="note_how">เป็นอย่างไรบ้าง</string>
+    <string name="note_how">รู้สึกอย่างไรบ้าง</string>
+    <string name="note_hint_calm">จิตสงบหรือฟุ้งซ่าน วางใจเป็นอุเบกขาได้ไหม</string>
+    <string name="note_hint_sensations">รู้สึกถึงเวทนาอะไรบ้าง มีปฏิกิริยาต่อเวทนานั้นไหม</string>
     <string name="discard_title">ละทิ้งการเปลี่ยนแปลงไหม</string>
     <string name="discard_confirm">ละทิ้ง</string>
 </resources>

@@ -1,0 +1,158 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T05:36:04Z"
+ },
+ "title": "Anicca: a note on each session",
+ "launch": {
+  "page": "hint",
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "hint",
+   "name": "How did you feel?, with a hint in the note box"
+  }
+ ],
+ "boards": {
+  "HFinishALight.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping FINISH: the note box shows one hint, picked at random",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HFinishBLight.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping FINISH: or the other hint",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HTypingLight.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping the note box and typing: the hint is gone",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HFinishADark.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping FINISH: the note box shows one hint, picked at random",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HFinishBDark.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping FINISH: or the other hint",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HTypingDark.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping the note box and typing: the hint is gone",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HFormLight.dc.html": {
+   "x": 0,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After tapping +: the same note box, with a hint",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HFormTypingLight.dc.html": {
+   "x": 470,
+   "y": 2348,
+   "w": 390,
+   "h": 844,
+   "title": "Light · After changing the name and writing a note: the hint is gone",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HFormDark.dc.html": {
+   "x": 0,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After tapping +: the same note box, with a hint",
+   "is_interactive": true,
+   "page": "hint"
+  },
+  "HFormTypingDark.dc.html": {
+   "x": 470,
+   "y": 3312,
+   "w": 390,
+   "h": 844,
+   "title": "Dark · After changing the name and writing a note: the hint is gone",
+   "is_interactive": true,
+   "page": "hint"
+  }
+ },
+ "order": [
+  "HFinishALight.dc.html",
+  "HFinishBLight.dc.html",
+  "HTypingLight.dc.html",
+  "HFinishADark.dc.html",
+  "HFinishBDark.dc.html",
+  "HTypingDark.dc.html",
+  "HFormLight.dc.html",
+  "HFormTypingLight.dc.html",
+  "HFormDark.dc.html",
+  "HFormTypingDark.dc.html"
+ ],
+ "notes": {
+  "h0": {
+   "x": 0,
+   "y": -300,
+   "text": "1 · After a timed session: a hint in the empty note box",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "hint"
+  },
+  "h1": {
+   "x": 0,
+   "y": 714,
+   "text": "1 · After a timed session: a hint in the empty note box (dark)",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "hint"
+  },
+  "h2": {
+   "x": 0,
+   "y": 2048,
+   "text": "2 · Add a session by hand: the same hint",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "hint"
+  },
+  "h3": {
+   "x": 0,
+   "y": 3062,
+   "text": "2 · Add a session by hand: the same hint (dark)",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "hint"
+  }
+ },
+ "designSystems": [],
+ "noteOrder": []
+}

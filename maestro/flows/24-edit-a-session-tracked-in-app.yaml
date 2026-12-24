@@ -60,7 +60,7 @@ tags:
 - tapOn: "Save sitting"
 # The note screen: Save with the default name and no note
 - extendedWaitUntil:
-    visible: "How did it go?"
+    visible: "How did you feel?"
     timeout: 5000
 - tapOn: "Save"
 - extendedWaitUntil:
@@ -82,7 +82,7 @@ tags:
 - extendedWaitUntil:
     visible: "Edit sitting"
     timeout: 5000
-- assertVisible: "How did it go?"
+- assertVisible: "How did you feel?"
 - assertNotVisible: "Start time"
 - assertNotVisible: "Duration"
 - tapOn:
@@ -92,7 +92,7 @@ tags:
 # Hide the keyboard first, or it covers the note box and the tap lands on a key
 - hideKeyboard
 - tapOn:
-    below: "How did it go?"
+    below: "How did you feel?"
 - inputText: "Calmer after the bowl"
 - hideKeyboard
 - takeScreenshot: 24-edit

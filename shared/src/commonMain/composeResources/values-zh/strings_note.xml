@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">名称</string>
-    <string name="note_how">感觉如何？</string>
+    <string name="note_how">你感觉怎么样？</string>
+    <string name="note_hint_calm">心是平静的，还是散乱游移？你能保持平等心吗？</string>
+    <string name="note_hint_sensations">你觉知到了哪些感受？你对它们起反应了吗？</string>
     <string name="discard_title">放弃更改？</string>
     <string name="discard_confirm">放弃</string>
 </resources>

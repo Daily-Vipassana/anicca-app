@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">नाम</string>
-    <string name="note_how">केहन रहल?</string>
+    <string name="note_how">अहाँकेँ केहन लागल?</string>
+    <string name="note_hint_calm">की मोन शान्त छल वा भटकि रहल छल? की अहाँ समतामे रहि सकलहुँ?</string>
+    <string name="note_hint_sensations">अहाँ कोन-कोन संवेदना अनुभव कयलहुँ? की अहाँ ओहि पर प्रतिक्रिया कयलहुँ?</string>
     <string name="discard_title">बदलाव छोड़ि दी?</string>
     <string name="discard_confirm">छोड़ू</string>
 </resources>

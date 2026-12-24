@@ -10,7 +10,13 @@ class ContrastTest {
     @Test
     fun `text is readable on cards and screens in both themes`() {
         listOf("light" to LightPalette, "dark" to NightPalette).forEach { (theme, p) ->
-            val text = mapOf("ink" to p.ink, "accentText" to p.accentText, "destructiveText" to p.destructiveText)
+            val text =
+                mapOf(
+                    "ink" to p.ink,
+                    "accentText" to p.accentText,
+                    "destructiveText" to p.destructiveText,
+                    "hintText" to p.hintText,
+                )
             val backgrounds = mapOf("surface" to p.surface, "background" to p.background)
             text.forEach { (textName, textColour) ->
                 backgrounds.forEach { (bgName, bg) ->

@@ -2,7 +2,9 @@
 <resources>
     <!-- A name and a note on each session (design/mockups/session-note) -->
     <string name="note_name">အမည်</string>
-    <string name="note_how">ဘယ်လိုရှိခဲ့လဲ</string>
+    <string name="note_how">ဘယ်လိုခံစားရလဲ</string>
+    <string name="note_hint_calm">စိတ် တည်ငြိမ်ခဲ့လား၊ ပျံ့လွင့်ခဲ့လား၊ ဥပေက္ခာနဲ့ နေနိုင်ခဲ့လား</string>
+    <string name="note_hint_sensations">ဘယ်ဝေဒနာတွေ ခံစားခဲ့ရလဲ၊ အဲဒါတွေကို တုံ့ပြန်ခဲ့မိလား</string>
     <string name="discard_title">ပြင်ဆင်ချက်များကို ပယ်မလား</string>
     <string name="discard_confirm">ပယ်ရန်</string>
 </resources>

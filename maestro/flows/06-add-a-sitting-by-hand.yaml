@@ -46,9 +46,11 @@ tags:
     timeout: 5000
 - assertVisible: "Today"
 - assertVisible: "1h"
-# The name box opens with the default name for the start time, the note box empty
+# The name box opens with the default name for the start time, the note box empty but for a hint
 - assertVisible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
-- assertVisible: "How did it go?"
+- assertVisible: "How did you feel?"
+# The empty note box shows one of two hints (design/mockups/note-hint)
+- assertVisible: "Was the mind calm or wandering.*|Which sensations did you feel.*"
 - takeScreenshot: 06-form
 # Duration: 1h → 1h 15m
 - tapOn: "Duration"
@@ -69,7 +71,7 @@ tags:
 # Hide the keyboard first, or it covers the note box and the tap lands on a key
 - hideKeyboard
 - tapOn:
-    below: "How did it go?"
+    below: "How did you feel?"
 - inputText: "Calm after the bowl"
 - hideKeyboard
 - takeScreenshot: 06-typed
