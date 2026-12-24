@@ -42,7 +42,7 @@ class SittingControllerTest {
     private fun active() = controller.status.value as PlayerStatus.Active
 
     @Test
-    fun `starting rings the full bowl and keeps the app awake`() {
+    fun `starting rings the full bell sound and keeps the app awake`() {
         controller.start(SittingPlan(startWithAnapana = true))
 
         assertThat(bowls.rung).containsExactly("full")
@@ -51,7 +51,7 @@ class SittingControllerTest {
     }
 
     @Test
-    fun `moving into Vipassana rings the soft bowl once`() {
+    fun `moving into Vipassana rings the soft bell sound once`() {
         controller.start(SittingPlan(startWithAnapana = true))
         minutes(11)
 
@@ -63,7 +63,7 @@ class SittingControllerTest {
     }
 
     @Test
-    fun `skipping rings the soft bowl`() {
+    fun `skipping rings the soft bell sound`() {
         controller.start(SittingPlan(startWithAnapana = false))
 
         controller.skipToNext()
@@ -73,7 +73,7 @@ class SittingControllerTest {
     }
 
     @Test
-    fun `when the time runs out the full bowl rings and the sitting is saved`() =
+    fun `when the time runs out the full bell sound rings and the sitting is saved`() =
         scope.runTest {
             val startedAt = clock.now()
             controller.start(SittingPlan(startWithAnapana = false))
@@ -152,7 +152,7 @@ class SittingControllerTest {
         }
 
     @Test
-    fun `saving a sitting stops a bowl that is still ringing`() =
+    fun `saving a sitting stops a bell sound that is still ringing`() =
         scope.runTest {
             controller.start(SittingPlan(startWithAnapana = true))
             controller.skipToNext()
@@ -164,7 +164,7 @@ class SittingControllerTest {
         }
 
     @Test
-    fun `deleting a sitting stops a bowl that is still ringing`() {
+    fun `deleting a sitting stops a bell sound that is still ringing`() {
         controller.start(SittingPlan(startWithAnapana = true))
         controller.skipToNext()
         controller.skipToNext()
@@ -175,7 +175,7 @@ class SittingControllerTest {
     }
 
     @Test
-    fun `the full bowl at the natural end keeps ringing`() =
+    fun `the full bell sound at the natural end keeps ringing`() =
         scope.runTest {
             controller.start(SittingPlan(startWithAnapana = false))
             minutes(66)

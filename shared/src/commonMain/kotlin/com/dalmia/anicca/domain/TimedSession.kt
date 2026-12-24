@@ -121,12 +121,12 @@ data class TimedSession(
         return Step(moved, sectionChanged = true)
     }
 
-    /** What one call did, so the caller knows which bowl to ring. */
+    /** What one call did, so the caller knows which bell sound to ring. */
     data class Step(
         val session: TimedSession,
-        /** Moved into a new section (by time or by skipping): ring the soft bowl. */
+        /** Moved into a new section (by time or by skipping): ring the soft bell sound. */
         val sectionChanged: Boolean = false,
-        /** The last section just ran out (reported once): ring the full bowl and save. */
+        /** The last section just ran out (reported once): ring the full bell sound and save. */
         val completed: Boolean = false,
     )
 

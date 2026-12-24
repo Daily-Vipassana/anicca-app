@@ -54,7 +54,7 @@ s = strike(0.3, 900, 0.25)
 g[: len(s)] += s
 finish(g, "gong-a-temple")
 
-# B · Singing bowl: one round, steady tone that hangs in the air.
+# B · Bell sound: one round, steady tone that hangs in the air.
 length = 14
 b = partials(
     base=196,

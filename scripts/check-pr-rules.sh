@@ -105,7 +105,7 @@ if want files; then
 # calling an empty list unset.
 
 # 4. No audio or video in the repo (recordings are VRI copyright and never committed).
-#    Only exception: our own generated singing bowls, app/src/main/res/raw/bowl_*.ogg and iosApp/Sounds/bowl_*.caf.
+#    Only exception: our own generated bell sounds, app/src/main/res/raw/bowl_*.ogg and iosApp/Sounds/bowl_*.caf.
 for f in ${CHANGED[@]+"${CHANGED[@]}"}; do
   [[ "$f" =~ ^app/src/main/res/raw/bowl_[a-z0-9_]+\.ogg$ ]] && continue
   [[ "$f" =~ ^iosApp/Sounds/bowl_[a-z0-9_]+\.caf$ ]] && continue

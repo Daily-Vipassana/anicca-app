@@ -21,7 +21,7 @@ google-services.json
 *.keystore
 .env
 
-# Never commit audio recordings (the app has none; only our own bowl sounds in res/raw)
+# Never commit audio recordings (the app has none; only our own bell sounds in res/raw)
 app/src/main/assets/audio/
 
 # Firebase config: each person's own file (docs/firebase-setup.md), and in CI from a secret; see scripts/google-services.sh

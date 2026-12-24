@@ -45,15 +45,15 @@ interface SittingPlayer {
     fun acknowledgeCompleted()
 }
 
-/** The two singing bowls. */
+/** The two bell sounds. */
 interface Bowls {
-    /** The full bowl: at the start and at the natural end. */
+    /** The full bell sound: at the start and at the natural end. */
     fun playFull()
 
-    /** The soft bowl: at each section change. */
+    /** The soft bell sound: at each section change. */
     fun playSoft()
 
-    /** Silences any bowl still ringing. */
+    /** Silences any bell sound still ringing. */
     fun stop()
 }
 

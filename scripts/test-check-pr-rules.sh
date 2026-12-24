@@ -29,7 +29,7 @@ ONLY=mockups passes HEAD~1 || fail "ONLY=mockups does not check for tests"
 passes --staged || fail "nothing staged passes"
 mkdir -p app/src/main/res/raw && echo hi > ok.txt && echo x > app/src/main/res/raw/bowl_start.ogg
 git add ok.txt app/src/main/res/raw/bowl_start.ogg
-passes --staged || fail "a text file and our own bowl sound pass"
+passes --staged || fail "a text file and our own bell sound pass"
 echo hi > "café.txt" && git add "café.txt"
 passes --staged || fail "a file name with non-English letters passes"
 for f in talk.mp3 local.properties; do

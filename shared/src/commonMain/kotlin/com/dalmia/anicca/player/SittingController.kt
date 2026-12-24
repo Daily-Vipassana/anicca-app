@@ -20,7 +20,7 @@ import kotlin.time.Clock
 import kotlin.uuid.Uuid
 
 /**
- * Owns the one [TimedSession]. Ticks once a second while running, rings the bowls and saves
+ * Owns the one [TimedSession]. Ticks once a second while running, rings the bell sounds and saves
  * the sitting when it completes. No Android code here: the service and sounds are passed in.
  */
 class SittingController(

@@ -46,7 +46,7 @@ import kotlin.math.abs
 import kotlin.time.Clock
 
 /**
- * The iPhone's sound for a timed sitting: the whole sitting plays as one track with the bowls at
+ * The iPhone's sound for a timed sitting: the whole sitting plays as one track with the bell sounds at
  * their minutes ([bowlsOnTrack]), so iOS keeps the app running with the screen locked.
  * The track only follows [SittingPlayer.status]; the shared Bowls calls stay silent on iOS.
  * Also shows the sitting on the lock screen, where play and pause control it, and pauses it
@@ -108,7 +108,7 @@ class IosSittingAudio(
     private suspend fun sync(status: PlayerStatus) {
         val now = Clock.System.now().toEpochMilliseconds()
         if (status !is PlayerStatus.Active) {
-            // A sitting that ran to its end keeps ringing its last bowl; the track stops itself after it.
+            // A sitting that ran to its end keeps ringing its last bell sound; the track stops itself after it.
             if (last?.isComplete == false) stop()
             last = null
             title = null
@@ -174,7 +174,7 @@ class IosSittingAudio(
         showNowPlaying(session, positionMs, rate = 1.0)
     }
 
-    /** The last bowl has rung out. Stops the sound unless a newer track or a running sitting has it. */
+    /** The last bell sound has rung out. Stops the sound unless a newer track or a running sitting has it. */
     private fun endOfTrack(gen: Int) {
         if (gen == generation && last?.isRunning != true) stop()
     }
