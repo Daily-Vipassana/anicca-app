@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A name and a note on each session (design/mockups/session-note) -->
+    <string name="note_name">ᱧᱩᱛᱩᱢ</string>
+    <string name="note_how">ᱪᱮᱫ ᱞᱮᱠᱟ ᱦᱩᱭ ᱮᱱᱟ?</string>
+    <string name="discard_title">ᱥᱟᱯᱲᱟᱣ ᱠᱚ ᱚᱪᱚᱜ ᱟᱢ ᱥᱮ?</string>
+    <string name="discard_confirm">ᱚᱪᱚᱜ ᱢᱮ</string>
+</resources>

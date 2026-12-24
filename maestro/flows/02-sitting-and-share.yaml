@@ -1,5 +1,5 @@
 # Mockup row 2 · After a sitting, then share (design/mockups/v1/02-full-guided-skipping-ahead-then-share.html):
-# Sit → START → FINISH → save → Sitting screen → Share (one image) → close → Done → Home.
+# Sit → START → FINISH → save → note screen (write a note, Save) → Sitting screen → Share (one image) → close → Done → Home.
 # Adding a sitting by hand isn't on this branch, so the flow sits for a few seconds and finishes early.
 # Sit and player labels match the app on main: Sit tab, START, Pause, FINISH, "End this sitting?" sheet → "Save sitting".
 # "Continue with Google" opens the Google account sheet: the emulator needs a Google account added in Settings first.
@@ -11,6 +11,7 @@ tags:
   - sitting
   - share
   - home
+  - note
 ---
 - launchApp:
     clearState: true
@@ -67,10 +68,23 @@ tags:
     visible: "End this sitting?"
     timeout: 5000
 - tapOn: "Save sitting"
-# The sitting screen
+# The note screen (design/mockups/session-note): the default name, and a note to write
+- extendedWaitUntil:
+    visible: "How did it go?"
+    timeout: 5000
+- assertVisible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
+# The empty note box is the first thing under its heading
+- tapOn:
+    below: "How did it go?"
+- inputText: "Calm after the bowl"
+- hideKeyboard
+- takeScreenshot: 02-note
+- tapOn: "Save"
+# The sitting screen, with the note under the name
 - extendedWaitUntil:
     visible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
     timeout: 5000
+- assertVisible: "Calm after the bowl"
 - assertVisible: "Time"
 # No Streak number next to Time (design/mockups/streak-banner)
 - assertNotVisible: "Streak"
@@ -99,13 +113,13 @@ tags:
     childOf:
       containsChild: "${maestro.copiedText}"
 - takeScreenshot: 02-home
-# ⋯ on a tracked sitting offers Delete but no Edit
+# ⋯ on a tracked sitting offers Edit and Delete
 - tapOn:
     text: "More for this sitting"
     childOf:
       containsChild: "${maestro.copiedText}"
+- assertVisible: "Edit"
 - assertVisible: "Delete"
-- assertNotVisible: "Edit"
 - takeScreenshot: 02-menu
 # Delete the sitting, so the account is left as it was
 - tapOn: "Delete"

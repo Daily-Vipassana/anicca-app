@@ -102,6 +102,29 @@ class SittingScreenTest {
     }
 
     @Test
+    fun `a named sitting shows its name, with the note under it and above Time`() {
+        val named =
+            sitting("today", "2026-12-18T06:02", 1800).copy(name = "Before work", note = "Calmer after the bowl")
+        show("today", listOf(named))
+
+        compose.onNodeWithText("Morning Sitting").assertDoesNotExist()
+        val title = compose.onNodeWithText("Before work").assertIsDisplayed().getBoundsInRoot()
+        val note = compose.onNodeWithText("Calmer after the bowl").assertIsDisplayed().getBoundsInRoot()
+        val time = compose.onNodeWithText("Time").getBoundsInRoot()
+        assertThat(note.top).isAtLeast(title.bottom)
+        assertThat(time.top).isAtLeast(note.bottom)
+    }
+
+    @Test
+    fun `the Edit button opens the edit form for this sitting`() {
+        show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
+
+        compose.onNodeWithContentDescription("Edit").performClick()
+
+        assertThat(navigator.visited).containsExactly("edit:today")
+    }
+
+    @Test
     fun `an evening sitting is called Evening Sitting`() {
         show("eve", listOf(sitting("eve", "2026-12-17T19:30", 3600)))
 
@@ -169,6 +192,7 @@ class SittingScreenTest {
                         parts,
                     ),
                     onBack = {},
+                    onEdit = {},
                     onShare = {},
                     onDone = {},
                 )
@@ -250,13 +274,16 @@ class SittingScreenTest {
         val skyBottom = { compose.onNodeWithTag(SittingTags.SKY).getBoundsInRoot().bottom }
         val before = skyBottom()
         compose.onNodeWithTag(SittingTags.STATUS_STRIP).assertDoesNotExist()
+        compose.onAllNodesWithText("Morning Sitting").assertCountEquals(1)
 
         // Drag the page up by the sky, the way a thumb would.
         compose.onNodeWithTag(SittingTags.SKY).performTouchInput { swipeUp() }
 
         assertThat(skyBottom()).isLessThan(before)
-        // Once scrolled, a page-coloured strip sits behind the clock so the text never runs under it.
+        // Once scrolled, a page-coloured bar sits behind the clock so the text never runs under it,
+        // with the title in it as well as on the page.
         compose.onNodeWithTag(SittingTags.STATUS_STRIP).assertExists()
+        compose.onAllNodesWithText("Morning Sitting").assertCountEquals(2)
         compose.onNodeWithText("Done").assertIsDisplayed()
         compose.onNodeWithText("Share").assertIsDisplayed()
     }
@@ -303,6 +330,11 @@ class SittingScreenTest {
     @Test
     fun `the back arrow goes home`() {
         show("today", listOf(sitting("today", "2026-12-18T06:02", 1800)))
+        val back = compose.onNodeWithContentDescription("Back").getBoundsInRoot()
+        val edit = compose.onNodeWithContentDescription("Edit").getBoundsInRoot()
+        // Back on the left and Edit on the right, level with each other.
+        assertThat(back.top).isEqualTo(edit.top)
+        assertThat(back.right).isLessThan(edit.left)
 
         compose.onNodeWithContentDescription("Back").performClick()
 

@@ -26,6 +26,10 @@ data class Sitting(
      * Null when not known: added by hand, or saved before this was kept.
      */
     val noSkips: Boolean? = null,
+    /** The name the person gave it. Null shows the default name from the start time ("Morning Sitting"). */
+    val name: String? = null,
+    /** What the person wrote about how it went. Null when they wrote nothing. */
+    val note: String? = null,
 )
 
 /** The signed-in person. */

@@ -59,7 +59,7 @@ service cloud.firestore {
   // Same fields as SittingDoc in the app (shared/src/commonMain/kotlin/com/dalmia/anicca/data/CloudSittingRepository.kt).
   function isValidSitting(s) {
     return s.keys().hasOnly(['startedAtMs', 'timeSatSeconds', 'source', 'startWithAnapana', 'createdAtMs', 'updatedAtMs',
-                            'anapanaSeconds', 'vipassanaSeconds', 'mettaSeconds', 'noSkips'])
+                            'anapanaSeconds', 'vipassanaSeconds', 'mettaSeconds', 'noSkips', 'name', 'note'])
       && s.keys().hasAll(['startedAtMs', 'timeSatSeconds', 'source', 'createdAtMs', 'updatedAtMs'])
       && s.startedAtMs is int && s.startedAtMs > 0
       && s.timeSatSeconds is int && s.timeSatSeconds >= 0 && s.timeSatSeconds <= 86400
@@ -70,7 +70,15 @@ service cloud.firestore {
       && isValidPart(s, 'anapanaSeconds')
       && isValidPart(s, 'vipassanaSeconds')
       && isValidPart(s, 'mettaSeconds')
-      && isBoolOrMissing(s, 'noSkips');
+      && isBoolOrMissing(s, 'noSkips')
+      && isTextOrMissing(s, 'name', 60)
+      && isTextOrMissing(s, 'note', 2000);
+  }
+
+  // A name or note the person typed. Left out when there is none. The longest lengths match
+  // NAME_MAX_LENGTH and NOTE_MAX_LENGTH in shared/src/commonMain/kotlin/com/dalmia/anicca/domain/SittingText.kt.
+  function isTextOrMissing(s, name, maxLength) {
+    return !(name in s) || (s[name] is string && s[name].size() >= 1 && s[name].size() <= maxLength);
   }
 
   // Seconds sat in one part of the sitting. Left out when not known.

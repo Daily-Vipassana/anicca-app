@@ -23,16 +23,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,6 +51,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import com.dalmia.anicca.domain.SittingSource
 import com.dalmia.anicca.domain.TimeOfDay
 import com.dalmia.anicca.shared.resources.Res
@@ -88,6 +86,7 @@ import com.dalmia.anicca.shared.resources.img_sky_strip_dusk
 import com.dalmia.anicca.shared.resources.img_sky_strip_dusk_night
 import com.dalmia.anicca.shared.resources.sitting_share
 import com.dalmia.anicca.ui.achievements.BadgeRow
+import com.dalmia.anicca.ui.common.ConfirmDialog
 import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.common.StreakCard
 import com.dalmia.anicca.ui.common.StreakCardTags
@@ -177,9 +176,15 @@ fun HomeScreen(
         if (showTips) NavTips(buttons, onDone = onTipsDone)
     }
     deleting?.let { id ->
-        DeleteSittingDialog(
+        ConfirmDialog(
+            tag = HomeTags.DELETE_CONFIRM,
+            title = Res.string.home_delete_title,
+            text = Res.string.home_delete_text,
+            confirm = Res.string.home_delete,
+            confirmColor = AppColors.Destructive,
+            cancel = Res.string.home_cancel,
             onCancel = { deleting = null },
-            onDelete = {
+            onConfirm = {
                 deleting = null
                 onDelete(id)
             },
@@ -328,16 +333,22 @@ private fun SittingCard(
                     style = AppType.Caption,
                     color = AppColors.Ink,
                 )
+                card.note?.let {
+                    Spacer(Modifier.height(AppSpace.MD))
+                    Text(
+                        it,
+                        style = AppType.Body,
+                        color = AppColors.Ink,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 if (card.parts.isEmpty()) {
                     Spacer(Modifier.height(AppSpace.LG))
                     CardStat(stringResource(Res.string.home_duration), card.time)
                 }
             }
-            MoreMenu(
-                id = card.id,
-                onEdit = onEdit.takeIf { card.source == SittingSource.MANUAL },
-                onDelete = onDelete,
-            )
+            MoreMenu(id = card.id, onEdit = onEdit, onDelete = onDelete)
         }
         if (card.parts.isNotEmpty()) {
             Row(
@@ -447,11 +458,11 @@ private fun CardStat(
 
 private val CardTime = AppType.CardTitle.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
-/** The ⋯ on a sitting card and its flat Edit / Delete menu. Edit shows only when [onEdit] is set. */
+/** The ⋯ on a sitting card and its flat Edit / Delete menu. */
 @Composable
 private fun MoreMenu(
     id: String,
-    onEdit: (() -> Unit)?,
+    onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
@@ -484,18 +495,16 @@ private fun MoreMenu(
             shadowElevation = AppElevation.None,
             border = BorderStroke(AppSize.Hairline, AppColors.Hairline),
         ) {
-            if (onEdit != null) {
-                MenuRow(
-                    icon = Res.drawable.ic_edit,
-                    label = stringResource(Res.string.home_edit),
-                    color = AppColors.Ink,
-                    onClick = {
-                        open = false
-                        onEdit()
-                    },
-                )
-                HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
-            }
+            MenuRow(
+                icon = Res.drawable.ic_edit,
+                label = stringResource(Res.string.home_edit),
+                color = AppColors.Ink,
+                onClick = {
+                    open = false
+                    onEdit()
+                },
+            )
+            HorizontalDivider(thickness = AppSize.Hairline, color = AppColors.Hairline)
             MenuRow(
                 icon = Res.drawable.ic_delete,
                 label = stringResource(Res.string.home_delete),
@@ -528,51 +537,5 @@ private fun MenuRow(
         },
         onClick = onClick,
         contentPadding = PaddingValues(horizontal = AppSpace.LG, vertical = AppSpace.SM),
-    )
-}
-
-/** "Delete this sitting?" with Cancel and a red Delete. */
-@Composable
-private fun DeleteSittingDialog(
-    onCancel: () -> Unit,
-    onDelete: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onCancel,
-        modifier = Modifier.testTag(HomeTags.DELETE_CONFIRM),
-        shape = AppShape.Base,
-        containerColor = AppColors.Surface,
-        tonalElevation = AppElevation.None,
-        title = {
-            Text(
-                stringResource(Res.string.home_delete_title),
-                style = AppType.SheetTitle,
-                color = AppColors.Ink,
-            )
-        },
-        text = { Text(stringResource(Res.string.home_delete_text), style = AppType.Body, color = AppColors.Ink) },
-        dismissButton = {
-            TextButton(
-                onClick = onCancel,
-                shape = AppShape.Base,
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                Text(stringResource(Res.string.home_cancel), style = AppType.Title, color = AppColors.Ink)
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onDelete,
-                shape = AppShape.Base,
-                colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = AppColors.Destructive,
-                        contentColor = AppColors.OnAccent,
-                    ),
-                modifier = Modifier.heightIn(min = AppSize.TouchMin),
-            ) {
-                Text(stringResource(Res.string.home_delete), style = AppType.Title)
-            }
-        },
     )
 }

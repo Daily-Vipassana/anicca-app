@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A name and a note on each session (design/mockups/session-note) -->
+    <string name="note_name">মমিং</string>
+    <string name="note_how">করম্না চৎখিবগে?</string>
+    <string name="discard_title">অহোংবশিং থাদোক্কদ্রা?</string>
+    <string name="discard_confirm">থাদোক্লু</string>
+</resources>

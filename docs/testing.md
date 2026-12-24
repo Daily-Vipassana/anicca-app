@@ -47,19 +47,19 @@ One file per row on the mockup canvas:
 |---|---|
 | `00-smoke.yaml` | The app opens on the welcome screen |
 | `01-sign-in.yaml` | Welcome → Google sign-in → Home |
-| `02-sitting-and-share.yaml` | Sit → START → FINISH → save → sitting screen → share → Done → the card on Home → ⋯ offers Delete but no Edit |
+| `02-sitting-and-share.yaml` | Sit → START → FINISH → save → note screen: default name, write a note → Save → sitting screen shows the note → share → Done → the card on Home → ⋯ offers Edit and Delete |
 | `02-timed-anapana-on.yaml` | Sit with Start with Anapana on → skip to Vipassana → end without saving |
 | `03-timed-anapana-off.yaml` | Sit with Start with Anapana off → Vipassana and Metta only → skip to Metta → end without saving |
-| `06-add-a-sitting-by-hand.yaml` | + → change duration and date → Save → sitting screen → Done → the card on Home |
-| `07-streak-and-progress-home.yaml` | Streak card → calendar → back; a short sitting → a streak of at least 1 week |
+| `06-add-a-sitting-by-hand.yaml` | + → default name → change duration and date → type a name and a note → ✕ asks Discard your changes? → Cancel → Save → sitting screen → Done → the card on Home shows the name and note |
+| `07-streak-and-progress-home.yaml` | Streak card → calendar → back; a short sitting → note screen → Save → a streak of at least 1 week |
 | `07-streak-and-progress-progress.yaml` | Home → Progress → Home |
 | `08-profile-reminders-and-log-out.yaml` | Profile → reminder on/off → change time → three dots show Contribute → logout → Cancel, then Confirm |
-| `11-edit-a-sitting.yaml` | Card ⋯ → Edit → change duration → Save → same card updated |
+| `11-edit-a-sitting.yaml` | Card ⋯ → Edit → default name → change duration, name and note → Save → same card updated |
 | `12-delete-a-sitting.yaml` | Card ⋯ → Delete → Cancel keeps it → Delete removes it |
 | `13-share-from-home.yaml` | Share under a card → the share screen → Close → Home |
 | `14-delete-your-account.yaml` | Profile → three dots → Delete account → Cancel keeps it → Delete → welcome. Really deletes the signed-in account |
 | `15-nav-tips.yaml` | First time on Home: three tips → Next → Next → Done. On an account that has seen them, checks they stay hidden |
-| `16-open-a-session-from-home.yaml` | Tap a card → its sitting screen → Done → Home |
+| `16-open-a-session-from-home.yaml` | Tap a card → its sitting screen → Edit opens the edit form → back → Done → Home |
 | `16-pick-a-theme.yaml` | Profile → Theme → Dark, kept after a restart → back to Device |
 | `17-progress-all-time.yaml` | Add two sessions by hand → Progress → All time totals → streak card → calendar → back → monthly charts → delete both |
 | `18-progress-week.yaml` | Add two sessions by hand → Progress → Week → back one week → delete both |
@@ -68,12 +68,13 @@ One file per row on the mockup canvas:
 | `21-progress-new-person.yaml` | Progress → Week → add a session by hand → one more under Sessions → delete it |
 | `22-language.yaml` | Sign in → pick Hindi → Profile shows हिन्दी → change back to English from the Language sheet |
 | `23-session-length.yaml` | Sit → Vipassana set to 40 min → START → the player counts to 40:00 → end without saving |
+| `24-edit-a-session-tracked-in-app.yaml` | A timed session → card ⋯ → Edit → only the name and note → Save → the card shows them → delete it |
 
 Each flow records a video.
 
 ### Which flows a branch runs
 
-Each flow has tags naming the screens it checks, one per folder in `shared/src/commonMain/kotlin/com/dalmia/anicca/ui/` (`home`, `add`, `sitting`, `sit`, `player`, `progress`, `calendar`, `profile`, `share`, `welcome`). `scripts/e2e-changed.sh` looks at the files the branch changed:
+Each flow has tags naming the screens it checks, one per folder in `shared/src/commonMain/kotlin/com/dalmia/anicca/ui/` (`home`, `add`, `sitting`, `sit`, `player`, `progress`, `calendar`, `profile`, `share`, `welcome`, `note`). `scripts/e2e-changed.sh` looks at the files the branch changed:
 - A screen's folder, or its tests in `app/src/test/java/com/dalmia/anicca/ui/`: the flows tagged with that screen.
 - Code every screen uses: every flow. That is `ui/common`, `ui/nav`, `ui/theme`, `ui/achievements`, the rest of `shared/src/commonMain` (data, domain, player, the words and pictures), `shared/src/androidMain`, `app/src/main` and the Gradle files.
 - A flow file: that flow.
