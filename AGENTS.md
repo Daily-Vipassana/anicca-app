@@ -104,7 +104,7 @@ Only the code owners add override labels.
 - Source of truth:
   - `design/system/` (`tokens.json`, `design-system.md`, assets)
   - `design/mockups/<feature>/` (standalone HTML + `png/` + `index.md`)
-- **Mockups first.** A new or changed screen starts with the `feature-mockups` skill. No UI code until one of the code owners approves the mockups.
+- **Mockups first.** Any screen you show for review goes through the `feature-mockups` skill in Claude Design. That includes rough options while you are still deciding. Never draw a quick sketch in chat. No UI code until one of the code owners approves the mockups.
 - **Style:** Strava-like and flat.
   - One orange accent `#FC5200`, ink `#21211F`, hairlines `#E0E0DE`, light background `#F2F1EE`.
   - Sit and player screens are black.
