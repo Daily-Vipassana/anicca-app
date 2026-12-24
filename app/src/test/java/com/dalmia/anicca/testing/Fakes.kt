@@ -183,6 +183,10 @@ class FakeNavigator : AppNavigator {
     override fun share(id: String) {
         visited += "share:$id"
     }
+
+    override fun note(id: String) {
+        visited += "note:$id"
+    }
 }
 
 /** Records what screens asked the player to do; tests set [current] to show a state. */

@@ -16,6 +16,7 @@ import com.dalmia.anicca.ui.add.AddRoute
 import com.dalmia.anicca.ui.add.EditRoute
 import com.dalmia.anicca.ui.calendar.CalendarRoute
 import com.dalmia.anicca.ui.home.HomeRoute
+import com.dalmia.anicca.ui.note.NoteRoute
 import com.dalmia.anicca.ui.player.PlayerRoute
 import com.dalmia.anicca.ui.profile.ProfileRoute
 import com.dalmia.anicca.ui.progress.ProgressRoute
@@ -55,6 +56,7 @@ fun AppNavHost() {
         composable(Routes.PROFILE) { ProfileRoute(navigator) }
         sittingScreen(navigator)
         composable(Routes.SHARE) { ShareRoute(navigator, it.arguments?.read { getStringOrNull("id") }.orEmpty()) }
+        composable(Routes.NOTE) { NoteRoute(navigator, it.arguments?.read { getStringOrNull("id") }.orEmpty()) }
     }
 }
 
@@ -101,6 +103,8 @@ class NavControllerNavigator(
     ) = go(Routes.sitting(id, petals))
 
     override fun share(id: String) = go(Routes.share(id))
+
+    override fun note(id: String) = go(Routes.note(id))
 
     private fun go(route: String) {
         nav.navigate(route) { launchSingleTop = true }

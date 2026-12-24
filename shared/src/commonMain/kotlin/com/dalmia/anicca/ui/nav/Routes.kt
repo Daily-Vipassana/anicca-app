@@ -17,6 +17,9 @@ object Routes {
     const val SITTING = "sitting/{id}?petals={petals}"
     const val SHARE = "share/{id}"
 
+    /** Naming a timed sitting and writing how it went, right after it is saved. */
+    const val NOTE = "note/{id}"
+
     fun sitting(
         id: String,
         petals: Boolean,
@@ -25,6 +28,8 @@ object Routes {
     fun share(id: String) = "share/$id"
 
     fun edit(id: String) = "edit/$id"
+
+    fun note(id: String) = "note/$id"
 }
 
 /**
@@ -62,4 +67,7 @@ interface AppNavigator {
     )
 
     fun share(id: String)
+
+    /** Name a just-saved timed sitting and write how it went, in place of the player. */
+    fun note(id: String)
 }
