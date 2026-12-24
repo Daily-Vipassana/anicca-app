@@ -82,7 +82,7 @@ More in `docs/architecture.md`.
 - Logic is tested in `domain`, not through the UI.
 - Use test names that read as sentences, e.g. `skipped section does not count toward time sat`.
 - Never delete or weaken a test just to make CI pass. If a test is wrong, explain why in the PR.
-- How screens look is checked by one of the code owners on the emulator and phone, against the mockups. No screenshot tests.
+- How screens look is checked by the contributor on the emulator and a phone, against the mockups. No screenshot tests.
 
 ## 8. Rules CI enforces (`scripts/check-pr-rules.sh`)
 
@@ -114,7 +114,7 @@ Only the code owners add override labels.
   - Code uses only the theme colours in `ui.theme` (`AppColors.Ink`, `Surface`, …), which change with the theme. A colour that must stay the same in both themes needs a reason: end the line with `// same in both themes: <reason>`.
   - Two tests enforce this in CI: `FixedColoursTest` fails on a colour typed into a screen, and `ContrastTest` fails when text is hard to read in either theme.
   - A new picture with dark grey parts gets a `_night` copy (`design/tools/svg2vector.py` writes it).
-  - One of the code owners checks the change on the emulator in both themes (Profile → Theme).
+  - The contributor checks the change on the emulator in both themes (Profile → Theme).
 - **Copy:**
   - Very few words.
   - No full stop on one-liners.

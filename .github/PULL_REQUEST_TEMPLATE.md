@@ -28,8 +28,8 @@ Fixes #
 <!-- Steps to test it: check out the branch in Android Studio → Run → … -->
 1.
 
-## Phone checklist after merge
-<!-- Tick the items this change touches. -->
+## Phone checklist
+<!-- Tick the items this change touches, after trying them on your phone. -->
 - [ ] Timer and bowls with the screen off
 - [ ] Notification Pause / Resume
 - [ ] Reminders arrive on time and stay quiet after a sitting
