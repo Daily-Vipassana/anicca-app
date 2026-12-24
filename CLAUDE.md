@@ -6,7 +6,7 @@
 
 | Skill | Use when |
 |---|---|
-| `feature-mockups` | Any new or changed screen. Always first, before code |
+| `feature-mockups` | Any new or changed screen, and any screen options shown while brainstorming. Always first, before code |
 | `build-feature` | Building a slice or feature end to end |
 | `write-tests` | Adding or fixing unit, Robolectric or Compose UI tests |
 | `write-issue` | Creating or editing a GitHub issue |

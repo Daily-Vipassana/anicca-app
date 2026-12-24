@@ -1,6 +1,6 @@
 ---
 name: feature-mockups
-description: Design the screens for a new or changed feature BEFORE writing UI code, using the Anicca design system, then store the mockups in the repo (standalone HTML + PNG + index) and get it approved by one of the code owners. Use for any new screen, changed screen, new state, or copy change.
+description: Design the screens for a new or changed feature BEFORE writing UI code, using the Anicca design system, then store the mockups in the repo (standalone HTML + PNG + index) and get it approved by one of the code owners. Use for any new screen, changed screen, new state, or copy change. Also use when showing screen options to choose between while brainstorming, even before mockups are asked for.
 ---
 
 # Feature mockups
