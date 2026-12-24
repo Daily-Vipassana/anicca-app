@@ -27,8 +27,25 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
-      - name: PR rules script
-        run: scripts/test-check-pr-rules.sh
+      # Each script's test runs only when the PR changes that script or its test.
+      - name: PR rules script, when it changed
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE '^scripts/(test-)?check-pr-rules\.sh$'; then
+            scripts/test-check-pr-rules.sh
+          else
+            echo "Skipped: scripts/check-pr-rules.sh did not change"
+          fi
+      - name: Changelog page script, when it changed
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE '^scripts/(test-)?append-changelog\.sh$'; then
+            scripts/test-append-changelog.sh
+          else
+            echo "Skipped: scripts/append-changelog.sh did not change"
+          fi
       - name: No secrets in the PR's commits (gitleaks)
         env:
           VERSION: 8.30.1
