@@ -65,6 +65,16 @@ class SittingTrackTest {
     }
 
     @Test
+    fun `after a skip the soft bell sound still rings when the sound starts a moment late`() {
+        val skipped = TimedSession.start(withAnapana, 0).skipToNext(3 * minute).session
+        val position = trackPositionMs(skipped, 3 * minute + 40)
+        assertEquals(
+            BowlAt(0, Bowl.SOFT),
+            bowlsFrom(withAnapana, position, lateFromMs = sectionStartMs(skipped)).first(),
+        )
+    }
+
+    @Test
     fun `skipping Vipassana jumps the track to the start of Metta`() {
         val skipped = TimedSession.start(withoutAnapana, 0).skipToNext(20 * minute).session
         assertEquals(45 * minute, trackPositionMs(skipped, 20 * minute))

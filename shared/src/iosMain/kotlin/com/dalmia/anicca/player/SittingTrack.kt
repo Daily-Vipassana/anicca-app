@@ -35,23 +35,29 @@ fun trackPositionMs(
     nowMs: Long,
 ): Long {
     val now = session.advance(nowMs).session
-    return now.plan.sections
-        .take(now.sectionIndex)
-        .sumOf { it.durationSeconds * MS_PER_SECOND } + now.sectionRunMs
+    return sectionStartMs(now) + now.sectionRunMs
 }
+
+/** Where on the track the session's current section starts. */
+fun sectionStartMs(session: TimedSession): Long =
+    session.plan.sections
+        .take(session.sectionIndex)
+        .sumOf { it.durationSeconds * MS_PER_SECOND }
 
 /**
  * The bell sounds still to play when the track starts from [positionMs], with [BowlAt.atMs] counted
- * from there. A bell sound that was due up to [LATE_MS] ago still plays, at once, so the start bell sound is
- * not lost to the moment it takes to start the sound.
+ * from there. The bell sound at [lateFromMs] (the start, or the section just skipped to) still
+ * plays, at once, if it was due up to [LATE_MS] ago, so it is not lost to the moment it takes
+ * to start the sound.
  */
 fun bowlsFrom(
     plan: SittingPlan,
     positionMs: Long,
+    lateFromMs: Long = 0,
 ): List<BowlAt> =
     bowlsOnTrack(plan)
-        // Only the start bell sound may be late: a bell sound just behind a resume has already rung.
-        .filter { it.atMs >= positionMs || (it.atMs == 0L && positionMs < LATE_MS) }
+        // Only that bell sound may be late: one just behind a resume has already rung.
+        .filter { it.atMs >= positionMs || (it.atMs == lateFromMs && positionMs - it.atMs < LATE_MS) }
         .map { it.copy(atMs = (it.atMs - positionMs).coerceAtLeast(0)) }
 
 internal const val LATE_MS = 1_000L
