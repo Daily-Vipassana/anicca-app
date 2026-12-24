@@ -23,16 +23,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -89,6 +86,7 @@ import com.dalmia.anicca.shared.resources.img_sky_strip_dusk
 import com.dalmia.anicca.shared.resources.img_sky_strip_dusk_night
 import com.dalmia.anicca.shared.resources.sitting_share
 import com.dalmia.anicca.ui.achievements.BadgeRow
+import com.dalmia.anicca.ui.common.ConfirmDialog
 import com.dalmia.anicca.ui.common.StreakBanner
 import com.dalmia.anicca.ui.common.StreakCard
 import com.dalmia.anicca.ui.common.StreakCardTags
@@ -97,7 +95,6 @@ import com.dalmia.anicca.ui.common.label
 import com.dalmia.anicca.ui.common.stringResource
 import com.dalmia.anicca.ui.nav.BottomBar
 import com.dalmia.anicca.ui.nav.Tab
-import com.dalmia.anicca.ui.common.ConfirmDialog
 import com.dalmia.anicca.ui.theme.AppColors
 import com.dalmia.anicca.ui.theme.AppElevation
 import com.dalmia.anicca.ui.theme.AppShape
