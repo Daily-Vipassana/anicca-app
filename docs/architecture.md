@@ -102,5 +102,5 @@ Raw events are stored so that future analytics (daily streaks, yearly recap) can
 
 ## Firebase config
 
-- `app/google-services.json` is never committed. The code owners' computers have the real file; CI writes it from the `GOOGLE_SERVICES_JSON` secret.
+- `app/google-services.json` is never committed. Each person puts their own Firebase project's file there (see [Firebase setup](firebase-setup.md)); CI writes it from the `GOOGLE_SERVICES_JSON` secret.
 - `scripts/google-services.sh` copies `config/google-services.placeholder.json` when neither exists, so anyone can build and run the tests. Sign-in can't work in such a build.
