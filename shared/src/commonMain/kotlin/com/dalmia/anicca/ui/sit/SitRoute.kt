@@ -36,6 +36,8 @@ fun SitRoute(
     // Each tap shows at once, so fast taps build on each other before the save comes back.
     var tapped by remember { mutableStateOf<PartMinutes?>(null) }
     val minutes = tapped ?: saved
+    // Once the last tap is saved, follow the saved minutes again, e.g. a change from the account.
+    LaunchedEffect(saved) { if (saved == tapped) tapped = null }
     val scope = rememberCoroutineScope()
     // START was tapped and waits for the notification question to be answered.
     var pending by rememberSaveable { mutableStateOf(false) }

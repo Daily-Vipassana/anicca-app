@@ -96,6 +96,18 @@ class SitRouteTest {
     }
 
     @Test
+    fun `after a tap is saved, minutes from the account show`() {
+        show()
+        compose.onAllNodesWithContentDescription("Fewer minutes")[1].performClick()
+        compose.waitForIdle()
+
+        container.sitSettings.minutes.value = PartMinutes(vipassana = 90)
+        compose.waitForIdle()
+
+        compose.onNodeWithText("90 min").assertExists()
+    }
+
+    @Test
     fun `start after the notification question uses the chosen minutes`() {
         shadowOf(ApplicationProvider.getApplicationContext<Application>())
             .grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
