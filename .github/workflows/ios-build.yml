@@ -44,6 +44,7 @@ jobs:
             fi
             # Apple wants every upload of a version to have a higher build number than the last.
             # <newest test build>.<run number> is above every earlier upload and never repeats.
+            # So after a branch build, the newest test build itself can no longer be uploaded; the next one can.
             newest=$(gh release list -R "$GITHUB_REPOSITORY" -L 1000 --json tagName --jq '[.[].tagName | select(test("^build-[0-9]+$")) | ltrimstr("build-") | tonumber] | max')
             build="$newest.$GITHUB_RUN_NUMBER"
             echo "kind=branch" >> "$GITHUB_OUTPUT"
