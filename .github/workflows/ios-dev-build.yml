@@ -1,0 +1,17 @@
+name: ios-dev-build
+
+# Sends a branch's iPhone app to TestFlight. Start it by hand: Actions -> ios-dev-build ->
+# Run workflow, pick the branch under "Use workflow from", and press Run workflow.
+# The steps are in ios-prod-build.yml.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    uses: ./.github/workflows/ios-prod-build.yml
+    with:
+      branch: ${{ github.ref_name }}
+    secrets: inherit

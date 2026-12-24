@@ -1,0 +1,173 @@
+name: ios-prod-build
+
+# Builds the iPhone app. Start it by hand: Actions -> ios-prod-build -> Run workflow, and type the
+# number of a "Test build N" pre-release. The app (.ipa) is built from that build's commit with
+# build number N and added to the pre-release, for one of the code owners to upload to
+# App Store Connect with Apple's Transporter app.
+#
+# ios-dev-build.yml runs the same steps with a branch name instead: the app is built from the
+# branch's latest commit and sent straight to App Store Connect. The run finishes once the build
+# is ready to install from TestFlight.
+#
+# The secrets it needs are in docs/environment.md.
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Test build number, for example 89
+        required: true
+        type: number
+  workflow_call:
+    inputs:
+      branch:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - name: Find the commit and build number
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.branch || inputs.build }}
+        run: |
+          source=$(printf '%s' "$SOURCE" | xargs)
+          if [[ "$source" =~ ^[0-9]+$ ]]; then
+            if ! sha=$(gh release view "build-$source" -R "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish); then
+              echo "::error::There is no Test build $source."
+              exit 1
+            fi
+            build=$source
+            echo "kind=release" >> "$GITHUB_OUTPUT"
+          else
+            if ! sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/heads/$source" --jq .sha); then
+              echo "::error::There is no branch called \"$source\" in this repo."
+              exit 1
+            fi
+            # Apple wants every upload of a version to have a higher build number than the last.
+            # <newest test build>.<run number> is above every earlier upload and never repeats.
+            # So after a branch build, the newest test build itself can no longer be uploaded; the next one can.
+            newest=$(gh release list -R "$GITHUB_REPOSITORY" -L 1000 --json tagName --jq '[.[].tagName | select(test("^build-[0-9]+$")) | ltrimstr("build-") | tonumber] | max')
+            build="$newest.$GITHUB_RUN_NUMBER"
+            # A re-run keeps its run number, so it gets one more part: 89.12.2.
+            if [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then build="$build.$GITHUB_RUN_ATTEMPT"; fi
+            echo "kind=branch" >> "$GITHUB_OUTPUT"
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          {
+            echo "| | |"
+            echo "|---|---|"
+            echo "| From | \`$source\` |"
+            echo "| Commit | \`$sha\` |"
+            echo "| Build number | **$build** |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Check the secrets
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+          IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for name in GOOGLE_SERVICE_INFO_PLIST IOS_DIST_CERT_P12_BASE64 IOS_DIST_CERT_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The $name secret is missing. App Store Connect only accepts a signed iPhone app."
+              exit 1
+            fi
+          done
+      - name: Firebase config
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: scripts/google-services.sh
+      - name: Use the newest Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+      - name: Install the signing certificate and API key
+        env:
+          IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          security create-keychain -p ci "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p ci "$keychain"
+          echo "$IOS_DIST_CERT_P12_BASE64" | base64 -d > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" -k "$keychain" -P "$IOS_DIST_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc_key.p8"
+      - name: Pick the version number
+        id: version
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          repo=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' iosApp/iosApp.xcodeproj/project.pbxproj | cut -d' ' -f3)
+          version=$(ruby scripts/app-store-connect.rb version "$repo" "$RUNNER_TEMP/asc_key.p8")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "| Version | **$version** |" >> "$GITHUB_STEP_SUMMARY"
+      # Built unsigned, then signed for the App Store when exported: Apple's automatic signing
+      # only signs an archive for a registered iPhone, and the team has none.
+      - name: Build the iPhone app
+        run: |
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme Anicca -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ steps.source.outputs.build }} \
+            MARKETING_VERSION=${{ steps.version.outputs.version }} archive
+      # For a branch, the same export also sends the app to App Store Connect.
+      - name: Sign it for the App Store
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KIND: ${{ steps.source.outputs.kind }}
+        run: |
+          options="$RUNNER_TEMP/ExportOptions.plist"
+          cp iosApp/ExportOptions.plist "$options"
+          if [ "$KIND" = branch ]; then
+            /usr/libexec/PlistBuddy -c "Set :destination upload" "$options"
+          fi
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
+            -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      # The run only finishes once the build can be installed, so a green tick means it is ready in TestFlight.
+      - name: Wait until it is ready in TestFlight
+        if: steps.source.outputs.kind == 'branch'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD: ${{ steps.source.outputs.build }}
+        run: |
+          ruby scripts/app-store-connect.rb wait "$BUILD" "$RUNNER_TEMP/asc_key.p8"
+          echo "Ready in TestFlight: update Anicca to build $BUILD." >> "$GITHUB_STEP_SUMMARY"
+      - name: Add it to the pre-release
+        if: steps.source.outputs.kind == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: build-${{ steps.source.outputs.build }}
+        run: |
+          cp "$RUNNER_TEMP/export/Anicca.ipa" "anicca-${TAG}.ipa"
+          gh release upload "$TAG" "anicca-${TAG}.ipa" --clobber
+          notes=$(gh release view "$TAG" --json body --jq .body)
+          gh release edit "$TAG" --notes "$notes IPA: upload to App Store Connect with Transporter."
+      - name: Remove the signing keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true

@@ -2,7 +2,7 @@ name: release
 
 # Every merge to main builds the signed release APK and app bundle (.aab) and attaches both
 # to a GitHub pre-release. The secrets it needs are in docs/environment.md.
-# The iPhone app is added to a test build by hand: see ios-build.yml.
+# The iPhone app is added to a test build by hand: see ios-prod-build.yml.
 on:
   push:
     branches: [main]
