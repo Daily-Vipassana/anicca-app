@@ -1,4 +1,5 @@
 # Mockup row 1 · Edit a sitting (design/mockups/edit-sitting/01-edit-a-sitting.html)
+# and row 3 · Edit a session added by hand (design/mockups/session-note/05-edit-a-session-added-by-hand.html)
 # Signs in first like 01-sign-in.yaml: the emulator needs a Google account added in Settings.
 # Adds a sitting by hand (Today, 1h), then edits it from the card's ⋯ menu.
 appId: com.dalmia.anicca.debug
@@ -66,6 +67,8 @@ name: 11 - Edit a sitting
     timeout: 5000
 - assertVisible: "Today"
 - assertVisible: "1h"
+- assertVisible: "Morning Sitting|Afternoon Sitting|Evening Sitting|Night Sitting"
+- assertVisible: "How did it go?"
 - takeScreenshot: 11-edit
 # Duration: 1h → 1h 15m
 - tapOn: "Duration"
@@ -74,6 +77,17 @@ name: 11 - Edit a sitting
 - tapOn: "More minutes"
 - tapOn: "Done"
 - assertVisible: "1h 15m"
+# A name and a note too
+- tapOn:
+    below: "Name"
+- eraseText: 60
+- inputText: "On the way to work"
+# Hide the keyboard first, or it covers the note box and the tap lands on a key
+- hideKeyboard
+- tapOn:
+    below: "How did it go?"
+- inputText: "Restless at first"
+- hideKeyboard
 - takeScreenshot: 11-changed
 # Save → Home shows the same card with the new time
 - tapOn: "Save"
@@ -81,6 +95,8 @@ name: 11 - Edit a sitting
     visible: "1h 15m"
     timeout: 10000
 - assertVisible: "Progress"
+- assertVisible: "On the way to work"
+- assertVisible: "Restless at first"
 - takeScreenshot: 11-home-after
 # Deleting that card leaves no card with its when-line: the edit changed the card and did not add a second one
 - tapOn:

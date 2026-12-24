@@ -59,6 +59,13 @@ describe('your own sittings', () => {
     await assertSucceeds(setDoc(mine(db, 'a'), sitting({ noSkips: true })));
     await assertSucceeds(setDoc(mine(db, 'b'), sitting({ noSkips: false })));
   });
+
+  it('a sitting may have a name and a note, or neither', async () => {
+    const db = as('aman');
+    await assertSucceeds(setDoc(mine(db, 'a'), sitting({ name: 'Morning by the lake', note: 'Calm' })));
+    await assertSucceeds(setDoc(mine(db, 'b'), sitting({ name: 'n'.repeat(60), note: 'n'.repeat(2000) })));
+    await assertSucceeds(setDoc(mine(db, 'c'), sitting()));
+  });
 });
 
 describe("someone else's sittings", () => {
@@ -97,6 +104,11 @@ describe('bad sittings are refused', () => {
     'an Anapana choice that is not true or false': sitting({ startWithAnapana: 'yes' }),
     'a start time of zero': sitting({ startedAtMs: 0 }),
     'no skips as text': sitting({ noSkips: 'yes' }),
+    'a name of 61 characters': sitting({ name: 'n'.repeat(61) }),
+    'a note of 2001 characters': sitting({ note: 'n'.repeat(2001) }),
+    'a name that is a number': sitting({ name: 42 }),
+    'an empty name': sitting({ name: '' }),
+    'an empty note': sitting({ note: '' }),
   };
   for (const [name, data] of Object.entries(refused)) {
     it(name, async () => assertFails(setDoc(mine(as('aman')), data)));

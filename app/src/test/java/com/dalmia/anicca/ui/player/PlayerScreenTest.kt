@@ -188,7 +188,7 @@ class PlayerScreenTest {
     }
 
     @Test
-    fun `finishing a long sitting saves it and opens it`() {
+    fun `finishing a long sitting saves it and opens the note screen`() {
         val player = FakeSittingPlayer()
         player.current.value =
             PlayerStatus.Active(
@@ -202,11 +202,11 @@ class PlayerScreenTest {
         compose.waitForIdle()
 
         assertThat(player.calls).containsExactly("finish")
-        assertThat(navigator.visited).containsExactly("sitting:saved-1")
+        assertThat(navigator.visited).containsExactly("note:saved-1")
     }
 
     @Test
-    fun `tapping FINISH ten times while it saves keeps one sitting and opens it`() {
+    fun `tapping FINISH ten times while it saves keeps one sitting and opens its note screen`() {
         val stored = FakeSittingRepository()
         val hold = CompletableDeferred<Unit>()
         val slow =
@@ -238,11 +238,11 @@ class PlayerScreenTest {
             stored.all.value
                 .single()
                 .id
-        assertThat(navigator.visited.filter { it.startsWith("sitting:") }).containsExactly("sitting:$id")
+        assertThat(navigator.visited.filter { it.startsWith("note:") }).containsExactly("note:$id")
     }
 
     @Test
-    fun `when the sitting completes its screen opens`() {
+    fun `when the sitting completes its note screen opens`() {
         val player = FakeSittingPlayer()
         player.current.value = PlayerStatus.Completed("done-7")
         val navigator = FakeNavigator()
@@ -250,7 +250,7 @@ class PlayerScreenTest {
         showRoute(player, navigator)
         compose.waitForIdle()
 
-        assertThat(navigator.visited).containsExactly("sitting:done-7")
+        assertThat(navigator.visited).containsExactly("note:done-7")
     }
 
     private object SilentBowls : Bowls {

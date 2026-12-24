@@ -6,21 +6,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.dalmia.anicca.LocalAppContainer
 import com.dalmia.anicca.domain.ManualSittingDraft
 import com.dalmia.anicca.domain.Sitting
+import com.dalmia.anicca.domain.SittingSource
+import com.dalmia.anicca.ui.common.displayName
+import com.dalmia.anicca.ui.common.rememberAppStrings
+import com.dalmia.anicca.ui.common.withNameAndNote
 import com.dalmia.anicca.ui.nav.AppNavigator
 import com.dalmia.anicca.ui.theme.AppColors
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import kotlinx.datetime.toLocalDateTime
 
 /** The sitting being loaded, or gone (deleted elsewhere). */
 private sealed interface Loaded {
@@ -33,7 +31,10 @@ private sealed interface Loaded {
     ) : Loaded
 }
 
-/** Edit a saved sitting in the add form. ✕ goes back unchanged; Save updates the same sitting and goes back. */
+/**
+ * Edit a saved sitting in the add form. One added by hand can change everything; one tracked in-app only its
+ * name and note. ✕ goes back unchanged; Save updates the same sitting and goes back.
+ */
 @Composable
 fun EditRoute(
     navigator: AppNavigator,
@@ -61,40 +62,21 @@ private fun EditForm(
     modifier: Modifier = Modifier,
 ) {
     val container = LocalAppContainer.current
-    val clock = container.clock
-    val scope = rememberCoroutineScope()
-    var draft by rememberSaveable(original.id, stateSaver = DraftSaver) {
-        mutableStateOf(ManualSittingDraft.editing(original, clock.zone))
-    }
-    var saving by remember { mutableStateOf(false) }
-    val now = clock.now()
-    val zone = clock.zone
-
-    AddSittingScreen(
-        state =
-            AddSittingState(
-                draft = draft,
-                today = now.toLocalDateTime(zone).date,
-                problem = draft.problem(now, zone),
-                saving = saving,
-                editing = true,
-            ),
-        onClose = navigator::back,
-        onSave = {
-            val at = clock.now()
-            val atZone = clock.zone
-            if (!saving && draft.problem(at, atZone) == null) {
-                saving = true
-                val edited = draft.applyTo(original, at, atZone)
-                scope.launch {
-                    container.sittings.save(edited)
-                    navigator.back()
-                }
-            }
+    val zone = container.clock.zone
+    val res = rememberAppStrings()
+    val byHand = original.source == SittingSource.MANUAL
+    SittingForm(
+        navigator = navigator,
+        opened = remember(original.id) { ManualSittingDraft.editing(original, zone) },
+        openedName = original.displayName(res, zone),
+        openedNote = original.note.orEmpty(),
+        editing = true,
+        editsTime = byHand,
+        save = { draft, at, atZone, name, note ->
+            val edited = if (byHand) draft.applyTo(original, at, atZone) else original
+            container.sittings.save(edited.withNameAndNote(name, note, res, atZone))
+            navigator.back()
         },
-        onDateChange = { draft = draft.copy(date = it) },
-        onTimeChange = { draft = draft.copy(startTime = it) },
-        onDurationChange = { draft = draft.copy(durationMinutes = it) },
         modifier = modifier,
     )
 }

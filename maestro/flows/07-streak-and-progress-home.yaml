@@ -57,6 +57,11 @@ name: 07 - Streak calendar from Home
 - tapOn: "Pause"
 - tapOn: "FINISH"
 - tapOn: "Save sitting"
+# The note screen: Save with nothing typed opens the sitting screen
+- extendedWaitUntil:
+    visible: "How did it go?"
+    timeout: 5000
+- tapOn: "Save"
 # The sitting screen: Done goes back to Home
 - extendedWaitUntil:
     visible: "Done"

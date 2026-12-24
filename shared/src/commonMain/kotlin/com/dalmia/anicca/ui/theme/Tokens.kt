@@ -194,6 +194,8 @@ object AppSize {
     val AvatarLarge = 96.dp
     val SkyStrip = 96.dp
     val SkyHero = 300.dp
+    val SkyBanner = 160.dp
+    val SkyForm = 120.dp
     val ProgressTrack = 3.dp
     val Hairline = 1.dp
     val Icon = 24.dp
