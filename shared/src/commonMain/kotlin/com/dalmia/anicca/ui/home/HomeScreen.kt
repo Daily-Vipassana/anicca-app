@@ -542,5 +542,3 @@ private fun MenuRow(
         contentPadding = PaddingValues(horizontal = AppSpace.LG, vertical = AppSpace.SM),
     )
 }
-
-/** "Delete this sitting?" with Cancel and a red Delete. */
