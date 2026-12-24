@@ -41,11 +41,11 @@ Compare the pictures with `design/mockups/iphone-widget/png/`.
 
 ## Try your branch on your iPhone, without a Mac
 
-You need Write access to this repo and an invite to the app's team in App Store Connect (ask one of the code owners), and the TestFlight app on your iPhone.
+You need Write access to this repo and an invite to the app's team in App Store Connect (ask one of the code owners), and the TestFlight app on your iPhone. GitHub only emails about failed runs unless you untick **Only notify for failed workflows** under **GitHub → Settings → Notifications → Actions**.
 
 1. Push your branch. On GitHub, open **Actions → ios-build → Run workflow**, type your branch name, and press **Run workflow**.
-2. Wait for the run to finish, about 15 minutes. Its summary shows the build number.
-3. Wait 5 to 15 minutes more for Apple, then open TestFlight on your iPhone and update Anicca to that build number.
+2. Wait for GitHub's email that the run finished, about 30 minutes. A green tick means the build is ready. The run's summary shows its build number.
+3. Open TestFlight on your iPhone and update Anicca to that build number.
 
 ## The widget's colours and words
 

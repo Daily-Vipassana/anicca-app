@@ -5,7 +5,7 @@ name: ios-build
 #   with build number N and added to the pre-release, for one of the code owners to upload to
 #   App Store Connect with Apple's Transporter app.
 # - a branch name: the app is built from the branch's latest commit and sent straight to
-#   App Store Connect, so it shows up in TestFlight a few minutes later.
+#   App Store Connect. The run finishes once the build is ready to install from TestFlight.
 #
 # The secrets it needs are in docs/environment.md.
 on:
@@ -127,9 +127,16 @@ jobs:
             -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-      - name: Say where to find it
+      # The run only finishes once the build can be installed, so GitHub's "run finished" email means it is ready.
+      - name: Wait until it is ready in TestFlight
         if: steps.source.outputs.kind == 'branch'
-        run: echo "Sent to App Store Connect. It shows up in TestFlight as build ${{ steps.source.outputs.build }} once Apple has processed it, usually in 5 to 15 minutes." >> "$GITHUB_STEP_SUMMARY"
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD: ${{ steps.source.outputs.build }}
+        run: |
+          ruby scripts/wait-for-testflight.rb "$BUILD" "$RUNNER_TEMP/asc_key.p8"
+          echo "Ready in TestFlight: update Anicca to build $BUILD." >> "$GITHUB_STEP_SUMMARY"
       - name: Add it to the pre-release
         if: steps.source.outputs.kind == 'release'
         env:
