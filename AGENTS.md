@@ -59,7 +59,8 @@ More in `docs/architecture.md`.
 | `./gradlew :app:koverVerifyLogic` | Coverage gate: ≥80% lines on `domain` + `data` |
 | `./gradlew :app:koverHtmlReportLogic` | Coverage report (`app/build/reports/kover/htmlLogic/`) |
 | `./gradlew assembleDebug` | Build the debug APK (installs next to the real app) |
-| `maestro test --exclude-tags=deletes-account maestro/flows` | End-to-end flows on a running emulator, except 14, which deletes the signed-in account |
+| `scripts/e2e-changed.sh` | End-to-end flows on a running emulator, only the ones this branch touches (`--list` prints them). Never runs 14 |
+| `maestro test --exclude-tags=deletes-account maestro/flows` | Every end-to-end flow, except 14, which deletes the signed-in account |
 | `scripts/check-pr-rules.sh` | Diff rules (see §8) |
 | `uv run scripts/translations.py export [--ids a,b]` / `import <file>` | Writes every language's text to an Excel file for native speakers to check, and puts their corrections back into the language folders |
 | `scripts/test-rules.sh` | Firestore security rules tests on the local emulator. Run when `firestore.rules` changes |

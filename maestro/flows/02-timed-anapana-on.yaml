@@ -2,6 +2,9 @@
 # Signs in first if needed: the emulator needs a Google account added in Settings.
 appId: com.dalmia.anicca.debug
 name: 02 - Timed sitting, Anapana on
+tags:
+  - sit
+  - player
 ---
 - launchApp
 # Maestro runs a folder's flows in any order, so an earlier flow may have left the app signed out

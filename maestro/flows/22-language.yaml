@@ -6,6 +6,9 @@
 # so each pick hides the keyboard and taps the name below the search box's clear button: the row in the list.
 appId: com.dalmia.anicca.debug
 name: 22 - Pick a language
+tags:
+  - welcome
+  - profile
 # Runs even when a step fails, so the account is never left in Hindi for the other flows
 onFlowComplete:
   - launchApp

@@ -6,6 +6,7 @@ appId: com.dalmia.anicca.debug
 name: 14 - Delete your account
 tags:
   - deletes-account
+  - profile
 ---
 - launchApp:
     clearState: true

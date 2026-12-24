@@ -27,7 +27,7 @@ Save the mockups in `design/mockups/<feature>/`, push them on your branch, and l
 3. Build in this order: `domain`, then `data`, then the screens in `ui`. Take colours, sizes and spacing from `ui.theme`.
 4. For each new or changed screen, add Compose UI tests for each of its states.
 5. For each new or changed user flow, add a Maestro flow in `maestro/flows/`, one file per flow row in the mockups.
-6. To also run the Maestro flows, start the virtual phone and run `scripts/verify.sh --e2e`.
+6. To also run the Maestro flows your change touches, start the virtual phone and run `scripts/verify.sh --e2e`.
 
 The repo has skills for each of these steps in `.claude/skills/`. The table in [CLAUDE.md](CLAUDE.md) says when to use each one.
 

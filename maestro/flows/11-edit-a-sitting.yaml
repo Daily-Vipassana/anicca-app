@@ -3,6 +3,10 @@
 # Adds a sitting by hand (Today, 1h), then edits it from the card's ⋯ menu.
 appId: com.dalmia.anicca.debug
 name: 11 - Edit a sitting
+tags:
+  - add
+  - sitting
+  - home
 ---
 - launchApp:
     clearState: true

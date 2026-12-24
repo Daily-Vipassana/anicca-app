@@ -5,6 +5,10 @@
 # The first screen (no sessions yet) needs an empty account: it shows only right after 14-delete-your-account.yaml.
 appId: com.dalmia.anicca.debug
 name: 21 - Progress - New person
+tags:
+  - add
+  - sitting
+  - progress
 ---
 - launchApp:
     clearState: true

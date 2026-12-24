@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs every fast check in the same order as CI. Run before opening a PR.
-# End-to-end Maestro flows need a running emulator: add --e2e to run them too.
+# End-to-end Maestro flows need a running emulator: add --e2e to run the flows this branch touches,
+# or --e2e-all to run every flow.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -33,11 +34,15 @@ if xcodebuild -version >/dev/null 2>&1; then ./gradlew --quiet :shared:iosSimula
 step "Debug APK"
 ./gradlew --quiet assembleDebug
 
-if [[ "${1:-}" == "--e2e" ]]; then
+if [[ "${1:-}" == --e2e* ]]; then
   step "End-to-end flows (needs a running emulator)"
   adb install -r app/build/outputs/apk/debug/app-debug.apk
   # 14-delete-your-account.yaml deletes the signed-in account, so it is left out
-  maestro test --exclude-tags=deletes-account maestro/flows
+  if [[ "$1" == "--e2e-all" ]]; then
+    maestro test --exclude-tags=deletes-account maestro/flows
+  else
+    scripts/e2e-changed.sh
+  fi
 fi
 
 printf '\n✓ All checks passed. Coverage report: app/build/reports/kover/htmlLogic/index.html\n'

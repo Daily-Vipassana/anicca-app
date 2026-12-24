@@ -3,6 +3,10 @@
 # The Home + button must have the content description "Add a sitting".
 appId: com.dalmia.anicca.debug
 name: 06 - Add a sitting by hand
+tags:
+  - add
+  - sitting
+  - home
 ---
 - launchApp:
     clearState: true

@@ -6,6 +6,11 @@
 # Time per practice is not checked: it shows only for sessions timed in the app.
 appId: com.dalmia.anicca.debug
 name: 19 - Progress - Month
+tags:
+  - add
+  - sitting
+  - progress
+  - calendar
 ---
 - launchApp:
     clearState: true
