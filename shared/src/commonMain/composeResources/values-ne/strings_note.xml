@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A name and a note on each session (design/mockups/session-note) -->
+    <string name="note_name">नाम</string>
+    <string name="note_how">कस्तो रह्यो?</string>
+    <string name="note_save">सेभ गर्नुहोस्</string>
+    <string name="note_edit">सम्पादन</string>
+    <string name="discard_title">परिवर्तनहरू छोड्ने?</string>
+    <string name="discard_cancel">रद्द गर्नुहोस्</string>
+    <string name="discard_confirm">छोड्नुहोस्</string>
+</resources>

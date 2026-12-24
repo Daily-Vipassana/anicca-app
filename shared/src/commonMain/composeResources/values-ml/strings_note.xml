@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A name and a note on each session (design/mockups/session-note) -->
+    <string name="note_name">പേര്</string>
+    <string name="note_how">എങ്ങനെയുണ്ടായിരുന്നു?</string>
+    <string name="note_save">സേവ് ചെയ്യുക</string>
+    <string name="note_edit">എഡിറ്റ് ചെയ്യുക</string>
+    <string name="discard_title">മാറ്റങ്ങൾ ഉപേക്ഷിക്കണോ?</string>
+    <string name="discard_cancel">റദ്ദാക്കുക</string>
+    <string name="discard_confirm">ഉപേക്ഷിക്കുക</string>
+</resources>

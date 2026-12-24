@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A name and a note on each session (design/mockups/session-note) -->
+    <string name="note_name">名前</string>
+    <string name="note_how">どうでしたか？</string>
+    <string name="note_save">保存</string>
+    <string name="note_edit">編集</string>
+    <string name="discard_title">変更を破棄しますか？</string>
+    <string name="discard_cancel">キャンセル</string>
+    <string name="discard_confirm">破棄</string>
+</resources>

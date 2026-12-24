@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A name and a note on each session (design/mockups/session-note) -->
+    <string name="note_name">Название</string>
+    <string name="note_how">Как прошло?</string>
+    <string name="note_save">Сохранить</string>
+    <string name="note_edit">Изменить</string>
+    <string name="discard_title">Сбросить изменения?</string>
+    <string name="discard_cancel">Отмена</string>
+    <string name="discard_confirm">Сбросить</string>
+</resources>
