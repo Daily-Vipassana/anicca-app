@@ -56,5 +56,5 @@ These checks run on every PR. On your first PR, they start once a maintainer app
 - format and Android lint
 - unit, Robolectric and Compose UI tests, and the coverage gate
 - the debug APK
-- the iPhone build and the widget tests
+- the iPhone build and the widget tests, when the PR changes `shared/`, `iosApp/` or the build files
 - a Claude review. On a PR from a fork, it starts once a maintainer adds the `review` label.
