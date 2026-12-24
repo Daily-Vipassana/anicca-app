@@ -145,10 +145,10 @@ Only the code owners add override labels.
 - Every merged PR gets one line on the website's changelog page (https://dailyvipassana.org/changelog), written by Claude from the PR title and description (`.github/workflows/changelog.yml`, rules in `.github/changelog-rules.md`).
 - Never use `--no-verify` and never force-push to shared branches.
 
-## 11. Working with the code owners
+## 11. Working with the person you are helping
 
 - Use simple, PM-level language. Short answers. No jargon unless asked.
-- **Ask before:**
+- **Ask the code owners on the issue before:**
   - big or hard-to-undo decisions (new library, schema change, scope change)
   - anything that costs money or publishes something
 - When CI fails on a PR, explain the failure in plain words. Ask before making large fixes.

@@ -18,7 +18,7 @@ If the feature isn't in scope (`docs/product.md`), stop and ask one of the code 
 
 ## 1. List the flows and states before drawing
 
-Write a short list, ask one of the code owners to confirm it if it is not obvious, and design from it:
+Write a short list, ask the person you are working with to confirm it if it is not obvious, and design from it:
 
 - **One row per user flow**, named in plain words, e.g. "3 · Short instructions, sat to the end".
 - **Every state of every screen:**

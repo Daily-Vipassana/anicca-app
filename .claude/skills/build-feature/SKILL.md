@@ -51,7 +51,7 @@ Follow these steps in order. Don't skip any.
 - `gh pr create`, filling in `.github/PULL_REQUEST_TEMPLATE.md` completely:
   - `Fixes #<number>` for each issue it solves
   - link to the mockups
-  - emulator test steps for the code owners
+  - emulator test steps for the reviewer
   - phone checklist items
 - Never merge. Report to the person you are working with in one or two lines: what changed, the PR link, what to try on the emulator.
 
