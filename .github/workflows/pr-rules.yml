@@ -26,26 +26,38 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: scripts/check-pr-rules.sh
 
-  rules:
-    name: ${{ matrix.name }}
+  tests:
+    name: Tests changed with the code
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - only: tests
-            name: Tests changed with the code
-          - only: mockups
-            name: Mockup folders are complete
-          - only: files
-            name: No audio, big or private files
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - env:
-          ONLY: ${{ matrix.only }}
+          ONLY: tests
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
+
+  mockups:
+    name: Mockup folders are complete
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          ONLY: mockups
+        run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
+
+  files:
+    name: No audio, big or private files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          ONLY: files
         run: scripts/check-pr-rules.sh origin/${{ github.base_ref }}
 
   gitleaks:
@@ -67,31 +79,35 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git --log-opts="$(git merge-base "origin/$BASE_REF" HEAD)..HEAD" --redact --no-banner
 
-  # Each script's test runs only when the PR changes that script or its test.
-  script-tests:
-    name: ${{ matrix.name }}
+  # The next two test a script, and run only when the PR changes that script or its test.
+  pr-rules-script:
+    name: PR rules script still works
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: PR rules script still works
-            files: '^scripts/(test-)?check-pr-rules\.sh$'
-            test: scripts/test-check-pr-rules.sh
-          - name: Changelog page script still works
-            files: '^scripts/(test-)?append-changelog\.sh$'
-            test: scripts/test-append-changelog.sh
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - env:
           BASE_REF: ${{ github.base_ref }}
-          FILES: ${{ matrix.files }}
-          TEST: ${{ matrix.test }}
         run: |
-          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE "$FILES"; then
-            "$TEST"
+          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE '^scripts/(test-)?check-pr-rules\.sh$'; then
+            scripts/test-check-pr-rules.sh
           else
-            echo "Skipped: the script did not change"
+            echo "Skipped: scripts/check-pr-rules.sh did not change"
+          fi
+
+  changelog-script:
+    name: Changelog page script still works
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if git diff --name-only "origin/$BASE_REF"...HEAD | grep -qE '^scripts/(test-)?append-changelog\.sh$'; then
+            scripts/test-append-changelog.sh
+          else
+            echo "Skipped: scripts/append-changelog.sh did not change"
           fi
