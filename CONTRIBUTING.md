@@ -1,25 +1,24 @@
-# Contributing to Anicca
+# Contributing Guide
 
 Every Vipassana meditator learns that seva, giving your time to serve others, is an essential part of developing further in Dhamma. The Buddha taught that the gift of Dhamma is the highest gift. Helping others keep up their daily practice is one way to give it. Thank you for choosing to donate your time, effort and care.
 
-## 1. Pick an issue
+This repository contains the code for the app. The code for the website is [here](https://github.com/Daily-Vipassana/anicca-website).
 
-- Pick an open issue at https://github.com/Daily-Vipassana/anicca-app/issues.
-- Comment on it before you start, so two people do not work on the same thing.
-- For anything bigger than a bug fix, agree the plan on the issue first.
-- Ideas outside the v1 scope go on the roadmap (the "Not in v1" list in [docs/product.md](docs/product.md)), not into a pull request.
+## 1. Pick an issue or create one
+
+Choose an existing issue from the [Issues page](https://github.com/Daily-Vipassana/anicca-app/issues) that you want to take up, or add a new issue suggesting a new feature or reporting a bug. Comment on it indicating your intent before you start, so two people do not do the same work.
+
+For anything bigger than a bug fix, agree on the plan on the issue first. Ideas outside the current scope go on the roadmap (the "Not in v1" list in the [product description](docs/product.md)), not into a pull request.
 
 ## 2. Set up your computer
 
-Follow [docs/setup.md](docs/setup.md).
+Follow the [setup guide](docs/setup.md). It covers the Android and iPhone apps, your own Firebase project, and the pre-commit checks, which flag problems such as a password or a key before you commit.
 
-## 3. Mockups first
+## 3. Make mockups first
 
-- Any new or changed screen starts with mockups.
-- Make them with the `feature-mockups` skill: [.claude/skills/feature-mockups/SKILL.md](.claude/skills/feature-mockups/SKILL.md). If you do not use Claude Code, follow its steps by hand.
-- Save them in `design/mockups/<feature>/`, with every screen in light and dark.
-- Push them on your branch and link the folder on the issue.
-- Wait for Aman to approve them before you write any code for that screen.
+Any new or changed screen requires mockups first, in light and dark, which are then reviewed. We suggest starting to build only after they are approved, to ensure the best use of your time. The repo already contains a [skill](.claude/skills/feature-mockups/SKILL.md) for making mockups that follow the app's design system, which you can use with your preferred AI coding agent.
+
+Save the mockups in `design/mockups/<feature>/`, push them on your branch, and link the folder on the issue.
 
 ## 4. Build the change
 
@@ -30,44 +29,32 @@ Follow [docs/setup.md](docs/setup.md).
 5. For each new or changed user flow, add a Maestro flow in `maestro/flows/`, one file per flow row in the mockups.
 6. To also run the Maestro flows, start the virtual phone and run `scripts/verify.sh --e2e`.
 
+The repo has skills for each of these steps in `.claude/skills/`. The table in [CLAUDE.md](CLAUDE.md) says when to use each one.
+
 ## 5. Rules every pull request must meet
 
 1. Every changed behaviour has a test. For a bug fix, first write a test that fails because of the bug, then fix it.
 2. Every new or changed screen works in light and dark.
-3. Every new word a person sees goes in `values/strings_*.xml` and in every language folder, in the same pull request. See [AGENTS.md §9a](AGENTS.md#9a-translations).
+3. Every new word a person sees goes in `values/strings_*.xml` and in every language folder, in the same pull request. See the [translation rules](AGENTS.md#9a-translations).
 4. Colours come only from `ui.theme`. Never type a colour into a screen.
-5. No recordings or audio files, ever. See [AGENTS.md §4](AGENTS.md#4-audio-important).
+5. No recordings or audio files, ever. See the [audio rules](AGENTS.md#4-audio-important).
 
 The full rules are in [AGENTS.md](AGENTS.md).
 
-## 6. Open the pull request
+## 6. Open a pull request
 
-1. Run `scripts/verify.sh` and fix anything that fails. It runs the same checks as CI.
-2. Fill in every part of [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md).
-3. In the description, link every issue the pull request solves, one line each: `Fixes #<number>`. A check fails the pull request without one.
+- Before you open a pull request (PR), run `scripts/verify.sh` and fix anything that fails. It runs the same checks as CI.
+- Always work on a branch. Never try to push to `main`.
+- Fill in the PR template that is shown when you create a new PR.
+- Link every issue the PR solves with a line like `Fixes #12`. A CI check fails the PR without one.
+- Answer or fix every review comment.
 
-## 7. Review
+These checks run on every PR. On your first PR, they start once a maintainer approves them:
 
-- Claude reviews pull requests from forks after Aman adds the `review` label. Aman adds the label again for each new review.
-- Answer or fix every comment.
-- These checks run on every pull request. On your first pull request, they start after Aman approves them:
-  - PR rules, including the linked issue
-  - gitleaks, which looks for passwords and keys
-  - format and Android lint
-  - unit, Robolectric and Compose UI tests, and the coverage gate
-  - the debug APK
-  - the iPhone build and the widget tests
-- Aman tests the change on the emulator and merges it.
-- Never push to `main`.
-
-## 8. Using Claude Code
-
-The repo has skills for Claude Code in `.claude/skills/`. The table in [CLAUDE.md](CLAUDE.md) says when to use each one.
-
-When you open the repo, Claude Code offers to install the ponytail plugin.
-
-## 9. Licence
-
-The code is under the MIT NON-AI License: the code, and anything made from it, may not be used to train AI. The full text is in [LICENSE](LICENSE).
-
-By opening a pull request, you agree that your contribution is under this licence.
+- PR rules, including the linked issue
+- gitleaks, which looks for passwords and keys
+- format and Android lint
+- unit, Robolectric and Compose UI tests, and the coverage gate
+- the debug APK
+- the iPhone build and the widget tests
+- a Claude review. On a PR from a fork, it starts once a maintainer adds the `review` label.

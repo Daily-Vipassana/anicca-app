@@ -38,6 +38,6 @@ Fixes #
 - [ ] None
 
 ## Notes
-<!-- New dependencies and why. Anything Aman should decide. -->
+<!-- New dependencies and why. Anything the reviewer should decide. -->
 
 New or changed string ids: <!-- comma-separated, or "none" -->
