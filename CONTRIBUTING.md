@@ -1,5 +1,7 @@
 # Contributing to Anicca
 
+In Vipassana, seva, giving your time to serve others, is part of the practice. The Buddha taught that the gift of Dhamma is the highest gift. Helping others keep up their daily practice is one way to give it. Thank you for your seva.
+
 ## 1. Pick an issue
 
 - Pick an open issue at https://github.com/Daily-Vipassana/anicca-app/issues.
