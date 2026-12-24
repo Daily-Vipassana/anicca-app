@@ -34,12 +34,13 @@ Write a short list, ask the person you are working with to confirm it if it is n
 
 ## 2. Make the mockups
 
-Preferred: **Claude Design canvas** (Design artifact type).
+**Always make mockups on a Claude Design canvas** (Design artifact type). Do not write mockup HTML by hand, even though older folders in `design/mockups/` were made that way. Do not copy them.
+If the Claude Design tools are missing from your session, stop and tell Aman. Use the hand-written fallback below only after he says yes.
 - Put screens on a 390 × 844 artboard each, one row per flow, with a title note above each row (`N · Flow name`).
 - Shared parts go in building-block artboards on a separate "blocks" page, imported with `<dc-import>`.
 - Link the screens (`<a href="Next.dc.html">`) so the row plays as a prototype.
 
-Fallback (no Claude Design): write plain HTML in the same shape as `design/mockups/v1/NN-*.html`.
+Fallback (only when Aman says yes to it): write plain HTML in the same shape as `design/mockups/v1/NN-*.html`.
 - One `<figure class="screen" id="ScreenName">` per screen, 390 × 844, inline styles, Inter from `design/system/assets/fonts/`.
 - Put it directly into `design/mockups/<feature>/`, and make the PNGs with the Playwright snippet in `reference.md`.
 
