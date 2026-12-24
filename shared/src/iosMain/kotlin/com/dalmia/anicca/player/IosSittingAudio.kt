@@ -4,6 +4,8 @@ package com.dalmia.anicca.player
 
 import com.dalmia.anicca.domain.Section
 import com.dalmia.anicca.domain.TimedSession
+import com.dalmia.anicca.shared.resources.Res
+import com.dalmia.anicca.shared.resources.home_app_name
 import com.dalmia.anicca.ui.common.label
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -25,6 +27,9 @@ import platform.Foundation.NSBundle
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSNumber
 import platform.Foundation.NSOperationQueue
+import platform.MediaPlayer.MPMediaItemArtwork
+import platform.MediaPlayer.MPMediaItemPropertyArtist
+import platform.MediaPlayer.MPMediaItemPropertyArtwork
 import platform.MediaPlayer.MPMediaItemPropertyPlaybackDuration
 import platform.MediaPlayer.MPMediaItemPropertyTitle
 import platform.MediaPlayer.MPNowPlayingInfoCenter
@@ -33,6 +38,7 @@ import platform.MediaPlayer.MPNowPlayingInfoPropertyPlaybackRate
 import platform.MediaPlayer.MPRemoteCommandCenter
 import platform.MediaPlayer.MPRemoteCommandHandlerStatusSuccess
 import platform.UIKit.UIApplication
+import platform.UIKit.UIImage
 import platform.UIKit.beginReceivingRemoteControlEvents
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
@@ -64,6 +70,12 @@ class IosSittingAudio(
     private var generation = 0
     private var last: TimedSession? = null
     private var title: Pair<Section, String>? = null
+    private var appName: String? = null
+
+    /** The app icon on the lock screen card, from Assets.xcassets. */
+    private val artwork by lazy {
+        UIImage.imageNamed("NowPlayingArtwork")?.let { image -> MPMediaItemArtwork(image.size) { _ -> image } }
+    }
 
     init {
         scope.launch { player.status.collect { sync(it) } }
@@ -104,13 +116,15 @@ class IosSittingAudio(
             return
         }
         val session = status.session
+        // A skip lands a few ms into the next section: its bell sound must still ring.
+        val skipped = session.skipped.size > (last?.skipped?.size ?: session.skipped.size)
         last = session
         val position = trackPositionMs(session, now)
         if (session.isRunning) {
             val from = playFromMs
             // Skip, a new sitting, or sound stopped by iOS: start the track again from where the session is.
-            if (from == null || !engine.running || abs(from + now - playStartedAtMs - position) > DRIFT_MS) {
-                play(session, position, now)
+            if (skipped || from == null || !engine.running || abs(from + now - playStartedAtMs - position) > DRIFT_MS) {
+                play(session, position, now, lateFromMs = if (skipped) sectionStartMs(session) else 0)
             }
         } else if (!session.isComplete && playFromMs != null) {
             node.pause()
@@ -127,6 +141,7 @@ class IosSittingAudio(
         session: TimedSession,
         positionMs: Long,
         nowMs: Long,
+        lateFromMs: Long = 0,
     ) {
         val gen = ++generation
         val audio = AVAudioSession.sharedInstance()
@@ -141,7 +156,7 @@ class IosSittingAudio(
         // Tried again on the next tick: playing on a stopped engine would crash the app.
         if (!engine.running && !engine.startAndReturnError(null)) return
         val rate = full.format.sampleRate
-        val bowls = bowlsFrom(session.plan, positionMs)
+        val bowls = bowlsFrom(session.plan, positionMs, lateFromMs)
         val onEnd: (Long) -> Unit = { dispatch_async(dispatch_get_main_queue()) { endOfTrack(gen) } }
         bowls.forEachIndexed { i, (atMs, bowl) ->
             val at = AVAudioTime.timeWithSampleTime((atMs * rate / MS_PER_SECOND).toLong(), rate)
@@ -180,13 +195,16 @@ class IosSittingAudio(
         val name =
             title?.takeIf { it.first == session.current.section }?.second
                 ?: getString(session.current.section.label()).also { title = session.current.section to it }
+        val app = appName ?: getString(Res.string.home_app_name).also { appName = it }
         MPNowPlayingInfoCenter.defaultCenter().nowPlayingInfo =
-            mapOf<Any?, Any>(
+            listOfNotNull(
                 MPMediaItemPropertyTitle to name,
+                MPMediaItemPropertyArtist to app,
+                artwork?.let { MPMediaItemPropertyArtwork to it },
                 MPMediaItemPropertyPlaybackDuration to NSNumber(double = session.plan.totalSeconds.toDouble()),
                 MPNowPlayingInfoPropertyElapsedPlaybackTime to NSNumber(double = positionMs / MS_PER_SECOND.toDouble()),
                 MPNowPlayingInfoPropertyPlaybackRate to NSNumber(double = rate),
-            )
+            ).toMap<Any?, Any>()
     }
 
     private fun load(name: String): AVAudioPCMBuffer {
