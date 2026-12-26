@@ -3,11 +3,15 @@ package com.dalmia.anicca.widget
 import android.app.AlarmManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.Typeface
 import android.text.Spanned
 import android.text.style.StyleSpan
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -132,6 +136,16 @@ class StreakWidgetTest {
         val view = drawn(state.copy(days = listOf(DayMark.DONE, DayMark.TODAY) + List(5) { DayMark.FUTURE }))
 
         assertThat(view.findViewById<TextView>(R.id.widget_date_1).text.toString()).isEqualTo("22")
+    }
+
+    @Test
+    fun `today keeps its white tick when the widget redraws after a session`() {
+        // The home screen redraws on top of the widget it already shows, so the colour from before stays unless cleared.
+        val widget = drawn(state.copy(days = listOf(DayMark.DONE, DayMark.TODAY) + List(5) { DayMark.FUTURE }))
+        StreakWidget.views(app, state, ThemeMode.DEVICE).reapply(app, widget)
+
+        assertThat(widget.findViewById<ImageView>(R.id.widget_day_1).colorFilter)
+            .isAnyOf(null, PorterDuffColorFilter(Color.TRANSPARENT, PorterDuff.Mode.SRC_ATOP))
     }
 
     @Test

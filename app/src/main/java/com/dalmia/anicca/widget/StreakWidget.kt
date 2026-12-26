@@ -8,6 +8,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Color.TRANSPARENT
 import android.graphics.Typeface
 import android.graphics.drawable.Icon
 import android.os.Build
@@ -184,11 +185,12 @@ class StreakWidget : AppWidgetProvider() {
             state.days.forEachIndexed { index, day ->
                 val dayId = DAY_IDS[index]
                 views.setImageViewResource(dayId, day.icon())
+                // A done day clears its colour: the home screen keeps the old one, which would hide the white tick
                 when (day) {
                     DayMark.TODAY -> views.color(themes, dayId, "setColorFilter") { AppColors.Accent }
                     DayMark.FUTURE -> views.color(themes, dayId, "setColorFilter") { it.futureDay }
                     DayMark.MISSED -> views.color(themes, dayId, "setColorFilter") { it.hairline }
-                    DayMark.DONE, DayMark.DONE_TODAY -> Unit
+                    DayMark.DONE, DayMark.DONE_TODAY -> views.setInt(dayId, "setColorFilter", TRANSPARENT)
                 }
                 views.setTextViewText(DATE_IDS[index], if (day.showsDate) state.dates[index].toString() else "")
                 views.color(themes, DATE_IDS[index], "setTextColor") { it.ink }
