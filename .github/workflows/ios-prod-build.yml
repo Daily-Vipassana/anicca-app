@@ -132,6 +132,25 @@ jobs:
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
             CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ steps.source.outputs.build }} \
             MARKETING_VERSION=${{ steps.version.outputs.version }} archive
+      # An unsigned app has none of the permissions in the .entitlements files (Sign in with Apple,
+      # the app group the widget reads). A temporary signature puts them in, and the App Store
+      # signing below copies them from it. The widget is signed first, as it sits inside the app.
+      - name: Add the app's permissions
+        run: |
+          app="$RUNNER_TEMP/Anicca.xcarchive/Products/Applications/Anicca.app"
+          codesign --force --sign - --entitlements iosApp/AniccaWidget/AniccaWidget.entitlements "$app/PlugIns/AniccaWidget.appex"
+          codesign --force --sign - --entitlements iosApp/Anicca/Anicca.entitlements "$app"
+          # Without these, Continue with Apple fails and the widget cannot read the streak.
+          if ! codesign -d --entitlements - "$app" 2>/dev/null | grep -q com.apple.developer.applesignin; then
+            echo "::error::The app has no Sign in with Apple permission."
+            exit 1
+          fi
+          for part in "$app" "$app/PlugIns/AniccaWidget.appex"; do
+            if ! codesign -d --entitlements - "$part" 2>/dev/null | grep -q group.com.dalmia.anicca; then
+              echo "::error::$(basename "$part") has no group.com.dalmia.anicca app group."
+              exit 1
+            fi
+          done
       # For a branch, the same export also sends the app to App Store Connect.
       - name: Sign it for the App Store
         env:
