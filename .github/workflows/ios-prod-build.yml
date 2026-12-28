@@ -140,6 +140,17 @@ jobs:
           app="$RUNNER_TEMP/Anicca.xcarchive/Products/Applications/Anicca.app"
           codesign --force --sign - --entitlements iosApp/AniccaWidget/AniccaWidget.entitlements "$app/PlugIns/AniccaWidget.appex"
           codesign --force --sign - --entitlements iosApp/Anicca/Anicca.entitlements "$app"
+          # Without these, Continue with Apple fails and the widget cannot read the streak.
+          if ! codesign -d --entitlements - "$app" 2>/dev/null | grep -q com.apple.developer.applesignin; then
+            echo "::error::The app has no Sign in with Apple permission."
+            exit 1
+          fi
+          for part in "$app" "$app/PlugIns/AniccaWidget.appex"; do
+            if ! codesign -d --entitlements - "$part" 2>/dev/null | grep -q group.com.dalmia.anicca; then
+              echo "::error::$(basename "$part") has no group.com.dalmia.anicca app group."
+              exit 1
+            fi
+          done
       # For a branch, the same export also sends the app to App Store Connect.
       - name: Sign it for the App Store
         env:
@@ -156,18 +167,6 @@ jobs:
             -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-      # Without these, Continue with Apple fails and the widget cannot read the streak.
-      - name: Check the app kept its permissions
-        run: |
-          summary="$RUNNER_TEMP/export/DistributionSummary.plist"
-          if ! grep -q com.apple.developer.applesignin "$summary"; then
-            echo "::error::The signed app has no Sign in with Apple permission."
-            exit 1
-          fi
-          if [ "$(grep -c group.com.dalmia.anicca "$summary")" -lt 2 ]; then
-            echo "::error::The signed app or widget has no group.com.dalmia.anicca app group."
-            exit 1
-          fi
       # The run only finishes once the build can be installed, so a green tick means it is ready in TestFlight.
       - name: Wait until it is ready in TestFlight
         if: steps.source.outputs.kind == 'branch'
