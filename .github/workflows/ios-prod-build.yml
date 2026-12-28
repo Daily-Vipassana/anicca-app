@@ -132,6 +132,14 @@ jobs:
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Anicca.xcarchive" \
             CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ steps.source.outputs.build }} \
             MARKETING_VERSION=${{ steps.version.outputs.version }} archive
+      # An unsigned app has none of the permissions in the .entitlements files (Sign in with Apple,
+      # the app group the widget reads). A temporary signature puts them in, and the App Store
+      # signing below copies them from it. The widget is signed first, as it sits inside the app.
+      - name: Add the app's permissions
+        run: |
+          app="$RUNNER_TEMP/Anicca.xcarchive/Products/Applications/Anicca.app"
+          codesign --force --sign - --entitlements iosApp/AniccaWidget/AniccaWidget.entitlements "$app/PlugIns/AniccaWidget.appex"
+          codesign --force --sign - --entitlements iosApp/Anicca/Anicca.entitlements "$app"
       # For a branch, the same export also sends the app to App Store Connect.
       - name: Sign it for the App Store
         env:
@@ -148,6 +156,18 @@ jobs:
             -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc_key.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      # Without these, Continue with Apple fails and the widget cannot read the streak.
+      - name: Check the app kept its permissions
+        run: |
+          summary="$RUNNER_TEMP/export/DistributionSummary.plist"
+          if ! grep -q com.apple.developer.applesignin "$summary"; then
+            echo "::error::The signed app has no Sign in with Apple permission."
+            exit 1
+          fi
+          if [ "$(grep -c group.com.dalmia.anicca "$summary")" -lt 2 ]; then
+            echo "::error::The signed app or widget has no group.com.dalmia.anicca app group."
+            exit 1
+          fi
       # The run only finishes once the build can be installed, so a green tick means it is ready in TestFlight.
       - name: Wait until it is ready in TestFlight
         if: steps.source.outputs.kind == 'branch'
