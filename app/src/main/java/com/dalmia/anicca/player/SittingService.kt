@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -27,17 +28,24 @@ import kotlinx.coroutines.launch
 
 /**
  * Keeps the app alive while a sitting is going, so the timer and bell sounds work with the screen off.
+ * It also keeps the processor awake: without that, a locked phone sleeps and the bell sounds ring
+ * only when it is unlocked.
  * Shows one quiet notification ("Sitting · Vipassana") with Pause or Resume.
  * The sitting itself lives in [SittingController]; this service only hosts it.
  */
 class SittingService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val player get() = (application as AniccaApp).container.player
+    private val awake by lazy {
+        getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "anicca:sitting")
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
+        // ponytail: 12 hours covers the longest sitting (9 hours) with pauses; let go in onDestroy.
+        awake.acquire(AWAKE_MAX_MS)
         createChannel(localized())
         ServiceCompat.startForeground(
             this,
@@ -81,6 +89,7 @@ class SittingService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
+        if (awake.isHeld) awake.release()
         super.onDestroy()
     }
 
@@ -131,6 +140,7 @@ class SittingService : Service() {
         private const val NOTIFICATION_ID = 1
         private const val ACTION_PAUSE = "pause"
         private const val ACTION_RESUME = "resume"
+        private const val AWAKE_MAX_MS = 12 * 60 * 60 * 1000L
 
         private fun createChannel(context: Context) {
             val channel =
