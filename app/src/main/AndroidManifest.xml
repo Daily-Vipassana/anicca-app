@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- Bell sounds ring on time with the screen locked. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Bell sounds ring on time on phones that pause the app with the screen locked. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <!-- The sitting notification and reminders (Android 13+ asks). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Reminders: set the alarms again after a restart. -->

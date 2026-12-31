@@ -1,5 +1,6 @@
 package com.dalmia.anicca.player
 
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -24,12 +25,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
  * Keeps the app alive while a sitting is going, so the timer and bell sounds work with the screen off.
- * It also keeps the processor awake: without that, a locked phone sleeps and the bell sounds ring
- * only when it is unlocked.
+ * It also keeps the processor awake, and sets an alarm for the end of each section: some phones
+ * (OnePlus) pause the app with the screen locked anyway, and the alarm wakes it to ring the bell sound on time.
  * Shows one quiet notification ("Sitting · Vipassana") with Pause or Resume.
  * The sitting itself lives in [SittingController]; this service only hosts it.
  */
@@ -38,6 +41,15 @@ class SittingService : Service() {
     private val player get() = (application as AniccaApp).container.player
     private val awake by lazy {
         getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "anicca:sitting")
+    }
+
+    private val wake by lazy {
+        PendingIntent.getService(
+            this,
+            ACTION_TICK.hashCode(),
+            Intent(this, SittingService::class.java).setAction(ACTION_TICK),
+            PendingIntent.FLAG_IMMUTABLE,
+        )
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -73,6 +85,30 @@ class SittingService : Service() {
                 }
             }
         }
+        scope.launch {
+            player.status
+                .map { (it as? PlayerStatus.Active)?.session?.sectionEndsAtMs }
+                .distinctUntilChanged()
+                .collect { endsAt -> wakeAt(endsAt) }
+        }
+    }
+
+    /** Wakes the app when the section ends, so its bell sound rings on time. Null cancels it. */
+    private fun wakeAt(endsAt: Long?) {
+        val alarms = getSystemService(AlarmManager::class.java)
+        when {
+            endsAt == null -> {
+                alarms.cancel(wake)
+            }
+
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarms.canScheduleExactAlarms() -> {
+                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, endsAt, wake)
+            }
+
+            else -> {
+                alarms.setAlarmClock(AlarmManager.AlarmClockInfo(endsAt, wake), wake)
+            }
+        }
     }
 
     override fun onStartCommand(
@@ -83,6 +119,7 @@ class SittingService : Service() {
         when (intent?.action) {
             ACTION_PAUSE -> player.pause()
             ACTION_RESUME -> player.resume()
+            ACTION_TICK -> (player as? SittingController)?.tick()
         }
         return START_NOT_STICKY
     }
@@ -90,6 +127,7 @@ class SittingService : Service() {
     override fun onDestroy() {
         scope.cancel()
         if (awake.isHeld) awake.release()
+        getSystemService(AlarmManager::class.java).cancel(wake)
         super.onDestroy()
     }
 
@@ -140,6 +178,7 @@ class SittingService : Service() {
         private const val NOTIFICATION_ID = 1
         private const val ACTION_PAUSE = "pause"
         private const val ACTION_RESUME = "resume"
+        private const val ACTION_TICK = "tick"
         private const val AWAKE_MAX_MS = 12 * 60 * 60 * 1000L
 
         private fun createChannel(context: Context) {

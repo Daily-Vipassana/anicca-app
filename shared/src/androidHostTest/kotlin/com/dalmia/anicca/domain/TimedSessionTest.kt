@@ -35,6 +35,25 @@ class TimedSessionTest {
     }
 
     @Test
+    fun `the current section ends when its time runs out, counting time already sat in it`() {
+        val session =
+            TimedSession
+                .start(withAnapana, t0)
+                .pause(t0 + min(3))
+                .session
+                .resume(t0 + min(5))
+
+        assertThat(session.sectionEndsAtMs).isEqualTo(t0 + min(5) + min(10) - min(3))
+    }
+
+    @Test
+    fun `a paused sitting has no section end`() {
+        val session = TimedSession.start(withAnapana, t0).pause(t0 + min(3)).session
+
+        assertThat(session.sectionEndsAtMs).isNull()
+    }
+
+    @Test
     fun `advancing twice to the same moment gives the same time sat`() {
         val session = TimedSession.start(withAnapana, t0)
 
