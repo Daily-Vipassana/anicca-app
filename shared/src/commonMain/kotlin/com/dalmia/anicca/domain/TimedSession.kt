@@ -33,6 +33,10 @@ data class TimedSession(
     val timeSatSeconds: Long get() = timeSatMs / MS_PER_SECOND
     val sectionElapsedSeconds: Long get() = sectionRunMs / MS_PER_SECOND
 
+    /** When the current section runs out, on the wall clock; null while paused or complete. */
+    val sectionEndsAtMs: Long?
+        get() = runningSinceMs?.let { it + current.durationSeconds * MS_PER_SECOND - sectionRunMs }
+
     /** Sections already behind (ran out or skipped). The last one counts too once complete. */
     val doneSections: List<Section>
         get() = plan.sections.take(if (isComplete) sectionIndex + 1 else sectionIndex).map { it.section }
